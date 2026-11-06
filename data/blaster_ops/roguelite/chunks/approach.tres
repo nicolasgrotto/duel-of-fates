@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_chunk.gd" id="script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/retreat_vector.tres" id="source"]
+
+[resource]
+script = ExtResource("script")
+id = &"approach"
+name_key = "ENDLESS_CHUNK_APPROACH"
+source = ExtResource("source")
+region = Rect2i(2, 12, 19, 13)
+entry = Vector2i(2, 6)
+exit = Vector2i(16, 6)
+terminal = Vector2i(9, 6)
+spawns = PackedVector2Array(15, 3, 15, 9, 9, 3, 9, 9, 13, 6)

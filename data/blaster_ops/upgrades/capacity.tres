@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"capacity"
+name_key = "ENDLESS_UP_CAPACITY"
+description_key = "ENDLESS_UP_CAPACITY_DESC"
+property = &"heat_capacity"
+amount = 20.0
+additive = true
+limit = 3

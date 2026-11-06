@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"deflection"
+name_key = "ENDLESS_UP_DEFLECTION"
+description_key = "ENDLESS_UP_DEFLECTION_DESC"
+property = &"parry_window"
+amount = 0.03
+additive = true
+limit = 3

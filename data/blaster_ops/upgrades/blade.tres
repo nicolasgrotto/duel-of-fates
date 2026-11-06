@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"blade"
+name_key = "ENDLESS_UP_BLADE"
+description_key = "ENDLESS_UP_BLADE_DESC"
+property = &"swing_damage"
+amount = 0.15
+additive = false
+limit = 3
