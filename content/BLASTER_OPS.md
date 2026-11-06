@@ -233,3 +233,34 @@ As explosões e áreas seguem a regra de facções: as inimigas não ferem inimi
 Mira trava durante a preparação de cada ataque. Perder intenção de ataque cancela a preparação; um tiro preparado só sai com linha livre e alvo ainda vivo. Corpo a corpo verifica alcance, setor e parede na resolução, e pode ser evitado saindo do arco. Armadura não depende de cor: placa/contorno frontal e faísca de impacto mostram a redução.
 
 Caixas destrutíveis ocupam tiles marcados, têm 30 de vida e três estados visuais (íntegra, amassada até 20, rachada até 10); com zero viram destroço baixo passável. Paredes e caixas sem marca continuam indestrutíveis. Disparo que destrói a caixa se encerra nela; o próximo pode atravessar. Navegação e percepção passam a usar a abertura no próximo tick, inclusive após restaurar snapshot. O mapa original e seus recursos nunca são alterados. Sem reaparecimento automático nesta etapa; reiniciar restaura corpos, caixas, tiros, calor e recargas.
+
+## Operação contínua (task 19)
+
+Catálogos em `data/blaster_ops/roguelite/`, melhorias em `data/blaster_ops/upgrades/`. Cinco tipos de sala: combate, elite, descanso, evento e chefe. Sete etapas × três colunas, com arestas de distância de coluna até um. Primeira etapa combate, última chefe; rota de tutorial guiada na mesma estrutura.
+
+Seis trechos artesanais: portão e pátio de Pátio cercado, corredor e relés de Linha de ruptura, entrada de Vetor de recuo e núcleo de Núcleo de cerco. Resources definem recorte, entrada, saída, coberturas e pontos livres de inimigos. Borda sólida e conectividade validadas. Encontros reutilizam soldado, investidor, pesado, atirador, Esmagador, Duelista e chefe de três fases, sem mudar números dos inimigos. Escala de dano recebido 0,6; tutorial 0,35. Mesmos limites e pools de Operações.
+
+| Melhoria | Efeito aditivo por nível, sempre da base | Teto |
+| --- | --- | --- |
+| Cadência | intervalo -8% | 3 |
+| Dissipador | capacidade de calor +20 | 3 |
+| Passo leve | recarga de esquiva -10% | 3 |
+| Sintonia | recarga de poderes -10% | 3 |
+| Devolução | janela de parry +0,03 s; perfeita intacta | 3 |
+| Fio preciso | dano de corte +15% | 3 |
+| Reserva vital | vida máxima +15 e cura 15 | 3 |
+| Ventilação | resfriamento +20% | 3 |
+
+Três ofertas distintas abaixo do teto; 24 níveis disponíveis para seis escolhas. Nenhum recurso compartilhado é alterado. Descanso cura 35, limitado à vida máxima. Evento anuncia e concede cura 20, duas cargas de barreira ou nível de melhoria disponível.
+
+| Modificador | Efeito |
+| --- | --- |
+| Cobertura frágil | vida das caixas destrutíveis ×0,5 |
+| Patrulha veloz | velocidade de inimigos ×1,15 |
+| Arma quente | calor do jogador ×1,15 |
+
+Dois modificadores por run, sem repetição e sem sorteios durante ticks. Três recompensas em `roguelite/rewards/`: elite libera cor do Guardião; chefe libera traje Viajante; vitória com três elites libera cor da Sombra. Reutilizam chaves cosméticas existentes; sem alterar regras de desbloqueio anteriores.
+
+Tutorial: entrada (mover, esquiva, corte, guarda, poder, limpar e extrair), descanso (terminal), evento (terminal), elite, combate com marca por 60 s, elite e chefe. Cada rota e melhoria exige escolha explícita. Guardião com Repulsão e lâmina, sem mudar seleção salva. Contadores e cartão de ação existentes. Meta de 120–240 s, com duração medida na validação. Tutorial não lê, cria, apaga nem altera checkpoint ou progresso.
+
+Checkpoint próprio só entre salas, com versão e validação. Nova tentativa normal ou entrada em sala invalida checkpoint antigo. Salvar durante combate é recusado; sair na sala encerra a tentativa. SaveService recebe apenas os marcos cosméticos de runs normais.

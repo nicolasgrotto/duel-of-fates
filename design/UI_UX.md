@@ -316,3 +316,9 @@ A segunda aba mostra os cinco nós do kit, numa sequência linear, com os mesmos
 A navegação de menu tem bindings explícitos de gamepad no InputMap central: botão sul confirma, leste volta e D-pad navega. As teclas existentes permanecem. Isso corrige a ausência de botão no ui_accept observado na Godot 4.7.2 usada na validação.
 
 A Galeria aguarda o término do Instinto e de todas as fases da Singularidade antes de repetir. Na demonstração da finalização da Singularidade, o alvo recebe vida suficiente para atravessar as extrações e morrer somente na massa final; o comando e a legenda de Finalização seguem os existentes.
+
+### Operação contínua (task 19)
+
+Entrada dentro de Operações após Treinamento. Submenu: Treino de Operação contínua primeiro, Nova operação, Retomar quando houver checkpoint, Voltar. Semente numérica editável e equipamento atual visível. Mapa de sete linhas e três colunas, conectores para mesma coluna e vizinhas. Botões mostram etapa, tipo e trecho. Visitados têm confirmação; alcançáveis têm foco e contorno; demais ficam desabilitados. Painel lateral: semente, vida, melhorias e nomes/efeitos dos modificadores. Evento anuncia sua vantagem. Formas e texto distinguem estados sem depender da cor.
+
+Após sala, três melhorias com nome, efeito e nível/teto. Escolher uma volta ao mapa. Salvar e sair só entre salas. Dentro da sala reutiliza tela/HUD de Operações; pausa permite continuar ou abandonar, sem reiniciar nem salvar. Final mostra resultado, tempo acumulado e marcos cosméticos. Tutorial mantém uma instrução ativa no mesmo mapa/oferta e HUD, com ControlHints; sem nota ou prêmio. Widgets e estilos táticos existentes, cores de UiPalette, nenhum asset novo de imagem ou som.
