@@ -53,6 +53,7 @@ var _open_hand: bool = false
 var _back_arm_in_front: bool = false
 var _intro_hood: Sprite2D
 var _intro_cloak: ClothStrip
+var _drawn: DrawnBody
 
 var chest: Vector2 = Vector2.ZERO
 var head_base: Vector2 = Vector2.ZERO
@@ -131,10 +132,37 @@ func build(data: CharacterData, look: CostumeData) -> void:
 		_carried_blaster = CarriedBlasterView.new()
 		_carried_blaster.setup(data.weapon.blaster, shader_material)
 		add_child(_carried_blaster)
+	_add_drawn_body()
 	clear_prosthetics()
 	_marks = CutMarks.new()
 	_marks.z_index = 16
 	add_child(_marks)
+
+
+func _add_drawn_body() -> void:
+	if art.body_frames == null or not art.drawn_body or art.body_frames.frames.is_empty():
+		return
+	var replaced: Array[CanvasItem] = []
+	for key in _sprites:
+		if String(key).get_slice(":", 1) in art.body_frames.parts:
+			replaced.append(_sprites[key])
+	for cloth in _cloths:
+		if cloth.texture != null and _cloth_part(cloth) in art.body_frames.parts:
+			replaced.append(cloth)
+	_drawn = DrawnBody.new()
+	_drawn.setup(art.body_frames, 1.0 / art.pixels_per_unit, shader_material, replaced)
+	add_child(_drawn)
+
+
+func _cloth_part(cloth: ClothStrip) -> String:
+	for spec in art.cloths:
+		if art.textures.has(spec["name"]) and art.canvas_texture(spec["name"]) == cloth.texture:
+			return spec["name"]
+	return ""
+
+
+func drawn_body_shown() -> bool:
+	return _drawn != null and _drawn.showing()
 
 
 func _add_sprite(bone_name: String, part: String, z: int, shade: Color) -> void:
@@ -258,6 +286,8 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 	if _carried_blaster != null:
 		_carried_blaster.update_pose(pose)
 	_simulate_cloths(pose, pelvis, facing, delta)
+	if _drawn != null:
+		_drawn.update_pose(_bones)
 	_update_marks(delta)
 
 
@@ -485,6 +515,9 @@ func sever(limb: MoveData.Limb, front: bool) -> void:
 		for bone_name in hidden_bones:
 			if key.begins_with(bone_name + ":"):
 				_sprites[key].visible = false
+				_sprites[key].set_meta(&"severed", true)
+	if _drawn != null:
+		_drawn.blocked = true
 	_lost_main_hand = _cuts.has("arm_front")
 	_hilt.visible = not _lost_main_hand
 	_marks.start_cut()
@@ -501,6 +534,9 @@ func restore() -> void:
 	_marks.clear()
 	for key in _sprites:
 		_sprites[key].visible = true
+		_sprites[key].remove_meta(&"severed")
+	if _drawn != null:
+		_drawn.blocked = false
 	_hilt.visible = true
 
 
@@ -581,6 +617,8 @@ func _build_layers() -> void:
 		entries.append([_sprites[key].z_index, _sprites[key]])
 	for cloth in _cloths:
 		entries.append([cloth.z_index, cloth])
+	if _drawn != null:
+		entries.append([_drawn.z_index, _drawn])
 	entries.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for entry in entries:
 		_layers.append(entry[1])
@@ -592,4 +630,6 @@ func sprite_snapshots() -> Array:
 		var sprite: Sprite2D = _sprites[key]
 		if sprite.is_visible_in_tree():
 			shots.append([sprite.texture, sprite.get_global_transform() * Transform2D(0.0, sprite.offset)])
+	if _drawn != null and _drawn.is_visible_in_tree():
+		shots.append([_drawn.texture, _drawn.get_global_transform() * Transform2D(0.0, _drawn.offset)])
 	return shots

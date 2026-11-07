@@ -8,6 +8,8 @@
     python tools/art/pipeline/run.py reference guardian
     python tools/art/pipeline/run.py parts guardian art/source/guardian/idle_01.png --variant ai --parts head,hair,torso
     python tools/art/pipeline/run.py repack guardian --variant ai --manual-minutes 12
+    python tools/art/pipeline/run.py poses guardian
+    python tools/art/pipeline/run.py frames guardian
 
 Exit code 0 means no errors. Errors are listed per file, with coordinates, in report.txt and report.json.
 """
@@ -22,6 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import atlas
 import extract
+import frames
+import mannequin
 import image_steps as steps
 import palettes
 import process
@@ -140,6 +144,29 @@ def run_repack(args):
     return report, processed
 
 
+def run_poses(args):
+    godot = args.godot or os.environ.get("GODOT", DEFAULT_GODOT)
+    raw = os.path.join(ROOT, "art", "processed", args.id, "poses_raw")
+    os.makedirs(raw, exist_ok=True)
+    code = subprocess.call([godot, "--path", ROOT, "--resolution", "1280x720", "res://tools/art/pipeline/pose_export.tscn", "--", args.id, os.path.abspath(raw)])
+    if code != 0:
+        raise SystemExit(code)
+    output = os.path.join(ROOT, "art", "reference", args.id, "poses")
+    palette = palettes.load(args.palette or args.id)
+    mannequin.export(raw, ROOT, palette, output)
+    mannequin.arm_reference(os.path.join(ROOT, "assets", "characters", args.id), palette, output)
+    return Report(), output
+
+
+def run_frames(args):
+    palette = palettes.load(args.palette or args.id)
+    reference = args.reference or os.path.join(ROOT, "art", "reference", args.id, "poses")
+    source = args.source or os.path.join(ROOT, "art", "source", args.id, "pilot_b")
+    report = Report()
+    frames.build(args.id, reference, source, ROOT, palette, report)
+    return report, os.path.join(ROOT, "art", "processed", args.id, "drawn")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -196,7 +223,18 @@ def build_parser():
     repack.add_argument("--variant", required=True)
     repack.add_argument("--palette")
     repack.set_defaults(handler=run_repack)
-    for sub in (image, rig, parts, repack):
+    poses = commands.add_parser("poses")
+    poses.add_argument("id")
+    poses.add_argument("--palette")
+    poses.add_argument("--godot")
+    poses.set_defaults(handler=run_poses)
+    frames_command = commands.add_parser("frames")
+    frames_command.add_argument("id")
+    frames_command.add_argument("--palette")
+    frames_command.add_argument("--reference")
+    frames_command.add_argument("--source")
+    frames_command.set_defaults(handler=run_frames)
+    for sub in (image, rig, parts, repack, frames_command):
         sub.add_argument("--manual-minutes", type=float)
     return parser
 
@@ -209,7 +247,7 @@ def main(argv=None):
     if report.files:
         report.save(folder)
         print(report.text(), end="")
-    if args.command in ("image", "rig", "parts", "repack"):
+    if args.command in ("image", "rig", "parts", "repack", "frames"):
         log_time(folder, args.command, elapsed, getattr(args, "manual_minutes", None))
     return 1 if report.error_count() else 0
 

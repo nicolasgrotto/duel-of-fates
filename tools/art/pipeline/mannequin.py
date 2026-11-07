@@ -140,6 +140,8 @@ def export(pose_folder, root, palette, output, plan=None):
         steps.save_png(crop_full, os.path.join(output, f"{pick['name']}_full.png"))
         _preview(crop_body, os.path.join(output, f"{pick['name']}_body_x{PREVIEW_SCALE}.png"))
         _preview(crop_full, os.path.join(output, f"{pick['name']}_full_x{PREVIEW_SCALE}.png"))
+        with open(os.path.join(output, f"{pick['name']}_layout.json"), "w", encoding="utf-8", newline=chr(10)) as handle:
+            json.dump(layout, handle, indent=1, sort_keys=True)
         entry = dict(pick)
         entry["size"] = [right - left, bottom - top]
         entry["origin"] = [left, top]

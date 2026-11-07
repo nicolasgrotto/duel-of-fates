@@ -1,0 +1,105 @@
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import frames
+import image_steps as steps
+import palettes
+from report import Report
+
+SLOTS = {
+    "cloak": [(73, 59, 49), (107, 90, 72), (139, 120, 94)],
+    "body": [(31, 27, 25), (46, 41, 37), (60, 54, 48)],
+    "skin": [(133, 93, 73), (176, 138, 110)],
+    "leather": [(58, 44, 34)],
+}
+PALETTE = palettes.Palette("test", SLOTS, (127, 228, 255))
+SCALE = 8
+MARGIN = 6
+
+
+def magenta(image, path):
+    height, width = image.shape[:2]
+    canvas = Image.new("RGB", ((width + MARGIN * 2) * SCALE, (height + MARGIN * 2) * SCALE), (255, 0, 255))
+    big = Image.fromarray(image).resize((width * SCALE, height * SCALE), Image.NEAREST)
+    canvas.paste(big, (MARGIN * SCALE, MARGIN * SCALE), big)
+    canvas.save(path)
+
+
+class FramesTest(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        self.reference = os.path.join(self.root, "reference")
+        self.source = os.path.join(self.root, "source")
+        os.makedirs(self.reference)
+        os.makedirs(self.source)
+        os.makedirs(os.path.join(self.root, "assets", "characters", "test"))
+        body = np.zeros((20, 12, 4), np.uint8)
+        body[2:8, 3:9] = (*SLOTS["skin"][1], 255)
+        body[8:15, 2:10] = (*SLOTS["cloak"][1], 255)
+        body[8:15, 2:4] = (*SLOTS["cloak"][2], 255)
+        body[15:19, 3:5] = (*SLOTS["body"][1], 255)
+        body[15:19, 7:9] = (*SLOTS["body"][1], 255)
+        steps.save_png(body, os.path.join(self.reference, "guard_body.png"))
+        with open(os.path.join(self.reference, "poses.json"), "w", encoding="utf-8") as handle:
+            json.dump({"frames": [{"name": "guard", "source": "guard", "anchors": {"pelvis": [6.0, 15.0]}}]}, handle)
+        bones = {name: {"at": [0, 0], "angle": 0.1 * index} for index, name in enumerate(frames.KEY_BONES)}
+        with open(os.path.join(self.reference, "guard_layout.json"), "w", encoding="utf-8") as handle:
+            json.dump({"bones": bones}, handle)
+        shifted = np.zeros((26, 20, 4), np.uint8)
+        shifted[3:23, 4:16] = body
+        magenta(shifted, os.path.join(self.source, "body_guard.png"))
+        arm = np.zeros((5, 14, 4), np.uint8)
+        arm[:, :] = (*SLOTS["cloak"][1], 255)
+        arm[:, 1:10:2] = (*SLOTS["cloak"][2], 255)
+        arm[0, :] = (*SLOTS["cloak"][0], 255)
+        arm[:, 10:] = (*SLOTS["leather"][0], 255)
+        magenta(arm, os.path.join(self.source, "arm_forearm.png"))
+        with open(os.path.join(self.root, "assets", "characters", "test", "art.tres"), "w", encoding="utf-8") as handle:
+            handle.write('[gd_resource type="Resource" script_class="FighterArt" format=3]\n\n'
+                         '[ext_resource type="Script" path="res://presentation/fighters/fighter_art.gd" id="1_script"]\n'
+                         '[ext_resource type="Texture2D" path="res://assets/characters/test/forearm.png" id="t_forearm"]\n'
+                         '[ext_resource type="Texture2D" path="res://assets/characters/test/forearm_n.png" id="n_forearm"]\n\n'
+                         '[resource]\nscript = ExtResource("1_script")\n'
+                         'textures = {"forearm": ExtResource("t_forearm")}\n'
+                         'normals = {"forearm": ExtResource("n_forearm")}\n'
+                         'pivots = {"forearm": Vector2(5.00, 5.00)}\n')
+
+    def tearDown(self):
+        shutil.rmtree(self.root)
+
+    def test_body_frame_round_trip_matches_the_mannequin(self):
+        report = Report()
+        built = frames.build("test", self.reference, self.source, self.root, PALETTE, report)
+        self.assertEqual(report.error_count(), 0)
+        self.assertEqual(len(built), 1)
+        self.assertEqual(built[0]["key"], [round(0.1 * index, 5) for index in range(6)])
+        self.assertEqual(report.files["guard"]["stats"]["iou"], 1.0)
+        frame = steps.load_rgba(os.path.join(self.root, "art", "processed", "test", "drawn", "body_guard_color.png"))
+        self.assertEqual(frame.shape[:2], (17, 8))
+        self.assertEqual(built[0]["pivot"], (4.0, 13.0))
+
+    def test_variant_links_the_frames_and_the_drawn_arm(self):
+        frames.build("test", self.reference, self.source, self.root, PALETTE, Report())
+        target = os.path.join(self.root, "assets", "characters", "test_drawn")
+        with open(os.path.join(target, "art.tres"), encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn('body_frames = ExtResource("body_frames")', text)
+        self.assertIn("res://assets/characters/test_drawn/forearm.png", text)
+        self.assertIn('"forearm": Vector2(2.50, 2.50)', text)
+        with open(os.path.join(target, "body_frames.tres"), encoding="utf-8") as handle:
+            frame_set = handle.read()
+        self.assertIn("pivot = Vector2(4.00, 13.00)", frame_set)
+        self.assertIn("key = PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5)", frame_set)
+
+
+if __name__ == "__main__":
+    unittest.main()

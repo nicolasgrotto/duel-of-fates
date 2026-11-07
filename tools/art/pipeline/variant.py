@@ -14,12 +14,13 @@ def read_pivots(art_text):
     return {name: (float(x), float(y)) for name, x, y in re.findall(r'"(\w+)": Vector2\(([-0-9.]+), ([-0-9.]+)\)', line)}
 
 
-def write_variant(base_art, target_folder, results, palette, processed_folder, bevel=2):
+def write_variant(base_art, target_folder, results, palette, processed_folder, bevel=2, root=None):
+    root = root or palette_module.ROOT
     os.makedirs(target_folder, exist_ok=True)
     os.makedirs(processed_folder, exist_ok=True)
     with open(base_art, encoding="utf-8") as handle:
         text = handle.read()
-    resource_folder = "res://" + os.path.relpath(target_folder, palette_module.ROOT).replace(os.sep, "/")
+    resource_folder = "res://" + os.path.relpath(target_folder, root).replace(os.sep, "/")
     for part, data in sorted(results.items()):
         color = data["color"]
         steps.save_png(color, os.path.join(processed_folder, f"{part}_color.png"))
@@ -28,7 +29,7 @@ def write_variant(base_art, target_folder, results, palette, processed_folder, b
         text = _point_texture(text, part, f"{resource_folder}/{part}.png", f"{resource_folder}/{part}_n.png")
         text = _set_pivot(text, part, data["pivot"])
     text = re.sub(r'\[gd_resource type="Resource" script_class="FighterArt" format=3( uid="[^"]*")?\]', '[gd_resource type="Resource" script_class="FighterArt" format=3]', text)
-    text = _link_base(text, "res://" + os.path.relpath(base_art, palette_module.ROOT).replace(os.sep, "/"))
+    text = _link_base(text, "res://" + os.path.relpath(base_art, root).replace(os.sep, "/"))
     with open(os.path.join(target_folder, "art.tres"), "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
 

@@ -9,6 +9,8 @@ extends Resource
 @export var cloths: Array = []
 @export var default_parts: PackedStringArray
 @export var base_art: FighterArt
+@export var body_frames: BodyFrameSet
+@export var drawn_body: bool = true
 
 var _canvas_textures: Dictionary = {}
 

@@ -1,0 +1,116 @@
+import json
+import os
+
+import numpy as np
+
+import extract
+import image_steps as steps
+import palettes as palette_module
+import variant
+
+KEY_BONES = ("torso", "head", "thigh_front", "shin_front", "thigh_back", "shin_back")
+BODY_SLOTS = ("cloak", "body", "trim", "skin", "hair", "metal", "leather", "eyes")
+ARM_PARTS = {"upper_arm": ("cloak", "body", "trim", "leather"), "forearm": ("cloak", "body", "trim", "leather", "skin"), "hand": ("skin", "leather", "body"), "hand_open": ("skin", "leather", "body")}
+BODY_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
+
+
+def reduce(path, palette, slots, block=None):
+    source = steps.load_rgba(path)
+    keyed, _ = steps.remove_chroma(source)
+    period, offset_x, offset_y = steps.detect_block(keyed) if block is None else (block, 0.0, 0.0)
+    reduced = steps.reduce_to_grid(keyed, period, offset_x, offset_y)
+    body, _ = extract.body_only(reduced, palette)
+    color = extract.denoise(extract.quantize_part(body, palette, slots), palette)
+    cleaned, _ = steps.remove_orphans(color)
+    return cleaned, period
+
+
+def align(color, mannequin):
+    size = (mannequin.shape[1], mannequin.shape[0])
+    offset, score = extract.global_offset(color, mannequin[..., 3] > 0, size)
+    return extract.place(color, size, offset), offset, score
+
+
+def body_frame(path, mannequin, entry, palette, block=None):
+    color, period = reduce(path, palette, BODY_SLOTS, block)
+    placed, offset, score = align(color, mannequin)
+    pelvis = entry["anchors"]["pelvis"]
+    cropped, pivot = extract.crop(placed, (pelvis[0], pelvis[1]))
+    return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period}
+
+
+def arm_part(path, palette, part, block=None):
+    color, period = reduce(path, palette, ARM_PARTS[part], block)
+    cropped, _ = extract.crop(color, (0.0, 0.0))
+    half = cropped.shape[0] * 0.5
+    return {"color": cropped, "pivot": (half, half), "block": period}
+
+
+def frame_key(reference, name):
+    with open(os.path.join(reference, f"{name}_layout.json"), encoding="utf-8") as handle:
+        bones = json.load(handle)["bones"]
+    return [round(bones[name]["angle"], 5) for name in KEY_BONES]
+
+
+def build(identifier, reference, source, root, palette, report):
+    with open(os.path.join(reference, "poses.json"), encoding="utf-8") as handle:
+        manifest = json.load(handle)
+    target = os.path.join(root, "assets", "characters", f"{identifier}_drawn")
+    processed = os.path.join(root, "art", "processed", identifier, "drawn")
+    frames_folder = os.path.join(target, "frames")
+    os.makedirs(frames_folder, exist_ok=True)
+    os.makedirs(processed, exist_ok=True)
+    frames = []
+    for entry in manifest["frames"]:
+        path = os.path.join(source, f"body_{entry['name']}.png")
+        if not os.path.exists(path):
+            report.error(entry["name"], "missing_image", f"falta {os.path.basename(path)}")
+            continue
+        mannequin = steps.load_rgba(os.path.join(reference, f"{entry['name']}_body.png"))
+        data = body_frame(path, mannequin, entry, palette)
+        for code, message, x, y in extract.check_part(data["color"], palette):
+            report.error(entry["name"], code, message, x, y)
+        report.stat(entry["name"], "iou", data["iou"])
+        report.stat(entry["name"], "block", data["block"])
+        report.stat(entry["name"], "size", f"{data['color'].shape[1]}x{data['color'].shape[0]}")
+        steps.save_png(data["color"], os.path.join(processed, f"body_{entry['name']}_color.png"))
+        steps.save_png(steps.material_map(data["color"], palette, palette_module.SLOT_INDEX), os.path.join(frames_folder, f"{entry['name']}.png"))
+        steps.save_png(steps.bevel_normal(data["color"][..., 3]), os.path.join(frames_folder, f"{entry['name']}_n.png"))
+        frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"])})
+    arms = {}
+    for part in ARM_PARTS:
+        path = os.path.join(source, f"arm_{part}.png")
+        if os.path.exists(path):
+            arms[part] = arm_part(path, palette, part)
+            report.stat(part, "size", f"{arms[part]['color'].shape[1]}x{arms[part]['color'].shape[0]}")
+    base_art = os.path.join(root, "assets", "characters", identifier, "art.tres")
+    variant.write_variant(base_art, target, arms, palette, processed, root=root)
+    _write_frame_set(target, frames, root)
+    _link_frames(os.path.join(target, "art.tres"), target, root)
+    return frames
+
+
+def _write_frame_set(target, frames, root):
+    folder = "res://" + os.path.relpath(target, root).replace(os.sep, "/")
+    lines = ['[gd_resource type="Resource" script_class="BodyFrameSet" format=3]', "", '[ext_resource type="Script" path="res://presentation/fighters/body_frame_set.gd" id="set_script"]', '[ext_resource type="Script" path="res://presentation/fighters/body_frame.gd" id="frame_script"]']
+    for frame in frames:
+        lines.append(f'[ext_resource type="Texture2D" path="{folder}/frames/{frame["name"]}.png" id="t_{frame["name"]}"]')
+        lines.append(f'[ext_resource type="Texture2D" path="{folder}/frames/{frame["name"]}_n.png" id="n_{frame["name"]}"]')
+    for frame in frames:
+        key = ", ".join(f"{value}" for value in frame["key"])
+        lines += ["", f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})"]
+    items = ", ".join(f'SubResource("f_{frame["name"]}")' for frame in frames)
+    lines += ["", "[resource]", 'script = ExtResource("set_script")', f'frames = Array[ExtResource("frame_script")]([{items}])']
+    with open(os.path.join(target, "body_frames.tres"), "w", encoding="utf-8", newline="\n") as handle:
+        handle.write("\n".join(lines) + "\n")
+
+
+def _link_frames(art_path, target, root):
+    folder = "res://" + os.path.relpath(target, root).replace(os.sep, "/")
+    with open(art_path, encoding="utf-8") as handle:
+        text = handle.read()
+    if 'id="body_frames"' not in text:
+        text = text.replace("\n[resource]", f'[ext_resource type="Resource" path="{folder}/body_frames.tres" id="body_frames"]\n\n[resource]', 1)
+        text = text.replace('script = ExtResource("1_script")', 'script = ExtResource("1_script")\nbody_frames = ExtResource("body_frames")', 1)
+    with open(art_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
