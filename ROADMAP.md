@@ -4,13 +4,12 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
-- [ ] **Áudio 1.2 — task 31: pronta para a revisão do autor.** 84 efeitos revisados, incluindo l?minas, contatos, todos os poderes e auxiliares, UI, disparos, avisos e naves. Duas gera??es id?nticas por hash; pico < ?1 dBFS; choque acima dos demais contatos em pico e RMS. Zumbido usa hum_pitch e hum_detune. IDs preservados. Pr?ximo: integra??o e valida??o final (32). Sem renomear a task antes da revisão final.
-
-- [ ] **Áudio 1.2 — task 30: pronta para a revisão do autor.** Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,28 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31). Sem renomear a task antes da revisão final.
-
-- [ ] **Áudio 1.2 — task 29: pronta para a revisão do autor.** Pipeline offline e teste de menu de 30 s produzidos; WAV/OGG id?nticos por SHA-256 em duas renderiza??es, sem clipagem e emenda dentro de 0,004 ap?s Vorbis. Or?amento e ferramentas em `_production.md`; escuta do teste fica para revis?o final. Pr?ximo: cat?logo (30). Sem renomear a task antes da revisão final.
-
-- [ ] **Áudio 1.2 — task 28: pronta para a revisão do autor.** Direção documentada em `_direction.md`: dez fichas, motivo original, BPM, tom, síntese, duração, loop, três intensidades e bus. Validação documental concluída; não altera código nem áudio. Próximo passo: produção repetível e teste de menu (29). Sem renomear a task antes da revisão final.
+- [ ] **Áudio 1.2 — task 32: pronta para a revisão do autor.** Crossfade de 0,8 s, no máximo dois players durante a transição e um depois; música por tela em dados, seleção Aurora/Eclipse, resultados, intensidade, pausa e mixagem. 987 testes completos da base combinada + 64 de áudio, zero falhas; matriz idêntica (hit 50801, clash 2350, lock 105, press 1); Chrome 720p/1080p sem erros e áudio capturado. Nenhuma alteração do áudio na simulação, telas, rig, câmera ou ferramentas de arte.
+- [ ] **Áudio 1.2 — task 31: pronta para a revisão do autor.** 84 efeitos revisados, incluindo os 21 poderes e seus auxiliares; mesmos IDs, geração determinística, choque acima dos contatos em pico/RMS e hum_pitch/hum_detune mantidos.
+- [ ] **Áudio 1.2 — task 30: pronta para a revisão do autor.** Dez faixas com trinta stems sincronizados; 31 OGG com o teste, 3,28 MiB, picos abaixo de −1 dBFS e emenda decodificada ≤ 0,004; dados das arenas e chefes atualizados.
+- [ ] **Áudio 1.2 — task 29: pronta para a revisão do autor.** Pipeline offline em numpy/ffmpeg, teste de menu de 30 s, mestres WAV 44,1 kHz/16 bits e OGG com hashes idênticos em duas gerações; licenças e orçamento documentados.
+- [ ] **Áudio 1.2 — task 28: pronta para a revisão do autor.** Dez fichas em `_direction.md`: paleta synth original, motivo e resposta Aurora/Eclipse, BPM, tom, duração, loop, camadas e bus.
+- **Continuidade do áudio:** integração local em `1.2`, sem push ou tag. O autor deve ouvir e conferir a lista única `docs/art-briefs/audio/_revisao_final.md` (115 arquivos); só depois renomear as tasks. Relatório e arquivos em `_validation.md` e `_arquivos.md`. Avisos de limpeza ao encerrar o runtime estão registrados no relatório. As tasks de outros agentes seguem seu próprio ponto de continuidade.
 
 - [ ] **Versão 1.2, etapa atual** (branch `1.2`; nada publicado, sem push).
   - [x] **Task 19 integrada** na `1.2` com `git merge --no-ff` (`3374d60`), a pedido do autor: **959 testes, zero falhas** logo depois do merge (`build/v12/tests_merge.log`).

@@ -24,7 +24,7 @@ As caudas e os ecos somam circularmente; uma janela de 20 ms controla a fronteir
 
 Os ganhos de pad 0,13 / 0,055 / 0,025 são aplicados por nota, deixando baixo, motivo e percussão legíveis. A soma PCM das três camadas tem alvo de no máximo 0,65 linear; o jogo acrescenta ganho nominal de bus e limitador de proteção no Master. Os efeitos mantêm hierarquia por pico e RMS; o choque tem ambos acima dos demais contatos. Os 84 WAV também são idênticos por hash em duas gerações.
 
-Orçamento incremental Web: até 12 MiB para OGG novo e 160 MiB para o PCK completo. Resultado: 3.439.080 bytes de OGG (3,28 MiB), incluindo teste; PCK validado de 12.770.220 bytes (12,18 MiB). Mestres locais não entram no export. O WAV do teste permanece como referência exigida pela task 29.
+Orçamento incremental Web: até 12 MiB para OGG novo e 160 MiB para o PCK completo. Resultado: 3.439.080 bytes de OGG (3,28 MiB), incluindo teste; PCK validado de 12.853.028 bytes (12,26 MiB). Mestres locais não entram no export. O WAV do teste permanece como referência exigida pela task 29.
 
 ## Licenças e aprovação
 

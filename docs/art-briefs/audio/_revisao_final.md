@@ -127,3 +127,6 @@ A lista abaixo tem uma entrada por arquivo do jogo novo/revisado. Mestres de pro
 Critérios transversais ainda dependentes do autor: aprovar direção e motivo original (28), referência do menu (29), todas as faixas e intensidade (30), clareza dos 21 poderes e contatos (31), loops nativo/Chrome, transições, hierarquia da mixagem e retorno após pausa/parry/K.O. (32). Confirmar também a ambiência já existente nas 11 arenas sob a nova mixagem. Não há material de terceiros novo para aprovar.
 
 As vinhetas de resultado do duelo usam o vencedor do jogador 1; CPU vs CPU acompanha o vencedor como apresentação neutra. Operações mantém seus players locais e seus avisos; seus resultados não recebem vinheta de duelo.
+
+
+Evidências técnicas e limitações: [_validation.md](_validation.md). Capturas de reprodução Web: `C:/dev/dof-audio/build/audio_web_capture_1280_0.webm` e `audio_web_capture_1920_0.webm`. A lista de arquivos alterados está em [_arquivos.md](_arquivos.md).

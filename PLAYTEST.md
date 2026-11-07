@@ -693,30 +693,12 @@ Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s
 | 31.6 | Coldre e protagonista | Arte atual, sem mudança; sprite da Operação igual | `FighterArt.identity()` |
 | 31.7 | Trocar para (a) em `guardian.tres` e repetir 31.1 a 31.5 | Comparar as duas versões jogando | `docs/tasks/_piloto-guardiao.md` |
 
+## Áudio 1.2 — tasks 28–32 (08/11/2026)
 
-## Áudio 1.2 — task 28
+- **Task 28, pronta para a revisão do autor:** Dez fichas em `_direction.md`: paleta synth original, motivo e resposta Aurora/Eclipse, BPM, tom, duração, loop, camadas e bus.
+- **Task 29, pronta para a revisão do autor:** Pipeline offline em numpy/ffmpeg, teste de menu de 30 s, mestres WAV 44,1 kHz/16 bits e OGG com hashes idênticos em duas gerações; licenças e orçamento documentados.
+- **Task 30, pronta para a revisão do autor:** Dez faixas com trinta stems sincronizados; 31 OGG com o teste, 3,28 MiB, picos abaixo de −1 dBFS e emenda decodificada ≤ 0,004; dados das arenas e chefes atualizados.
+- **Task 31, pronta para a revisão do autor:** 84 efeitos revisados, incluindo os 21 poderes e seus auxiliares; mesmos IDs, geração determinística, choque acima dos contatos em pico/RMS e hum_pitch/hum_detune mantidos.
+- **Task 32, pronta para a revisão do autor:** Crossfade de 0,8 s, no máximo dois players durante a transição e um depois; música por tela em dados, seleção Aurora/Eclipse, resultados, intensidade, pausa e mixagem. 987 testes completos da base combinada + 64 de áudio, zero falhas; matriz idêntica (hit 50801, clash 2350, lock 105, press 1); Chrome 720p/1080p sem erros e áudio capturado. Nenhuma alteração do áudio na simulação, telas, rig, câmera ou ferramentas de arte.
 
-Direção documentada em `_direction.md`: dez fichas, motivo original, BPM, tom, síntese, duração, loop, três intensidades e bus. Validação documental concluída; não altera código nem áudio. Próximo passo: produção repetível e teste de menu (29).
-
-Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
-
-
-## Áudio 1.2 — task 29
-
-Pipeline offline e teste de menu de 30 s produzidos; WAV/OGG id?nticos por SHA-256 em duas renderiza??es, sem clipagem e emenda dentro de 0,004 ap?s Vorbis. Or?amento e ferramentas em `_production.md`; escuta do teste fica para revis?o final. Pr?ximo: cat?logo (30).
-
-Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
-
-
-## Áudio 1.2 — task 30
-
-Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,28 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31).
-
-Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
-
-
-## Áudio 1.2 — task 31
-
-84 efeitos revisados, incluindo l?minas, contatos, todos os poderes e auxiliares, UI, disparos, avisos e naves. Duas gera??es id?nticas por hash; pico < ?1 dBFS; choque acima dos demais contatos em pico e RMS. Zumbido usa hum_pitch e hum_detune. IDs preservados. Pr?ximo: integra??o e valida??o final (32).
-
-Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
+Logs completos em `C:/dev/dof-audio/build/`: `audio_tests_release.log` (976/0 antes da atualização de Operações), `audio_tests_combined.log` (base final), `audio_matrix_release.log`, `audio_logic_release.log`, `audio_native_720_final.log`, `audio_native_1080.log`, `audio_web_console_1280.log` e `audio_web_console_1920.log`. O nativo confirmou uma volta de loop, rotas, pausa, retomada e exclusão da trilha global em Operações nas duas resoluções; três trocas consecutivas de duelo também passaram. Chrome gravou mais de 64 s do menu e seleção em cada resolução, com console sem erros. Escuta humana dos loops e de todos os arquivos continua pendente; ver `_revisao_final.md`. Sem DONE_ ou tag antes da aprovação.
