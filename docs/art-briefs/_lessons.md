@@ -28,6 +28,19 @@ Ataque: tentativas 01 a 08 descartadas por `magenta_residue` (respectivamente 1,
 
 `idle_01.png`: zero `magenta_residue` com o comando e tolerâncias padrão. Saída 1 por 341 `off_palette`, 96 `rim_light` na região da própria lâmina e um `color_count`; cinco detalhes isolados para revisão. Não houve ajuste de ferramenta ou tolerância. A imagem bruta foi preservada em 1202×1308; o pipeline detectou bloco 8 e grade 150×164. Adequação das peças ao rig e altura lógica exata ficam sem validação nesta etapa. Paleta e separação da lâmina exigem revisão na task 27.
 
+## Task 27 — peças do Guardião por abordagem
+
+Relatório completo e capturas em [`docs/tasks/_piloto-guardiao.md`](../tasks/_piloto-guardiao.md). Só números medidos; o que falta medir está marcado.
+
+| Abordagem | Imagens consumidas (geradas / aprovadas / descartadas) | Peças da imagem | Tempo automático | Tempo manual | Tempo de integração | Limite do plano | Problemas de consistência |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| (a) Tudo por IA | idle 1 / 1 / 0; ataque 9 / 1 / 8 e hit 1 / 1 / 0 só como referência | 11 | 4,3 s | a medir pelo autor | 31 min de relógio (22:08 → 22:40), ferramenta, as duas versões, capturas, documentos e suíte de testes juntos | não atingido; nenhuma imagem nova | membros fragmentados; 30% dos pixels preenchidos pelo vizinho; tronco encoberto pelos braços |
+| (b) Híbrido | igual a (a) | 5 | 4,4 s | a medir pelo autor | (mesmo período) | não atingido | 42% do tronco completado pela peça pintada, com costura visível de perto; olho mais vivo que o atual |
+
 ## Estimativa revista para o elenco
 
+Por lutador, com a ferramenta da task 27 pronta: geração de 2 a 8 minutos de imagem (task 26), extração de 5 s, revisão e integração de cerca de 15 minutos, e o retoque, que ainda falta medir no Guardião. Para 18 personagens, a parte automática e a integração dão cerca de 5 horas, mais o retoque. Pedir também uma pose de montagem, com os braços afastados do tronco, e figura de 90 px.
+
 ## Recomendação para a decisão D1
+
+**Híbrido (b)**: rig mantido; cabeça, cabelo, tronco, aba ou capa e cabo da imagem gerada; braços e pernas por código. A decisão é do autor, depois do retoque e de jogar.

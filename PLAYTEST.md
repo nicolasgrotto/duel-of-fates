@@ -680,3 +680,15 @@ Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s
 | 30.4 | Percorrer as arenas | Cenário com a mesma leitura de antes, em pixels menores | `tools/art/make_arenas.py` |
 | 30.5 | Seleção de personagem | Cada lutador e cada cabo na grade nova, sem peça borrada | `tools/art/paint_fighters.py`, `FighterPreview` |
 | 30.6 | Infiltração, Incursão e naves | Iguais à versão anterior | Esses modos ficam em 2 u (D6) |
+
+## 31. Piloto do Guardião — task 27
+
+| # | Teste | Esperado | Se falhar |
+| --- | --- | --- | --- |
+| 31.1 | Duelo com o Guardião, parado e em guarda | Rosto, cabelo, túnica e capuz baixo da imagem gerada; braços e pernas limpos | `assets/characters/guardian_hybrid/` |
+| 31.2 | Golpes leve, forte e hit | Peças sem buraco nem pixel solto ao girar; mãos no cabo | `run.py parts`, `PART_SLOTS` |
+| 31.3 | Trajes Original, Viajante e Sentinela | Cada traje recolore as peças geradas; gola, lenço e ombreira por cima | slots no material das peças |
+| 31.4 | Três cores de lâmina | A luz da lâmina aparece no corpo, sem recorte pintado | normal das peças |
+| 31.5 | Execuções e cortes no Guardião | Peças cortadas e metades funcionam como antes | `FighterRig.sever`, `FinisherPlayer` |
+| 31.6 | Coldre e protagonista | Arte atual, sem mudança; sprite da Operação igual | `FighterArt.identity()` |
+| 31.7 | Trocar para (a) em `guardian.tres` e repetir 31.1 a 31.5 | Comparar as duas versões jogando | `docs/tasks/_piloto-guardiao.md` |
