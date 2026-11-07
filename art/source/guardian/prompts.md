@@ -1,15 +1,46 @@
 # Guardião — registro de geração (task 26)
 
+## hit_01 — 07/11/2026
+
+- Ferramenta: `image_gen` integrado (gpt-image), sem API key; modelo específico não exposto.
+- Referências anexadas: `art/reference/guardian/guardian_idle_x4.png` e `art/source/guardian/idle_01.png`, aprovada pelo autor. Ataque `attack_09.png` aprovado pelo autor antes deste pedido.
+- Arquivo: `art/source/guardian/hit_01.png`, original intacto de 1202×1309 pixels, copiado sem redução, limpeza ou retoque.
+- Estado: **aceita pelo agente; aguardando aprovação do autor**. Corpo inteiro de lado para a direita, tronco recuando para a esquerda, guarda baixando e ambos os pés visíveis. Mantém rosto, cabelo, roupa e equipamento do idle aprovado; sem ferimento explícito, chão ou sombra. Nenhuma letra, logo, emblema, insígnia ou símbolo observado.
+- Pipeline: `python tools/art/pipeline/run.py image art/source/guardian/hit_01.png --palette guardian --output art/processed/guardian`; **0 `magenta_residue`**, critério de chroma cumprido. Saída 1 por 210 `off_palette`, 43 `rim_light` na região da lâmina (x=78–114, y=102–124) e 1 `color_count`: 254 outros erros. Bloco 9, grade 134×146, 138 cores e três detalhes para revisão manual. Não declarar pipeline integralmente aprovado; paleta e extração das peças ficam para a task 27.
+- Relatórios atuais: `art/processed/guardian/report.txt` e `report.json`; resultados das poses anteriores preservados neste registro.
+- Limite do plano: não sinalizado; cota restante desconhecida.
+- Continuidade: aguardar aprovação do autor desta última pose. Só então concluir e renomear a task 26 com `DONE_`. Altura lógica exata e adequação ao rig não validadas nesta etapa.
+
+### Prompt enviado
+
+```text
+Use case: stylized-concept.
+Asset type: single hit-reaction key pose for a modular 2D fighter rig.
+Image 1 is the original in-game reference. Image 2 is the approved idle pose and is the primary reference for the exact same person's face, hair, clothes, equipment, proportions, and pixel scale. Change only the pose to a restrained hit reaction. Generate one image of one fighter only.
+Crisp pixel art character, original dark science fiction knight-samurai design.
+Hard pixel edges, no anti-aliasing, no blur, no gradients, no dithering on the body.
+Limited palette of about 16 body colors. Tinted outline, one shade darker than the adjacent color, never pure black.
+Three-tone cel shading: light, mid, shadow.
+Glowing energy blade with a pure white core and a saturated cyan edge (#7fe4ff); keep its edge hard and self-contained, without bloom or spill onto the background or body.
+Full body, strict side view, facing right, both feet visible, neutral readable silhouette. A readable restrained hit reaction: torso and shoulders recoil backward toward the left, chin lifted slightly, knees bent and both feet planted in a stable short stance. The fighter still faces right. Both hands retain the same short hilt, but the guard drops toward the front hip and the single straight blade points diagonally downward to the right, with its tip fully visible and away from the boots. Keep the head, face profile, short brown hair and lowered hood exactly recognizable from image 2. Preserve the approved idle's compact proportions. One frozen pose only, no attacker, no blood, no wounds, no impact marks, no motion trails, no sparks, no extra objects.
+Matte earth-brown knee-length tunic with a simple split hem, dark brown-charcoal underclothes, restrained brown trim, broad leather belt with a plain rectangular buckle, plain leather bracers, dark mid-calf boots. Straight short dark grip, flat pommel, one simple metal emitter ring, no crossguard. Large readable cloth folds, no decorative markings.
+Body palette: cloth #493b31 #6b5a48 #8b785e; underclothes #1f1b19 #2e2925 #3c3630; trim #413024 #5a4632; skin #855d49 #b08a6e; hair #352118 #4a3222; metal #697782 #9aa3ad; leather #3a2c22; eye #ffb22e.
+Use one uniform coarse pixel grid across the entire image, approximately 95 to 100 logical pixels from head to soles, enlarged with identical square blocks and hard nearest-neighbor edges. Leave empty magenta margin around the complete body and blade.
+Flat solid magenta background (#FF00FF), no floor, no cast shadow, no glow on the background. Every background pixel, including gaps between limbs and around the blade, must be exactly #FF00FF. No magenta or nearby pink-purple hues anywhere on the fighter. Neutral overhead/front form lighting only, no colored rim lighting or reflected blade lighting on body parts.
+No text, no letters, no logos, no emblems, no insignia, no symbols on clothing, no watermark, no frame.
+Use opaque charcoal or brown squares for clean silhouette boundaries. Exact flat #FF00FF matte everywhere outside the fighter and blade. No purple or pink fringes on any edge. Flat color pixel blocks with no texture. The background color must never mix into the subject.
+```
+
 ## attack_09 — 07/11/2026
 
 - Ferramenta: `image_gen` integrado (gpt-image), sem API key; modelo específico não exposto.
 - Referências anexadas: `art/reference/guardian/guardian_idle_x4.png` e `art/source/guardian/idle_01.png`, aprovada pelo autor.
 - Arquivo: `art/source/guardian/attack_09.png`, original intacto de 1202×1309 pixels.
-- Estado: **aceita pelo agente; aguardando aprovação do autor**. Corpo inteiro em perfil para a direita, passo curto e corte direto, mesma identidade, roupa e equipamento do idle. Nenhuma letra, logo, emblema, insígnia ou símbolo observado; sem chão nem sombra. Original sem retoque, redução ou limpeza.
+- Estado: **aceita pelo agente; aprovada pelo autor em 07/11/2026**. Corpo inteiro em perfil para a direita, passo curto e corte direto, mesma identidade, roupa e equipamento do idle. Nenhuma letra, logo, emblema, insígnia ou símbolo observado; sem chão nem sombra. Original sem retoque, redução ou limpeza.
 - Pipeline: `python tools/art/pipeline/run.py image art/source/guardian/attack_09.png --palette guardian --output art/processed/guardian`; **0 `magenta_residue`**. Saída 1 por 92 `rim_light` na região da lâmina (x=106–155, y=113–130), 366 `off_palette` e 1 `color_count`: 459 outros erros. Bloco 7,45, grade 162×176, 207 cores e quatro detalhes para revisão manual. Não declarar pipeline integralmente aprovado; paleta e extração das peças ficam para a task 27.
 - Relatórios atuais: `art/processed/guardian/report.txt` e `report.json`. Resumos por tentativa preservados neste documento, pois o comando sobrescreve os relatórios.
 - Limite do plano: não sinalizado; cota restante desconhecida.
-- Continuidade: aguardar aprovação do autor desta pose antes de gerar `hit`. Não foi validada a altura lógica exata nem a adequação ao rig.
+- Continuidade atualizada: ataque aprovado pelo autor; `hit_01.png` gerada e aguardando aprovação. Não foi validada a altura lógica exata nem a adequação ao rig.
 
 ### Prompt enviado
 
