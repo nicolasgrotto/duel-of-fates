@@ -31,9 +31,8 @@ func test_only_animated_layers_draw_immediately() -> void:
 	layer.kind = SceneryLayer.Kind.CRYSTALS
 	var animated: SceneryLayer = SceneryLayer.new()
 	animated.kind = SceneryLayer.Kind.LAVA
-	var root: Window = (Engine.get_main_loop() as SceneTree).root
-	root.add_child(layer)
-	root.add_child(animated)
+	layer._ready()
+	animated._ready()
 	assert_false(layer.is_processing(), "static layers build their mesh once")
 	assert_true(animated.is_processing(), "animated layers keep drawing each frame")
 	layer.free()
