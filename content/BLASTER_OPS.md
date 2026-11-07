@@ -266,3 +266,5 @@ Tutorial: entrada (mover, esquiva, corte, guarda, poder, limpar e extrair), desc
 Checkpoint próprio só entre salas, com versão e validação. Nova tentativa normal ou entrada em sala invalida checkpoint antigo. Salvar durante combate é recusado; sair na sala encerra a tentativa. SaveService recebe apenas os marcos cosméticos de runs normais.
 
 **Melhorias com lâmina:** nenhuma oferta pode ser inútil por falta de blaster. Sem blaster, Cadência reduz a recuperação do corte em 8% da base por nível, Dissipador aumenta o Vigor máximo em 20 e Ventilação aumenta a regeneração de Vigor em 20%. Com blaster, conservam os efeitos de tiro/calor da tabela. O detalhe da oferta mostra o efeito correspondente ao equipamento fixo da run; limites continuam em três.
+
+**Marca do tutorial:** durante os 60 s de ocupação entram duas ondas de elite com os arquétipos existentes; ao fim, limpar sobreviventes antes de extrair. A permanência deve ensinar defender posição sob pressão, não esperar numa sala vazia. O catálogo define ondas e intervalo e o motor de etapas continua resolvendo tudo.
