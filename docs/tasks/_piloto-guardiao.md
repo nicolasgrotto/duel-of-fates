@@ -1,6 +1,6 @@
 # Piloto do Guardião: peças a partir da imagem gerada (task 27)
 
-**Estado: aguardando o autor.** Faltam três coisas: o retoque manual no Pixelorama, com o tempo anotado; a escolha entre (a) e (b); e a aprovação jogando. No jogo, o Guardião está na versão (b), a recomendada. O Coldre e a protagonista continuam na arte atual.
+**Estado: nenhuma das duas aprovada.** O autor achou as duas versões diferentes da imagem gerada, com detalhes quebrados e corpo de outro formato, e preferiu a arte original, que voltou ao jogo. A ferramenta fica para o próximo piloto. Direção nova em [`_auditoria-arte-personagens.md`](_auditoria-arte-personagens.md).
 
 ## O que foi feito
 
