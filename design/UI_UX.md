@@ -322,3 +322,14 @@ A Galeria aguarda o término do Instinto e de todas as fases da Singularidade an
 Entrada dentro de Operações após Treinamento. Submenu: Treino de Operação contínua primeiro, Nova operação, Retomar quando houver checkpoint, Voltar. Semente numérica editável e equipamento atual visível. Mapa de sete linhas e três colunas, conectores para mesma coluna e vizinhas. Botões mostram etapa, tipo e trecho. Visitados têm confirmação; alcançáveis têm foco e contorno; demais ficam desabilitados. Painel lateral: semente, vida, melhorias e nomes/efeitos dos modificadores. Evento anuncia sua vantagem. Formas e texto distinguem estados sem depender da cor.
 
 Após sala, três melhorias com nome, efeito e nível/teto. Escolher uma volta ao mapa. Salvar e sair só entre salas. Dentro da sala reutiliza tela/HUD de Operações; pausa permite continuar ou abandonar, sem reiniciar nem salvar. Final mostra resultado, tempo acumulado e marcos cosméticos. Tutorial mantém uma instrução ativa no mesmo mapa/oferta e HUD, com ControlHints; sem nota ou prêmio. Widgets e estilos táticos existentes, cores de UiPalette, nenhum asset novo de imagem ou som.
+
+
+### Operação contínua: interface ampliada (1.2)
+
+- **Ícones:** 24 px, desenhados por `tools/art/make_endless_icons.py` no mesmo estilo dos ícones de poder (preenchimento na cor do tema, borda de fundo, faixa superior clara), em `assets/ui/endless/`. Cor por família: salas comuns e melhorias em `accent`, elite, chefe, modificadores e chefes em `eclipse`, descanso e eventos em `aurora`. Mostrados em 2× (48 px na base 1080p), nearest.
+- **Menu da operação:** além de treino, nova operação, retomar e semente, o painel lateral explica cada tipo de sala e os três chefes possíveis, com ícone e uma linha.
+- **Mapa:** cada nó tem o ícone do tipo de sala; o último mostra o ícone e o nome do chefe sorteado. Ao focar um nó, a linha de estado diz o que a sala tem e o formato dela.
+- **Painel da run:** semente, vida, salas e tempo; chefe final com descrição; modificadores com ícone; **Passivas**, uma linha por melhoria comprada, com ícone e pips de nível; **Reforços da operação**, com aliados e poderes extras.
+- **Melhorias:** cada oferta tem ícone, nome, nível e pips; abaixo, ícone e efeito.
+- **Evento:** duas ofertas com ícone e o detalhe sorteado (qual aliado, qual poder) e "Seguir sem nada". Não há salvar nessa tela; a escolha vem antes da oferta de melhorias.
+- Estados continuam distinguíveis sem cor: texto, ícone e pips.

@@ -270,3 +270,36 @@ Checkpoint próprio só entre salas, com versão e validação. Nova tentativa n
 **Marca do tutorial:** durante os 60 s de ocupação entram duas ondas de elite com os arquétipos existentes; ao fim, limpar sobreviventes antes de extrair. A permanência deve ensinar defender posição sob pressão, não esperar numa sala vazia. O catálogo define ondas e intervalo e o motor de etapas continua resolvendo tudo.
 
 O dano recebido no tutorial é 20% da base, abaixo dos treinos curtos: ele atravessa sete salas com vida persistente e inclui duas ondas adicionais na marca. O combate e os números dos arquétipos continuam os mesmos; só a escala de treinamento muda, para permitir aprender a rota sem esgotar a vida antes do chefe. Runs normais conservam 60%.
+
+## Ampliação da Operação contínua (versão 1.2)
+
+Pedido do autor depois de jogar a task 19: mais inimigos por sala, salas de formatos diferentes, chefes que se movem e usam poderes, eventos novos, interface mais rica e Cura mais fraca. A jogabilidade de base (tiro, lâmina, esquiva, poderes, barreiras) não muda, e o duelo não é tocado.
+
+**Ondas e pontos de entrada.** Combate tem 2 ondas, elite 3. Cada onda sorteia, pela semente do nó, inimigos do repertório da sala; o tamanho cresce com a etapa (`wave_size + etapa × wave_growth`, com teto). Cada trecho tem de 4 a 6 pontos de entrada nas bordas, longe da entrada do jogador, e os inimigos de uma onda se distribuem entre eles. A onda seguinte chega quando a anterior é limpa ou depois de 16 s, o que vier primeiro. O limite de inimigos ativos de Operações continua valendo, e os excedentes entram conforme o espaço libera.
+
+**Formatos de sala.** Cada nó sorteia um formato sobre o trecho: aberto, pilares (blocos 2×2 em grade), cruz (cantos fechados), L (um quadrante fechado) e anel (bloco central). Paredes nunca cobrem entrada, saída, terminal nem pontos de entrada; a conectividade entre todos esses pontos é conferida. Quatro trechos novos, recortados dos mapas existentes, variam o tamanho: posto (pequeno), galeria (longo e estreito), hangar (grande) e eclusa (médio, com duas saídas laterais fechadas).
+
+**Chefes únicos.** A sala final sorteia um de três chefes pela semente; cada um tem três fases, um padrão de movimento por fase e reforços na troca de fase.
+
+| Chefe | Ideia | Fase 1 | Fase 2 (60%) | Fase 3 (30%) |
+| --- | --- | --- | --- | --- |
+| Colosso de Ferro | robô de assalto | leque de 5 tiros; **investida** a cada 6 s: para, mira 0,8 s e avança 0,9 s em linha reta | investida a cada 4,5 s; chama 2 Esmagadores | leque de 7 projéteis explosivos; investida a cada 4 s |
+| Operador de Enxame | operador de robôs | entra escoltado (Esmagador e Guardião); **recua** até 340 u e atira com mira marcada; aura de escudo | chama 2 Esmagadores e um Reparador | chama um Andador e um Esmagador; troca o escudo por aura de reparo e atira em três linhas |
+| Andarilho do Fluxo | usuário do Fluxo | **circula** perto, lâmina que desvia tiros, onda de choque de 170 u | **avanço curto** até 90 u; onda de 200 u, recarga de 5 s | avanços mais rápidos; onda de 250 u, recarga de 3,5 s; chama um Duelista |
+
+Padrões de movimento (dados da fase, executados pelo controlador, nunca pela simulação): circular (`strafe`), investida (parado, telegrafa, avança em velocidade máxima por um tempo), recuo (mantém a faixa de distância) e avanço curto (aproxima e circula). Os reforços são uma onda indicada na fase e liberada pela missão na troca. Os números ficam nos recursos de cada chefe.
+
+**Eventos.** O terminal do evento abre uma escolha entre duas opções do repertório, sorteadas pela semente, e uma terceira, "Seguir", sem efeito:
+
+| Evento | Efeito |
+| --- | --- |
+| Recrutar aliado | Um aliado (atirador, médico, metralhador ou lâmina) acompanha a run nas próximas salas; se cair, é perdido. No máximo 2. |
+| Poder especial | Um poder extra para a run, num espaço livre (Relâmpago, Congelar, Puxão ou Absorção, sem repetir o equipado). |
+| Pacto de sangue | Perde 20 de vida (nunca abaixo de 1) e ganha dois níveis de melhorias disponíveis. |
+| Depósito | Três cargas de barreira. |
+| Fonte | Cura 25. |
+| Treinamento | Um nível de melhoria disponível, sorteado. |
+
+Os sprites dos chefes reaproveitam os existentes (andador, Duelista e o atirador do atlas), com raio de corpo e cor de fase próprios; arte exclusiva fica para depois. O piloto automático dos testes completa a run com dano recebido reduzido a 12%: ele valida o fluxo, não o equilíbrio, que depende do autor jogando.
+
+**Cura.** Na Operação contínua, o poder Cura cura 45% do valor normal e recarrega 50% mais devagar. O descanso cura 25 (antes, 35). O resto de Operações não muda.
