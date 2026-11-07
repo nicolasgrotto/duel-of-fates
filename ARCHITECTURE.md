@@ -684,3 +684,7 @@ O recurso próprio `data/audio/runtime_bus_layout.tres` é carregado pelo AudioD
 Validação de áudio fica em `tools/audio/test_audio.tscn` (executável headless; sem tocar em tests/ de outras áreas), além da suíte completa e matriz. Revisão humana única: `docs/art-briefs/audio/_revisao_final.md`; tasks sem DONE_ até aprovação.
 
 A tabela de cenas locais declara o `PackedStringArray` exportado sem inicializador, conforme os testes de integridade: não usar literal vazio nem construtor como valor padrão de packed array exportado. Os valores ficam no `.tres`.
+
+### Índice de classes e arquivos temporários de áudio
+
+A classe global `AudioMusicPolicy` pertence somente a `presentation/audio/music_policy.gd`. Uma cópia temporária em `build/audio_policy.gd` também a declarava e fez o editor resolver a versão antiga, sem `result_key`. A declaração duplicada foi retirada e o índice foi refeito. Arquivos ignorados pelo Git ainda podem ser indexados pela Godot; templates temporários não devem repetir `class_name` de scripts do jogo.

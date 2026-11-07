@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Correção local do parser de áudio (08/11/2026):** removida a declaração global duplicada do template `build/audio_policy.gd`; o índice volta a apontar `AudioMusicPolicy` para `presentation/audio/music_policy.gd`, que contém `result_key`. **64 verificações de áudio, zero falhas** no projeto principal (`build/v12_audio/parser_fix_tests.log`). Nenhuma alteração na simulação ou na reprodução sonora.
+
 - [ ] **Áudio 1.2 — task 32: pronta para a revisão do autor.** Crossfade de 0,8 s, no máximo dois players durante a transição e um depois; música por tela em dados, seleção Aurora/Eclipse, resultados, intensidade, pausa e mixagem. 987 testes completos da base combinada + 64 de áudio, zero falhas; matriz idêntica (hit 50801, clash 2350, lock 105, press 1); Chrome 720p/1080p sem erros e áudio capturado. Nenhuma alteração do áudio na simulação, telas, rig, câmera ou ferramentas de arte.
 - [ ] **Áudio 1.2 — task 31: pronta para a revisão do autor.** 84 efeitos revisados, incluindo os 21 poderes e seus auxiliares; mesmos IDs, geração determinística, choque acima dos contatos em pico/RMS e hum_pitch/hum_detune mantidos.
 - [ ] **Áudio 1.2 — task 30: pronta para a revisão do autor.** Dez faixas com trinta stems sincronizados; 31 OGG com o teste, 3,28 MiB, picos abaixo de −1 dBFS e emenda decodificada ≤ 0,004; dados das arenas e chefes atualizados.
