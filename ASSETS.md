@@ -183,3 +183,10 @@ A pasta `art/` não entra no export (`exclude_filter`) e tem `.gdignore`, para a
 
 As peças dos lutadores (`assets/characters/**`), as armas (`assets/blasters/**`) e as cenas das arenas geradas (`arenas/*/*.tscn`) foram regeneradas pelas mesmas ferramentas do projeto (`tools/art/paint_fighters.py`, `paint_blasters.py`, `make_arenas.py`), agora na grade lida de `EffectsConfig.units_per_pixel` por `tools/art/grid.py`. A origem e a licença continuam as já registradas acima. O gerador passou a pintar em todos os lutadores a peça opcional `plate`, o peitoral de placas da protagonista, que só aparece quando escolhida.
 
+
+## ?udio original 1.2 ? teste do menu (task 29)
+
+| Arquivo | Origem / ferramenta / data | Licen?a / atribui??o |
+| --- | --- | --- |
+| `assets/audio/music/test_menu.wav` | Composi??o pr?pria; numpy 2.4.5, `tools/audio/music/render.py`, 07/11/2026 | Mesma licen?a do projeto; sem material de terceiros; SHA-256 em `manifest_test_menu.json` |
+| `assets/audio/music/test_menu.ogg` | Codifica??o do mestre pr?prio; ffmpeg 8.0/libvorbis, 07/11/2026 | Mesma licen?a do projeto; sem atribui??o externa; SHA-256 em `manifest_test_menu.json` |

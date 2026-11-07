@@ -699,3 +699,10 @@ Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s
 Direção documentada em `_direction.md`: dez fichas, motivo original, BPM, tom, síntese, duração, loop, três intensidades e bus. Validação documental concluída; não altera código nem áudio. Próximo passo: produção repetível e teste de menu (29).
 
 Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
+
+
+## Áudio 1.2 — task 29
+
+Pipeline offline e teste de menu de 30 s produzidos; WAV/OGG id?nticos por SHA-256 em duas renderiza??es, sem clipagem e emenda dentro de 0,004 ap?s Vorbis. Or?amento e ferramentas em `_production.md`; escuta do teste fica para revis?o final. Pr?ximo: cat?logo (30).
+
+Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
