@@ -77,9 +77,11 @@ GPU: NVIDIA GeForce GT 730 (Chrome via ANGLE D3D11; WebGPU disponível em D3D12)
 | --- | --- | --- | --- | --- | --- | --- |
 | 1440×773 | desligado | 60 (16,7 ms) | 38 | 15 | 77 | 61 s |
 | 1440×773 | ligado | 60 (16,7 ms) | 39 | 18 | 29 | 32 s |
+| 1440×900, tela cheia | desligado | 60 (16,7 ms) | 37 | 15 | 58 | 52 s |
+| 1440×900, tela cheia | ligado | 60 (16,7 ms) | 38 | 14 | 44 | 41 s |
 
 ## Decisão
 
 **Glow ligado na Web.** Com glow, o FPS típico se manteve em 60, preso ao vsync, e o 1% pior ficou igual ao do glow desligado (39 contra 38). Antes da correção do cenário, os dois estados ficavam em 38–39 FPS. O glow não piora nenhum dos números, e o site fica com a mesma lâmina do nativo.
 
-**Limites da medida:** só a janela de 1440×773 foi medida; tela cheia e 1920×1080 ficaram sem número do autor, porque a tela dele é de 1440×900. A grade do mundo é a mesma em qualquer janela, já que ela segue a base de 1920×1080 do projeto, e por isso a expectativa é a mesma; mas a expectativa não substitui a medida. A rodada com glow durou 32 s, não 60. O 1% pior de 38–39 FPS mostra que ainda há quadros acima do orçamento, sem travada visível.
+**Limites da medida:** a tela cheia do autor é de 1440×900, e ela foi registrada no lugar de 1920×1080. Em 1920×1080 houve só a checagem de console no Chrome da automação, sem erro. A grade do mundo é a mesma em qualquer janela, já que ela segue a base de 1920×1080 do projeto, e por isso a expectativa é a mesma; mas a expectativa não substitui a medida. Duas rodadas tiveram menos de 60 s (32 s e 41 s). O 1% pior de 38–39 FPS mostra que ainda há quadros acima do orçamento, sem travada visível.
