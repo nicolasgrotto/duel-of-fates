@@ -96,7 +96,13 @@ Custo, pelos números das tasks 26 e 27:
 
 Só depois de você aprovar o piloto jogando: estimar o elenco com o tempo real de retoque, ajustar o prompt-base e migrar em lotes de três lutadores, como nas tasks 34 a 45. Antes disso, nenhum personagem é substituído.
 
-## Decisões pedidas ao autor
+## Decisões do autor (07/11/2026)
+
+1. **Caminho B.** Os braços também precisam ser desenhados no nível do corpo: o rig controla posição e rotação, mas a aparência acompanha o resto.
+2. **4 tons por rampa** autorizados nos desenhos novos, quando necessário, sem ruído.
+3. **Tasks 34 a 45 suspensas** até o autor testar e aprovar o piloto do Guardião no jogo, comparando pela chave de alternância.
+
+## Decisões pedidas ao autor (registro)
 
 1. Caminho: A, **B (recomendado)** ou C.
 2. Subir para 4 tons por slot nos quadros novos.

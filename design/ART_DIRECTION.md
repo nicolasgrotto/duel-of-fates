@@ -23,10 +23,15 @@ Referências de **sensação** (nunca de assets): duelos de lâmina cinematográ
 
 Vale para o duelo, os lutadores, as arenas e os menus. As tasks estão em [docs/tasks/](../docs/tasks/README.md).
 
-- **Rig mantido.** Quadro a quadro continua descartado. Peças podem nascer de imagem gerada, a partir de frames-chave; o piloto do Guardião compara peças todas geradas com o híbrido, com imagem gerada só em cabeça, torso, capa e punho, e o restante por código.
+- **Corpo desenhado, braços do rig (caminho B, decisão do autor depois da task 27).** O piloto da task 27 mostrou que recortar uma pose gerada em peças rígidas quebra os membros e muda o corpo (relatório em [`_piloto-guardiao.md`](../docs/tasks/_piloto-guardiao.md); auditoria em [`_auditoria-arte-personagens.md`](../docs/tasks/_auditoria-arte-personagens.md)). Por isso:
+  - **Corpo** (cabeça, cabelo, tronco, casaco ou aba e pernas) é **uma figura inteira desenhada por pose**, sem braços, com os ombros terminando em mangas fechadas. Cada desenho nasce do **manequim do próprio rig** naquela pose, exportado pela ferramenta, então tem as proporções, as juntas e a posição dos pés do rig.
+  - **Braços** (braço, antebraço, mão fechada, mão aberta) e **cabo** continuam peças do rig, porque a guarda acompanha a ameaça em ângulo contínuo e as mãos seguem o cabo pelo IK. Mas são **desenhados à mão no mesmo nível do corpo**: dobras, costura, material, sombra e luz coerentes com o casaco. Nada de retângulo liso. Ombro e cotovelo têm forma de junta (manga arredondada, dobra no cotovelo) para a emenda não aparecer ao girar.
+  - O rig continua calculando a pose, as hitboxes não mudam, e o desenho é escolhido pela pose mais próxima. Onde ainda não há desenho, o corpo do rig aparece, como hoje.
+  - Uma chave nos dados do lutador alterna entre o desenho e o rig, para comparar no próprio jogo.
+  - Piloto: só o Guardião, em seis categorias (guarda, ataque, defesa, hit, caminhada, esquiva). O elenco (tasks 34 a 45) espera a aprovação do autor jogando.
 - **Conversão não é filtro.** Continua proibido pixelar a arte em alta resolução no jogo. Permitido: converter uma imagem-fonte para a grade **uma vez**, no pipeline, quantizar para a paleta fixa e limpar. O resultado entra no jogo como peça pintada na grade.
 - **Limpeza por script ao máximo:** quantização, pixels soltos e contorno. Retoque manual em Pixelorama, com LibreSprite como alternativa. Tempo automático e manual são registrados à parte.
-- **Paleta:** 16 cores por lutador, em [`_palettes.md`](../docs/art-briefs/_palettes.md). **3 tons** nos slots grandes, e menos nos pequenos. Contorno colorido, sem preto puro.
+- **Paleta:** 16 cores por lutador, em [`_palettes.md`](../docs/art-briefs/_palettes.md). **3 tons** nos slots grandes, e menos nos pequenos. **Nos desenhos do caminho B, até 4 tons por rampa** quando a luz pedir mais volume, sem ruído nem tons que só existam em um pixel (autorizado pelo autor em 07/11/2026). Contorno colorido, sem preto puro.
 - **Luz de recorte:** pintada só em retratos e fundos. Nas peças, vem do shader e dos mapas de normal, porque cada lutador tem três cores de lâmina.
 - **Zoom mantido.** 640×360 é o enquadramento neutro. Zoom contínuo e punch-in continuam, sob o teste de shimmer e de largura dos pixels da task 24.
 - **Texto em Oxanium**, em alta resolução. Imagens de interface ficam na grade, com pixel de 3 px na base 1080p.
