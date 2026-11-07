@@ -29,7 +29,7 @@ Vespa × Ceifador é o par com mais lâminas, e o único com quatro luzes no nat
 
 ## Como medir
 
-No Chrome do autor, sem DevTools aberto e, de preferência, com o editor da Godot fechado.
+No Chrome do autor, sem DevTools aberto, com uma única aba do jogo e sem outro programa usando a GPU: editor da Godot e jogos fechados. Com outro jogo aberto, a mesma build oscilou entre 10,8 ms e 16,6 ms de mediana nesta máquina, com faixas de 33 ms.
 
 1. Abrir `chrome://gpu`. Anotar a GPU e se Canvas e WebGL estão como "Hardware accelerated".
 2. Abrir a build em `http://127.0.0.1:8000/`. Para a janela de 1280×720, usar uma janela de aplicativo: `chrome --app=http://127.0.0.1:8000/ --window-size=1296,759`. O F3 mostra o tamanho real. Para tela cheia, `F11`.
@@ -40,6 +40,8 @@ No Chrome do autor, sem DevTools aberto e, de preferência, com o editor da Godo
 7. Repetir de 3 a 6 em tela cheia.
 
 Se a partida acabar antes dos 60 s, a janela recomeça com a próxima luta. Basta anotar o tempo que a linha mostrava, ou começar de novo.
+
+> A tabela acima é de antes da correção do cenário. Depois dela, a Mina de Cristal caiu para 195 chamadas de desenho, abaixo da Plataforma de Refino (391); no Chrome, as duas ficaram iguais na mesma rodada (15,8 e 16,6 ms, com outro jogo aberto). O duelo da medição continua o mesmo, para comparar com a primeira rodada.
 
 ## Primeira medição do autor (build `dof-dccbd022`)
 
