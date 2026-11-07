@@ -1,4 +1,4 @@
-"""Procedural painter for fighter parts, drawn on the pixel grid of the world (1 pixel = 2 u).
+"""Procedural painter for fighter parts, drawn on the pixel grid of the duel (tools/art/grid.py).
 
 Shapes are painted at a fine scale and then reduced to the grid with hard edges: coverage becomes
 on or off, the shade snaps to four fixed tones and the outer border gets a darker one-pixel rim.
@@ -14,7 +14,9 @@ import zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-PIXELS_PER_UNIT = 0.5
+from grid import pixels_per_unit
+
+PIXELS_PER_UNIT = pixels_per_unit()
 SUPERSAMPLE = 8
 TONES = np.array([0.3, 0.42, 0.53, 0.68], np.float32)
 RIM_TONE = 0.2

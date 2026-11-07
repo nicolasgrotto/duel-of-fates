@@ -8,7 +8,15 @@ Usage (from the project root): python tools/art/make_arenas.py
 """
 import os
 
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+
+from grid import snap
+
+GRID_KEYS = ("span", "level", "height", "spacing", "element_width", "radius", "arena_width")
+AMBIENCE_FILES = {"flooded_sanctuary": "sanctuary"}
 
 KINDS = {k: i for i, k in enumerate(["SKY", "DISC", "RIDGE", "TOWERS", "COLUMNS", "TRUNKS", "CRYSTALS", "CEILING", "CLOUDS", "SHIP", "MONASTERY", "BRUTALIST", "RING", "FLOOR", "MIRAGE", "LAVA"])}
 DISCS = {"MOON": 0, "SUN": 1, "PLANET": 2, "ECLIPSE": 3}
@@ -65,7 +73,8 @@ def layer(index, spec):
             out.append(f'{key}_color = {color(value[0], value[1]) if isinstance(value, tuple) else color(value)}')
     for key in ("span", "level", "height", "spacing", "element_width", "bands", "radius", "arena_width", "drift", "seed_value"):
         if key in spec:
-            out.append(f"{key} = {spec[key]}")
+            value = snap(spec[key]) if key in GRID_KEYS else spec[key]
+            out.append(f"{key} = {value:g}" if isinstance(value, float) else f"{key} = {value}")
     if "disc" in spec:
         out.append(f'disc = {DISCS[spec["disc"]]}')
     if "floor" in spec:
@@ -174,12 +183,22 @@ def write_scene(arena_id, spec):
         handle.write("\n".join(out))
 
 
+def music_path(arena_id):
+    own = f"data/audio/arena_music/{arena_id}.tres"
+    return own if os.path.exists(own) else "data/audio/duel_music.tres"
+
+
+def ambience_path(arena_id):
+    own = f"assets/audio/ambience/{AMBIENCE_FILES.get(arena_id, arena_id)}.wav"
+    return own if os.path.exists(own) else "assets/audio/ambience/refinery.wav"
+
+
 def write_data(arena_id, spec):
     key = arena_id.upper()
     lines = ['[gd_resource type="Resource" script_class="ArenaData" format=3]', '',
              '[ext_resource type="Script" path="res://data/arena_data.gd" id="1_script"]',
-             '[ext_resource type="Resource" path="res://data/audio/duel_music.tres" id="3_music"]',
-             '[ext_resource type="AudioStream" path="res://assets/audio/ambience/refinery.wav" id="4_ambience"]',
+             f'[ext_resource type="Resource" path="res://{music_path(arena_id)}" id="3_music"]',
+             f'[ext_resource type="AudioStream" path="res://{ambience_path(arena_id)}" id="4_ambience"]',
              f'[ext_resource type="PackedScene" path="res://arenas/{arena_id}/{arena_id}.tscn" id="2_scene"]', '', '[resource]',
              'script = ExtResource("1_script")', f'id = &"{arena_id}"', f'name_key = "ARENA_{key}"', f'phrase_key = "ARENA_PHRASE_{key}"',
              'scene = ExtResource("2_scene")', 'ambient = Color(%s, %s, %s, 1)' % spec["ambient"],
@@ -193,8 +212,6 @@ def write_data(arena_id, spec):
     with open(f"data/arenas/{arena_id}.tres", "w", encoding="utf-8", newline="\n") as handle:
         handle.write("\n".join(lines) + "\n")
 
-
-import sys
 
 selected = sys.argv[1:] or list(ARENAS)
 for arena_id in selected:

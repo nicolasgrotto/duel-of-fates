@@ -14,7 +14,7 @@ kind = 0
 base_color = Color(0.0392, 0.0157, 0.0235, 1.0)
 detail_color = Color(0.2275, 0.0706, 0.0314, 1.0)
 level = 180
-height = 560
+height = 559.5
 bands = 7
 lit_by_blades = false
 
@@ -43,13 +43,13 @@ kind = 15
 base_color = Color(0.4784, 0.1647, 0.0471, 1.0)
 detail_color = Color(0.7843, 0.3137, 0.1020, 1.0)
 accent_color = Color(1.0000, 0.6902, 0.3765, 1.0)
-level = -20
-height = 130
+level = -19.5
+height = 130.5
 spacing = 240
 element_width = 90
 bands = 7
 radius = 480
-drift = 18.0
+drift = 18
 seed_value = 6
 lit_by_blades = false
 
@@ -76,10 +76,10 @@ kind = 3
 base_color = Color(0.0471, 0.0275, 0.0314, 1.0)
 detail_color = Color(0.1412, 0.0745, 0.0588, 1.0)
 accent_color = Color(1.0000, 0.4784, 0.1647, 0.45)
-level = 20
+level = 19.5
 height = 420
-spacing = 760
-element_width = 110
+spacing = 760.5
+element_width = 109.5
 seed_value = 8
 lit_by_blades = false
 
@@ -89,7 +89,7 @@ kind = 13
 base_color = Color(0.0784, 0.0471, 0.0471, 1.0)
 detail_color = Color(0.1412, 0.0863, 0.0588, 1.0)
 accent_color = Color(1.0000, 0.4784, 0.1647, 1.0)
-height = 200
+height = 199.5
 floor_style = 9
 
 [node name="Weather0" type="CPUParticles2D" parent="."]

@@ -22,8 +22,8 @@ script = ExtResource("1_layer")
 kind = 0
 base_color = Color(0.0196, 0.0275, 0.0510, 1.0)
 detail_color = Color(0.1804, 0.2275, 0.3451, 1.0)
-level = 160
-height = 520
+level = 160.5
+height = 520.5
 bands = 5
 lit_by_blades = false
 
@@ -38,10 +38,10 @@ kind = 3
 base_color = Color(0.0392, 0.0549, 0.0941, 1.0)
 detail_color = Color(0.1647, 0.2039, 0.2824, 1.0)
 accent_color = Color(0.3725, 0.8314, 0.9020, 0.5)
-level = 40
-height = 1300
-spacing = 160
-element_width = 140
+level = 40.5
+height = 1300.5
+spacing = 160.5
+element_width = 139.5
 seed_value = 3
 lit_by_blades = false
 
@@ -55,9 +55,9 @@ base_color = Color(0.0275, 0.0392, 0.0706, 1.0)
 detail_color = Color(0.2039, 0.2510, 0.3529, 1.0)
 accent_color = Color(0.3725, 0.8314, 0.9020, 0.8)
 level = 60
-height = 800
-spacing = 260
-element_width = 220
+height = 799.5
+spacing = 259.5
+element_width = 220.5
 seed_value = 12
 lit_by_blades = false
 
@@ -67,7 +67,7 @@ kind = 13
 base_color = Color(0.0627, 0.0784, 0.1216, 1.0)
 detail_color = Color(0.1020, 0.1255, 0.1882, 1.0)
 accent_color = Color(0.2275, 0.5412, 0.5961, 1.0)
-height = 220
+height = 220.5
 floor_style = 2
 
 [node name="Weather0" type="CPUParticles2D" parent="."]

@@ -173,3 +173,7 @@ A pasta `art/` não entra no export (`exclude_filter`) e tem `.gdignore`, para a
 | --- | --- | --- |
 | `art/palettes/*.gpl` | Gerado do documento `docs/art-briefs/_palettes.md`, com cores do próprio projeto | Do projeto |
 
+## Grade de 1,5 u (task 24)
+
+As peças dos lutadores (`assets/characters/**`), as armas (`assets/blasters/**`) e as cenas das arenas geradas (`arenas/*/*.tscn`) foram regeneradas pelas mesmas ferramentas do projeto (`tools/art/paint_fighters.py`, `paint_blasters.py`, `make_arenas.py`), agora na grade lida de `EffectsConfig.units_per_pixel` por `tools/art/grid.py`. A origem e a licença continuam as já registradas acima. O gerador passou a pintar em todos os lutadores a peça opcional `plate`, o peitoral de placas da protagonista, que só aparece quando escolhida.
+

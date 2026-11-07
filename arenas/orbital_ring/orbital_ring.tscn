@@ -14,8 +14,8 @@ kind = 0
 base_color = Color(0.0000, 0.0000, 0.0000, 1.0)
 detail_color = Color(0.0118, 0.0196, 0.0392, 1.0)
 accent_color = Color(0.9098, 0.9255, 0.9608, 1.0)
-level = 200
-height = 500
+level = 199.5
+height = 499.5
 bands = 3
 stars = true
 lit_by_blades = false
@@ -45,8 +45,8 @@ kind = 12
 base_color = Color(0.1647, 0.2039, 0.2824, 1.0)
 detail_color = Color(0.2275, 0.2745, 0.3765, 1.0)
 accent_color = Color(0.5608, 0.7137, 0.9020, 1.0)
-level = -200
-radius = 2800
+level = -199.5
+radius = 2800.5
 lit_by_blades = false
 
 [node name="L3_floor" type="Node2D" parent="."]
@@ -55,7 +55,7 @@ kind = 13
 base_color = Color(0.0824, 0.1020, 0.1412, 1.0)
 detail_color = Color(0.1333, 0.1647, 0.2196, 1.0)
 accent_color = Color(0.7216, 0.7843, 0.8784, 1.0)
-height = 200
+height = 199.5
 floor_style = 3
 
 [node name="Weather0" type="CPUParticles2D" parent="."]
