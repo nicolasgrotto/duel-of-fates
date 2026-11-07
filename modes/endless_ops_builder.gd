@@ -81,15 +81,8 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 			wave.indices.append(index)
 		mission.waves.append(wave)
 	if run.tutorial and node.step == 0:
-		var actions: Array[int] = [BlasterOpsStageData.Action.MOVE, BlasterOpsStageData.Action.DODGE, BlasterOpsStageData.Action.CUT, BlasterOpsStageData.Action.GUARD, BlasterOpsStageData.Action.POWER]
-		var hints: Array[String] = ["right", "dodge", "melee", "block", "power"]
-		var keys: Array[String] = ["ENDLESS_T_MOVE", "ENDLESS_T_DODGE", "ENDLESS_T_CUT", "ENDLESS_T_GUARD", "ENDLESS_T_POWER"]
-		for index in actions.size():
-			var stage: BlasterOpsStageData = _stage(BlasterOpsStageData.Objective.ACTION, keys[index])
-			stage.action = actions[index] as BlasterOpsStageData.Action
-			stage.action_count = 60 if index in [0, 3] else 1
-			stage.hint_actions.append(hints[index])
-			mission.stages.append(stage)
+		for original in catalog.tutorial_actions:
+			mission.stages.append(original.duplicate() as BlasterOpsStageData)
 	var main: BlasterOpsStageData = _stage(BlasterOpsStageData.Objective.CLEAR, "ENDLESS_CLEAR")
 	if room.kind in [EndlessOpsRoom.Kind.REST, EndlessOpsRoom.Kind.EVENT]:
 		main.objective = BlasterOpsStageData.Objective.INTERACT
@@ -122,19 +115,25 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 static func configuration(run: EndlessOpsRun) -> BlasterOpsConfig:
 	var config: BlasterOpsConfig = BlasterOpsTraining.CONFIG.duplicate() as BlasterOpsConfig
 	config.duel_config = config.duel_config.duplicate() as CombatConfig
+	var armed: bool = run.has_blaster()
 	for index in run.levels.size():
 		var upgrade: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[index]
-		if upgrade.property in [&"fire_interval", &"power_cooldown"]:
+		var alternative: bool = not armed and upgrade.blade_property != &""
+		var property: StringName = upgrade.blade_property if alternative else upgrade.property
+		var amount: float = upgrade.blade_amount if alternative else upgrade.amount
+		var additive: bool = upgrade.blade_additive if alternative else upgrade.additive
+		if property in [&"fire_interval", &"power_cooldown"]:
 			continue
-		var target: Resource = config.duel_config if upgrade.property == &"parry_window" else config
-		var base: float = float(target.get(upgrade.property))
-		target.set(upgrade.property, base + upgrade.amount * run.levels[index] if upgrade.additive else base * (1.0 + upgrade.amount * run.levels[index]))
+		var target: Resource = config.duel_config if property == &"parry_window" else config
+		var base: float = float(target.get(property))
+		target.set(property, base + amount * run.levels[index] if additive else base * (1.0 + amount * run.levels[index]))
 	return config
 
 
 static func equipment(run: EndlessOpsRun) -> BlasterOpsLoadout:
 	var hero: CharacterData = CharacterRoster.character(run.character_id)
 	var loadout: BlasterOpsLoadout = BlasterOpsTraining.mission_loadout(hero, run.weapon_id).duplicate() as BlasterOpsLoadout
+	loadout.extra_powers = loadout.extra_powers.duplicate()
 	for index in run.levels.size():
 		var upgrade: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[index]
 		var scale: float = 1.0 + upgrade.amount * run.levels[index]

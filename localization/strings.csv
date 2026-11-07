@@ -1069,7 +1069,7 @@ SPACE_REPEAT,Recordes atualizados · O ponto desta missão já foi recebido,Reco
 SPACE_FAILURE_SAVE,Derrota não concede pontos nem altera recordes,Defeat grants no points and changes no records
 SPACE_WORKSHOP,Oficina de naves,Ship workshop
 SPACE_POINTS,Pontos disponíveis: {points},Available points: {points}
-SPACE_WORKSHOP_RULES,"Cada primeira vitória rende 1 ponto. Os pontos valem para cada nave em separado: comprar para uma não tira nada das outras.","Each first victory earns 1 point. Points apply to each ship separately: buying for one takes nothing from the others."
+SPACE_WORKSHOP_RULES,Cada primeira vitória rende 1 ponto. Os pontos valem para cada nave em separado: comprar para uma não tira nada das outras.,Each first victory earns 1 point. Points apply to each ship separately: buying for one takes nothing from the others.
 SPACE_UP_VALUES,"Por nível
 Arma: +{damage} dano, −{interval}s entre disparos
 Escudo: +{shield} capacidade, +{regen}/s de recarga
@@ -1238,7 +1238,7 @@ OPS_WEAPON_OWN_INFO,"O equipamento do próprio personagem, sem nada do Arsenal. 
 OPS_WEAPON_TRAINING,Treino de {character}: {tier},{character}'s training: {tier}
 OPS_WEAPON_HYBRID_INFO,Híbrida: a arma numa mão e a lâmina acesa na outra.,Hybrid: the weapon in one hand and the lit blade in the other.
 OPS_WEAPON_SWITCH_INFO,Exige troca: alterna entre o modo de disparo e o modo de lâmina.,Requires switching: alternates between ranged mode and blade mode.
-OPS_WEAPON_STATS,"Dano {damage} · {shots} tiro(s) · intervalo {interval} s · calor {heat}","Damage {damage} · {shots} shot(s) · interval {interval} s · heat {heat}"
+OPS_WEAPON_STATS,Dano {damage} · {shots} tiro(s) · intervalo {interval} s · calor {heat},Damage {damage} · {shots} shot(s) · interval {interval} s · heat {heat}
 OPS_WEAPON_ARSENAL_INFO,Gratuita e só nas Operações. Não muda a História nem o duelo.,Free and only in Operations. It does not change the Story or duels.
 OPS_TRAINING_TRAINED,Treinado,Trained
 OPS_TRAINING_FAMILIAR,Familiar,Familiar
@@ -1465,5 +1465,90 @@ SPACE_TRAINING_STEP_8,Destrua os caças restantes,Destroy the remaining fighters
 BOPS_HOLD_BUTTON,segurar {button},hold {button}
 SPACE_TRACK_CAPTION,Melhorias de {ship},{ship} upgrades
 OPS_HUD_BACK_TO_GUN,Você está com a lâmina: volte ao rifle com {key},You have the blade out: switch back to the rifle with {key}
-OPS_WEAPON_SIGNATURE_INFO,"A arma de assinatura da personagem: dano {damage} · intervalo {interval} s · calor {heat}. Melhor que a pistola do Arsenal.","The character's signature weapon: damage {damage} · interval {interval} s · heat {heat}. Better than the Arsenal pistol."
+OPS_WEAPON_SIGNATURE_INFO,A arma de assinatura da personagem: dano {damage} · intervalo {interval} s · calor {heat}. Melhor que a pistola do Arsenal.,The character's signature weapon: damage {damage} · interval {interval} s · heat {heat}. Better than the Arsenal pistol.
 MENU_VERSION,Versão {version},Version {version}
+ENDLESS_UP_CADENCE,Cadência,Cadence
+ENDLESS_UP_CADENCE_DESC,Intervalo de tiro -8% por nível.,Shot interval -8% per level.
+ENDLESS_UP_CAPACITY,Dissipador,Heat sink
+ENDLESS_UP_CAPACITY_DESC,Capacidade de calor +20 por nível.,Heat capacity +20 per level.
+ENDLESS_UP_DODGE,Passo leve,Light step
+ENDLESS_UP_DODGE_DESC,Recarga de esquiva -10% por nível.,Dodge cooldown -10% per level.
+ENDLESS_UP_POWER,Sintonia,Attunement
+ENDLESS_UP_POWER_DESC,Recarga dos poderes -10% por nível.,Power cooldowns -10% per level.
+ENDLESS_UP_DEFLECTION,Devolução,Return window
+ENDLESS_UP_DEFLECTION_DESC,"Janela de parry +0,03 s por nível.",Parry window +0.03 s per level.
+ENDLESS_UP_BLADE,Fio preciso,Precise edge
+ENDLESS_UP_BLADE_DESC,Dano de corte +15% por nível.,Blade damage +15% per level.
+ENDLESS_UP_HEALTH,Reserva vital,Vital reserve
+ENDLESS_UP_HEALTH_DESC,Vida máxima +15 e cura 15 por nível.,Maximum health +15 and heal 15 per level.
+ENDLESS_UP_COOLING,Ventilação,Ventilation
+ENDLESS_UP_COOLING_DESC,Resfriamento +20% por nível.,Cooling rate +20% per level.
+ENDLESS_MOD_FRAGILE,Cobertura frágil,Fragile cover
+ENDLESS_MOD_FRAGILE_DESC,Caixas com metade da vida.,Cover has half health.
+ENDLESS_MOD_HASTE,Patrulha veloz,Swift patrol
+ENDLESS_MOD_HASTE_DESC,Inimigos movem 15% mais rápido.,Enemies move 15% faster.
+ENDLESS_MOD_HEAT,Arma quente,Hot weapon
+ENDLESS_MOD_HEAT_DESC,Disparos geram 15% mais calor.,Shots generate 15% more heat.
+ENDLESS_REWARD_ELITE,Cor do Guardião,Guardian color
+ENDLESS_REWARD_VICTORY,Traje Viajante do Guardião,Guardian Traveler outfit
+ENDLESS_REWARD_VETERAN,Cor da Sombra,Shadow color
+ENDLESS_ROOM_COMBAT,Combate,Combat
+ENDLESS_ROOM_ELITE,Elite,Elite
+ENDLESS_ROOM_REST,Descanso,Rest
+ENDLESS_ROOM_EVENT,Evento,Event
+ENDLESS_ROOM_BOSS,Chefe,Boss
+ENDLESS_CHUNK_GATE,Portão,Gate
+ENDLESS_CHUNK_YARD,Pátio,Yard
+ENDLESS_CHUNK_CORRIDOR,Corredor,Corridor
+ENDLESS_CHUNK_RELAYS,Relés,Relays
+ENDLESS_CHUNK_APPROACH,Entrada,Approach
+ENDLESS_CHUNK_CORE,Núcleo,Core
+ENDLESS_TITLE,Operação contínua,Endless Operation
+ENDLESS_INTRO,Escolha uma rota de sete salas até o chefe. As melhorias duram só nesta operação. A mesma semente recria o mapa e os encontros.,Choose seven rooms leading to the boss. Upgrades last for this operation only. The same seed recreates the map and encounters.
+ENDLESS_TUTORIAL,Treino de Operação contínua,Endless Operation training
+ENDLESS_NEW,Nova operação,New operation
+ENDLESS_RESUME,Retomar operação,Resume operation
+ENDLESS_SEED,Semente da operação,Operation seed
+ENDLESS_SAVE_RULE,Vida e melhorias seguem entre salas. Salve no mapa ou na escolha de melhoria. Entrar em sala consome o save; derrota ou abandono encerra a operação.,Health and upgrades carry between rooms. Save on the route or upgrade screen. Entering a room consumes the save; defeat or abandonment ends the operation.
+ENDLESS_CHOOSE_ROUTE,Escolha a próxima sala conectada à sua rota.,Choose the next room connected to your route.
+ENDLESS_CHOOSE_UPGRADE,Escolha uma melhoria. Ela vale até o fim desta operação.,Choose one upgrade. It lasts until this operation ends.
+ENDLESS_NODE,"{step} · {room}
+{chunk}","{step} · {room}
+{chunk}"
+ENDLESS_RUN_STATUS,"Semente {seed}
+Vida {health}/{max} · Salas {rooms}/{total}
+Tempo em salas {time}","Seed {seed}
+Health {health}/{max} · Rooms {rooms}/{total}
+Time in rooms {time}"
+ENDLESS_LEVEL,{name} · {level}/{max},{name} · {level}/{max}
+ENDLESS_SAVE,Salvar e sair entre salas,Save and leave between rooms
+ENDLESS_SAVE_ERROR,Não foi possível gravar ou consumir o checkpoint.,Could not save or consume the checkpoint.
+ENDLESS_EXIT_HINT,Use Salvar e sair para conservar a operação entre salas.,Use Save and leave to keep the operation between rooms.
+ENDLESS_RETURN,Voltar à Operação contínua,Return to Endless Operation
+ENDLESS_WON,Operação concluída: chefe derrotado.,Operation complete: boss defeated.
+ENDLESS_LOST,Operação encerrada. Comece de novo com a mesma semente para repetir a rota.,Operation ended. Start again with the same seed to replay the route.
+ENDLESS_CLEAR,Elimine os inimigos e siga até a saída.,Eliminate the enemies and reach the exit.
+ENDLESS_BOSS,Derrote o chefe nas três fases.,Defeat the boss through all three phases.
+ENDLESS_REST,Opere o terminal para recuperar até 35 de vida.,Use the terminal to recover up to 35 health.
+ENDLESS_EVENT_0,Opere o terminal: recuperação de até 20 de vida.,Use the terminal: recover up to 20 health.
+ENDLESS_EVENT_1,Opere o terminal: duas cargas de barreira.,Use the terminal: two barrier charges.
+ENDLESS_EVENT_2,Opere o terminal: um nível de melhoria disponível.,Use the terminal: one available upgrade level.
+ENDLESS_T_MOVE,Mova-se com {0}.,Move with {0}.
+ENDLESS_T_DODGE,Use {0} para esquivar.,Use {0} to dodge.
+ENDLESS_T_CUT,Use {0} para cortar.,Use {0} to strike.
+ENDLESS_T_GUARD,Mantenha a guarda com {0}.,Hold guard with {0}.
+ENDLESS_T_POWER,Lance Repulsão com {0}.,Cast Repulse with {0}.
+ENDLESS_T_HOLD,Ocupe a marca por 60 s para concluir a calibração.,Occupy the marker for 60 s to finish calibration.
+ENDLESS_T_ROUTE,Treino: escolha a sala disponível na coluna central. Tipo e trecho aparecem antes da escolha.,Training: choose the available room in the center column. Its type and layout are shown before you choose.
+ENDLESS_T_UPGRADE,Treino: escolha uma das três melhorias. O efeito fica nesta operação e níveis têm limite.,Training: choose one of the three upgrades. The effect lasts for this operation and levels are capped.
+ENDLESS_T_DONE,"Treino concluído. Rota, melhorias, descanso, evento, elites e chefe praticados. Nenhum progresso foi gravado.","Training complete. Route, upgrades, rest, event, elites and boss practiced. No progress was saved."
+ENDLESS_ABANDON,Abandonar operação,Abandon operation
+ENDLESS_NODE_VISITED,"{step} · Concluída
+{room} · {chunk}","{step} · Completed
+{room} · {chunk}"
+ENDLESS_ROOM_AVAILABLE,Sala disponível: confirme para entrar.,Room available: confirm to enter.
+ENDLESS_ROOM_VISITED,Sala concluída.,Room completed.
+ENDLESS_ROOM_LATER,Escolha uma sala conectada na próxima etapa.,Choose a connected room at the next step.
+ENDLESS_UP_CADENCE_BLADE,Recuperação de corte -8% por nível.,Blade recovery -8% per level.
+ENDLESS_UP_CAPACITY_BLADE,Vigor máximo +20 por nível.,Maximum stamina +20 per level.
+ENDLESS_UP_COOLING_BLADE,Regeneração de Vigor +20% por nível.,Stamina regeneration +20% per level.

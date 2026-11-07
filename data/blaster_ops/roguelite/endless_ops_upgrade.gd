@@ -8,3 +8,7 @@ extends Resource
 @export var amount: float
 @export var additive: bool = false
 @export var limit: int = 3
+@export var blade_property: StringName
+@export var blade_amount: float = 0.0
+@export var blade_additive: bool = false
+@export var blade_description_key: String

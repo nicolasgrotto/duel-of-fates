@@ -11,3 +11,7 @@ property = &"cooling_rate"
 amount = 0.2
 additive = false
 limit = 3
+blade_property = &"vigor_regeneration"
+blade_amount = 0.2
+blade_additive = false
+blade_description_key = "ENDLESS_UP_COOLING_BLADE"

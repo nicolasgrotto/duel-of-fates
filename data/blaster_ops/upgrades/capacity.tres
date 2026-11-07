@@ -11,3 +11,7 @@ property = &"heat_capacity"
 amount = 20.0
 additive = true
 limit = 3
+blade_property = &"vigor"
+blade_amount = 20.0
+blade_additive = true
+blade_description_key = "ENDLESS_UP_CAPACITY_BLADE"

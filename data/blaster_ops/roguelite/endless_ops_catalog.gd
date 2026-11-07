@@ -20,3 +20,4 @@ extends Resource
 @export var rewards: Array[EndlessOpsReward] = []
 @export var tutorial_rooms: PackedInt32Array
 @export var tutorial_chunks: PackedInt32Array
+@export var tutorial_actions: Array[BlasterOpsStageData] = []

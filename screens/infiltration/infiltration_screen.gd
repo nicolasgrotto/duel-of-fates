@@ -781,8 +781,9 @@ func _set_paused(value: bool) -> void:
 	_pause_list.clear_items()
 	if sim.player.health > 0.0:
 		_pause_list.add_item(&"continue", tr("PAUSE_CONTINUE"))
-	_pause_list.add_item(&"restart", tr("RESULT_RETRY" if mode != null else "INFILTRATION_RESTART"))
-	_pause_list.add_item(&"back", tr("INF_MISSIONS" if mode != null else "INFILTRATION_BACK"))
+	if not mode is EndlessOpsMode:
+		_pause_list.add_item(&"restart", tr("RESULT_RETRY" if mode != null else "INFILTRATION_RESTART"))
+	_pause_list.add_item(&"back", tr("ENDLESS_ABANDON" if mode is EndlessOpsMode else "INF_MISSIONS" if mode != null else "INFILTRATION_BACK"))
 
 
 func _on_pause_chosen(option: StringName) -> void:

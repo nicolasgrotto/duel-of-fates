@@ -32,6 +32,63 @@
 [ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rewards/victory.tres" id="rewards_victory"]
 [ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rewards/veteran.tres" id="rewards_veteran"]
 
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_stage_data.gd" id="stage_script"]
+
+[sub_resource type="Resource" id="tutorial_0"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_MOVE"
+action = 0
+action_count = 60
+hint_actions = PackedStringArray("right")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_1"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_DODGE"
+action = 7
+action_count = 1
+hint_actions = PackedStringArray("dodge")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_2"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_CUT"
+action = 4
+action_count = 1
+hint_actions = PackedStringArray("strike")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_3"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_GUARD"
+action = 5
+action_count = 60
+hint_actions = PackedStringArray("guard")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_4"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_POWER"
+action = 8
+action_count = 1
+hint_actions = PackedStringArray("power")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
 [resource]
 script = ExtResource("script")
 chunks = Array[ExtResource("chunks_script")]([ExtResource("chunks_gate"), ExtResource("chunks_yard"), ExtResource("chunks_corridor"), ExtResource("chunks_relays"), ExtResource("chunks_approach"), ExtResource("chunks_core")])
@@ -41,3 +98,4 @@ modifiers = Array[ExtResource("modifiers_script")]([ExtResource("modifiers_fragi
 rewards = Array[ExtResource("rewards_script")]([ExtResource("rewards_elite"), ExtResource("rewards_victory"), ExtResource("rewards_veteran")])
 tutorial_rooms = PackedInt32Array(0, 2, 3, 1, 0, 1, 4)
 tutorial_chunks = PackedInt32Array(0, 2, 3, 4, 1, 0, 5)
+tutorial_actions = Array[ExtResource("stage_script")]([SubResource("tutorial_0"), SubResource("tutorial_1"), SubResource("tutorial_2"), SubResource("tutorial_3"), SubResource("tutorial_4")])

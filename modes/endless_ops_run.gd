@@ -74,6 +74,15 @@ func room() -> EndlessOpsRoom:
 	return CATALOG.rooms[nodes[current].room]
 
 
+func has_blaster() -> bool:
+	return BlasterOpsTraining.mission_loadout(CharacterRoster.character(character_id), weapon_id).blaster != null
+
+
+func upgrade_description(index: int) -> String:
+	var upgrade: EndlessOpsUpgrade = CATALOG.upgrades[index]
+	return upgrade.blade_description_key if not has_blaster() and upgrade.blade_description_key != "" else upgrade.description_key
+
+
 func maximum_health() -> float:
 	var maximum: float = BlasterOpsTraining.CONFIG.health
 	for index in levels.size():
