@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [ ] **Áudio 1.2 — task 28: pronta para a revisão do autor.** Direção documentada em `_direction.md`: dez fichas, motivo original, BPM, tom, síntese, duração, loop, três intensidades e bus. Validação documental concluída; não altera código nem áudio. Próximo passo: produção repetível e teste de menu (29). Sem renomear a task antes da revisão final.
+
 - [ ] **Versão 1.2, etapa atual** (branch `1.2`; nada publicado, sem push).
   - [x] **Task 19 integrada** na `1.2` com `git merge --no-ff` (`3374d60`), a pedido do autor: **959 testes, zero falhas** logo depois do merge (`build/v12/tests_merge.log`).
   - [x] **Task 23 — Sabres:** lâmina em três camadas, rastro em faixas, luz por lâmina (4 por cena, também na Web), faíscas por força do contato, cabo único por personagem, F3 com medição de quadros e `F4` para o glow. Correção de desempenho achada pela medição: cenário estático em uma malha por camada e grade sem realocação no zoom (Mina de Cristal na Web, GT 730: 21 → 10,8 ms de mediana). **Glow ligado na Web** pela segunda medição do autor: 60 FPS típicos com e sem glow e sem travadas ([docs/tasks/_glow-web.md](docs/tasks/_glow-web.md)). **971 testes, zero falhas** (`build/v12/tests_t23_final.log`); **matriz idêntica à base** (`build/v12/matrix_t23_final.log`); Web e nativo equivalentes, sem erro no console em 720p e 1080p (`build/v12/compare_web_native.png`); sem mudança em `simulation/`. Tela cheia do autor (1440×900, registrada no lugar de 1920×1080): 60 FPS típicos com e sem glow, 1% pior 37–38. Os cabos de Sombra e Sombra Desperta, Corsária e Predestinado, e Vespa e Espelho ficam parecidos na grade de 2 u/px: rever na task 24.

@@ -692,3 +692,10 @@ Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s
 | 31.5 | Execuções e cortes no Guardião | Peças cortadas e metades funcionam como antes | `FighterRig.sever`, `FinisherPlayer` |
 | 31.6 | Coldre e protagonista | Arte atual, sem mudança; sprite da Operação igual | `FighterArt.identity()` |
 | 31.7 | Trocar para (a) em `guardian.tres` e repetir 31.1 a 31.5 | Comparar as duas versões jogando | `docs/tasks/_piloto-guardiao.md` |
+
+
+## Áudio 1.2 — task 28
+
+Direção documentada em `_direction.md`: dez fichas, motivo original, BPM, tom, síntese, duração, loop, três intensidades e bus. Validação documental concluída; não altera código nem áudio. Próximo passo: produção repetível e teste de menu (29).
+
+Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.

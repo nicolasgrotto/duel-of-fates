@@ -125,3 +125,9 @@ Task 15: armas de coldre reutilizam os sons originais de disparo, impacto e desv
 Quatro sons originais em `synth_audio.py::bolt_sounds`, com semente própria: tiro seco e curto com queda rápida de frequência (`bolt_shot`), desvio na lâmina como um chiado curto e metálico (`bolt_deflect`), devolução com o chiado e um tom ascendente (`bolt_reflect`), acerto abafado e curto (`bolt_hit`). Nenhum lembra o som de armas da franquia: sem o "pew" ressonante com mola. Volume abaixo das lâminas.
 
 Família Versáteis (tasks 07 e 08): os personagens usam os mesmos sons, com afinação por disparo (`BoltData.pitch`): a Corsária um pouco mais grave (0,92), o Lince mais agudo e seco (1,12). A Rajada Desestabilizadora reaproveita os sons de disparo e de golpe.
+
+## Produção synth 1.2 — tasks 28–32
+
+Direção detalhada em `docs/art-briefs/audio/_direction.md`: paleta exclusivamente eletrônica de pads seno/FM, baixos saturados, drones, arpejos, coro sintético sem sílabas e percussão de osciladores/ruído. Faixa de 64–120 BPM, centro em Ré menor com abertura dórica em Aurora. Motivo original 0, 7, 10, 2; resposta Eclipse 0, -2, -5, -10. Esta direção substitui a instrumentação antiga da seção Música. Base/percussão/tensão correspondem a normal/vida baixa/clímax e conservam início e duração em amostras.
+
+Por instrução do autor em 07/11/2026, as aprovações de direção, teste do menu e faixas serão feitas juntas no fim das tasks 28–32. O teste de 30 s não bloqueia a task 30. Nenhuma task será renomeada para DONE_ antes da aprovação final.
