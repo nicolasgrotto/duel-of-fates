@@ -13,6 +13,7 @@ func _ready() -> void:
 	_check(AudioMusicPolicy.result_key(1, false, false) == &"victory", "Spectator and two player neutral result cue")
 	_check(AudioMusicPolicy.result_key(0, true, true) == &"arcade_final", "Arcade completion overrides victory cue")
 	_test_stems()
+	_test_stale_selection()
 	await _test_transitions()
 	_test_muffle_and_mix()
 	print("Audio tests: %d passed, %d failed" % [_passed, _failed])
@@ -79,6 +80,14 @@ func _test_transitions() -> void:
 	_check(_playing_count() == 0 and AudioDirector._music.stream == null and AudioDirector._outgoing.stream == null, "Stop releases both tracks")
 
 
+func _test_stale_selection() -> void:
+	var music: MusicData = load("res://data/audio/arena_industrial_music.tres") as MusicData
+	AudioDirector.play_music(music)
+	var observer: Node = AudioDirector.get_child(AudioDirector.get_child_count() - 1)
+	observer.call("_on_highlighted", &"guardian")
+	_check(AudioDirector._current_music == music, "Selection event outside selection keeps arena music")
+
+
 func _playing_count() -> int:
 	return int(AudioDirector._music.playing) + int(AudioDirector._outgoing.playing)
 
@@ -101,3 +110,4 @@ func _test_muffle_and_mix() -> void:
 	AudioDirector._process(0.0)
 	_check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Music")) - (-8.0 + linear_to_db(float(previous) / 10.0))) < 0.001, "Nominal mix survives applying Settings")
 	_check(AudioServer.get_bus_effect(AudioServer.get_bus_index(&"Master"), 0) is AudioEffectHardLimiter, "Master protects summed voices")
+	_check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Ambience")) - (-20.0 + linear_to_db(float(Settings.effects_volume) / 10.0))) < 0.001, "Ambience stays behind music at its quieter nominal level")

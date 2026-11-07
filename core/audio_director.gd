@@ -8,7 +8,7 @@ const SILENT_DB: float = -60.0
 const MUSIC_LAYER_FADE: float = 2.5
 const MUSIC_CROSSFADE: float = 0.8
 const MUFFLED_BUSES: Array[StringName] = [&"Effects", &"Ambience"]
-const MIX_LEVELS: Dictionary[StringName, float] = {&"Master": 0.0, &"Music": -8.0, &"Effects": 0.0, &"Blades": -3.0, &"Interface": -4.0, &"Ambience": -10.0}
+const MIX_LEVELS: Dictionary[StringName, float] = {&"Master": 0.0, &"Music": -8.0, &"Effects": 0.0, &"Blades": -3.0, &"Interface": -4.0, &"Ambience": -20.0}
 const ATTENUATION: float = 0.35
 const MAX_DISTANCE: float = 5000.0
 

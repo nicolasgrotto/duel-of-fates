@@ -688,3 +688,7 @@ A tabela de cenas locais declara o `PackedStringArray` exportado sem inicializad
 ### Índice de classes e arquivos temporários de áudio
 
 A classe global `AudioMusicPolicy` pertence somente a `presentation/audio/music_policy.gd`. Uma cópia temporária em `build/audio_policy.gd` também a declarava e fez o editor resolver a versão antiga, sem `result_key`. A declaração duplicada foi retirada e o índice foi refeito. Arquivos ignorados pelo Git ainda podem ser indexados pela Godot; templates temporários não devem repetir `class_name` de scripts do jogo.
+
+### Ajuste de ambiência e propriedade da música (08/11/2026)
+
+O nível nominal de Ambience é −20 dB, aplicado pelo `AudioDirector` e pelo layout próprio, preservando os volumes escolhidos em Settings. O adaptador de música valida que sua referência de seleção ainda é a cena atual antes de responder a `MenuList.highlighted`; um evento atrasado de uma tela anterior é ignorado. Ao reconhecer um novo duelo, reaplica a ambiência da arena junto da música, após a limpeza da cena anterior; outras telas encerram a ambiência global. As faixas aprovadas pelo autor e a simulação permanecem iguais.

@@ -144,6 +144,10 @@ Regenerar e verificar duas execuções: `python tools/audio/synth_audio.py --sfx
 
 Crossfade linear de 0,8 s; stems sincronizados mantêm fase durante mudanças de intensidade de 2,5 s. Menor vida de 100% abre somente base; 25% abre percussão e parte da tensão; 0% ou piso de chefe 1 abre o clímax. Vinhetas de vitória/derrota não repetem; final do Arcade repete. As arenas continuam com transposição de até três semitons.
 
-Níveis nominais, antes do volume escolhido nas Opções: Master 0 dB (limitador em −1,2 dBFS), Music −8, Effects 0, Blades −3, Interface −4, Ambience −10. Music recebe ainda o volume padrão 8/10. Poderes permanecem 3 dB abaixo dos contatos no DuelAudio. A disputa reduz a música em 8 dB; K.O. reduz e abafa; parry perfeito abafa Effects/Ambience/Music e mantém lâminas claras. Pausa conserva o relógio da música; resultado toca enquanto o duelo está suspenso.
+Níveis nominais, antes do volume escolhido nas Opções: Master 0 dB (limitador em −1,2 dBFS), Music −8, Effects 0, Blades −3, Interface −4, Ambience −20. Music recebe ainda o volume padrão 8/10. Poderes permanecem 3 dB abaixo dos contatos no DuelAudio. A disputa reduz a música em 8 dB; K.O. reduz e abafa; parry perfeito abafa Effects/Ambience/Music e mantém lâminas claras. Pausa conserva o relógio da música; resultado toca enquanto o duelo está suspenso.
 
 Menus e abertura usam tabelas em `data/audio/`; seleção acompanha o caminho do lutador destacado. Operações preserva sua direção local por alerta/alarme com os novos stems industriais; não há duas trilhas ao entrar. Não foi alterada a apresentação visual.
+
+### Retorno de escuta do autor (08/11/2026)
+
+As músicas foram bem recebidas pelo autor. Nos duelos, ele relatou ambiência áspera e alta, mascarando a trilha. As composições e o volume de Music são preservados; Ambience recua 10 dB, de −10 para −20 dB nominais, para ficar atrás da música e dos contatos. A aprovação musical não encerra a revisão da mixagem. Eventos de seleção só podem mudar a faixa enquanto a tela de seleção for a cena atual; chamadas atrasadas de uma tela anterior não substituem o tema do duelo.

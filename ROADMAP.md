@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Ajuste de mixagem após escuta do autor (08/11/2026):** músicas aprovadas pelo autor; ambiência recuada em 10 dB, para −20 dB nominais, mantendo as composições e o nível de Music. Seleção antiga não pode substituir o tema do duelo; a ambiência da nova arena é reaplicada após a limpeza da cena anterior. **66 verificações de áudio, zero falhas** (`build/v12_audio/mix_tests.log`); percurso nativo menu → seleção → Refino → Santuário → Cidadela → menu conferido, com faixas corretas, sem trilha anterior presa e ambiência correta em cada troca (`mix_routes_after.log`). Próximo passo: o autor ouvir o equilíbrio ajustado.
+
 - [x] **Correção local do parser de áudio (08/11/2026):** removida a declaração global duplicada do template `build/audio_policy.gd`; o índice volta a apontar `AudioMusicPolicy` para `presentation/audio/music_policy.gd`, que contém `result_key`. **64 verificações de áudio, zero falhas** no projeto principal (`build/v12_audio/parser_fix_tests.log`). Nenhuma alteração na simulação ou na reprodução sonora.
 
 - [ ] **Áudio 1.2 — task 32: pronta para a revisão do autor.** Crossfade de 0,8 s, no máximo dois players durante a transição e um depois; música por tela em dados, seleção Aurora/Eclipse, resultados, intensidade, pausa e mixagem. 987 testes completos da base combinada + 64 de áudio, zero falhas; matriz idêntica (hit 50801, clash 2350, lock 105, press 1); Chrome 720p/1080p sem erros e áudio capturado. Nenhuma alteração do áudio na simulação, telas, rig, câmera ou ferramentas de arte.

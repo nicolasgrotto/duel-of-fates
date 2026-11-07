@@ -40,7 +40,9 @@ func _apply_scene(scene: Node) -> void:
 		var setup: DuelSetup = scene.get("setup") as DuelSetup
 		if setup != null:
 			AudioDirector.play_music(scene.call("duel_music", setup) as MusicData)
+			AudioDirector.play_ambience(setup.arena.ambience)
 		return
+	AudioDirector.stop_ambience()
 	if ROUTES.local_music_scenes.has(path):
 		AudioDirector.stop_music()
 		return
@@ -85,6 +87,8 @@ func _find_menu(node: Node) -> MenuList:
 
 
 func _on_highlighted(id: StringName) -> void:
+	if not is_instance_valid(_scene) or _scene != get_tree().current_scene or _scene.scene_file_path != ROUTES.selection_scene:
+		return
 	if not CharacterRoster.IDS.has(id):
 		return
 	var character: CharacterData = load(CharacterRoster.PATH % [id, id]) as CharacterData
