@@ -669,3 +669,14 @@ Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s
 | 29.7 | Olhar os cabos na Seleção e no duelo | Cada personagem tem um cabo próprio | `data/hilts/hilt_catalog.tres` |
 | 29.8 | Medição do glow (`F3`, `F4`) | Números em `docs/tasks/_glow-web.md` | — |
 
+
+## 30. Grade 640×360 — task 24
+
+| # | Teste | Esperado | Se falhar |
+| --- | --- | --- | --- |
+| 30.1 | Duelo em 1280×720 e em 1920×1080, lutadores perto | Pixels do mundo todos do mesmo tamanho (2 e 3 px de tela), bordas nítidas mesmo andando | `PixelStage.snap_to_screen`, `neutral_grid_height` |
+| 30.2 | Lutadores se afastam e voltam | Zoom contínuo e suave, sem salto de enquadramento; tremido fino nas bordas é esperado | `EffectsConfig.zoom_mode` |
+| 30.3 | Golpe forte, parry perfeito e K.O. | A câmera aproxima de leve e volta | `punch_in` nas receitas de impacto |
+| 30.4 | Percorrer as arenas | Cenário com a mesma leitura de antes, em pixels menores | `tools/art/make_arenas.py` |
+| 30.5 | Seleção de personagem | Cada lutador e cada cabo na grade nova, sem peça borrada | `tools/art/paint_fighters.py`, `FighterPreview` |
+| 30.6 | Infiltração, Incursão e naves | Iguais à versão anterior | Esses modos ficam em 2 u (D6) |

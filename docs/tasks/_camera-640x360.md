@@ -1,6 +1,6 @@
 # Câmera na grade 640×360 (task 24)
 
-**Estado: aguardando a decisão do autor sobre a forma do zoom e sobre a altura dos lutadores.** O jogo está em zoom contínuo, que já era a decisão D2.
+**Estado: concluído.** O autor manteve o zoom contínuo (D2) e aceitou a altura atual dos lutadores até as peças novas.
 
 ## Como foi medido
 
@@ -63,7 +63,15 @@ Medida do chão ao topo da cabeça, na grade, com o lutador ereto (`RigPose` pad
 
 A caixa do corpo na simulação tem 150 u, exatamente 100 px. Os sprites, porém, chegam a cerca de 142 u no lutador padrão, por causa da proporção atual das peças. Por isso o critério de 100 ± 4 px ereto é cumprido por Espelho, Soberano, Brasa, Eco, Bastião, Sombra e Forja, e fica 1 a 8 px abaixo nos demais. Pôr todos em 100 px exige mudar a proporção das peças, não a grade: a cabeça de ~11 px e o corpo de ~7 cabeças do ART_DIRECTION. Isso cabe nas peças novas das tasks 27 e 35 a 45.
 
+## Punch-in
+
+Os golpes do jogo pedem de 2% a 6% de aproximação (`EffectsConfig`). O teste usou 3%, valor de golpe forte, e a escala subiu de 2,00 para 2,06 em 720p e de 3,00 para 3,09 em 1080p. Parry perfeito e K.O. pedem mais, então ficam ainda mais visíveis.
+
+## Cabos na grade nova
+
+A task 23 deixou três pares de cabos parecidos na grade de 2 u: Sombra e Sombra Desperta, Corsária e Predestinado, Vespa e Espelho. Em 1,5 u, as peças que os diferenciam passam a aparecer: as duas aletas da Sombra Desperta, o capuz e o arco de mão da Corsária, a ponta da agulha e o enrolado da Vespa. Folha: `build/v12/hilts24/sheet_pairs.png` (antes e depois, ampliada 8×). Nenhuma mudança no catálogo.
+
 ## Decisões do autor
 
-1. Forma do zoom: contínuo (recomendado), degraus inteiros ou transição curta.
-2. Altura: aceitar a medida atual até as peças novas, ou corrigir a proporção agora, com os pintores atuais.
+1. **Forma do zoom: contínuo.** `EffectsConfig.zoom_mode` fica em `Continuous`. As outras duas formas continuam no código, para comparação.
+2. **Altura: medida atual aceita.** O critério de 100 ± 4 px passa a valer para as peças novas, das tasks 27 e 35 a 45, e não para as atuais.
