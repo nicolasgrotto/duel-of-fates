@@ -160,7 +160,7 @@ extends Resource
 @export var lock_pulse_radius: float = 30.0
 
 @export_group("Web")
-@export var web_glow: bool = false
+@export var web_glow: bool = true
 @export var web_light_scale: float = 2.8
 @export var replay_ticks_per_frame: int = 240
 

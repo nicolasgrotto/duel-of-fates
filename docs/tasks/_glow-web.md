@@ -1,6 +1,6 @@
 # Medição do glow na Web (task 23, decisão D9)
 
-**Estado: aguardando a segunda medição do autor.** Nada aqui foi decidido ainda. `EffectsConfig.web_glow` continua `false`, e o site usa o halo aditivo em camadas no próprio sabre.
+**Estado: decidido pela segunda medição do autor. O glow de tela fica ligado na Web** (`EffectsConfig.web_glow = true`), como no nativo. O halo largo no sabre continua existindo para quando o glow é desligado com `F4`.
 
 ## Regra da decisão
 
@@ -69,17 +69,17 @@ Mediana de quadro, sem limite de 60 Hz, 1280×720, 30 s, Vespa × Ceifador na Mi
 | Idem, 4 luzes e alcance do nativo | 10,8 ms | 24 ms | 0 |
 | Idem, com glow | 11,7 ms | 31,3 ms | 1 |
 
-## Segunda medição do autor
+## Segunda medição do autor (build `dof-9451235b`)
 
-*A preencher com a build nova. A decisão sai destes números.*
+GPU: NVIDIA GeForce GT 730 (Chrome via ANGLE D3D11; WebGPU disponível em D3D12). Canvas e WebGL "Hardware accelerated". Roblox e editor fechados. Sem travadas visíveis em poderes e golpes fortes, nos dois estados.
 
-| Janela | Glow | FPS típico | 1% pior | Mínimo | Acima de 25 ms | Tempo | Travada visível |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Janela menor | desligado | | | | | | |
-| Janela menor | ligado | | | | | | |
-| Tela cheia | desligado | | | | | | |
-| Tela cheia | ligado | | | | | | |
+| Janela | Glow | FPS típico | 1% pior | Mínimo | Acima de 25 ms | Tempo |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1440×773 | desligado | 60 (16,7 ms) | 38 | 15 | 77 | 61 s |
+| 1440×773 | ligado | 60 (16,7 ms) | 39 | 18 | 29 | 32 s |
 
 ## Decisão
 
-*Pendente da segunda medição.*
+**Glow ligado na Web.** Com glow, o FPS típico se manteve em 60, preso ao vsync, e o 1% pior ficou igual ao do glow desligado (39 contra 38). Antes da correção do cenário, os dois estados ficavam em 38–39 FPS. O glow não piora nenhum dos números, e o site fica com a mesma lâmina do nativo.
+
+**Limites da medida:** só a janela de 1440×773 foi medida; tela cheia e 1920×1080 ficaram sem número do autor, porque a tela dele é de 1440×900. A grade do mundo é a mesma em qualquer janela, já que ela segue a base de 1920×1080 do projeto, e por isso a expectativa é a mesma; mas a expectativa não substitui a medida. A rodada com glow durou 32 s, não 60. O 1% pior de 38–39 FPS mostra que ainda há quadros acima do orçamento, sem travada visível.
