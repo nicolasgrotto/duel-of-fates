@@ -497,11 +497,11 @@ func _update_presentation(alpha: float) -> void:
 	var desired: Vector2 = sim.player.previous.lerp(sim.player.position, alpha)
 	_camera.position = desired.clamp(half, sim.map.world_size() - half)
 	_view.view_rect = Rect2(_camera.position - half, half * 2.0)
-	_health.ratio = sim.player.health / CONFIG.health
+	_health.ratio = sim.player.health / sim.operations.health
 	_health.ghost_ratio = _health.ratio
 	_health.fill_color = PALETTE.danger if _health.ratio < 0.25 else PALETTE.text
 	_health.queue_redraw()
-	_vigor.ratio = sim.player.vigor / CONFIG.vigor
+	_vigor.ratio = sim.player.vigor / sim.operations.vigor
 	_vigor.ghost_ratio = _vigor.ratio
 	_vigor.queue_redraw()
 	_dodge_status.text = tr("OPS_HUD_DODGE").format({"time": _cooldown(sim.state.dodge_cooldown)}) if sim.state.dodge_cooldown > 0 else ""
@@ -575,7 +575,7 @@ func _update_heat() -> void:
 	_heat_row.visible = armed
 	if not armed:
 		return
-	_heat.show_heat(sim, CONFIG)
+	_heat.show_heat(sim, sim.operations)
 	_heat_label.text = tr(HeatBar.label_key(sim.state)) if _heat.level != HeatBar.Level.COOL else ""
 	_heat_label.modulate = _heat.fill_color
 
