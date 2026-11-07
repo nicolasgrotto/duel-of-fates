@@ -172,7 +172,8 @@ A pasta `art/` não entra no export (`exclude_filter`) e tem `.gdignore`, para a
 | Arquivo | Origem | Licença |
 | --- | --- | --- |
 | `art/palettes/*.gpl` | Gerado do documento `docs/art-briefs/_palettes.md`, com cores do próprio projeto | Do projeto |
-| `art/source/guardian/idle_01.png` (local, fora do git; receita em `prompts.md`) | Gerador integrado OpenAI `image_gen` (gpt-image), plano sem API key, 07/11/2026; referência própria `guardian_idle_x4.png`; aceita pelo agente, aprovação do autor pendente | Output atribuído ao usuário na medida permitida pela lei, conforme [Termos de Uso da OpenAI, seção Content](https://openai.com/policies/terms-of-use/), vigentes em 01/01/2026 e consultados em 07/11/2026; não implica exclusividade nem licença de terceiros |
+| `art/source/guardian/idle_01.png` (local, fora do git; receita em `prompts.md`) | Gerador integrado OpenAI `image_gen` (gpt-image), plano sem API key, 07/11/2026; referência própria `guardian_idle_x4.png`; aprovada pelo autor em 07/11/2026 | Output atribuído ao usuário na medida permitida pela lei, conforme [Termos de Uso da OpenAI, seção Content](https://openai.com/policies/terms-of-use/), vigentes em 01/01/2026 e consultados em 07/11/2026; não implica exclusividade nem licença de terceiros |
+| `art/source/guardian/attack_01.png` a `attack_09.png` (locais, fora do git; prompts em `prompts.md`) | Gerador integrado OpenAI `image_gen` (gpt-image), plano sem API key, 07/11/2026; referências próprias `guardian_idle_x4.png` e idle aprovado; 01–08 descartadas por chroma, 09 aceita pelo agente e aguardando o autor | Output atribuído ao usuário na medida permitida pela lei, conforme [Termos de Uso da OpenAI, seção Content](https://openai.com/policies/terms-of-use/), vigentes em 01/01/2026 e consultados em 07/11/2026; não implica exclusividade nem licença de terceiros |
 
 ## Grade de 1,5 u (task 24)
 

@@ -49,6 +49,28 @@ Flat solid magenta background (#FF00FF), no floor, no cast shadow, no glow on th
 No text, no letters, no logos, no emblems, no insignia, no symbols on clothing, no watermark, no frame.
 ```
 
+## Prompt final — attack
+
+Referências anexadas, nesta ordem: `art/reference/guardian/guardian_idle_x4.png` e `art/source/guardian/idle_01.png`, aprovada pelo autor em 07/11/2026. Corte curto descendente para a frente, passo curto e ambas as mãos no mesmo cabo; preservar identidade e roupa do idle.
+
+```text
+Use case: stylized-concept.
+Asset type: single attack key pose for a modular 2D fighter rig.
+Image 1 is the original in-game reference. Image 2 is the approved idle pose and is the primary reference for the exact same person's face, hair, clothes, equipment, proportions, and pixel scale. Change only the pose to an attack. Generate one image of one fighter only.
+Crisp pixel art character, original dark science fiction knight-samurai design.
+Hard pixel edges, no anti-aliasing, no blur, no gradients, no dithering on the body.
+Limited palette of about 16 body colors. Tinted outline, one shade darker than the adjacent color, never pure black.
+Three-tone cel shading: light, mid, shadow.
+Glowing energy blade with a pure white core and a saturated cyan edge (#7fe4ff); keep its edge hard and self-contained, without bloom or spill onto the background or body.
+Full body, strict side view, facing right, both feet visible, neutral readable silhouette. Active moment of a short, precise downward-forward cut toward the right: front knee bent over a short forward step, rear foot planted, torso leaning forward slightly, both hands on the same short hilt extended forward at lower chest height. The single straight blade points forward and slightly downward to the right, continuing the cut from the high guard. Compact controlled movement with minimal follow-through, no spin. Short brown hair, uncovered head, lowered hood behind the neck. Preserve the approved idle's compact proportions and exact identity. Show one frozen attack pose, no motion trails, no arcs, no sparks, no extra weapons or objects.
+Matte earth-brown knee-length tunic with a simple split hem, dark brown-charcoal underclothes, restrained brown trim, broad leather belt with a plain rectangular buckle, plain leather bracers, dark mid-calf boots. Straight short dark grip, flat pommel, one simple metal emitter ring, no crossguard. Large readable cloth folds, no decorative markings.
+Body palette: cloth #493b31 #6b5a48 #8b785e; underclothes #1f1b19 #2e2925 #3c3630; trim #413024 #5a4632; skin #855d49 #b08a6e; hair #352118 #4a3222; metal #697782 #9aa3ad; leather #3a2c22; eye #ffb22e.
+Use one uniform coarse pixel grid across the entire image, approximately 95 to 100 logical pixels from head to soles, enlarged with identical square blocks and hard nearest-neighbor edges. Leave empty magenta margin around the complete body and blade.
+Flat solid magenta background (#FF00FF), no floor, no cast shadow, no glow on the background. Every background pixel, including gaps between limbs and around the blade, must be exactly #FF00FF. No magenta or nearby pink-purple hues anywhere on the fighter. Neutral overhead/front form lighting only, no colored rim lighting or reflected blade lighting on body parts.
+No text, no letters, no logos, no emblems, no insignia, no symbols on clothing, no watermark, no frame.
+Preserve the exact head, face profile, hair and lowered hood shapes from the approved idle image. Make the action restrained: torso almost upright, short forward step, hands slightly farther forward than idle, blade angled down-forward at about 20 degrees. Minimal displacement, same compact silhouette. Reproduce all boundaries using opaque charcoal or brown pixel squares. Exact flat #FF00FF matte everywhere outside the fighter and blade. No purple or pink fringes on any edge. Make the image clean pixel art with flat blocks and no texture. The background color must never mix into the subject.
+```
+
 ## Resultado e continuidade
 
-Piloto iniciado em 07/11/2026. Tentativas e resultados do pipeline serão registrados em `art/source/guardian/prompts.md`; contagem em `_lessons.md`. A task permanece aberta até aprovação das três poses pelo autor.
+Piloto iniciado em 07/11/2026. `idle_01.png` aprovada pelo autor. Ataque: nove gerações, oito descartadas por resíduo de magenta; `attack_09.png` aceita pelo agente, com zero `magenta_residue`, aguardando aprovação do autor antes de `hit`. O prompt acima é o da tentativa aceita. Prompts completos e resultados por tentativa em `art/source/guardian/prompts.md`; contagem em `_lessons.md`. A task permanece aberta até aprovação das três poses pelo autor.
