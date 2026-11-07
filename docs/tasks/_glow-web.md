@@ -27,6 +27,20 @@ Medido no nativo, GT 730, 1280×720, sem vsync, IA × IA por 12 s, com glow de t
 
 Vespa × Ceifador é o par com mais lâminas, e o único com quatro luzes no nativo. **Duelo da medição: Vespa × Ceifador na Mina de Cristal, CPU vs CPU no Difícil.** Na Web, o limite atual é de duas luzes por cena.
 
+## Como medir
+
+No Chrome do autor, sem DevTools aberto e, de preferência, com o editor da Godot fechado.
+
+1. Abrir `chrome://gpu`. Anotar a GPU e se Canvas e WebGL estão como "Hardware accelerated".
+2. Abrir a build em `http://127.0.0.1:8000/`. Para a janela de 1280×720, usar uma janela de aplicativo: `chrome --app=http://127.0.0.1:8000/ --window-size=1296,759`. O F3 mostra o tamanho real. Para tela cheia, `F11`.
+3. `Enter` na abertura. Em Opções, deixar a Dificuldade em Difícil. Depois Jogar › Duelar › CPU vs CPU › Lutador 1 **Vespa** › Lutador 2 **Ceifador** › **Mina de Cristal**.
+4. Quando a luta começar, `F3`. A primeira linha mostra a janela, a grade, o glow e as luzes. A segunda mostra `window Ns: typical N FPS (N ms)  1% low N  min N  over 25 ms: N`.
+5. Glow **desligado**, que é o padrão: `F4` duas vezes, para zerar a janela. Esperar `window` chegar a 60 s e anotar a linha. Reparar se houve travada visível.
+6. Glow **ligado**: `F4` uma vez, o que também zera a janela. Esperar 60 s e anotar.
+7. Repetir de 3 a 6 em tela cheia.
+
+Se a partida acabar antes dos 60 s, a janela recomeça com a próxima luta. Basta anotar o tempo que a linha mostrava, ou começar de novo.
+
 ## Números do autor
 
 GPU em `chrome://gpu`: *a preencher*. Canvas e WebGL acelerados por hardware: *a preencher*.
