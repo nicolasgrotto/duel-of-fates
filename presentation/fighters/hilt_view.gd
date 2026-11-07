@@ -39,6 +39,7 @@ var borrowed_grip: Color = Color.DIM_GRAY
 var borrowed_design: HiltDesign
 var emitter_glow: float = 0.0
 var emitter_color: Color = Color.WHITE
+var _painted: Sprite2D
 
 
 func setup(weapon_data: WeaponData, costume: CostumeData, hilt_design: HiltDesign = null) -> void:
@@ -48,8 +49,22 @@ func setup(weapon_data: WeaponData, costume: CostumeData, hilt_design: HiltDesig
 	grip_color = costume.color(CostumeData.Slot.LEATHER).darkened(0.3)
 
 
+func use_painted(texture: Texture2D, pivot: Vector2, texel_size: float, body_material: Material) -> void:
+	_painted = Sprite2D.new()
+	_painted.texture = texture
+	_painted.centered = false
+	_painted.offset = -pivot
+	_painted.scale = Vector2.ONE * texel_size
+	_painted.material = body_material
+	add_child(_painted)
+
+
 func update_pose(pose: RigPose, _front_hand: Vector2, _back_hand: Vector2) -> void:
 	geometry.compute(weapon, pose)
+	if _painted != null:
+		_painted.visible = not hidden_main
+		_painted.position = geometry.hilt_from.lerp(geometry.hilt_to, 0.5)
+		_painted.rotation = (geometry.hilt_to - geometry.hilt_from).angle()
 	queue_redraw()
 
 
@@ -60,7 +75,9 @@ func _draw() -> void:
 		return
 	var long_haft: bool = weapon.kind == WeaponData.Kind.LANCE or weapon.kind == WeaponData.Kind.STAFF
 	var width: float = HAFT_WIDTH if long_haft else HILT_WIDTH
-	if design != null:
+	if _painted != null:
+		_draw_button(geometry.hilt_from, geometry.hilt_to, width)
+	elif design != null:
 		HiltPainter.draw(self, design, geometry.hilt_from, geometry.hilt_to, width, metal, grip_color, weapon.kind == WeaponData.Kind.STAFF)
 		_draw_button(geometry.hilt_from, geometry.hilt_to, width)
 	else:

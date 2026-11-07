@@ -8,8 +8,13 @@ extends Resource
 @export var dims: Dictionary = {}
 @export var cloths: Array = []
 @export var default_parts: PackedStringArray
+@export var base_art: FighterArt
 
 var _canvas_textures: Dictionary = {}
+
+
+func identity() -> FighterArt:
+	return base_art.identity() if base_art != null else self
 
 
 func has_part(part: String) -> bool:

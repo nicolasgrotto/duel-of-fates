@@ -5,6 +5,7 @@ const BACK_HAND_DEPTH: int = -8
 const MATERIAL_SHADER: Shader = preload("res://presentation/fighters/fighter_material.gdshader")
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const HILTS: HiltCatalog = preload("res://data/hilts/hilt_catalog.tres")
+const PAINTED_HILT: String = "hilt"
 const LIMB_BONES: Dictionary = {
 	MoveData.Limb.ARM: ["forearm_", "hand_"],
 	MoveData.Limb.LEG: ["shin_", "boot_"],
@@ -118,6 +119,8 @@ func build(data: CharacterData, look: CostumeData) -> void:
 	_hilt = HiltView.new()
 	_hilt.z_index = 14
 	_hilt.setup(data.weapon, costume, HILTS.design_for(data.id))
+	if art.has_part(PAINTED_HILT):
+		_hilt.use_painted(art.canvas_texture(PAINTED_HILT), art.pivot(PAINTED_HILT), 1.0 / art.pixels_per_unit, shader_material)
 	add_child(_hilt)
 	if data.weapon.sidearm == WeaponData.Sidearm.BLASTER:
 		_sidearm = SidearmView.new()

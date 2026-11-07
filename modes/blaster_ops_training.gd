@@ -79,7 +79,7 @@ static func mission_loadout(character: CharacterData, weapon_id: StringName = &"
 static func look(character: CharacterData, costume: int = 0, blade: int = 0) -> InfiltrationLook:
 	var visual: CharacterData = character.duplicate() as CharacterData
 	for id in CharacterRoster.IDS:
-		if CharacterRoster.character(id).art == character.art:
+		if CharacterRoster.character(id).art.identity() == character.art.identity():
 			visual.id = id
 			break
 	return InfiltrationLook.create(visual, costume, blade)
