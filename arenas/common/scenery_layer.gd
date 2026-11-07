@@ -5,7 +5,6 @@ enum Kind { SKY, DISC, RIDGE, TOWERS, COLUMNS, TRUNKS, CRYSTALS, CEILING, CLOUDS
 enum Disc { MOON, SUN, PLANET, ECLIPSE }
 enum Floor { STONE, WATER, ROOF, METAL, MOSS, SALT, DECK, SNOW, POLISHED, BASALT }
 
-const GRID: float = 2.0
 const SKY_TOP: float = -2400.0
 const SKY_BOTTOM: float = 900.0
 const FLOOR_DEPTH: float = 900.0
@@ -166,7 +165,7 @@ func _rng() -> RandomNumberGenerator:
 
 
 func _snap(value: float) -> float:
-	return snappedf(value, GRID)
+	return snappedf(value, PixelGrid.units)
 
 
 func _draw_sky() -> void:
@@ -175,14 +174,14 @@ func _draw_sky() -> void:
 	_rect(Rect2(-span, SKY_TOP, span * 2.0, top - SKY_TOP), base_color)
 	for i in bands:
 		var color: Color = base_color.lerp(detail_color, float(i + 1) / bands)
-		_rect(Rect2(-span, top + band * i, span * 2.0, band + GRID), color)
+		_rect(Rect2(-span, top + band * i, span * 2.0, band + PixelGrid.units), color)
 	_rect(Rect2(-span, top + band * bands, span * 2.0, SKY_BOTTOM - top - band * bands), detail_color)
 	if stars:
 		var rng: RandomNumberGenerator = _rng()
 		for i in STAR_COUNT:
 			var at: Vector2 = Vector2(_snap(rng.randf_range(-span, span)), _snap(rng.randf_range(SKY_TOP * 0.5, top + band * 2.0)))
 			var bright: float = rng.randf_range(0.3, 1.0)
-			_rect(Rect2(at, Vector2.ONE * GRID), Color(accent_color, bright))
+			_rect(Rect2(at, Vector2.ONE * PixelGrid.units), Color(accent_color, bright))
 
 
 func _draw_disc() -> void:
@@ -201,16 +200,16 @@ func _draw_disc() -> void:
 			_circle(center, radius, base_color)
 			_rect(Rect2(center.x - radius * 2.0, center.y + radius * 0.35, radius * 4.0, radius * 2.0), detail_color)
 		Disc.PLANET:
-			_circle(center, radius + GRID * 6.0, Color(accent_color, 0.35))
-			_circle(center, radius + GRID * 2.0, accent_color)
+			_circle(center, radius + PixelGrid.units * 6.0, Color(accent_color, 0.35))
+			_circle(center, radius + PixelGrid.units * 2.0, accent_color)
 			_circle(center, radius, base_color)
 			_circle(center + Vector2(radius * 0.35, 0.0), radius * 0.92, detail_color)
 		Disc.ECLIPSE:
 			for i in 4:
 				_circle(center, radius * (1.0 + 0.12 * (4 - i)), Color(accent_color, 0.08 * (i + 1)))
-			_arc(center, radius + GRID * 2.0, 0.0, TAU, 64, accent_color, GRID * 2.0)
+			_arc(center, radius + PixelGrid.units * 2.0, 0.0, TAU, 64, accent_color, PixelGrid.units * 2.0)
 			_circle(center, radius, base_color)
-			_arc(center, radius * 1.6, -0.4, 0.4 + PI, 64, Color(accent_color, 0.5), GRID)
+			_arc(center, radius * 1.6, -0.4, 0.4 + PI, 64, Color(accent_color, 0.5), PixelGrid.units)
 
 
 func _draw_ridge() -> void:
@@ -236,14 +235,14 @@ func _draw_towers() -> void:
 		var width: float = _snap(element_width * rng.randf_range(0.6, 1.6))
 		var top: float = _snap(level - height * rng.randf_range(0.4, 1.0))
 		_rect(Rect2(x, top, width, SKY_BOTTOM - top), base_color)
-		var row: float = top + GRID * 8.0
+		var row: float = top + PixelGrid.units * 8.0
 		while row < level + 200.0:
-			var column: float = x + GRID * 4.0
-			while column < x + width - GRID * 4.0:
+			var column: float = x + PixelGrid.units * 4.0
+			while column < x + width - PixelGrid.units * 4.0:
 				if rng.randf() < 0.12:
-					_rect(Rect2(column, row, GRID * 2.0, GRID * 3.0), detail_color)
-				column += GRID * 6.0
-			row += GRID * 10.0
+					_rect(Rect2(column, row, PixelGrid.units * 2.0, PixelGrid.units * 3.0), detail_color)
+				column += PixelGrid.units * 6.0
+			row += PixelGrid.units * 10.0
 		if rng.randf() < 0.45:
 			_draw_glyph_sign(Vector2(x + width * 0.5, top + rng.randf_range(40.0, 160.0)), rng)
 		x += width + _snap(spacing * rng.randf_range(0.1, 0.5))
@@ -251,14 +250,14 @@ func _draw_towers() -> void:
 
 func _draw_glyph_sign(at: Vector2, rng: RandomNumberGenerator) -> void:
 	var glyphs: int = rng.randi_range(2, 4)
-	var start: Vector2 = Vector2(_snap(at.x - glyphs * GRID * 5.0), _snap(at.y))
-	_rect(Rect2(start - Vector2(GRID * 2.0, GRID * 2.0), Vector2(glyphs * GRID * 10.0 + GRID * 2.0, GRID * 12.0)), Color(accent_color, 0.12))
+	var start: Vector2 = Vector2(_snap(at.x - glyphs * PixelGrid.units * 5.0), _snap(at.y))
+	_rect(Rect2(start - Vector2(PixelGrid.units * 2.0, PixelGrid.units * 2.0), Vector2(glyphs * PixelGrid.units * 10.0 + PixelGrid.units * 2.0, PixelGrid.units * 12.0)), Color(accent_color, 0.12))
 	for i in glyphs:
-		var origin: Vector2 = start + Vector2(i * GRID * 10.0, 0.0)
+		var origin: Vector2 = start + Vector2(i * PixelGrid.units * 10.0, 0.0)
 		for stroke in 3:
 			var vertical: bool = rng.randf() < 0.5
 			var offset: Vector2 = Vector2(_snap(rng.randf_range(0.0, 6.0)), _snap(rng.randf_range(0.0, 6.0)))
-			var size: Vector2 = Vector2(GRID, GRID * 4.0) if vertical else Vector2(GRID * 4.0, GRID)
+			var size: Vector2 = Vector2(PixelGrid.units, PixelGrid.units * 4.0) if vertical else Vector2(PixelGrid.units * 4.0, PixelGrid.units)
 			_rect(Rect2(origin + offset, size), accent_color)
 
 
@@ -270,11 +269,11 @@ func _draw_columns() -> void:
 		var width: float = _snap(element_width * rng.randf_range(0.8, 1.2))
 		var top: float = _snap(level - height * rng.randf_range(0.3, 1.0))
 		_rect(Rect2(x, top, width, level - top), base_color)
-		_rect(Rect2(x + GRID * 2.0, top, GRID * 2.0, level - top), detail_color)
-		_rect(Rect2(x - GRID * 4.0, level - GRID * 8.0, width + GRID * 8.0, GRID * 8.0), base_color)
+		_rect(Rect2(x + PixelGrid.units * 2.0, top, PixelGrid.units * 2.0, level - top), detail_color)
+		_rect(Rect2(x - PixelGrid.units * 4.0, level - PixelGrid.units * 8.0, width + PixelGrid.units * 8.0, PixelGrid.units * 8.0), base_color)
 		for step in 3:
 			var chunk: float = _snap(width / 3.0)
-			_rect(Rect2(x + chunk * step, top - GRID * rng.randi_range(0, 4), chunk, GRID * 4.0), base_color)
+			_rect(Rect2(x + chunk * step, top - PixelGrid.units * rng.randi_range(0, 4), chunk, PixelGrid.units * 4.0), base_color)
 		if index % 3 == 1:
 			_arc(Vector2(x + width + spacing * 0.5, top + height * 0.25), spacing * 0.5, PI, PI * 1.55, 18, base_color, element_width * 0.5)
 		index += 1
@@ -288,13 +287,13 @@ func _draw_trunks() -> void:
 	while x < span:
 		var width: float = _snap(element_width * rng.randf_range(0.6, 1.4))
 		_rect(Rect2(x, level - height - 100.0, width, height + 100.0), base_color)
-		_rect(Rect2(x + width * 0.25, level - height - 100.0, GRID * 2.0, height + 100.0), detail_color)
+		_rect(Rect2(x + width * 0.25, level - height - 100.0, PixelGrid.units * 2.0, height + 100.0), detail_color)
 		var root: PackedVector2Array = [Vector2(x - width * 0.6, level), Vector2(x, level - height * 0.12), Vector2(x + width, level - height * 0.12), Vector2(x + width * 1.6, level)]
 		_polygon(root, base_color)
 		for spot in rng.randi_range(2, 5):
 			var at: Vector2 = Vector2(_snap(x + rng.randf_range(0.0, width)), _snap(level - rng.randf_range(20.0, height * 0.8)))
-			_rect(Rect2(at, Vector2(GRID * 4.0, GRID * 2.0)), accent_color)
-			_rect(Rect2(at + Vector2(GRID, -GRID), Vector2(GRID * 2.0, GRID)), accent_color.lightened(0.2))
+			_rect(Rect2(at, Vector2(PixelGrid.units * 4.0, PixelGrid.units * 2.0)), accent_color)
+			_rect(Rect2(at + Vector2(PixelGrid.units, -PixelGrid.units), Vector2(PixelGrid.units * 2.0, PixelGrid.units)), accent_color.lightened(0.2))
 		x += width + _snap(spacing * rng.randf_range(0.6, 1.4))
 
 
@@ -309,8 +308,8 @@ func _draw_crystals() -> void:
 			var base_x: float = x + shard * w * 0.7
 			var points: PackedVector2Array = [Vector2(base_x, level), Vector2(base_x + w, level), Vector2(base_x + w * 0.6 + lean, level - h), Vector2(base_x + w * 0.3 + lean, level - h * 0.92)]
 			_polygon(points, base_color)
-			_line(points[2], points[1], accent_color, GRID)
-			_line(points[2], points[0].lerp(points[1], 0.45), detail_color, GRID)
+			_line(points[2], points[1], accent_color, PixelGrid.units)
+			_line(points[2], points[0].lerp(points[1], 0.45), detail_color, PixelGrid.units)
 		x += _snap(spacing * rng.randf_range(0.7, 1.5))
 
 
@@ -321,8 +320,8 @@ func _draw_ceiling() -> void:
 	while x < span:
 		var w: float = element_width * rng.randf_range(0.4, 1.2)
 		var h: float = height * rng.randf_range(0.2, 1.0)
-		_polygon(PackedVector2Array([Vector2(x, level - GRID), Vector2(x + w, level - GRID), Vector2(x + w * 0.5, level + h)]), base_color)
-		_line(Vector2(x + w * 0.5, level + h), Vector2(x + w * 0.8, level), detail_color, GRID)
+		_polygon(PackedVector2Array([Vector2(x, level - PixelGrid.units), Vector2(x + w, level - PixelGrid.units), Vector2(x + w * 0.5, level + h)]), base_color)
+		_line(Vector2(x + w * 0.5, level + h), Vector2(x + w * 0.8, level), detail_color, PixelGrid.units)
 		x += _snap(spacing * rng.randf_range(0.3, 0.9))
 
 
@@ -333,8 +332,8 @@ func _draw_clouds() -> void:
 		var w: float = _snap(element_width * rng.randf_range(1.0, 3.0))
 		var h: float = _snap(height * rng.randf_range(0.4, 1.0))
 		_rect(Rect2(x, level - h, w, h + 400.0), base_color)
-		_rect(Rect2(x + w * 0.15, level - h - GRID * 6.0, w * 0.6, GRID * 6.0), base_color)
-		_rect(Rect2(x + w * 0.15, level - h - GRID * 6.0, w * 0.6, GRID), detail_color)
+		_rect(Rect2(x + w * 0.15, level - h - PixelGrid.units * 6.0, w * 0.6, PixelGrid.units * 6.0), base_color)
+		_rect(Rect2(x + w * 0.15, level - h - PixelGrid.units * 6.0, w * 0.6, PixelGrid.units), detail_color)
 		x += w + _snap(spacing * rng.randf_range(0.0, 0.6))
 
 
@@ -342,18 +341,18 @@ func _draw_ship() -> void:
 	var half: float = arena_width * 0.5
 	var bridge: Rect2 = Rect2(-half - 360.0, level - height, 300.0, height)
 	_rect(bridge, base_color)
-	_rect(Rect2(bridge.position + Vector2(20.0, 30.0), Vector2(260.0, GRID * 6.0)), detail_color)
+	_rect(Rect2(bridge.position + Vector2(20.0, 30.0), Vector2(260.0, PixelGrid.units * 6.0)), detail_color)
 	for i in 6:
-		_rect(Rect2(bridge.position + Vector2(30.0 + i * 42.0, 34.0), Vector2(GRID * 8.0, GRID * 3.0)), Color(accent_color, 0.4))
-	_rect(Rect2(half + 140.0, level - height * 1.6, GRID * 6.0, height * 1.6), base_color)
+		_rect(Rect2(bridge.position + Vector2(30.0 + i * 42.0, 34.0), Vector2(PixelGrid.units * 8.0, PixelGrid.units * 3.0)), Color(accent_color, 0.4))
+	_rect(Rect2(half + 140.0, level - height * 1.6, PixelGrid.units * 6.0, height * 1.6), base_color)
 	for i in 3:
-		_rect(Rect2(half + 110.0, level - height * (1.4 - i * 0.3), 80.0 - i * 16.0, GRID * 2.0), base_color)
-	_rect(Rect2(half + 144.0, level - height * 1.6 - GRID * 2.0, GRID * 2.0, GRID * 2.0), accent_color)
-	_rect(Rect2(-half - 340.0, level - height - GRID * 2.0, GRID * 2.0, GRID * 2.0), Color("#c8483c"))
-	_rect(Rect2(-span, level - GRID * 14.0, span * 2.0, GRID * 2.0), base_color)
+		_rect(Rect2(half + 110.0, level - height * (1.4 - i * 0.3), 80.0 - i * 16.0, PixelGrid.units * 2.0), base_color)
+	_rect(Rect2(half + 144.0, level - height * 1.6 - PixelGrid.units * 2.0, PixelGrid.units * 2.0, PixelGrid.units * 2.0), accent_color)
+	_rect(Rect2(-half - 340.0, level - height - PixelGrid.units * 2.0, PixelGrid.units * 2.0, PixelGrid.units * 2.0), Color("#c8483c"))
+	_rect(Rect2(-span, level - PixelGrid.units * 14.0, span * 2.0, PixelGrid.units * 2.0), base_color)
 	var post: float = -span
 	while post < span:
-		_rect(Rect2(post, level - GRID * 14.0, GRID * 2.0, GRID * 14.0), base_color)
+		_rect(Rect2(post, level - PixelGrid.units * 14.0, PixelGrid.units * 2.0, PixelGrid.units * 14.0), base_color)
 		post += 80.0
 
 
@@ -370,7 +369,7 @@ func _draw_monastery() -> void:
 			_polygon(roof, detail_color)
 			for window in 3:
 				if rng.randf() < 0.5:
-					_rect(Rect2(x + 30.0 + window * 60.0, top + 36.0, GRID * 4.0, GRID * 6.0), Color(accent_color, 0.35))
+					_rect(Rect2(x + 30.0 + window * 60.0, top + 36.0, PixelGrid.units * 4.0, PixelGrid.units * 6.0), Color(accent_color, 0.35))
 		var tower_x: float = half * side + 420.0 * side - (60.0 if side < 0.0 else 0.0)
 		_rect(Rect2(tower_x, level - 520.0, 60.0, 520.0), base_color)
 		_polygon(PackedVector2Array([Vector2(tower_x - 16.0, level - 520.0), Vector2(tower_x + 76.0, level - 520.0), Vector2(tower_x + 30.0, level - 600.0)]), detail_color)
@@ -385,30 +384,30 @@ func _draw_brutalist() -> void:
 	_rect(Rect2(window.end.x, window.position.y, span - window.end.x, window.size.y), base_color)
 	var x: float = -span
 	while x < span:
-		if x + element_width < window.position.x - GRID * 8.0 or x > window.end.x + GRID * 8.0:
+		if x + element_width < window.position.x - PixelGrid.units * 8.0 or x > window.end.x + PixelGrid.units * 8.0:
 			_rect(Rect2(x, wall_top, element_width, level - wall_top + 40.0), detail_color)
-			_rect(Rect2(x + element_width - GRID * 2.0, wall_top, GRID * 2.0, level - wall_top + 40.0), base_color.darkened(0.3))
+			_rect(Rect2(x + element_width - PixelGrid.units * 2.0, wall_top, PixelGrid.units * 2.0, level - wall_top + 40.0), base_color.darkened(0.3))
 		x += element_width + spacing
 	var block_y: float = wall_top
 	while block_y < level:
 		if block_y < window.position.y or block_y > window.end.y:
-			_rect(Rect2(-span, block_y, span * 2.0, GRID), base_color.darkened(0.25))
+			_rect(Rect2(-span, block_y, span * 2.0, PixelGrid.units), base_color.darkened(0.25))
 		block_y += 120.0
 	var mullion: float = window.position.x
 	while mullion <= window.end.x + 0.5:
-		_rect(Rect2(mullion - GRID, window.position.y, GRID * 3.0, window.size.y), detail_color)
+		_rect(Rect2(mullion - PixelGrid.units, window.position.y, PixelGrid.units * 3.0, window.size.y), detail_color)
 		mullion += window.size.x / 6.0
 	var transom: float = window.position.y
 	while transom <= window.end.y + 0.5:
-		_rect(Rect2(window.position.x, transom - GRID, window.size.x, GRID * 3.0), detail_color)
+		_rect(Rect2(window.position.x, transom - PixelGrid.units, window.size.x, PixelGrid.units * 3.0), detail_color)
 		transom += window.size.y / 4.0
 
 
 func _draw_ring() -> void:
 	var center: Vector2 = Vector2(0.0, level + radius)
 	for i in 3:
-		_arc(center, radius - i * GRID * 6.0, PI * 1.08, PI * 1.92, 96, base_color if i == 1 else detail_color, GRID * 4.0)
-	_arc(center, radius + GRID * 6.0, PI * 1.08, PI * 1.92, 96, Color(accent_color, 0.5), GRID)
+		_arc(center, radius - i * PixelGrid.units * 6.0, PI * 1.08, PI * 1.92, 96, base_color if i == 1 else detail_color, PixelGrid.units * 4.0)
+	_arc(center, radius + PixelGrid.units * 6.0, PI * 1.08, PI * 1.92, 96, Color(accent_color, 0.5), PixelGrid.units)
 
 
 func _draw_mirage() -> void:
@@ -420,8 +419,8 @@ func _draw_mirage() -> void:
 		var shimmer: float = sin(_time * 7.0 + i * 1.9)
 		if shimmer < 0.2:
 			continue
-		var wobble: float = _snap(sin(_time * 3.0 + i) * GRID * 2.0)
-		_rect(Rect2(x + wobble, y, width, GRID), Color(accent_color, accent_color.a * shimmer))
+		var wobble: float = _snap(sin(_time * 3.0 + i) * PixelGrid.units * 2.0)
+		_rect(Rect2(x + wobble, y, width, PixelGrid.units), Color(accent_color, accent_color.a * shimmer))
 
 
 func _draw_lava() -> void:
@@ -430,26 +429,26 @@ func _draw_lava() -> void:
 	var rng: RandomNumberGenerator = _rng()
 	var row_height: float = height / maxf(bands, 1)
 	for band in bands:
-		var y: float = _snap(top + GRID * 2.0 + band * row_height)
+		var y: float = _snap(top + PixelGrid.units * 2.0 + band * row_height)
 		var speed: float = 1.0 + band * 0.35
 		var x: float = -span - spacing + fposmod(_offset * speed + band * 53.0, spacing)
 		while x < span:
 			var length: float = _snap(element_width * rng.randf_range(0.5, 1.2))
-			var wobble: float = _snap(sin(x * 0.013 + _time * 0.8 + band) * GRID * 2.0)
+			var wobble: float = _snap(sin(x * 0.013 + _time * 0.8 + band) * PixelGrid.units * 2.0)
 			var current: Color = detail_color if band % 2 == 0 else base_color.lerp(detail_color, 0.45)
-			_rect(Rect2(_snap(x), y + wobble, length, GRID), current)
+			_rect(Rect2(_snap(x), y + wobble, length, PixelGrid.units), current)
 			if band % 3 == 0:
-				_rect(Rect2(_snap(x + length * 0.3), y + wobble, _snap(length * 0.25), GRID), Color(accent_color, 0.6))
+				_rect(Rect2(_snap(x + length * 0.3), y + wobble, _snap(length * 0.25), PixelGrid.units), Color(accent_color, 0.6))
 			var crust: float = _snap(element_width * rng.randf_range(0.3, 0.7))
-			_rect(Rect2(_snap(x + length + spacing * 0.2), y, crust, GRID * 2.0), Color(base_color.darkened(0.5), LAVA_CRUST_ALPHA))
+			_rect(Rect2(_snap(x + length + spacing * 0.2), y, crust, PixelGrid.units * 2.0), Color(base_color.darkened(0.5), LAVA_CRUST_ALPHA))
 			x += spacing * rng.randf_range(0.6, 1.0)
-	_rect(Rect2(-span, top - GRID, span * 2.0, GRID), Color(accent_color, 0.7))
+	_rect(Rect2(-span, top - PixelGrid.units, span * 2.0, PixelGrid.units), Color(accent_color, 0.7))
 	var fall_x: float = -span + radius * 0.5
 	var flicker: float = floorf(fmod(_time * 6.0, 1.0) * 3.0) / 3.0
 	while fall_x < span:
 		var drop: float = LAVA_FALL_HEIGHT * rng.randf_range(0.6, 1.0)
 		_rect(Rect2(_snap(fall_x), _snap(top - drop), LAVA_FALL_WIDTH, _snap(drop)), Color(detail_color, 0.75))
-		_rect(Rect2(_snap(fall_x + GRID), _snap(top - drop), GRID, _snap(drop)), Color(accent_color, 0.5 + 0.3 * flicker))
+		_rect(Rect2(_snap(fall_x + PixelGrid.units), _snap(top - drop), PixelGrid.units, _snap(drop)), Color(accent_color, 0.5 + 0.3 * flicker))
 		fall_x += radius * rng.randf_range(0.8, 1.6)
 
 
@@ -462,17 +461,17 @@ func _draw_floor() -> void:
 			var slab: float = 120.0 if floor_style == Floor.POLISHED else 80.0
 			var x: float = -edge
 			while x < edge:
-				_rect(Rect2(x, 0.0, GRID, 40.0), detail_color)
+				_rect(Rect2(x, 0.0, PixelGrid.units, 40.0), detail_color)
 				x += slab
-			_rect(Rect2(-edge, 40.0, edge * 2.0, GRID), detail_color)
+			_rect(Rect2(-edge, 40.0, edge * 2.0, PixelGrid.units), detail_color)
 			if floor_style == Floor.POLISHED:
-				_rect(Rect2(-edge, GRID * 2.0, edge * 2.0, GRID), Color(accent_color, 0.25))
+				_rect(Rect2(-edge, PixelGrid.units * 2.0, edge * 2.0, PixelGrid.units), Color(accent_color, 0.25))
 		Floor.WATER:
 			for i in 6:
-				var y: float = GRID * 3.0 + i * 14.0
+				var y: float = PixelGrid.units * 3.0 + i * 14.0
 				var x: float = -edge + i * 37.0
 				while x < edge:
-					_rect(Rect2(x, y, 40.0 + i * 6.0, GRID), Color(detail_color, 0.6 - i * 0.08))
+					_rect(Rect2(x, y, 40.0 + i * 6.0, PixelGrid.units), Color(detail_color, 0.6 - i * 0.08))
 					x += 140.0 + i * 20.0
 		Floor.ROOF, Floor.METAL, Floor.DECK:
 			var plate: float = 60.0 if floor_style != Floor.ROOF else 100.0
@@ -480,43 +479,43 @@ func _draw_floor() -> void:
 			var index: int = 0
 			while x < edge:
 				_rect(Rect2(x, 0.0, plate, 30.0), base_color if index % 2 == 0 else base_color.lightened(0.04))
-				_rect(Rect2(x, 0.0, GRID, 30.0), detail_color)
+				_rect(Rect2(x, 0.0, PixelGrid.units, 30.0), detail_color)
 				if floor_style == Floor.DECK:
-					_rect(Rect2(x + 8.0, 10.0, GRID * 2.0, GRID * 2.0), detail_color.lightened(0.1))
+					_rect(Rect2(x + 8.0, 10.0, PixelGrid.units * 2.0, PixelGrid.units * 2.0), detail_color.lightened(0.1))
 				x += plate
 				index += 1
 			if floor_style == Floor.ROOF:
 				var puddle: float = -edge + 50.0
 				while puddle < edge:
-					_rect(Rect2(puddle, GRID * 2.0, 70.0, GRID), Color(accent_color, 0.25))
+					_rect(Rect2(puddle, PixelGrid.units * 2.0, 70.0, PixelGrid.units), Color(accent_color, 0.25))
 					puddle += 230.0
 		Floor.BASALT:
 			var slab: float = 96.0
 			var x: float = -edge
 			while x < edge:
-				_rect(Rect2(x, 0.0, GRID, 36.0), detail_color)
+				_rect(Rect2(x, 0.0, PixelGrid.units, 36.0), detail_color)
 				x += slab
-			_rect(Rect2(-edge, 36.0, edge * 2.0, GRID), detail_color)
+			_rect(Rect2(-edge, 36.0, edge * 2.0, PixelGrid.units), detail_color)
 			var rng: RandomNumberGenerator = _rng()
 			for i in BASALT_CRACKS:
-				var crack: Vector2 = Vector2(_snap(rng.randf_range(-half, half)), _snap(rng.randf_range(GRID * 2.0, 30.0)))
+				var crack: Vector2 = Vector2(_snap(rng.randf_range(-half, half)), _snap(rng.randf_range(PixelGrid.units * 2.0, 30.0)))
 				for step in 4:
 					var next: Vector2 = crack + Vector2(_snap(rng.randf_range(6.0, 16.0)), _snap(rng.randf_range(-4.0, 4.0)))
-					_line(crack, next, Color(accent_color, 0.45), GRID)
+					_line(crack, next, Color(accent_color, 0.45), PixelGrid.units)
 					crack = next
 		Floor.MOSS:
 			var rng: RandomNumberGenerator = _rng()
 			var x: float = -edge
 			while x < edge:
-				_rect(Rect2(x, -GRID * rng.randi_range(0, 2), GRID * 2.0, GRID * 3.0), detail_color)
-				x += GRID * rng.randi_range(3, 9)
+				_rect(Rect2(x, -PixelGrid.units * rng.randi_range(0, 2), PixelGrid.units * 2.0, PixelGrid.units * 3.0), detail_color)
+				x += PixelGrid.units * rng.randi_range(3, 9)
 		Floor.SALT:
 			var rng: RandomNumberGenerator = _rng()
 			var x: float = -edge
 			while x < edge:
 				var w: float = rng.randf_range(60.0, 140.0)
-				_line(Vector2(x, GRID * 2.0), Vector2(x + w * 0.5, rng.randf_range(10.0, 34.0)), detail_color, GRID)
-				_line(Vector2(x + w * 0.5, rng.randf_range(10.0, 34.0)), Vector2(x + w, GRID * 2.0), detail_color, GRID)
+				_line(Vector2(x, PixelGrid.units * 2.0), Vector2(x + w * 0.5, rng.randf_range(10.0, 34.0)), detail_color, PixelGrid.units)
+				_line(Vector2(x + w * 0.5, rng.randf_range(10.0, 34.0)), Vector2(x + w, PixelGrid.units * 2.0), detail_color, PixelGrid.units)
 				x += w
 		Floor.SNOW:
 			var rng: RandomNumberGenerator = _rng()
@@ -525,10 +524,10 @@ func _draw_floor() -> void:
 				_polygon(mound, detail_color)
 			var x: float = -edge
 			while x < edge:
-				_rect(Rect2(x, GRID, GRID * rng.randi_range(2, 6), GRID), detail_color)
-				x += GRID * rng.randi_range(8, 20)
-	_rect(Rect2(-edge, 0.0, edge * 2.0, GRID), accent_color)
+				_rect(Rect2(x, PixelGrid.units, PixelGrid.units * rng.randi_range(2, 6), PixelGrid.units), detail_color)
+				x += PixelGrid.units * rng.randi_range(8, 20)
+	_rect(Rect2(-edge, 0.0, edge * 2.0, PixelGrid.units), accent_color)
 	for side in [-1.0, 1.0]:
-		var post_x: float = half * side - (GRID * 6.0 if side < 0.0 else 0.0)
-		_rect(Rect2(post_x, -height, GRID * 6.0, height), detail_color)
-		_rect(Rect2(post_x + GRID * 2.0, -height, GRID * 2.0, height), Color(accent_color, 0.6))
+		var post_x: float = half * side - (PixelGrid.units * 6.0 if side < 0.0 else 0.0)
+		_rect(Rect2(post_x, -height, PixelGrid.units * 6.0, height), detail_color)
+		_rect(Rect2(post_x + PixelGrid.units * 2.0, -height, PixelGrid.units * 2.0, height), Color(accent_color, 0.6))

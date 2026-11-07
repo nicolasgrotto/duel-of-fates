@@ -1,7 +1,6 @@
 class_name EvadeGlow
 extends Node2D
 
-const GRID: float = 2.0
 const LAYERS: Array[Vector3] = [Vector3(1.0, 0.35, 0.0), Vector3(0.62, 0.6, 0.25), Vector3(0.3, 1.0, 0.7)]
 
 var color: Color = Color.WHITE
@@ -25,7 +24,7 @@ func flash() -> void:
 
 
 func follow(at: Vector2) -> void:
-	global_position = at.snapped(Vector2.ONE * GRID)
+	global_position = at.snapped(Vector2.ONE * PixelGrid.units)
 
 
 func is_lit() -> bool:
@@ -46,6 +45,6 @@ func _draw() -> void:
 	var strength: float = ceilf(life * fade_steps) / fade_steps * alpha
 	var size: float = radius * (1.0 + (1.0 - life) * bloom)
 	for layer in LAYERS:
-		var layer_radius: float = maxf(snappedf(size * layer.x, GRID), GRID)
+		var layer_radius: float = maxf(snappedf(size * layer.x, PixelGrid.units), PixelGrid.units)
 		var tint: Color = color.lerp(Color.WHITE, layer.z)
 		draw_circle(Vector2.ZERO, layer_radius, Color(tint, strength * layer.y), true, -1.0, false)

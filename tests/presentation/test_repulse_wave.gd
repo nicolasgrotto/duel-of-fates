@@ -93,7 +93,7 @@ func test_arc_is_convex_toward_the_target_tapered_and_on_the_pixel_grid() -> voi
 		assert_true(front.x >= back.x)
 		assert_true(front.x <= 0.0)
 		assert_eq(front, Vector2(-mirrored.x, mirrored.y))
-		assert_eq(front.snapped(Vector2(2.0, 2.0)), front)
+		assert_eq(front.snapped(PixelGrid.cell()), front)
 		if absf(along) == 1.0:
 			assert_eq(front, back, "the tips taper to zero width")
 	assert_gt(powers.shockwave_height(3, 1.0), powers.shockwave_height(0, 1.0))

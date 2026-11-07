@@ -4,9 +4,9 @@ extends Node2D
 const UPSCALE_SHADER: Shader = preload("res://presentation/camera/pixel_upscale.gdshader")
 const CONFIG: CombatConfig = preload("res://data/balance/combat_config.tres")
 const EFFECTS: EffectsConfig = preload("res://data/balance/effects_config.tres")
-const GRID: Vector2i = Vector2i(120, 130)
+const VIEW_UNITS: Vector2 = Vector2(240.0, 260.0)
+const SCREEN_PER_UNIT: float = 2.0
 const FLOOR_MARGIN: int = 6
-const PIXEL_SCALE: float = 4.0
 
 var _viewport: SubViewport
 var _display: Sprite2D
@@ -47,7 +47,7 @@ func show_fighter(data: CharacterData, costume: CostumeData, blade_color: Color)
 
 func _build_grid() -> void:
 	_viewport = SubViewport.new()
-	_viewport.size = GRID
+	_viewport.size = Vector2i((VIEW_UNITS / EFFECTS.units_per_pixel).ceil())
 	_viewport.transparent_bg = true
 	_viewport.snap_2d_transforms_to_pixel = true
 	_viewport.snap_2d_vertices_to_pixel = true
@@ -55,7 +55,7 @@ func _build_grid() -> void:
 	add_child(_viewport)
 	var camera: Camera2D = Camera2D.new()
 	camera.zoom = Vector2.ONE / EFFECTS.units_per_pixel
-	camera.position = Vector2(0.0, -(GRID.y * 0.5 - FLOOR_MARGIN) * EFFECTS.units_per_pixel)
+	camera.position = Vector2(0.0, -(_viewport.size.y * 0.5 - FLOOR_MARGIN) * EFFECTS.units_per_pixel)
 	_viewport.add_child(camera)
 	camera.make_current()
 	_display = Sprite2D.new()
@@ -65,8 +65,8 @@ func _build_grid() -> void:
 	upscale.shader = UPSCALE_SHADER
 	_display.material = upscale
 	_display.centered = true
-	_display.scale = Vector2.ONE * PIXEL_SCALE
-	_display.position = Vector2(0.0, -(GRID.y * 0.5 - FLOOR_MARGIN) * PIXEL_SCALE)
+	_display.scale = Vector2.ONE * _pixel_scale()
+	_display.position = Vector2(0.0, -(_viewport.size.y * 0.5 - FLOOR_MARGIN) * _pixel_scale())
 	add_child(_display)
 
 
@@ -90,3 +90,7 @@ func _process(delta: float) -> void:
 	_blade.set_blades(_geometry, false, false)
 	_blade.eyes_visible = _rig.shows_eyes()
 	_blade.eyes_position = _rig.to_global(_rig.eye_position())
+
+
+func _pixel_scale() -> float:
+	return SCREEN_PER_UNIT * EFFECTS.units_per_pixel

@@ -2,7 +2,6 @@ class_name FinisherPlayer
 extends Node2D
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
-const GRID: float = 2.0
 const FADE_STEPS: float = 3.0
 const EMBER_POOL: int = 48
 const SMOKE_POOL: int = 12
@@ -375,7 +374,7 @@ func _draw() -> void:
 			continue
 		var heat: float = _banded(_ember_life[i] / config.ember_life)
 		var color: Color = PALETTE.ember_hot.lerp(PALETTE.ember, 1.0 - heat)
-		draw_rect(Rect2(_ember_at[i].snapped(Vector2(GRID, GRID)), Vector2(GRID, GRID)), Color(color, heat))
+		draw_rect(Rect2(_ember_at[i].snapped(Vector2(PixelGrid.units, PixelGrid.units)), Vector2(PixelGrid.units, PixelGrid.units)), Color(color, heat))
 	for i in SMOKE_POOL:
 		var progress: float = _smoke_age[i] / SMOKE_LIFE
 		if progress >= 1.0:
@@ -415,7 +414,7 @@ func _draw_edge(piece: FighterRig) -> void:
 
 
 func _draw_hole(share: float, opened_at: float) -> void:
-	var at: Vector2 = _local_point(rig.pelvis_point.lerp(rig.chest, share)).snapped(Vector2(GRID, GRID))
+	var at: Vector2 = _local_point(rig.pelvis_point.lerp(rig.chest, share)).snapped(Vector2(PixelGrid.units, PixelGrid.units))
 	var color: Color = _cooling_color()
 	var radius: float = config.stab_hole_radius * minf((age - opened_at) / HOLE_OPEN_TIME, 1.0)
 	draw_circle(at, radius * 1.8, Color(color, 0.35))

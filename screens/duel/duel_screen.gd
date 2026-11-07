@@ -88,6 +88,7 @@ func _start_exhibition() -> void:
 
 func _build_scene() -> void:
 	_stage = PixelStage.new(EFFECTS.units_per_pixel)
+	_stage.snap_to_screen = true
 	add_child(_stage)
 	_world = Node2D.new()
 	_stage.viewport.add_child(_world)

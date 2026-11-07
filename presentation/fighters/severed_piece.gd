@@ -2,7 +2,6 @@ class_name SeveredPiece
 extends Node2D
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
-const GRID: float = 2.0
 const GRAVITY: float = 2200.0
 const LAUNCH_SPEED: Vector2 = Vector2(260.0, -620.0)
 const HEAD_LAUNCH_SPEED: Vector2 = Vector2(200.0, -720.0)
@@ -98,16 +97,16 @@ func _draw() -> void:
 	if _landed_at < 0.0:
 		for i in range(1, TRAIL_POINTS):
 			var fade: float = 1.0 - float(i) / TRAIL_POINTS
-			var at: Vector2 = to_local(_trail[i]).snapped(Vector2(GRID, GRID))
-			draw_rect(Rect2(at, Vector2.ONE * GRID), Color(PALETTE.ember if i % 2 == 0 else PALETTE.ember_hot, fade * (1.0 - cooled)))
+			var at: Vector2 = to_local(_trail[i]).snapped(Vector2(PixelGrid.units, PixelGrid.units))
+			draw_rect(Rect2(at, Vector2.ONE * PixelGrid.units), Color(PALETTE.ember if i % 2 == 0 else PALETTE.ember_hot, fade * (1.0 - cooled)))
 	draw_circle(Vector2.ZERO, EMBER_RADIUS * (1.0 - cooled * 0.4), PALETTE.ember.lerp(PALETTE.scar, cooled))
 	if cooled < 1.0:
-		draw_rect(Rect2(Vector2(-GRID, -GRID) * 0.5, Vector2.ONE * GRID), Color(PALETTE.ember_hot, 1.0 - cooled))
+		draw_rect(Rect2(Vector2(-PixelGrid.units, -PixelGrid.units) * 0.5, Vector2.ONE * PixelGrid.units), Color(PALETTE.ember_hot, 1.0 - cooled))
 	for i in SMOKE_PUFFS:
 		if _smoke_start[i] < 0.0 or _age < _smoke_start[i]:
 			continue
 		var progress: float = (_age - _smoke_start[i]) / SMOKE_LIFE
 		if progress >= 1.0:
 			continue
-		var at: Vector2 = to_local(_smoke[i] + Vector2(sin(progress * 5.0 + i) * 3.0, -SMOKE_RISE * progress)).snapped(Vector2(GRID, GRID))
-		draw_rect(Rect2(at, Vector2.ONE * GRID * (2.0 + progress * 2.0)), Color(PALETTE.smoke, 0.45 * (1.0 - progress)))
+		var at: Vector2 = to_local(_smoke[i] + Vector2(sin(progress * 5.0 + i) * 3.0, -SMOKE_RISE * progress)).snapped(Vector2(PixelGrid.units, PixelGrid.units))
+		draw_rect(Rect2(at, Vector2.ONE * PixelGrid.units * (2.0 + progress * 2.0)), Color(PALETTE.smoke, 0.45 * (1.0 - progress)))

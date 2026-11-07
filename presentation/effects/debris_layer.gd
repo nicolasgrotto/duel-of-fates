@@ -3,7 +3,6 @@ extends Node2D
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const POOL: int = 96
-const GRID: float = 2.0
 const FADE_STEPS: float = 3.0
 const CHUNK_POINTS: int = 5
 const DUST_ALPHA: float = 0.45
@@ -165,7 +164,7 @@ func _kick(index: int) -> void:
 
 
 func _mark(at: Vector2, kind: Mark) -> void:
-	_marks[_next_mark] = at.snapped(Vector2(GRID, GRID))
+	_marks[_next_mark] = at.snapped(Vector2(PixelGrid.units, PixelGrid.units))
 	_mark_ages[_next_mark] = 0.0
 	_mark_kinds[_next_mark] = kind
 	_next_mark = (_next_mark + 1) % MARK_POOL
@@ -180,7 +179,7 @@ func _track_floor(delta: float) -> void:
 		if absf(fighter.x - _last_step[fighter.index]) >= STEP_DISTANCE:
 			_last_step[fighter.index] = fighter.x
 			if arena.footprints:
-				_mark(Vector2(fighter.x + _rng.randf_range(-4.0, 4.0), floor_y + GRID * 2.0), Mark.FOOTPRINT)
+				_mark(Vector2(fighter.x + _rng.randf_range(-4.0, 4.0), floor_y + PixelGrid.units * 2.0), Mark.FOOTPRINT)
 			if arena.ripples:
 				_mark(Vector2(fighter.x, floor_y), Mark.RIPPLE)
 	if arena.rain_steam:
@@ -287,17 +286,17 @@ func _draw() -> void:
 		if _lives[i] <= 0.0:
 			continue
 		var progress: float = _ages[i] / _lives[i]
-		var at: Vector2 = _positions[i].snapped(Vector2(GRID, GRID))
+		var at: Vector2 = _positions[i].snapped(Vector2(PixelGrid.units, PixelGrid.units))
 		match _kinds[i]:
 			Kind.DUST:
 				var strength: float = ceilf((1.0 - progress) * FADE_STEPS) / FADE_STEPS
-				var radius: float = snappedf(_sizes[i] * (0.6 + progress), GRID)
+				var radius: float = snappedf(_sizes[i] * (0.6 + progress), PixelGrid.units)
 				draw_circle(at, radius, Color(_tints[i], DUST_ALPHA * strength))
-				draw_circle(at + Vector2(-GRID, -GRID), radius * 0.5, Color(_tints[i].lightened(0.2), DUST_ALPHA * strength))
+				draw_circle(at + Vector2(-PixelGrid.units, -PixelGrid.units), radius * 0.5, Color(_tints[i].lightened(0.2), DUST_ALPHA * strength))
 			Kind.PLATE:
 				var rising: Vector2 = _positions[i].lerp(_velocities[i], smoothstep(0.0, 1.0, progress))
 				rising.x += sin(progress * PI) * config.singularity_distortion * sin(float(i))
-				draw_rock(self, rising.snapped(Vector2.ONE * GRID), _sizes[i], _spins[i] * progress, i)
+				draw_rock(self, rising.snapped(Vector2.ONE * PixelGrid.units), _sizes[i], _spins[i] * progress, i)
 			Kind.CHUNK:
 				if progress > 0.8 and int(_ages[i] * 30.0) % 2 == 0:
 					continue
@@ -315,7 +314,7 @@ static func rock_points(at: Vector2, size: float, angle: float, variant: int, ou
 func draw_rock(canvas: CanvasItem, at: Vector2, size: float, angle: float, variant: int) -> void:
 	rock_points(at, size, angle, variant, _shape)
 	canvas.draw_colored_polygon(_shape, PALETTE.rock)
-	canvas.draw_line(_shape[0], _shape[1], PALETTE.rock_light, GRID)
+	canvas.draw_line(_shape[0], _shape[1], PALETTE.rock_light, PixelGrid.units)
 
 
 func _draw_marks() -> void:
@@ -324,14 +323,14 @@ func _draw_marks() -> void:
 			Mark.FOOTPRINT:
 				if _mark_ages[i] < FOOTPRINT_LIFE:
 					var fade: float = ceilf((1.0 - _mark_ages[i] / FOOTPRINT_LIFE) * FADE_STEPS) / FADE_STEPS
-					draw_rect(Rect2(_marks[i], Vector2(GRID * 3.0, GRID)), Color(PALETTE.scar.lerp(PALETTE.snow, 0.4), 0.5 * fade))
+					draw_rect(Rect2(_marks[i], Vector2(PixelGrid.units * 3.0, PixelGrid.units)), Color(PALETTE.scar.lerp(PALETTE.snow, 0.4), 0.5 * fade))
 			Mark.RIPPLE:
 				if _mark_ages[i] < RIPPLE_LIFE:
 					var progress: float = _mark_ages[i] / RIPPLE_LIFE
-					var radius: float = snappedf(RIPPLE_RADIUS * (0.3 + progress), GRID)
+					var radius: float = snappedf(RIPPLE_RADIUS * (0.3 + progress), PixelGrid.units)
 					var strength: float = ceilf((1.0 - progress) * FADE_STEPS) / FADE_STEPS
-					draw_rect(Rect2(_marks[i] + Vector2(-radius, GRID * 2.0), Vector2(radius * 2.0, GRID)), Color(PALETTE.ripple, 0.35 * strength))
-					draw_rect(Rect2(_marks[i] + Vector2(-radius * 0.6, GRID * 4.0), Vector2(radius * 1.2, GRID)), Color(PALETTE.ripple, 0.2 * strength))
+					draw_rect(Rect2(_marks[i] + Vector2(-radius, PixelGrid.units * 2.0), Vector2(radius * 2.0, PixelGrid.units)), Color(PALETTE.ripple, 0.35 * strength))
+					draw_rect(Rect2(_marks[i] + Vector2(-radius * 0.6, PixelGrid.units * 4.0), Vector2(radius * 1.2, PixelGrid.units)), Color(PALETTE.ripple, 0.2 * strength))
 
 
 func _draw_powers() -> void:
@@ -420,11 +419,11 @@ func _draw_singularity(fighter: FighterState) -> void:
 func _draw_singularity_mass(at: Vector2, radius: float, mass: int, variant: int, forming: bool) -> void:
 	if forming and not reduced:
 		at += Vector2(sin(floorf(_time * config.singularity_vibration_rate) * 2.3), cos(floorf(_time * config.singularity_vibration_rate) * 1.7)) * config.singularity_vibration
-	at = at.snapped(Vector2.ONE * GRID)
+	at = at.snapped(Vector2.ONE * PixelGrid.units)
 	draw_rock(self, at, radius, _time * config.singularity_orbit_speed, variant + mass)
-	draw_circle(at, snappedf(radius * 0.72, GRID), PALETTE.background)
+	draw_circle(at, snappedf(radius * 0.72, PixelGrid.units), PALETTE.background)
 	var count: int = floori(mini(mass + 2, config.singularity_plates) / (2.0 if reduced else 1.0))
 	for plate in count:
 		var angle: float = _time * config.singularity_orbit_speed + float(plate) * TAU / maxf(count, 1.0)
 		var offset: Vector2 = Vector2.from_angle(angle) * radius * (0.8 + 0.2 * sin(plate * 1.7))
-		draw_rock(self, (at + offset).snapped(Vector2.ONE * GRID), config.singularity_plate_size * (0.6 + float(plate % 3) * 0.2), angle, plate)
+		draw_rock(self, (at + offset).snapped(Vector2.ONE * PixelGrid.units), config.singularity_plate_size * (0.6 + float(plate % 3) * 0.2), angle, plate)

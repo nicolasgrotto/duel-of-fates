@@ -1,7 +1,6 @@
 class_name CarriedBlasterView
 extends Node2D
 
-const PIXELS_PER_UNIT: float = 0.5
 
 var data: BlasterData
 var weapon: Sprite2D
@@ -22,7 +21,7 @@ func _part(texture: Texture2D, normal: Texture2D, pivot: Vector2, shader: Shader
 	sprite.texture = canvas
 	sprite.centered = false
 	sprite.offset = -pivot
-	sprite.scale = Vector2.ONE / PIXELS_PER_UNIT
+	sprite.scale = Vector2.ONE * PixelGrid.units
 	sprite.material = shader
 	add_child(sprite)
 	return sprite

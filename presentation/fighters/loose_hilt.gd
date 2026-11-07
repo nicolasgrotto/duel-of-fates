@@ -2,7 +2,6 @@ class_name LooseHilt
 extends Node2D
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
-const GRID: float = 2.0
 const FADE_STEPS: float = 3.0
 const GRAVITY: float = 2200.0
 const BOUNCE: float = 0.3
@@ -124,11 +123,11 @@ func _draw() -> void:
 	for i in RING_COUNT:
 		var phase: float = fposmod(_pull_time * RING_PULSE / TAU + float(i) / RING_COUNT, 1.0)
 		var strength: float = ceilf((1.0 - phase) * FADE_STEPS) / FADE_STEPS
-		draw_arc(Vector2.ZERO, RING_RADIUS + RING_SPREAD * phase, 0.0, TAU, 16, Color(glow, 0.7 * strength), GRID)
+		draw_arc(Vector2.ZERO, RING_RADIUS + RING_SPREAD * phase, 0.0, TAU, 16, Color(glow, 0.7 * strength), PixelGrid.units)
 	var shrink: float = 1.0 - clampf(_pull_time / _pull_duration, 0.0, 1.0)
 	draw_set_transform_matrix(get_global_transform().affine_inverse())
 	var palm: Vector2 = _target.call()
 	draw_circle(palm, ORB_RADIUS * shrink, Color(glow, 0.25 * ceilf(shrink * FADE_STEPS) / FADE_STEPS))
-	draw_arc(palm, ORB_RADIUS * shrink, 0.0, TAU, 20, Color(glow, 0.8), GRID)
+	draw_arc(palm, ORB_RADIUS * shrink, 0.0, TAU, 20, Color(glow, 0.8), PixelGrid.units)
 	draw_circle(palm, ORB_RADIUS * shrink * 0.3, PALETTE.spark_hot)
 	draw_set_transform_matrix(Transform2D.IDENTITY)

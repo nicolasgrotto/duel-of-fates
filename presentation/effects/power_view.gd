@@ -13,13 +13,11 @@ const ARSENAL_LENGTH: float = 30.0
 const STORM_DARKEN: float = 0.45
 const STORM_FADE: float = 3.0
 const FADE_STEPS: float = 3.0
-const GRID: float = 2.0
 const CLEAVE_SEGMENTS: int = 10
 const CLEAVE_GROW: float = 70.0
 const CLEAVE_LAYERS: Array[Vector2] = [Vector2(2.4, 0.28), Vector2(1.2, 0.8), Vector2(0.4, 1.0)]
 const METEOR_CRACKS: int = 5
 const SHOCKWAVE_SEGMENTS: int = 16
-const GRID_CELL: Vector2 = Vector2(GRID, GRID)
 const STRAND_POINTS: int = 7
 const RIPPLE_STRANDS: int = 3
 const CRACKLE_CHANCE: float = 0.6
@@ -391,7 +389,7 @@ func _draw_projectile(projectile: Projectile) -> void:
 			if not reduced:
 				var direction: Vector2 = Vector2(-projectile.vx, projectile.vy).normalized()
 				for trail in 3:
-					draw_arc(at + direction * projectile.size * (trail + 1) * 0.6, projectile.size * (1.0 - trail * 0.2), 0.0, TAU, 12, Color(color, 0.2 - trail * 0.05), GRID)
+					draw_arc(at + direction * projectile.size * (trail + 1) * 0.6, projectile.size * (1.0 - trail * 0.2), 0.0, TAU, 12, Color(color, 0.2 - trail * 0.05), PixelGrid.units)
 		Projectile.Kind.ROCK:
 			var points: PackedVector2Array = []
 			for i in ROCK_POINTS:
@@ -399,11 +397,11 @@ func _draw_projectile(projectile: Projectile) -> void:
 				var radius: float = projectile.size * (0.95 + 0.25 * sin(i * 2.3))
 				points.append(at + Vector2(cos(angle), sin(angle)) * radius)
 			points.append(points[0])
-			draw_polyline(points, Color(color, 0.7), GRID)
+			draw_polyline(points, Color(color, 0.7), PixelGrid.units)
 			var back: float = -signf(projectile.vx)
 			for streak in 3:
 				var offset: Vector2 = Vector2(back * (projectile.size + streak * 6.0), (streak - 1) * projectile.size * 0.6)
-				draw_line(at + offset, at + offset + Vector2(back * projectile.size * (2.2 - streak * 0.5), 0.0), Color(color, 0.5 - streak * 0.12), GRID)
+				draw_line(at + offset, at + offset + Vector2(back * projectile.size * (2.2 - streak * 0.5), 0.0), Color(color, 0.5 - streak * 0.12), PixelGrid.units)
 		Projectile.Kind.CLEAVE:
 			_draw_cleave(projectile, at)
 		Projectile.Kind.BOLT:
@@ -447,12 +445,12 @@ func _draw_bolt(projectile: Projectile, at: Vector2) -> void:
 	var bolt_scale: float = scale_for_bolt(projectile.size, vfx.bolt_reference_size)
 	var width: float = vfx.bolt_width * bolt_scale
 	var tail: Vector2 = at - heading * vfx.bolt_length * bolt_scale
-	var snapped_at: Vector2 = at.snapped(Vector2.ONE * GRID)
-	var snapped_tail: Vector2 = tail.snapped(Vector2.ONE * GRID)
+	var snapped_at: Vector2 = at.snapped(Vector2.ONE * PixelGrid.units)
+	var snapped_tail: Vector2 = tail.snapped(Vector2.ONE * PixelGrid.units)
 	draw_line(snapped_tail, snapped_at, edge, width)
 	draw_line(snapped_tail.lerp(snapped_at, 0.35), snapped_at, Color.WHITE, width * 0.5)
 	if projectile.travelled < vfx.bolt_muzzle_distance and projectile.owner == projectile.shooter:
-		draw_rect(Rect2(snapped_tail - Vector2.ONE * GRID * 1.5, Vector2.ONE * GRID * 3.0), Color(edge, 0.8))
+		draw_rect(Rect2(snapped_tail - Vector2.ONE * PixelGrid.units * 1.5, Vector2.ONE * PixelGrid.units * 3.0), Color(edge, 0.8))
 
 
 func _draw_cleave(projectile: Projectile, at: Vector2) -> void:
@@ -469,9 +467,9 @@ func _draw_cleave(projectile: Projectile, at: Vector2) -> void:
 			var tint: Color = color if layer.y < 1.0 else Color.WHITE
 			draw_colored_polygon(_cleave_points, Color(tint, layer.y * (0.35 if echo == 1 else 1.0) * (0.9 if layer.y < 1.0 else 0.85)))
 	for i in vfx.cleave_ground_sparks + 2:
-		var spark: Vector2 = Vector2(at.x - direction * (8.0 + i * 12.0 + randf() * 6.0), base_y - randf() * 6.0).snapped(Vector2(GRID, GRID))
-		draw_rect(Rect2(spark, Vector2(GRID, GRID)), Color(Color.WHITE, 0.9 - i * 0.18))
-		draw_rect(Rect2(spark + Vector2(0.0, -GRID), Vector2(GRID, GRID)), Color(color, 0.6 - i * 0.12))
+		var spark: Vector2 = Vector2(at.x - direction * (8.0 + i * 12.0 + randf() * 6.0), base_y - randf() * 6.0).snapped(Vector2(PixelGrid.units, PixelGrid.units))
+		draw_rect(Rect2(spark, Vector2(PixelGrid.units, PixelGrid.units)), Color(Color.WHITE, 0.9 - i * 0.18))
+		draw_rect(Rect2(spark + Vector2(0.0, -PixelGrid.units), Vector2(PixelGrid.units, PixelGrid.units)), Color(color, 0.6 - i * 0.12))
 
 
 func _cleave_shape(x: float, base_y: float, height: float, direction: float, width_scale: float) -> void:
@@ -497,16 +495,16 @@ func _draw_meteor(index: int) -> void:
 	var radius: float = vfx.meteor_radius * (0.7 + 0.3 * arrive)
 	draw_circle(at, radius * 1.6, Color(color, 0.08))
 	draw_circle(at, radius * 1.15, Color(color, 0.14))
-	draw_arc(at, radius + 2.0, 0.0, TAU, 24, Color(color, 0.8), GRID)
-	draw_arc(at + Vector2(-2.0, -2.0), radius - 2.0, PI * 0.9, PI * 1.6, 10, Color(Color.WHITE, 0.35), GRID)
+	draw_arc(at, radius + 2.0, 0.0, TAU, 24, Color(color, 0.8), PixelGrid.units)
+	draw_arc(at + Vector2(-2.0, -2.0), radius - 2.0, PI * 0.9, PI * 1.6, 10, Color(Color.WHITE, 0.35), PixelGrid.units)
 	draw_line(at, start.lerp(at, 0.2), Color(color, 0.2 * (1.0 - arrive)), radius)
 	var cracking: float = clampf((progress - 0.45) / 0.55, 0.0, 1.0)
 	for i in int(ceil(cracking * METEOR_CRACKS)):
 		var angle: float = i * TAU / METEOR_CRACKS + 0.4
 		var tip: Vector2 = at + Vector2.from_angle(angle) * radius * cracking
 		var bend: Vector2 = at.lerp(tip, 0.5) + Vector2.from_angle(angle + 1.2) * 5.0
-		draw_polyline(PackedVector2Array([at, bend, tip]), Color(Color.WHITE, 0.9), GRID)
-		draw_polyline(PackedVector2Array([at, bend, tip]), Color(color, 0.5), GRID * 2.5)
+		draw_polyline(PackedVector2Array([at, bend, tip]), Color(Color.WHITE, 0.9), PixelGrid.units)
+		draw_polyline(PackedVector2Array([at, bend, tip]), Color(color, 0.5), PixelGrid.units * 2.5)
 
 
 func _draw_hazard(hazard: Hazard) -> void:
@@ -518,13 +516,13 @@ func _draw_hazard(hazard: Hazard) -> void:
 			var left: float = hazard.x - hazard.half_width
 			var right: float = hazard.x + hazard.half_width
 			var mark_color: Color = Color(color.lerp(PALETTE.eclipse, vfx.singularity_tier_tint), vfx.singularity_mark_alpha)
-			draw_line(Vector2(left, 0.0), Vector2(right, 0.0), mark_color, GRID * 2.0)
+			draw_line(Vector2(left, 0.0), Vector2(right, 0.0), mark_color, PixelGrid.units * 2.0)
 			for side_index in 2:
 				var x: float = left if side_index == 0 else right
-				draw_line(Vector2(x, 0.0), Vector2(x, -vfx.singularity_mark_height), mark_color, GRID)
+				draw_line(Vector2(x, 0.0), Vector2(x, -vfx.singularity_mark_height), mark_color, PixelGrid.units)
 			for hatch in 5:
 				var x: float = lerpf(left, right, float(hatch + 1) / 6.0)
-				draw_line(Vector2(x - GRID, -GRID * 2.0), Vector2(x + GRID, -vfx.singularity_mark_height * closing), mark_color, GRID)
+				draw_line(Vector2(x - PixelGrid.units, -PixelGrid.units * 2.0), Vector2(x + PixelGrid.units, -vfx.singularity_mark_height * closing), mark_color, PixelGrid.units)
 		Hazard.Kind.FRACTURE:
 			if closing > 0.55:
 				var crack: Color = Color(color, 0.4 + 0.5 * closing)
@@ -539,7 +537,7 @@ func _draw_hazard(hazard: Hazard) -> void:
 			if hazard.kind == Hazard.Kind.ROCK_DROP and debris != null and debris.meteor_progress(hazard.owner) >= 1.0:
 				var fall: Vector2 = debris.rain_position(hazard)
 				draw_line(fall, fall + Vector2(0.0, -46.0), Color(color, 0.22), 10.0)
-				draw_arc(fall, 13.0, 0.0, TAU, 12, Color(color, 0.75), GRID)
+				draw_arc(fall, 13.0, 0.0, TAU, 12, Color(color, 0.75), PixelGrid.units)
 			else:
 				draw_line(Vector2(hazard.x, 0.0), Vector2(hazard.x, -SKY_HEIGHT * closing * 0.3), Color(color, 0.12), 10.0)
 
@@ -589,7 +587,7 @@ func shockwave_echoes(tier: int) -> int:
 
 static func shockwave_point(tip: Vector2, direction: float, height: float, bow: float, along: float, inset: float) -> Vector2:
 	var taper: float = maxf(1.0 - along * along, 0.0)
-	return (tip + Vector2(-direction * (bow * along * along + inset * taper), along * height * 0.5)).snapped(Vector2.ONE * GRID)
+	return (tip + Vector2(-direction * (bow * along * along + inset * taper), along * height * 0.5)).snapped(Vector2.ONE * PixelGrid.units)
 
 
 func _draw_shockwave(index: int, progress: float) -> void:
@@ -612,9 +610,9 @@ func _draw_shockwave(index: int, progress: float) -> void:
 		return
 	for streak in vfx.repulse_ground_streaks:
 		var lag: float = streak * vfx.repulse_streak_gap
-		var start: Vector2 = Vector2(tip.x - direction * lag, -GRID - streak * vfx.repulse_streak_gap).snapped(Vector2.ONE * GRID)
+		var start: Vector2 = Vector2(tip.x - direction * lag, -PixelGrid.units - streak * vfx.repulse_streak_gap).snapped(Vector2.ONE * PixelGrid.units)
 		var length: float = minf(vfx.repulse_streak_length, maxf(travel - lag, 0.0))
-		draw_line(start, (start - Vector2(direction * length, 0.0)).snapped(Vector2.ONE * GRID), Color(_colors[index], strength * vfx.repulse_streak_alpha), GRID)
+		draw_line(start, (start - Vector2(direction * length, 0.0)).snapped(Vector2.ONE * PixelGrid.units), Color(_colors[index], strength * vfx.repulse_streak_alpha), PixelGrid.units)
 
 
 func _draw_air_arc(tip: Vector2, direction: float, height: float, width: float, color: Color, strength: float, edge: bool) -> void:
@@ -656,12 +654,12 @@ func _draw_lightning_fan(hand: Vector2, chest: Vector2, beams: int, color: Color
 
 func _draw_pull_orb(caster_index: int, radius: float, color: Color, progress: float) -> void:
 	var hand: Vector2 = views[caster_index].hand_position(false)
-	var size: float = snappedf(radius * (1.0 - ease(progress, 0.45)), GRID)
+	var size: float = snappedf(radius * (1.0 - ease(progress, 0.45)), PixelGrid.units)
 	if size <= 0.0:
 		return
 	var strength: float = ceilf((1.0 - progress) * FADE_STEPS) / FADE_STEPS
 	draw_circle(hand, size, Color(color, 0.22 * strength))
-	draw_arc(hand, size, 0.0, TAU, 32, Color(color, 0.8 * strength), GRID)
+	draw_arc(hand, size, 0.0, TAU, 32, Color(color, 0.8 * strength), PixelGrid.units)
 	draw_circle(hand, size * vfx.pull_orb_core, Color(Color.WHITE, 0.5 * strength))
 
 
@@ -672,7 +670,7 @@ func _draw_storm_shield(fighter: FighterState, center: Vector2, color: Color) ->
 	_fill_ellipse(center, radii, Color(color, vfx.storm_fill_alpha * glow))
 	for band in vfx.storm_shell_alpha.size():
 		var inset: Vector2 = Vector2.ONE * vfx.storm_shell_spacing * band
-		_draw_ellipse(center, radii - inset, Color(color, minf(vfx.storm_shell_alpha[band] * flicker * glow, 1.0)), GRID)
+		_draw_ellipse(center, radii - inset, Color(color, minf(vfx.storm_shell_alpha[band] * flicker * glow, 1.0)), PixelGrid.units)
 	for i in vfx.storm_arcs:
 		var start: float = _time * vfx.storm_arc_speed * (1.0 if i % 2 == 0 else -1.3) + i * TAU / vfx.storm_arcs
 		_storm_arc(center, radii, start, vfx.storm_arc_span, Color(Color.WHITE, 0.85), _beam_seed * 11 + i)
@@ -681,7 +679,7 @@ func _draw_storm_shield(fighter: FighterState, center: Vector2, color: Color) ->
 		_beam_rng.seed = _beam_seed * 5 + fighter.index
 		for i in vfx.storm_ground_sparks:
 			var x: float = center.x + _beam_rng.randf_range(-radii.x, radii.x) * 0.7
-			draw_rect(Rect2(Vector2(x, floor_y - GRID).snapped(Vector2(GRID, GRID)), Vector2(GRID, GRID)), Color(color, 0.9))
+			draw_rect(Rect2(Vector2(x, floor_y - PixelGrid.units).snapped(Vector2(PixelGrid.units, PixelGrid.units)), Vector2(PixelGrid.units, PixelGrid.units)), Color(color, 0.9))
 
 
 func _storm_arc(center: Vector2, radii: Vector2, start: float, span: float, color: Color, seed_value: int) -> void:
@@ -692,8 +690,8 @@ func _storm_arc(center: Vector2, radii: Vector2, start: float, span: float, colo
 		var angle: float = start + span * float(k) / steps
 		var wobble: float = _beam_rng.randf_range(-vfx.storm_arc_jitter, vfx.storm_arc_jitter) if k > 0 and k < steps else 0.0
 		points.append(center + Vector2(cos(angle) * (radii.x + wobble), sin(angle) * (radii.y + wobble)))
-	draw_polyline(points, Color(color, color.a * 0.35), GRID * 2.0)
-	draw_polyline(points, color, GRID * 0.5)
+	draw_polyline(points, Color(color, color.a * 0.35), PixelGrid.units * 2.0)
+	draw_polyline(points, color, PixelGrid.units * 0.5)
 
 
 func _fill_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
@@ -746,8 +744,8 @@ static func freeze_mote_offset(index: int, spread: Vector2) -> Vector2:
 
 
 func _draw_mote(at: Vector2, color: Color, cells: int = 1) -> void:
-	var size: Vector2 = GRID_CELL * cells
-	draw_rect(Rect2(at.snapped(GRID_CELL) - size * 0.5, size), color)
+	var size: Vector2 = PixelGrid.cell() * cells
+	draw_rect(Rect2(at.snapped(PixelGrid.cell()) - size * 0.5, size), color)
 
 
 func _draw_strand(at: Vector2, height: float, color: Color, phase: int) -> void:
@@ -755,8 +753,8 @@ func _draw_strand(at: Vector2, height: float, color: Color, phase: int) -> void:
 	for j in STRAND_POINTS:
 		var t: float = float(j) / (STRAND_POINTS - 1)
 		var sway: float = sin(_time * 5.0 + phase * 1.9 + t * 4.0) * vfx.freeze_strand_sway
-		points.append((at + Vector2(sway, (t - 0.5) * height)).snapped(GRID_CELL))
-	draw_polyline(points, color, GRID)
+		points.append((at + Vector2(sway, (t - 0.5) * height)).snapped(PixelGrid.cell()))
+	draw_polyline(points, color, PixelGrid.units)
 
 
 func _draw_crackle(anchor: Vector2, color: Color) -> void:
@@ -764,7 +762,7 @@ func _draw_crackle(anchor: Vector2, color: Color) -> void:
 	var length: float = vfx.freeze_crackle_length
 	var bend: Vector2 = anchor + Vector2(cos(angle), sin(angle)) * length * 0.5 + Vector2(_crackle_rng.randf_range(-3.0, 3.0), _crackle_rng.randf_range(-3.0, 3.0))
 	var tip: Vector2 = anchor + Vector2(cos(angle), sin(angle)) * length
-	draw_polyline(PackedVector2Array([anchor.snapped(GRID_CELL), bend.snapped(GRID_CELL), tip.snapped(GRID_CELL)]), Color(color.lightened(0.4), 0.85), GRID)
+	draw_polyline(PackedVector2Array([anchor.snapped(PixelGrid.cell()), bend.snapped(PixelGrid.cell()), tip.snapped(PixelGrid.cell())]), Color(color.lightened(0.4), 0.85), PixelGrid.units)
 
 
 func _draw_freeze_ripple(index: int, progress: float) -> void:
@@ -807,11 +805,11 @@ func _draw_instinct(fighter: FighterState, view: FighterView, center: Vector2) -
 			continue
 		if not reduced and at.y < 0.0:
 			var flicker: float = absf(sin(angle * vfx.instinct_tongues + _time * vfx.instinct_tongue_rate))
-			at.y -= floorf(flicker * vfx.instinct_tongue_height / GRID) * GRID * (-at.y / radii.y)
-		draw_rect(Rect2((center + at).snapped(Vector2.ONE * GRID), Vector2.ONE * GRID), Color(silver, alpha))
+			at.y -= floorf(flicker * vfx.instinct_tongue_height / PixelGrid.units) * PixelGrid.units * (-at.y / radii.y)
+		draw_rect(Rect2((center + at).snapped(Vector2.ONE * PixelGrid.units), Vector2.ONE * PixelGrid.units), Color(silver, alpha))
 	if not reduced:
 		_draw_instinct_sparks(center, radii, silver)
-	var eye: Vector2 = (view.head_position() + Vector2(fighter.facing * 4.0, -2.0)).snapped(Vector2.ONE * GRID)
+	var eye: Vector2 = (view.head_position() + Vector2(fighter.facing * 4.0, -2.0)).snapped(Vector2.ONE * PixelGrid.units)
 	draw_rect(Rect2(eye, vfx.instinct_eye_size), Color(silver, 0.8))
 
 
@@ -831,7 +829,7 @@ func _draw_instinct_sparks(center: Vector2, radii: Vector2, silver: Color) -> vo
 		var height: float = lerpf(radii.y * 0.8, -radii.y * 1.05, phase)
 		var width: float = radii.x * lane * sqrt(maxf(1.0 - pow(height / (radii.y * 1.1), 2.0), 0.0))
 		var fade: float = ceilf((1.0 - phase) * FADE_STEPS) / FADE_STEPS
-		var at: Vector2 = (center + Vector2(side * width, height)).snapped(Vector2.ONE * GRID)
+		var at: Vector2 = (center + Vector2(side * width, height)).snapped(Vector2.ONE * PixelGrid.units)
 		draw_rect(Rect2(at, size), Color(silver, vfx.instinct_outline_alpha.y * fade))
 
 
@@ -841,16 +839,16 @@ func _draw_flow_hold(view: FighterView, rival: FighterView, color: Color) -> voi
 	var pulse: float = 0.0 if reduced else (floorf(fmod(_time * vfx.flow_hold_pulse_rate, 1.0) * FADE_STEPS) / FADE_STEPS)
 	for ring in vfx.flow_hold_rings:
 		var radius: float = vfx.flow_hold_radius * (1.0 + float(ring) * 0.6 + pulse * 0.4)
-		draw_arc(palm, radius, 0.0, TAU, 16, Color(color, vfx.flow_hold_alpha * (1.0 - float(ring) / vfx.flow_hold_rings)), GRID)
-	var jitter: Vector2 = Vector2.ZERO if reduced else Vector2(0.0, sin(_time * 47.0) * GRID)
-	draw_line(palm.snapped(Vector2.ONE * GRID), (held + jitter).snapped(Vector2.ONE * GRID), Color(color, vfx.flow_hold_alpha), GRID)
+		draw_arc(palm, radius, 0.0, TAU, 16, Color(color, vfx.flow_hold_alpha * (1.0 - float(ring) / vfx.flow_hold_rings)), PixelGrid.units)
+	var jitter: Vector2 = Vector2.ZERO if reduced else Vector2(0.0, sin(_time * 47.0) * PixelGrid.units)
+	draw_line(palm.snapped(Vector2.ONE * PixelGrid.units), (held + jitter).snapped(Vector2.ONE * PixelGrid.units), Color(color, vfx.flow_hold_alpha), PixelGrid.units)
 	draw_circle(held, vfx.flow_hold_radius * 0.7, Color(color, vfx.flow_hold_alpha * 0.5))
 	if reduced:
 		return
 	for mote in vfx.flow_hold_motes:
 		var phase: float = fposmod(_time * vfx.flow_hold_mote_rate + float(mote) / vfx.flow_hold_motes, 1.0)
 		var at: Vector2 = held.lerp(palm, phase) + Vector2(0.0, sin(phase * TAU + mote) * vfx.flow_hold_radius * 0.5)
-		draw_rect(Rect2(at.snapped(Vector2.ONE * GRID), Vector2.ONE * GRID), Color(color, 1.0 - phase))
+		draw_rect(Rect2(at.snapped(Vector2.ONE * PixelGrid.units), Vector2.ONE * PixelGrid.units), Color(color, 1.0 - phase))
 
 
 func _draw_singularity(fighter: FighterState) -> void:
@@ -869,20 +867,20 @@ func _draw_singularity(fighter: FighterState) -> void:
 	if forming:
 		var aim: Vector2 = Vector2(fighter.singularity_aim.x, -fighter.singularity_aim.y)
 		var direction: Vector2 = (aim - at).normalized()
-		draw_line(at + direction * radius, at + direction * radius * 2.0, Color(color, 0.7), GRID)
+		draw_line(at + direction * radius, at + direction * radius * 2.0, Color(color, 0.7), PixelGrid.units)
 
 
 func _draw_singularity_core(at: Vector2, radius: float, color: Color, forming: bool) -> void:
-	at = at.snapped(Vector2.ONE * GRID)
+	at = at.snapped(Vector2.ONE * PixelGrid.units)
 	var core: float = radius * (0.22 if forming else 0.35)
-	draw_circle(at, snappedf(core, GRID), Color(color, 0.8))
-	draw_circle(at, GRID, PALETTE.text)
+	draw_circle(at, snappedf(core, PixelGrid.units), Color(color, 0.8))
+	draw_circle(at, PixelGrid.units, PALETTE.text)
 	for side_index in 2:
 		var start: float = float(side_index) * PI + 0.3
-		draw_arc(at, radius * 0.85, start, start + PI * 0.6, 8, Color(color, 0.65), GRID)
+		draw_arc(at, radius * 0.85, start, start + PI * 0.6, 8, Color(color, 0.65), PixelGrid.units)
 	if reduced:
 		return
 	for band in 3:
 		var phase: float = fposmod(floorf(_time * vfx.singularity_vibration_rate) / vfx.singularity_vibration_rate + float(band) / 3.0, 1.0)
 		var offset: Vector2 = Vector2((band % 2 * 2 - 1) * vfx.singularity_distortion * phase, (band - 1) * radius * 0.8)
-		draw_line((at + offset - Vector2(radius, 0.0)).snapped(Vector2.ONE * GRID), (at + offset + Vector2(radius, 0.0)).snapped(Vector2.ONE * GRID), Color(color, 0.12), GRID)
+		draw_line((at + offset - Vector2(radius, 0.0)).snapped(Vector2.ONE * PixelGrid.units), (at + offset + Vector2(radius, 0.0)).snapped(Vector2.ONE * PixelGrid.units), Color(color, 0.12), PixelGrid.units)

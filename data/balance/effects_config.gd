@@ -41,7 +41,9 @@ extends Resource
 @export var spark_force_technique: float = 1.6
 
 @export_group("Framing")
-@export var fighter_screen_ratio: float = 0.27
+@export var neutral_grid_height: int = 360
+@export_enum("Continuous", "Integer steps", "Step transition") var zoom_mode: int = 0
+@export var zoom_step_transition: float = 0.18
 @export var ground_screen_ratio: float = 0.8
 @export var framing_margin: float = 330.0
 @export var arena_margin: float = 160.0
@@ -152,7 +154,7 @@ extends Resource
 @export var pull_back_speed: float = 2.5
 
 @export_group("Pixel grid")
-@export var units_per_pixel: float = 2.0
+@export var units_per_pixel: float = 1.5
 @export var fade_steps: int = 3
 @export var heavy_glint: float = 0.2
 @export var lock_spark_interval: float = 0.07
