@@ -44,8 +44,8 @@ HUD       → barras, avisos
 
 | Efeito | Quando | Elementos | Tremor | Flash |
 | --- | --- | --- | --- | --- |
-| Rastro da lâmina | active de um golpe | faixa na cor da lâmina, ~0,12 s | — | — |
-| Luz da lâmina | sempre | luz no corpo, no chão e no ambiente | — | — |
+| Rastro da lâmina | active de um golpe | três faixas duras na cor da lâmina, 0,15 s, com a ponta clara e o fim recuando em degraus (ver "A lâmina") | — | — |
+| Luz da lâmina | sempre | uma luz por lâmina, com limite por cena: corpo, chão e ambiente | — | — |
 | Faísca de acerto | rápido acerta | 6–10 faíscas, luz pequena | — | — |
 | Impacto pesado | forte acerta | 12–16 faíscas, luz média | leve | fraco |
 | Faísca de bloqueio | bloqueio | 10–16 faíscas, luz média | muito leve | — |
@@ -59,7 +59,7 @@ HUD       → barras, avisos
 | Brilho de esquiva | esquiva de precisão bem-sucedida (golpe ou disparo) e esquiva automática do Instinto Superior | luz curta no peito na cor da lâmina de quem esquivou, sem anel: três discos aditivos presos à grade (borda, meio e núcleo quase branco) que crescem um pouco e se apagam em degraus em 0,3 s (`EffectsConfig.evade_glow_*`, `EvadeGlow`) | — | — |
 | Ação recusada | falta Vigor/Fluxo | só HUD e som | — | — |
 
-**Faíscas**: saem do contato na direção do golpe, num leque inclinado para cima; caem com gravidade e atrito; riscos curtos na direção do movimento, aditivos.
+**Faíscas**: saem do contato na direção do golpe, num leque inclinado para cima; caem com gravidade e atrito; riscos curtos na direção do movimento, aditivos. As contagens do catálogo valem para a força 1; ver "Força do contato" em "A lâmina".
 
 ## Disputa de lâminas
 
@@ -151,9 +151,30 @@ O disparo precisa ler como **"não é lâmina"**. As lâminas ocupam quase todos
 
 Poeira no knockback (Salinas), cristais e fungos que pegam a cor da lâmina, vapor nas lâminas sob a chuva, ondulações na água, vento nas capas: tudo como apresentação, sem mudar a simulação.
 
+## A lâmina (task 23)
+
+A lâmina é a coisa mais impressionante da tela. Três camadas definidas, desenhadas em `BladeView`, num único nó com material `blend_add`. Larguras em unidades do mundo (`EffectsConfig`, grupo Blade layers), convertidas para um número ímpar de pixels da grade, para continuarem certas quando a grade mudar:
+
+| Camada | Largura | Alfa | Papel |
+| --- | --- | --- | --- |
+| **Núcleo** | 3 u | branco opaco | sempre o ponto mais claro; nunca tremula |
+| **Cor** | 6 u | opaca (0,95) | cor saturada da lâmina |
+| **Halo aditivo** | degraus de 10 u, 14 u e 22 u | 0,42, 0,2 e 0,08 | aura em faixas duras, sem degradê |
+
+- O **degrau largo do halo** (22 u) só existe quando não há glow de tela: é ele que mantém o site no nível do nativo sem pós-processamento (`BladeView.wide_halo`, ligado por `DuelScreen`). Com glow de tela ligado, o WorldEnvironment faz esse papel.
+- **Largura visível**: núcleo, cor e primeiro degrau do halo somam pelo menos 5 pixels da grade no neutro, em qualquer arena. Lâminas finas (Vespa, Ceifador) continuam com ao menos isso, mais estreitas no resto.
+- **Flicker contínuo**: o halo respira de ±10% por duas senoides sobrepostas, e a luz da lâmina de ±5%. O núcleo e a cor não mudam, e nada pula de largura. `Settings.reduced_effects` desliga o flicker e multiplica o halo e o glow de tela por 0,6. O desequilíbrio continua tremulando mais forte, como antes; em efeitos reduzidos ele fica estático em 65%.
+- **Rastro**: três faixas de idade (mais novo 0,62, meio 0,36, antigo 0,16), 0,15 s no total. Cada faixa mais velha recua da base para a ponta (0,3 a 0,55 do comprimento), então o fim do rastro acaba em degraus, não em degradê. O arco das pontas recebe um fio claro na faixa mais nova, que mostra por onde o corte passou. Só aparece no active, como antes (`EffectsConfig.trail_*`, `BladeTrail`).
+- **Luz por lâmina**: cada lâmina acesa pode ter a própria `PointLight2D`, na cor dela. Limite por cena em `blade_light_limit` (4 no nativo) e `web_blade_light_limit` (2 na Web, enquanto a medida da task 23 não disser o contrário). Quem fica de fora é sempre a segunda lâmina: a primeira de cada lutador tem prioridade. O limite vive em `FighterView.assign_lights`.
+- **Força do contato**: as faíscas respondem aos eventos existentes, sem evento novo. Golpe, bloqueio e choque leves usam força 0,8; fortes, 1,3; choque entre técnicas, 1,6. A força multiplica a contagem, a velocidade e a espessura das faíscas (`EffectsConfig.spark_force_*`). No choque, um terço das faíscas sai na cor de cada lâmina, para o contato mostrar as duas.
+- **Glow de tela**: `presentation/duel_environment.tres`, com limiar alto, para pegar lâmina, faísca e efeito, e não o cenário. Na Web, `EffectsConfig.web_glow` decide; a decisão é tomada pela medida em [`docs/tasks/_glow-web.md`](../docs/tasks/_glow-web.md), nunca por suposição.
+- **Medição**: no F3 do duelo, o cabeçalho mostra FPS típico, mínimo, 1% pior e quadros acima de 25 ms na janela desde o último reinício, além da GPU, da resolução e do estado do glow. `F4` liga e desliga o glow na hora e reinicia a janela. Ferramenta de medição, sem efeito no jogo normal.
+
+Nada disso muda comprimento, hitbox ou pose: tudo vem dos dados e a simulação não é tocada.
+
 ## Receitas e implementação provisória
 
-As contagens de faíscas, tremor, flash e punch-in deste catálogo estão em `data/balance/effects_config.tres`, uma receita por evento. Nas fases 1 e 2 a lâmina é desenhada em três camadas aditivas (glow externo, glow interno, núcleo branco) com rastro de ~0,12 s e uma `PointLight2D` na cor da lâmina; o glow de tela do `WorldEnvironment` é sutil (ver ARCHITECTURE, verificação do renderer). Letterbox e câmera lenta já funcionam; a dessaturação do parry perfeito entra na fase 3.
+As contagens de faíscas, tremor, flash e punch-in deste catálogo estão em `data/balance/effects_config.tres`, uma receita por evento. O glow de tela do `WorldEnvironment` é sutil (ver ARCHITECTURE, verificação do renderer). Letterbox e câmera lenta já funcionam; a dessaturação do parry perfeito entra na fase 3.
 
 ## Finalizações cinematográficas
 
@@ -171,7 +192,7 @@ Task 14: leque de linhas tracejadas acompanha os dados da arma durante a prepara
 
 ## Efeitos reduzidos
 
-Opção de acessibilidade: tremor e punch-in a 25%, flash e hit flash desligados, menos partículas. Hit stop, câmera lenta e dessaturação continuam (não piscam nem tremem).
+Opção de acessibilidade: tremor e punch-in a 25%, flash e hit flash desligados, menos partículas, sem flicker da lâmina, halo e glow de tela a 60%. Hit stop, câmera lenta e dessaturação continuam (não piscam nem tremem).
 
 ## Limites de referência
 

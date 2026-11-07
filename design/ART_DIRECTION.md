@@ -184,15 +184,38 @@ Os vinte e um poderes recebem glifos originais de 24×24 pixels, em `assets/ui/p
 
 A lâmina é a protagonista visual e a principal fonte de luz.
 
-- **Camadas**: núcleo branco fino, glow interno forte na cor da lâmina, glow externo largo e suave, bloom. Na grade: cada camada é um único polígono com a ponta afinada (núcleo de ~1,5 px, que nunca se quebra na diagonal; cor de 3 px; halo em dois degraus de 5 e 7 px), sem antialias e sem sobrepor transparências; um bloco branco de 2×2 px marca o emissor.
-- **Rastro** (trail) durante o active dos golpes, na cor da lâmina, curto (~0,12 s), que mostra o arco exato do corte. Na grade, o rastro é desenhado em faixas de opacidade (do mais novo, quase opaco, ao mais velho, tênue), sem gradiente contínuo.
+- **Camadas** (task 23, detalhe em [VFX.md](VFX.md#a-lâmina-task-23)): núcleo branco, cor saturada e halo aditivo em degraus. Cada camada é um único polígono com a ponta afinada, sem antialias, em número ímpar de pixels da grade; um bloco branco de 2×2 px marca o emissor. Núcleo, cor e primeiro degrau do halo somam pelo menos 5 pixels no neutro.
+- **Rastro** (trail) durante o active dos golpes, na cor da lâmina, curto (0,15 s), que mostra o arco exato do corte, em três faixas duras: o fim recua em degraus, sem gradiente contínuo.
 - **Luz**: ilumina o próprio corpo (borda do lado da lâmina), o oponente quando perto, o chão (mancha de luz abaixo), as partículas e o ambiente (cristais, fungos, água, metal). Em impactos, o ambiente ganha por um instante o tom da lâmina.
 - **Zumbido visual**: em guarda, a lâmina balança levemente com a respiração; o glow pulsa de leve.
 - **Ignição**: no começo de cada round, acende da base à ponta. **Apagar**: no K.O., a lâmina do derrotado se apaga da ponta à base.
 - **Desequilíbrio**: em `STAGGERED`, o glow tremula (o núcleo continua aceso). O jogador lê que o oponente está aberto sem texto.
 - **Parry**: a lâmina de quem aparou clareia (flare branco curto).
 - **Carga (Forja)**: o flare cresce a cada nível de carga.
-- **Cabos**: todos têm emissor mais largo e claro, pomo escuro, um fio de brilho lateral e um botão de 1 px na cor da lâmina; além disso, desenho próprio por personagem, em metal com empunhadura escura: com anel no emissor (Guardião, Garça, Ancião, Soberano, Predestinado Aurora), pomo curvado (Sombra, Sombra Desperta, Predestinado Eclipse), empunhadura (Bastião, Vespa, Brasa nas duas lâminas, Eco), guarda atravessada (Forja), haste com faixas (Haste), cabo duplo marcado no centro (Ceifador), liso (Espelho).
+- **Cabos** (task 23): um desenho único por personagem, por código, em metal com empunhadura escura. Todos têm emissor mais largo e claro, um fio de brilho lateral e um botão de 1 px na cor da lâmina. O desenho combina quatro peças (`HiltDesign`, catálogo em `data/hilts/hilt_catalog.tres`): emissor (anel, abertura, coroa, capuz, taça, agulha, bloco, forquilha), empunhadura (lisa, enrolada, nervuras, luva, faixas), pomo (plano, gancho, ponta, bola, tampa pesada, anel) e guarda (sem, cruzada, aleta, duas aletas, arco de mão):
+
+| Personagem | Emissor | Empunhadura | Pomo | Guarda |
+| --- | --- | --- | --- | --- |
+| Guardião | anel | nervuras | plano | — |
+| Coldre | anel | luva | tampa pesada | — |
+| Ancião | taça | luva | bola | — |
+| Predestinado Aurora | abertura | nervuras | plano | — |
+| Predestinado Eclipse | abertura | nervuras | gancho | aleta |
+| Soberano | coroa | lisa | ponta | — |
+| Sombra | capuz | enrolada | gancho | — |
+| Sombra Desperta | capuz | nervuras | gancho | duas aletas |
+| Bastião | bloco | luva | tampa pesada | duas aletas |
+| Forja | bloco | faixas | tampa pesada | cruzada |
+| Vespa | agulha | enrolada | ponta | — |
+| Brasa | abertura | luva | bola | aleta |
+| Garça | agulha | enrolada | anel | — |
+| Eco | taça | enrolada | gancho | — |
+| Corsária | abertura | enrolada | plano | arco de mão |
+| Lince | bloco | faixas | plano | — |
+| Espelho | agulha | lisa | plano | — |
+| Haste | anel | faixas | — | duas aletas |
+| Ceifador | forquilha nas duas pontas | faixas | — | marca no centro |
+
 - Lâminas especiais: mais grossa (Bastião, Sombra Desperta), muito larga (Forja), finas e curtas (Vespa), longa e curta em mãos separadas (Brasa), em haste (Haste), dupla de cabo único (Ceifador).
 
 ## Luz
