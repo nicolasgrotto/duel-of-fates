@@ -6,6 +6,7 @@ signal room_highlighted(index: int)
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const GAP: int = 22
+const ICON_WIDTH: int = 48
 
 var _grid: GridContainer
 var _buttons: Array[Button] = []
@@ -30,7 +31,15 @@ func show_run(run: EndlessOpsRun) -> void:
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		button.text = tr("ENDLESS_NODE_VISITED" if index in run.visited else "ENDLESS_NODE").format({"step": node.step + 1, "room": tr(room.name_key), "chunk": tr(chunk.name_key)})
 		button.disabled = not run.reachable(index)
-		button.tooltip_text = tr("ENDLESS_EVENT_%d" % node.event) if room.kind == EndlessOpsRoom.Kind.EVENT else tr(room.name_key)
+		button.tooltip_text = tr(room.name_key + "_INFO")
+		button.icon = room.icon
+		if room.kind == EndlessOpsRoom.Kind.BOSS and run.boss_data() != null:
+			button.icon = run.boss_data().icon
+			button.text = tr("ENDLESS_NODE").format({"step": node.step + 1, "room": tr(run.boss_data().name_key), "chunk": tr(chunk.name_key)})
+		button.expand_icon = true
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.add_theme_constant_override(&"icon_max_width", ICON_WIDTH)
+		button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		for style in [&"normal", &"hover", &"pressed", &"focus", &"disabled"]:
 			button.add_theme_stylebox_override(style, get_theme_stylebox(&"panel", &"TacticalRowSelected" if style in [&"focus", &"hover"] or index in run.visited else &"TacticalRow"))
 		button.add_theme_font_size_override(&"font_size", get_theme_font_size(&"font_size", &"TacticalNoteLabel"))

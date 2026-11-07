@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_room.gd" id="script"]
 [ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="enemy_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/room_event.png" id="icon"]
 
 [resource]
 script = ExtResource("script")
 id = &"event"
 name_key = "ENDLESS_ROOM_EVENT"
+icon = ExtResource("icon")
 kind = 3
 heal = 0.0
 enemies = Array[ExtResource("enemy_script")]([])

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="EndlessOpsBoss" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_boss.gd" id="script"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_phase_data.gd" id="phase_script"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="enemy_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/boss_operator.png" id="icon"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/crusher.tres" id="crusher"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/ironstride.tres" id="ironstride"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/operator_0.tres" id="operator_0"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/operator_1.tres" id="operator_1"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/operator_2.tres" id="operator_2"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/repairer.tres" id="repairer"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/warden.tres" id="warden"]
+
+[sub_resource type="Resource" id="p0"]
+script = ExtResource("phase_script")
+health_ratio = 1.0
+title_key = "ENDLESS_BOSS_OPERATOR_0"
+enemy = ExtResource("operator_0")
+strafe = 0.8
+movement = 2
+pace = 1.0
+keep_range = 340.0
+summons = Array[ExtResource("enemy_script")]([ExtResource("crusher"), ExtResource("warden")])
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("phase_script")
+health_ratio = 0.6
+title_key = "ENDLESS_BOSS_OPERATOR_1"
+enemy = ExtResource("operator_1")
+strafe = 0.9
+movement = 2
+pace = 1.0
+keep_range = 360.0
+summons = Array[ExtResource("enemy_script")]([ExtResource("crusher"), ExtResource("crusher"), ExtResource("repairer")])
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("phase_script")
+health_ratio = 0.3
+title_key = "ENDLESS_BOSS_OPERATOR_2"
+enemy = ExtResource("operator_2")
+strafe = 1.0
+movement = 2
+pace = 1.0
+keep_range = 380.0
+summons = Array[ExtResource("enemy_script")]([ExtResource("ironstride"), ExtResource("crusher")])
+
+[resource]
+script = ExtResource("script")
+id = &"operator"
+name_key = "ENDLESS_BOSS_OPERATOR"
+description_key = "ENDLESS_BOSS_OPERATOR_INFO"
+icon = ExtResource("icon")
+phases = Array[ExtResource("phase_script")]([SubResource("p0"), SubResource("p1"), SubResource("p2")])

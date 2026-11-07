@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EndlessOpsEvent" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_event.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/event_training.png" id="icon"]
+
+[resource]
+script = ExtResource("script")
+id = &"training"
+name_key = "ENDLESS_EV_TRAINING"
+description_key = "ENDLESS_EV_TRAINING_INFO"
+icon = ExtResource("icon")
+kind = 5
+amount = 0.0
+levels = 1

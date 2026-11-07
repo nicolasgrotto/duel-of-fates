@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BlasterOpsEnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/blaster_ops/duelist.png" id="texture"]
+
+[resource]
+script = ExtResource("script")
+id = &"wanderer_2"
+kind = 1
+health = 460.0
+vision_range = 1000.0
+vision_degrees = 360.0
+can_raise_alarm = false
+prefers_prisoners = false
+takedown_immune = true
+respawn_seconds = 0.0
+initial_delay = 1.0
+supply_value = 6
+speed = 260.0
+preferred_range = 100.0
+telegraph_seconds = 0.25
+fire_interval = 0.7
+attack_degrees = 150.0
+body_radius = 22.0
+deflect_degrees = 150.0
+blade_length = 64.0
+power_radius = 250.0
+power_damage = 18.0
+power_push = 260.0
+power_cooldown_seconds = 3.5
+power_telegraph_seconds = 0.4
+melee_damage = 13.0
+melee_guard_vigor = 20.0
+melee_range = 76.0
+melee_interval = 0.8
+melee_flinch = 0.16
+sprite = 0
+texture = ExtResource("texture")

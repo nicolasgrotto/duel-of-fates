@@ -9,6 +9,7 @@ const TIME_WIDTH: float = 96.0
 const HEADING_TOP: float = 8.0
 const RULE_HEIGHT: float = 1.0
 const RULE_GAP: int = 8
+const ICON_SCALE: float = 2.0
 
 var row_height: float = ROW_HEIGHT
 var active: bool = true:
@@ -28,7 +29,23 @@ func add_item(id: StringName, text: String) -> void:
 	add_row(id, text)
 
 
-func add_row(id: StringName, text: String, state: StatusGlyph.State = StatusGlyph.State.NONE, mark: String = "", time: String = "", dimmed: bool = false, extra: Control = null) -> void:
+func add_icon_row(id: StringName, icon: Texture2D, text: String, extra: Control = null, dimmed: bool = false) -> void:
+	add_row(id, text, StatusGlyph.State.NONE, "", "", dimmed, extra, icon)
+
+
+static func icon_rect(icon: Texture2D) -> TextureRect:
+	var picture: TextureRect = TextureRect.new()
+	picture.texture = icon
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.custom_minimum_size = icon.get_size() * ICON_SCALE
+	picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return picture
+
+
+func add_row(id: StringName, text: String, state: StatusGlyph.State = StatusGlyph.State.NONE, mark: String = "", time: String = "", dimmed: bool = false, extra: Control = null, icon: Texture2D = null) -> void:
 	var row: PanelContainer = PanelContainer.new()
 	row.custom_minimum_size.y = row_height
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -38,6 +55,8 @@ func add_row(id: StringName, text: String, state: StatusGlyph.State = StatusGlyp
 	row.add_child(cells)
 	if state != StatusGlyph.State.NONE:
 		cells.add_child(StatusGlyph.new(state))
+	if icon != null:
+		cells.add_child(icon_rect(icon))
 	var label: Label = _cell(text, &"TacticalRowDimLabel" if dimmed else &"TacticalRowLabel")
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

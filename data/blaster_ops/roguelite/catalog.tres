@@ -32,6 +32,21 @@
 [ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rewards/victory.tres" id="rewards_victory"]
 [ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rewards/veteran.tres" id="rewards_veteran"]
 
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/post.tres" id="chunks_post"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/gallery.tres" id="chunks_gallery"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/hangar.tres" id="chunks_hangar"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/lock.tres" id="chunks_lock"]
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_event.gd" id="events_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/events/recruit.tres" id="events_recruit"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/events/power.tres" id="events_power"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/events/blood_pact.tres" id="events_blood_pact"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/events/depot.tres" id="events_depot"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/events/spring.tres" id="events_spring"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/events/training.tres" id="events_training"]
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_boss.gd" id="bosses_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/bosses/colossus.tres" id="bosses_colossus"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/bosses/operator.tres" id="bosses_operator"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/bosses/wanderer.tres" id="bosses_wanderer"]
 [ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_stage_data.gd" id="stage_script"]
 
 [sub_resource type="Resource" id="tutorial_0"]
@@ -91,10 +106,12 @@ repair_on_complete = 0.0
 
 [resource]
 script = ExtResource("script")
-chunks = Array[ExtResource("chunks_script")]([ExtResource("chunks_gate"), ExtResource("chunks_yard"), ExtResource("chunks_corridor"), ExtResource("chunks_relays"), ExtResource("chunks_approach"), ExtResource("chunks_core")])
+chunks = Array[ExtResource("chunks_script")]([ExtResource("chunks_gate"), ExtResource("chunks_yard"), ExtResource("chunks_corridor"), ExtResource("chunks_relays"), ExtResource("chunks_approach"), ExtResource("chunks_core"), ExtResource("chunks_post"), ExtResource("chunks_gallery"), ExtResource("chunks_hangar"), ExtResource("chunks_lock")])
 rooms = Array[ExtResource("rooms_script")]([ExtResource("rooms_combat"), ExtResource("rooms_elite"), ExtResource("rooms_rest"), ExtResource("rooms_event"), ExtResource("rooms_boss")])
 upgrades = Array[ExtResource("upgrades_script")]([ExtResource("upgrades_cadence"), ExtResource("upgrades_capacity"), ExtResource("upgrades_dodge"), ExtResource("upgrades_power"), ExtResource("upgrades_deflection"), ExtResource("upgrades_blade"), ExtResource("upgrades_health"), ExtResource("upgrades_cooling")])
 modifiers = Array[ExtResource("modifiers_script")]([ExtResource("modifiers_fragile"), ExtResource("modifiers_haste"), ExtResource("modifiers_heat")])
+events = Array[ExtResource("events_script")]([ExtResource("events_recruit"), ExtResource("events_power"), ExtResource("events_blood_pact"), ExtResource("events_depot"), ExtResource("events_spring"), ExtResource("events_training")])
+bosses = Array[ExtResource("bosses_script")]([ExtResource("bosses_colossus"), ExtResource("bosses_operator"), ExtResource("bosses_wanderer")])
 rewards = Array[ExtResource("rewards_script")]([ExtResource("rewards_elite"), ExtResource("rewards_victory"), ExtResource("rewards_veteran")])
 tutorial_rooms = PackedInt32Array(0, 2, 3, 1, 0, 1, 4)
 tutorial_chunks = PackedInt32Array(0, 2, 3, 4, 1, 0, 5)

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BlasterOpsEnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="script"]
+[ext_resource type="Resource" path="res://data/infiltration/bolts/trooper_bolt.tres" id="bolt"]
+
+[resource]
+script = ExtResource("script")
+id = &"operator_2"
+kind = 1
+health = 420.0
+vision_range = 1000.0
+vision_degrees = 360.0
+can_raise_alarm = false
+prefers_prisoners = false
+takedown_immune = true
+respawn_seconds = 0.0
+initial_delay = 1.0
+supply_value = 6
+speed = 170.0
+preferred_range = 440.0
+telegraph_seconds = 0.3
+fire_interval = 0.9
+shot_angles = PackedFloat32Array(-8, 0, 8)
+aim_line = true
+aura = 2
+aura_radius = 280.0
+aura_value = 5.0
+body_radius = 22.0
+melee_damage = 6.0
+melee_guard_vigor = 10.0
+melee_range = 56.0
+melee_interval = 1.4
+melee_flinch = 0.08
+sprite = 3
+bolt = ExtResource("bolt")

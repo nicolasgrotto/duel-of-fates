@@ -5,11 +5,20 @@
 [ext_resource type="Resource" path="res://data/blaster_ops/enemies/rusher.tres" id="rusher"]
 [ext_resource type="Resource" path="res://data/blaster_ops/enemies/marksman.tres" id="marksman"]
 [ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="enemy_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/sapper.tres" id="sapper"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/room_combat.png" id="icon"]
 
 [resource]
 script = ExtResource("script")
 id = &"combat"
 name_key = "ENDLESS_ROOM_COMBAT"
+icon = ExtResource("icon")
 kind = 0
 heal = 0.0
 enemies = Array[ExtResource("enemy_script")]([ExtResource("soldier"), ExtResource("rusher"), ExtResource("marksman")])
+pool = Array[ExtResource("enemy_script")]([ExtResource("soldier"), ExtResource("soldier"), ExtResource("rusher"), ExtResource("marksman"), ExtResource("heavy"), ExtResource("sapper")])
+waves = 2
+wave_size = 3
+wave_growth = 0.5
+wave_cap = 6

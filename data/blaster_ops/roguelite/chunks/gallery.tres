@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_chunk.gd" id="script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/breach_line.tres" id="source"]
+
+[resource]
+script = ExtResource("script")
+id = &"gallery"
+name_key = "ENDLESS_CHUNK_GALLERY"
+source = ExtResource("source")
+region = Rect2i(61, 8, 29, 8)
+entry = Vector2i(2, 3)
+exit = Vector2i(26, 3)
+terminal = Vector2i(14, 4)
+spawns = PackedVector2Array(24, 1, 24, 6, 18, 1, 18, 6, 10, 6)

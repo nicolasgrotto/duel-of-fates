@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_chunk.gd" id="script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/extraction_window.tres" id="source"]
+
+[resource]
+script = ExtResource("script")
+id = &"hangar"
+name_key = "ENDLESS_CHUNK_HANGAR"
+source = ExtResource("source")
+region = Rect2i(49, 8, 33, 23)
+entry = Vector2i(2, 10)
+exit = Vector2i(29, 10)
+terminal = Vector2i(16, 10)
+spawns = PackedVector2Array(28, 2, 28, 19, 16, 2, 16, 19, 24, 6, 24, 15)

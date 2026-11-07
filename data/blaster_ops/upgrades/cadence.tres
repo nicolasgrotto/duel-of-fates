@@ -1,11 +1,13 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/up_cadence.png" id="icon"]
 
 [resource]
 script = ExtResource("script")
 id = &"cadence"
 name_key = "ENDLESS_UP_CADENCE"
+icon = ExtResource("icon")
 description_key = "ENDLESS_UP_CADENCE_DESC"
 property = &"fire_interval"
 amount = -0.08

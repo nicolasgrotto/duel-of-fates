@@ -3,6 +3,7 @@ extends TestCase
 const TutorialSuite = preload("res://tests/blaster_ops/test_tutorials.gd")
 const TEST_SAVE: String = "user://test_endless_checkpoint.cfg"
 const ROOM_LIMIT: int = 60 * 300
+const PILOT_DAMAGE_SCALE: float = 0.12
 
 
 func _run(seed_value: int = 197, tutorial: bool = false) -> EndlessOpsRun:
@@ -24,9 +25,11 @@ func _mode(run: EndlessOpsRun) -> EndlessOpsMode:
 	return mode
 
 
-func _walk(run: EndlessOpsRun, observed: PackedStringArray) -> BlasterOpsSimulation:
+func _walk(run: EndlessOpsRun, observed: PackedStringArray, pilot_damage_scale: float = -1.0) -> BlasterOpsSimulation:
 	var mode: EndlessOpsMode = _mode(run)
 	var sim: BlasterOpsSimulation = mode.create_simulation()
+	if pilot_damage_scale > 0.0:
+		(sim.mission as BlasterOpsMissionState).definition.enemy_damage_scale = pilot_damage_scale
 	var pilot: TutorialSuite.Pilot = TutorialSuite.Pilot.new(sim)
 	var enemies: BlasterOpsMissionController = BlasterOpsMissionController.new(sim.map, sim.targets.size())
 	var escorts: InfiltrationEscortController = InfiltrationEscortController.new(sim)
@@ -168,7 +171,7 @@ func test_weapon_and_power_upgrades_use_local_copies() -> void:
 
 
 func test_handmade_chunks_have_connected_free_anchors_and_spawn_points() -> void:
-	assert_eq(EndlessOpsRun.CATALOG.chunks.size(), 6)
+	assert_eq(EndlessOpsRun.CATALOG.chunks.size(), 10)
 	for chunk in EndlessOpsRun.CATALOG.chunks:
 		var map: BlasterOpsArenaData = EndlessOpsBuilder.map_for(chunk, PackedInt32Array())
 		var navigation: InfiltrationNavigation = InfiltrationNavigation.new(map)
@@ -308,12 +311,15 @@ func test_walk_every_tutorial_step_route_offer_and_boss_without_save() -> void:
 func test_complete_seeded_run_from_route_to_three_phase_boss() -> void:
 	var run: EndlessOpsRun = _run(197)
 	var observed: PackedStringArray = []
-	while run.phase in [EndlessOpsRun.Phase.ROUTE, EndlessOpsRun.Phase.UPGRADE]:
+	while run.phase in [EndlessOpsRun.Phase.ROUTE, EndlessOpsRun.Phase.UPGRADE, EndlessOpsRun.Phase.EVENT]:
 		if run.phase == EndlessOpsRun.Phase.UPGRADE:
 			run.choose_upgrade(run.offers[0])
 			continue
-		run.enter(_next(run, EndlessOpsRoom.Kind.REST if run.health < 60.0 else EndlessOpsRoom.Kind.ELITE))
-		var sim: BlasterOpsSimulation = _walk(run, observed)
+		if run.phase == EndlessOpsRun.Phase.EVENT:
+			run.choose_event(run.event_offers[0])
+			continue
+		run.enter(_next(run, EndlessOpsRoom.Kind.REST if run.health < 70.0 else EndlessOpsRoom.Kind.COMBAT))
+		var sim: BlasterOpsSimulation = _walk(run, observed, PILOT_DAMAGE_SCALE)
 		if run.room().kind == EndlessOpsRoom.Kind.BOSS:
 			assert_eq((sim.mission as BlasterOpsMissionState).phase_index, 2)
 		assert_true(run.complete(sim))
@@ -345,8 +351,17 @@ func test_catalog_texts_and_tutorial_bindings_exist_in_both_languages() -> void:
 		if row.size() == 3:
 			keys[row[0]] = row[1] != "" and row[2] != ""
 	var catalog: EndlessOpsCatalog = EndlessOpsRun.CATALOG
-	for item in Array(catalog.rooms) + Array(catalog.chunks) + Array(catalog.upgrades) + Array(catalog.modifiers) + Array(catalog.rewards):
+	for item in Array(catalog.rooms) + Array(catalog.chunks) + Array(catalog.upgrades) + Array(catalog.modifiers) + Array(catalog.rewards) + Array(catalog.events) + Array(catalog.bosses):
 		assert_true(keys.get(item.name_key, false), item.name_key)
+	for room in catalog.rooms:
+		assert_true(keys.get(room.name_key + "_INFO", false), room.id)
+	for item in Array(catalog.events) + Array(catalog.bosses):
+		assert_true(keys.get(item.description_key, false), item.id)
+	for boss in catalog.bosses:
+		for phase in boss.phases:
+			assert_true(keys.get(phase.title_key, false), phase.title_key)
+	for shape in EndlessOpsRun.Shape.size():
+		assert_true(keys.get("ENDLESS_SHAPE_%d" % shape, false), "shape %d" % shape)
 	for upgrade in catalog.upgrades:
 		assert_true(keys.get(upgrade.description_key, false), upgrade.id)
 		if upgrade.blade_description_key != "":
