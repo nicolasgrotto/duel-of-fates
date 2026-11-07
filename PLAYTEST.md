@@ -693,6 +693,20 @@ Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s
 | 31.6 | Coldre e protagonista | Arte atual, sem mudança; sprite da Operação igual | `FighterArt.identity()` |
 | 31.7 | Trocar para (a) em `guardian.tres` e repetir 31.1 a 31.5 | Comparar as duas versões jogando | `docs/tasks/_piloto-guardiao.md` |
 
+## 32. Operação contínua ampliada
+
+| # | Teste | Esperado | Se falhar |
+| --- | --- | --- | --- |
+| 32.1 | Menu da operação | Legenda de salas e dos três chefes, com ícones | `endless_ops_screen.gd` |
+| 32.2 | Mapa | Ícone por sala; o último nó mostra o chefe sorteado; o foco descreve sala e formato | `endless_ops_route.gd` |
+| 32.3 | Sala de combate e de elite | 2 e 3 ondas, vindas de lados diferentes; a próxima chega ao limpar ou depois de 16 s | `rooms/combat.tres`, `elite.tres`, `wave_plan` |
+| 32.4 | Várias salas | Pilares, cruz, L e anel aparecem; nenhuma sala fica bloqueada | `shape_walls`, `_apply_shape` |
+| 32.5 | Chefe de cada semente | Colosso investe depois de parar; Operador foge e chama robôs; Andarilho avança e empurra | `roguelite/bosses/`, `BlasterOpsMissionController` |
+| 32.6 | Evento | Duas ofertas e "Seguir sem nada"; aliado acompanha nas salas seguintes; poder extra aparece no HUD | `roguelite/events/`, `choose_event` |
+| 32.7 | Personagem com Cura | Cura bem menor que nas outras Operações; descanso de 25 | `heal_effect_scale`, `rooms/rest.tres` |
+| 32.8 | Salvar com aliado e poder extra, sair e retomar | Aliado e poder voltam | checkpoint versão 2 |
+
+
 ## Áudio 1.2 — tasks 28–32 (08/11/2026)
 
 - **Task 28, pronta para a revisão do autor:** Dez fichas em `_direction.md`: paleta synth original, motivo e resposta Aurora/Eclipse, BPM, tom, duração, loop, camadas e bus.
