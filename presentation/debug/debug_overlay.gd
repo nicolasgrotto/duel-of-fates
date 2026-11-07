@@ -3,7 +3,8 @@ extends CanvasLayer
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const MARGIN: float = 24.0
-const TOP: float = 200.0
+const HEADER_TOP: float = 130.0
+const TOP: float = 215.0
 const BOX_ALPHA: float = 0.25
 const LINE_WIDTH: float = 1.5
 const STATS_INTERVAL: float = 0.5
@@ -30,7 +31,7 @@ func _ready() -> void:
 	_header = _label(HORIZONTAL_ALIGNMENT_LEFT)
 	_header.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_header.offset_left = MARGIN
-	_header.offset_top = TOP - MARGIN * 1.5
+	_header.offset_top = HEADER_TOP
 	for i in 2:
 		var label: Label = _label(HORIZONTAL_ALIGNMENT_RIGHT if i == 1 else HORIZONTAL_ALIGNMENT_LEFT)
 		label.set_anchors_preset(Control.PRESET_TOP_RIGHT if i == 1 else Control.PRESET_TOP_LEFT)
