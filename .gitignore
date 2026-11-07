@@ -19,6 +19,11 @@ build/
 .claude/
 .codex/
 
+# Art pipeline: raw generated images and derived files stay on the local machine (see ASSETS.md)
+art/source/**/*.png
+art/reference/
+art/processed/
+
 # Local capture tool
 .preview/
 

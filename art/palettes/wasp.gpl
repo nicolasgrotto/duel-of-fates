@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - wasp
+Columns: 4
+#
+ 63  48  35	cloak 0
+ 92  74  51	cloak 1
+120  99  66	cloak 2
+ 29  22  17	body 0
+ 42  34  25	body 1
+ 55  46  32	body 2
+167 129  77	trim 0
+201 180 138	trim 1
+158 101  69	skin 0
+196 154 120	skin 1
+ 99  72  49	hair 0
+138 106  68	hair 1
+105 119 130	metal 0
+154 163 173	metal 1
+ 58  44  32	leather 0
+255 178  46	eyes 0

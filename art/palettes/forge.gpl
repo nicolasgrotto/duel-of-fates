@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - forge
+Columns: 4
+#
+ 50  38  33	cloak 0
+ 74  58  48	cloak 1
+ 96  77  62	cloak 2
+ 22  17  14	body 0
+ 33  26  21	body 1
+ 43  35  27	body 2
+ 76  56  46	trim 0
+106  82  64	trim 1
+115  84  68	skin 0
+160 122  94	skin 1
+ 42  28  22	hair 0
+ 58  42  30	hair 1
+ 98 104 109	metal 0
+138 143 150	metal 1
+ 42  31  24	leather 0
+255 178  46	eyes 0

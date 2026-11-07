@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - awakened_shadow
+Columns: 4
+#
+ 12  13  17	cloak 0
+ 18  18  25	cloak 1
+ 24  23  32	cloak 2
+  7   8  11	body 0
+ 11  11  16	body 1
+ 15  14  21	body 2
+ 30  32  39	trim 0
+ 42  43  54	trim 1
+ 99  81  75	skin 0
+138 116 104	skin 1
+ 12  12  15	hair 0
+ 16  16  21	hair 1
+ 68  72  79	metal 0
+ 94  99 110	metal 1
+ 18  18  24	leather 0
+255 178  46	eyes 0

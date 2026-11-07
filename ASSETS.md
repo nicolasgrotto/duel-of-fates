@@ -154,3 +154,22 @@ Todo asset do projeto (arte, fonte, som, música, shader de terceiros) tem uma l
 | --- | --- | --- |
 | `data/hilts/hilt_catalog.tres` | Dados originais do projeto; o desenho é feito por código em `presentation/fighters/hilt_painter.gd` | Do projeto |
 
+## Pipeline de imagens (task 25)
+
+**Decisão sobre `art/source/`: as imagens ficam fora do git.** Cada frame-chave gerado tem de 1 a 3 MB. Com três poses por lutador, extras, retentativas, retratos e fundos, a conta passa de 300 MB ao fim do elenco, e o repositório inteiro hoje tem dezenas de MB. O histórico do git nunca perderia esse peso depois de versionado.
+
+| O quê | Onde | Git |
+| --- | --- | --- |
+| Imagem bruta gerada | `art/source/<id>/*.png` | fora; o autor mantém cópia própria |
+| Manifesto e registro de prompts | `art/source/<id>/parts.json`, `prompts.md` | versionados, são a receita reproduzível |
+| Referência do sprite atual | `art/reference/<id>/` | fora; sai de `run.py reference` |
+| Resultado intermediário e relatórios | `art/processed/<id>/` | fora; sai de `run.py` |
+| Paleta `.gpl` | `art/palettes/*.gpl` | versionada; sai de `run.py gpl` |
+| Peça final | `assets/characters/<id>/` | versionada, com linha nesta tabela |
+
+A pasta `art/` não entra no export (`exclude_filter`) e tem `.gdignore`, para a Godot não importar as imagens brutas. Se a origem de uma peça se perder, a peça final no repositório continua valendo; só deixa de ser regenerável.
+
+| Arquivo | Origem | Licença |
+| --- | --- | --- |
+| `art/palettes/*.gpl` | Gerado do documento `docs/art-briefs/_palettes.md`, com cores do próprio projeto | Do projeto |
+

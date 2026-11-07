@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - elder
+Columns: 4
+#
+ 94  82  63	cloak 0
+138 124  92	cloak 1
+171 160 128	cloak 2
+ 41  38  30	body 0
+ 60  58  44	body 1
+ 78  77  57	body 2
+167 136  77	trim 0
+201 185 138	trim 1
+143 103  75	skin 0
+184 152 120	skin 1
+179 169 149	hair 0
+232 230 223	hair 1
+123 109  83	metal 0
+165 154 122	metal 1
+ 58  52  40	leather 0
+255 178  46	eyes 0

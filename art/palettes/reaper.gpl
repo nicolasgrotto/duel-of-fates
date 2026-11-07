@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - reaper
+Columns: 4
+#
+ 19  14  16	cloak 0
+ 28  21  23	cloak 1
+ 36  27  29	cloak 2
+ 10   8   9	body 0
+ 15  12  13	body 1
+ 19  16  17	body 2
+ 88  22  32	trim 0
+122  31  36	trim 1
+ 79  63  59	skin 0
+110  90  82	skin 1
+ 12  12  12	hair 0
+ 17  17  17	hair 1
+ 79  84  89	metal 0
+110 115 124	metal 1
+ 26  18  20	leather 0
+255 178  46	eyes 0

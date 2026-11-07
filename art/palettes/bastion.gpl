@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - bastion
+Columns: 4
+#
+ 42  48  37	cloak 0
+ 61  70  54	cloak 1
+ 78  91  70	cloak 2
+ 22  24  19	body 0
+ 31  35  28	body 1
+ 40  46  36	body 2
+ 32  34  27	trim 0
+ 44  47  38	trim 1
+ 79  56  46	skin 0
+110  82  64	skin 1
+ 30  21  17	hair 0
+ 42  31  24	hair 1
+ 90  96  85	metal 0
+124 133 118	metal 1
+ 28  28  24	leather 0
+255 178  46	eyes 0

@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - echo
+Columns: 4
+#
+ 23  22  29	cloak 0
+ 35  32  43	cloak 1
+ 46  42  56	cloak 2
+ 12  11  16	body 0
+ 18  16  23	body 1
+ 24  21  30	body 2
+ 41  38  48	trim 0
+ 58  53  66	trim 1
+ 99  76  69	skin 0
+138 110  96	skin 1
+ 15  14  17	hair 0
+ 21  19  24	hair 1
+ 88  92 100	metal 0
+122 127 138	metal 1
+ 25  22  28	leather 0
+255 178  46	eyes 0

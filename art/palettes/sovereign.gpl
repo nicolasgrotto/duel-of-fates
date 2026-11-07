@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - sovereign
+Columns: 4
+#
+ 22  19  27	cloak 0
+ 33  28  39	cloak 1
+ 44  36  51	cloak 2
+ 13  11  15	body 0
+ 19  16  22	body 1
+ 25  21  29	body 2
+ 41  36  48	trim 0
+ 58  50  66	trim 1
+ 90  75  71	skin 0
+125 106  98	skin 1
+ 12  12  12	hair 0
+ 17  17  17	hair 1
+ 99  89  76	metal 0
+138 127 106	metal 1
+ 24  20  28	leather 0
+255 178  46	eyes 0

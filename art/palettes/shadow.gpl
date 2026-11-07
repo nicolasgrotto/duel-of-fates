@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - shadow
+Columns: 4
+#
+ 21  22  28	cloak 0
+ 31  32  41	cloak 1
+ 40  41  53	cloak 2
+ 12  13  17	body 0
+ 18  19  25	body 1
+ 23  24  32	body 2
+ 30  32  39	trim 0
+ 42  43  54	trim 1
+ 99  81  75	skin 0
+138 116 104	skin 1
+ 14  16  19	hair 0
+ 20  21  27	hair 1
+ 89  97 104	metal 0
+125 133 144	metal 1
+ 24  24  30	leather 0
+255 178  46	eyes 0

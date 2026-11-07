@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - heron
+Columns: 4
+#
+ 32  52  56	cloak 0
+ 47  74  82	cloak 1
+ 61  93 107	cloak 2
+ 15  25  29	body 0
+ 22  35  42	body 1
+ 29  44  55	body 2
+101 145 151	trim 0
+159 184 191	trim 1
+165 102  76	skin 0
+200 160 136	skin 1
+ 33  25  23	hair 0
+ 46  36  32	hair 1
+105 119 130	metal 0
+154 163 173	metal 1
+ 30  38  43	leather 0
+255 178  46	eyes 0

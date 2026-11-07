@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - lynx
+Columns: 4
+#
+ 42  54  49	cloak 0
+ 62  79  74	cloak 1
+ 81 103  98	cloak 2
+ 21  29  28	body 0
+ 31  42  42	body 1
+ 40  54  55	body 2
+132 151 116	trim 0
+183 196 176	trim 1
+ 99  60  46	skin 0
+138  90  64	skin 1
+ 14  12  12	hair 0
+ 20  16  16	hair 1
+107 121 125	metal 0
+154 164 168	metal 1
+ 42  36  32	leather 0
+255 178  46	eyes 0

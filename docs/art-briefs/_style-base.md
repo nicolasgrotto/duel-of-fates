@@ -25,6 +25,20 @@ No text, no letters, no logos, no emblems, no insignia, no symbols on clothing, 
 - **Sem texto ou símbolo:** se aparecer qualquer emblema, logo ou letra, descartar a imagem. Não tentar apagar depois.
 - **Trajes de risco (D8):** armaduras e mantos escuros, máscaras e próteses seguem a tabela da proposta: por código ou por formas genéricas.
 - **Conferência:** toda imagem aprovada é olhada à mão, à procura de símbolos que lembrem marcas conhecidas.
-- **Registro:** salvar em `art/source/<id>/` com data e prompt, e contar em `_lessons.md`.
+- **Registro:** salvar em `art/source/<id>/` como `<pose>_<NN>.png`, com o tamanho original, sem reduzir nem limpar, com data e prompt em `prompts.md`, e contar em `_lessons.md`.
+
+## O que o pipeline espera da imagem
+
+A conversão está em `tools/art/pipeline/` (task 25). Ela tolera o que o gerador costuma fazer, mas estas regras evitam retrabalho:
+
+- **Fundo:** magenta chapado. A tolerância padrão é uma distância de 72 em RGB; resíduo mais longe disso, e ainda magenta, é **erro**, com arquivo e coordenada.
+- **Grade:** blocos do mesmo tamanho em toda a imagem. O pipeline detecta o tamanho, inclusive fracionário, e pega a cor mais comum do centro de cada bloco. Sem reamostragem bilinear em nenhuma etapa. Imagem sem grade única não passa de forma limpa.
+- **Cores:** perto das 16 cores de [_palettes.md](_palettes.md). Até a distância 42 em RGB, a cor vira a da paleta e entra no relatório como limpeza. Mais longe, é **erro**: o script não troca por uma cor que ela não é.
+- **Contorno:** o preto puro vira o tom mais escuro do slot vizinho, e a borda do lado da sombra vira o tom mais escuro do próprio slot, por script.
+- **Pixel solto:** pixel sem vizinho sai; pixel isolado de outro tom do mesmo slot é corrigido; pixel isolado de outro slot, como um olho, fica e vai para a lista de retoque manual.
+- **Recorte de luz:** cor saturada ou próxima da lâmina na borda de uma peça é **erro**, por causa da D4.
+- **Peças do rig:** `art/source/<id>/parts.json` diz, peça a peça, o recorte em pixels da grade, o pivô, o quadro e a origem, `ai` ou `code`.
+- **Paleta para o Pixelorama:** `python tools/art/pipeline/run.py gpl <id>` grava `art/palettes/<id>.gpl`.
+- **Referência:** `python tools/art/pipeline/run.py reference <id>` grava a pose atual em `art/reference/<id>/`.
 
 Revisar este arquivo a partir das lições do piloto.

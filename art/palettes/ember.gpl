@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - ember
+Columns: 4
+#
+ 61  26  20	cloak 0
+ 90  44  30	cloak 1
+117  62  39	cloak 2
+ 24  12  10	body 0
+ 36  20  15	body 1
+ 47  28  19	body 2
+177 149 109	trim 0
+216 205 182	trim 1
+101  68  58	skin 0
+140 100  80	skin 1
+ 19  12  10	hair 0
+ 26  18  14	hair 1
+ 98 104 109	metal 0
+138 143 150	metal 1
+ 42  26  20	leather 0
+255 178  46	eyes 0

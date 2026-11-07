@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - foretold
+Columns: 4
+#
+149 134 110	cloak 0
+201 195 181	cloak 1
+249 249 247	cloak 2
+ 29  33  39	body 0
+ 42  47  58	body 1
+ 55  60  75	body 2
+  9 145 255	trim 0
+111 178 255	trim 1
+133  93  73	skin 0
+176 138 110	skin 1
+ 42  29  23	hair 0
+ 58  42  32	hair 1
+105 119 130	metal 0
+154 163 173	metal 1
+ 42  38  34	leather 0
+255 178  46	eyes 0

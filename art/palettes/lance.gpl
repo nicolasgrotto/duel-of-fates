@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Duel of Fates - lance
+Columns: 4
+#
+ 39  35  49	cloak 0
+ 59  51  72	cloak 1
+ 78  66  94	cloak 2
+ 18  17  24	body 0
+ 28  25  36	body 1
+ 37  32  47	body 2
+ 75  65  96	trim 0
+108  90 134	trim 1
+112  84  71	skin 0
+156 122  98	skin 1
+ 29  24  35	hair 0
+ 42  34  48	hair 1
+ 99 109 121	metal 0
+142 150 163	metal 1
+ 37  32  44	leather 0
+255 178  46	eyes 0
