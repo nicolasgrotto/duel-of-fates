@@ -6,6 +6,8 @@
     python tools/art/pipeline/run.py sheet a.png b.png --columns 2 --output sheet.png
     python tools/art/pipeline/run.py gpl guardian
     python tools/art/pipeline/run.py reference guardian
+    python tools/art/pipeline/run.py parts guardian art/source/guardian/idle_01.png --variant ai --parts head,hair,torso
+    python tools/art/pipeline/run.py repack guardian --variant ai --manual-minutes 12
 
 Exit code 0 means no errors. Errors are listed per file, with coordinates, in report.txt and report.json.
 """
@@ -19,9 +21,11 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import atlas
+import extract
 import image_steps as steps
 import palettes
 import process
+import variant
 from report import Report, log_time
 
 ROOT = palettes.ROOT
@@ -82,6 +86,60 @@ def run_reference(args):
     return Report(), output
 
 
+def run_parts(args):
+    godot = args.godot or os.environ.get("GODOT", DEFAULT_GODOT)
+    palette = palettes.load(args.palette or args.id)
+    layout_folder = args.layout or os.path.join(ROOT, "art", "processed", args.id, "layout")
+    layout = os.path.join(layout_folder, f"{args.id}_layout.json")
+    if not os.path.exists(layout):
+        os.makedirs(layout_folder, exist_ok=True)
+        code = subprocess.call([godot, "--path", ROOT, "--resolution", "640x360", "res://tools/art/pipeline/rig_export.tscn", "--", args.id, os.path.abspath(layout_folder)])
+        if code != 0:
+            raise SystemExit(code)
+    base_art = os.path.join(ROOT, "assets", "characters", args.id, "art.tres")
+    with open(base_art, encoding="utf-8") as handle:
+        pivots = variant.read_pivots(handle.read())
+    source = steps.load_rgba(args.image)
+    keyed, _ = steps.remove_chroma(source, args.tolerance)
+    period, offset_x, offset_y = steps.detect_block(keyed) if args.block is None else (args.block, 0.0, 0.0)
+    reduced = steps.reduce_to_grid(keyed, period, offset_x, offset_y)
+    parts = [name.strip() for name in args.parts.split(",") if name.strip()]
+    base_fill = [name.strip() for name in (args.fill_from_code or "").split(",") if name.strip()]
+    results, stats, _ = extract.extract_parts(layout, ROOT, reduced, palette, parts, pivots=pivots, base_fill=base_fill)
+    report = Report()
+    name = os.path.basename(args.image)
+    report.stat(name, "block", period)
+    for key, value in stats.items():
+        report.stat(name, key, value)
+    for part, data in results.items():
+        report.stat(part, "size", f"{data['color'].shape[1]}x{data['color'].shape[0]}")
+        report.stat(part, "from_image", data["known"])
+        report.stat(part, "filled_hidden", data["hidden"])
+        report.stat(part, "filled_from_code", data["from_base"])
+        report.cleaned(part, "orphans", data["orphans"])
+        report.cleaned(part, "specks", data["specks"])
+        for x, y in data["review"]:
+            report.manual(part, "isolated_detail", "pixel isolado de outro slot: conferir se é detalhe real", x, y)
+        for code, message, x, y in extract.check_part(data["color"], palette):
+            report.error(part, code, message, x, y)
+    missing = sorted(set(parts) - set(results))
+    for part in missing:
+        report.error(part, "missing_part", "a peça não aparece no rig exportado")
+    target = os.path.join(ROOT, "assets", "characters", f"{args.id}_{args.variant}")
+    processed = os.path.join(ROOT, "art", "processed", args.id, args.variant)
+    variant.write_variant(base_art, target, results, palette, processed)
+    return report, processed
+
+
+def run_repack(args):
+    palette = palettes.load(args.palette or args.id)
+    target = os.path.join(ROOT, "assets", "characters", f"{args.id}_{args.variant}")
+    processed = os.path.join(ROOT, "art", "processed", args.id, args.variant)
+    report = Report()
+    variant.repack(target, processed, palette, report, extract.check_part)
+    return report, processed
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -121,7 +179,24 @@ def build_parser():
     reference.add_argument("--output")
     reference.add_argument("--godot")
     reference.set_defaults(handler=run_reference)
-    for sub in (image, rig):
+    parts = commands.add_parser("parts")
+    parts.add_argument("id")
+    parts.add_argument("image")
+    parts.add_argument("--variant", required=True)
+    parts.add_argument("--parts", required=True)
+    parts.add_argument("--palette")
+    parts.add_argument("--fill-from-code")
+    parts.add_argument("--layout")
+    parts.add_argument("--block", type=float)
+    parts.add_argument("--tolerance", type=float, default=steps.DEFAULT_CHROMA_TOLERANCE)
+    parts.add_argument("--godot")
+    parts.set_defaults(handler=run_parts)
+    repack = commands.add_parser("repack")
+    repack.add_argument("id")
+    repack.add_argument("--variant", required=True)
+    repack.add_argument("--palette")
+    repack.set_defaults(handler=run_repack)
+    for sub in (image, rig, parts, repack):
         sub.add_argument("--manual-minutes", type=float)
     return parser
 
@@ -134,7 +209,7 @@ def main(argv=None):
     if report.files:
         report.save(folder)
         print(report.text(), end="")
-    if args.command in ("image", "rig"):
+    if args.command in ("image", "rig", "parts", "repack"):
         log_time(folder, args.command, elapsed, getattr(args, "manual_minutes", None))
     return 1 if report.error_count() else 0
 
