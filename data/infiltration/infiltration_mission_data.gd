@@ -13,6 +13,7 @@ enum Objective { INFILTRATION, INCURSION }
 @export var terminals: PackedVector2Array
 @export var prisoner_spawns: PackedVector2Array
 @export var minimum_prisoners: int = 0
+@export var prisoners_join: bool = false
 @export var extraction: Vector2
 @export var extraction_radius: float = 96.0
 @export var bonus_seconds: float = 90.0

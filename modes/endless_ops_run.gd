@@ -1,10 +1,12 @@
 class_name EndlessOpsRun
 extends RefCounted
 
-enum Phase { ROUTE, ROOM, UPGRADE, WON, LOST }
+enum Phase { ROUTE, ROOM, UPGRADE, WON, LOST, EVENT }
+enum Shape { OPEN, PILLARS, CROSS, CORNER, RING }
 
 const CATALOG: EndlessOpsCatalog = preload("res://data/blaster_ops/roguelite/catalog.tres")
-const FORMAT_VERSION: int = 1
+const FORMAT_VERSION: int = 2
+const LAYOUT_SALT: int = 0x5EED
 
 var seed_value: int
 var tutorial: bool
@@ -23,6 +25,10 @@ var ticks: int = 0
 var elites: int = 0
 var barriers: int = 0
 var current: int = -1
+var boss: int = 0
+var event_offers: PackedInt32Array = []
+var allies: Array[StringName] = []
+var powers: Array[StringName] = []
 
 
 func _init(run_seed: int = 1, guided: bool = false) -> void:
@@ -51,6 +57,16 @@ func _generate() -> void:
 			if tutorial:
 				room = CATALOG.tutorial_rooms[step]
 			nodes.append({"step": step, "column": column, "room": room, "chunk": CATALOG.tutorial_chunks[step] if tutorial else rng.randi_range(0, CATALOG.chunks.size() - 1), "event": rng.randi_range(0, 2), "offer_seed": rng.randi()})
+	_layout()
+
+
+func _layout() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = seed_value ^ LAYOUT_SALT
+	boss = rng.randi_range(0, maxi(CATALOG.bosses.size() - 1, 0))
+	for node in nodes:
+		node["shape"] = Shape.OPEN if tutorial or not CATALOG.shapes else rng.randi_range(0, Shape.size() - 1)
+		node["wave_seed"] = rng.randi()
 
 
 func reachable(index: int) -> bool:
@@ -72,6 +88,112 @@ func enter(index: int) -> bool:
 
 func room() -> EndlessOpsRoom:
 	return CATALOG.rooms[nodes[current].room]
+
+
+func boss_data() -> EndlessOpsBoss:
+	return null if tutorial or CATALOG.bosses.is_empty() else CATALOG.bosses[boss]
+
+
+func event_choice(index: int) -> Dictionary:
+	if index < 0 or index >= CATALOG.events.size():
+		return {}
+	var event: EndlessOpsEvent = CATALOG.events[index]
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = int(nodes[maxi(current, 0)].offer_seed) + index
+	var choice: Dictionary = {"event": index}
+	match event.kind:
+		EndlessOpsEvent.Kind.RECRUIT:
+			if not event.allies.is_empty():
+				choice["ally"] = event.allies[rng.randi_range(0, event.allies.size() - 1)].id
+		EndlessOpsEvent.Kind.POWER:
+			var pool: Array[BlasterOpsPowerData] = []
+			for power in event.powers:
+				if not power.power.id in powers and not _equips(power):
+					pool.append(power)
+			if not pool.is_empty():
+				choice["power"] = pool[rng.randi_range(0, pool.size() - 1)].power.id
+	return choice
+
+
+func _equips(power: BlasterOpsPowerData) -> bool:
+	var loadout: BlasterOpsLoadout = BlasterOpsTraining.mission_loadout(CharacterRoster.character(character_id), weapon_id)
+	for slot in loadout.slot_count():
+		if loadout.slot(slot) != null and loadout.slot(slot).power == power.power:
+			return true
+	return false
+
+
+func event_available(index: int) -> bool:
+	var event: EndlessOpsEvent = CATALOG.events[index]
+	match event.kind:
+		EndlessOpsEvent.Kind.RECRUIT:
+			return allies.size() < CATALOG.max_allies and event_choice(index).has("ally")
+		EndlessOpsEvent.Kind.POWER:
+			return event_choice(index).has("power") and free_power_slots() > 0
+		EndlessOpsEvent.Kind.BLOOD_PACT, EndlessOpsEvent.Kind.TRAINING:
+			return not _eligible().is_empty()
+	return true
+
+
+func free_power_slots() -> int:
+	var loadout: BlasterOpsLoadout = BlasterOpsTraining.mission_loadout(CharacterRoster.character(character_id), weapon_id)
+	return BlasterOpsTraining.MAX_POWER_SLOTS - loadout.slot_count() - powers.size()
+
+
+func choose_event(index: int) -> bool:
+	if phase != Phase.EVENT or (index >= 0 and not index in event_offers):
+		return false
+	if index >= 0:
+		_apply_choice(event_choice(index))
+	event_offers.clear()
+	if visited.size() == CATALOG.steps:
+		phase = Phase.WON
+	else:
+		phase = Phase.UPGRADE
+		_offer()
+	return true
+
+
+func _apply_choice(choice: Dictionary) -> void:
+	var event: EndlessOpsEvent = CATALOG.events[choice.event]
+	match event.kind:
+		EndlessOpsEvent.Kind.RECRUIT:
+			allies.append(choice.ally)
+		EndlessOpsEvent.Kind.POWER:
+			powers.append(choice.power)
+		EndlessOpsEvent.Kind.BLOOD_PACT:
+			health = maxf(health - event.amount, 1.0)
+			_grant_random(event.levels)
+		EndlessOpsEvent.Kind.DEPOT:
+			barriers += int(event.amount)
+		EndlessOpsEvent.Kind.SPRING:
+			health = minf(health + event.amount, maximum_health())
+		EndlessOpsEvent.Kind.TRAINING:
+			_grant_random(event.levels)
+
+
+func _grant_random(count: int) -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = int(nodes[current].offer_seed) ^ LAYOUT_SALT
+	for time in count:
+		var pool: PackedInt32Array = _eligible()
+		if pool.is_empty():
+			return
+		_grant(pool[rng.randi_range(0, pool.size() - 1)])
+
+
+func _offer_events() -> void:
+	event_offers.clear()
+	var pool: PackedInt32Array = []
+	for index in CATALOG.events.size():
+		if event_available(index):
+			pool.append(index)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = int(nodes[current].offer_seed) ^ (LAYOUT_SALT * 2)
+	for count in mini(CATALOG.event_offer_count, pool.size()):
+		var pick: int = rng.randi_range(0, pool.size() - 1)
+		event_offers.append(pool[pick])
+		pool.remove_at(pick)
 
 
 func has_blaster() -> bool:
@@ -104,14 +226,29 @@ func complete(sim: BlasterOpsSimulation) -> bool:
 	if room().kind == EndlessOpsRoom.Kind.ELITE:
 		elites += 1
 	health = minf(health + room().heal, maximum_health())
+	_keep_allies(sim)
 	if room().kind == EndlessOpsRoom.Kind.EVENT:
-		_apply_event()
+		if CATALOG.events.is_empty() or tutorial:
+			_apply_event()
+		else:
+			_offer_events()
+			if not event_offers.is_empty():
+				phase = Phase.EVENT
+				return true
 	if visited.size() == CATALOG.steps:
 		phase = Phase.WON
 	else:
 		phase = Phase.UPGRADE
 		_offer()
 	return true
+
+
+func _keep_allies(sim: BlasterOpsSimulation) -> void:
+	var kept: Array[StringName] = []
+	for index in allies.size():
+		if index < sim.prisoners.size() and sim.prisoners[index].health > 0.0:
+			kept.append(allies[index])
+	allies = kept
 
 
 func _apply_event() -> void:
@@ -183,7 +320,14 @@ func reward_indices() -> PackedInt32Array:
 func checkpoint() -> Dictionary:
 	if tutorial or phase not in [Phase.ROUTE, Phase.UPGRADE]:
 		return {}
-	return {"version": FORMAT_VERSION, "seed": seed_value, "character": String(character_id), "weapon": String(weapon_id), "costume": costume, "blade": blade, "phase": phase, "visited": visited.duplicate(), "levels": levels.duplicate(), "health": health, "ticks": ticks, "elites": elites, "barriers": barriers, "current": current}
+	return {"version": FORMAT_VERSION, "seed": seed_value, "character": String(character_id), "weapon": String(weapon_id), "costume": costume, "blade": blade, "phase": phase, "visited": visited.duplicate(), "levels": levels.duplicate(), "health": health, "ticks": ticks, "elites": elites, "barriers": barriers, "current": current, "allies": _names(allies), "powers": _names(powers)}
+
+
+static func _names(values: Array[StringName]) -> PackedStringArray:
+	var names: PackedStringArray = []
+	for value in values:
+		names.append(String(value))
+	return names
 
 
 static func resume(value: Dictionary) -> EndlessOpsRun:
@@ -223,6 +367,14 @@ static func resume(value: Dictionary) -> EndlessOpsRun:
 	run.ticks = maxi(int(value.get("ticks", 0)), 0)
 	run.elites = maxi(int(value.get("elites", 0)), 0)
 	run.barriers = maxi(int(value.get("barriers", 0)), 0)
+	var saved_allies: Variant = value.get("allies", PackedStringArray())
+	var saved_powers: Variant = value.get("powers", PackedStringArray())
+	if typeof(saved_allies) != TYPE_PACKED_STRING_ARRAY or typeof(saved_powers) != TYPE_PACKED_STRING_ARRAY or saved_allies.size() > CATALOG.max_allies or saved_powers.size() > BlasterOpsTraining.MAX_POWER_SLOTS:
+		return null
+	for name in saved_allies:
+		run.allies.append(StringName(name))
+	for name in saved_powers:
+		run.powers.append(StringName(name))
 	if run.phase == Phase.UPGRADE:
 		run._offer()
 	return run

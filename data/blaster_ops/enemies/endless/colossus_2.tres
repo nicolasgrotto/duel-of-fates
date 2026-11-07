@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BlasterOpsEnemyData" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/bolts/ironstride_shell.tres" id="bolt"]
+[ext_resource type="Texture2D" path="res://assets/infiltration/walker.png" id="texture"]
+
+[resource]
+script = ExtResource("script")
+id = &"colossus_2"
+kind = 1
+health = 560.0
+vision_range = 1000.0
+vision_degrees = 360.0
+can_raise_alarm = false
+prefers_prisoners = false
+takedown_immune = true
+respawn_seconds = 0.0
+initial_delay = 1.0
+supply_value = 6
+speed = 290.0
+preferred_range = 300.0
+telegraph_seconds = 0.5
+fire_interval = 1.4
+shot_angles = PackedFloat32Array(-36, -24, -12, 0, 12, 24, 36)
+attack_degrees = 360.0
+body_radius = 30.0
+front_damage_ratio = 0.6
+front_degrees = 120.0
+blast_radius = 90.0
+blast_damage = 14.0
+melee_damage = 18.0
+melee_guard_vigor = 24.0
+melee_range = 80.0
+melee_interval = 1.1
+melee_flinch = 0.35
+sprite = 1
+bolt = ExtResource("bolt")
+texture = ExtResource("texture")

@@ -1529,7 +1529,7 @@ ENDLESS_WON,Operação concluída: chefe derrotado.,Operation complete: boss def
 ENDLESS_LOST,Operação encerrada. Comece de novo com a mesma semente para repetir a rota.,Operation ended. Start again with the same seed to replay the route.
 ENDLESS_CLEAR,Elimine os inimigos e siga até a saída.,Eliminate the enemies and reach the exit.
 ENDLESS_BOSS,Derrote o chefe nas três fases.,Defeat the boss through all three phases.
-ENDLESS_REST,Opere o terminal para recuperar até 35 de vida.,Use the terminal to recover up to 35 health.
+ENDLESS_REST,Opere o terminal para recuperar até 25 de vida.,Use the terminal to recover up to 25 health.
 ENDLESS_EVENT_0,Opere o terminal: recuperação de até 20 de vida.,Use the terminal: recover up to 20 health.
 ENDLESS_EVENT_1,Opere o terminal: duas cargas de barreira.,Use the terminal: two barrier charges.
 ENDLESS_EVENT_2,Opere o terminal: um nível de melhoria disponível.,Use the terminal: one available upgrade level.
@@ -1552,3 +1552,53 @@ ENDLESS_ROOM_LATER,Escolha uma sala conectada na próxima etapa.,Choose a connec
 ENDLESS_UP_CADENCE_BLADE,Recuperação de corte -8% por nível.,Blade recovery -8% per level.
 ENDLESS_UP_CAPACITY_BLADE,Vigor máximo +20 por nível.,Maximum stamina +20 per level.
 ENDLESS_UP_COOLING_BLADE,Regeneração de Vigor +20% por nível.,Stamina regeneration +20% per level.
+ENDLESS_CHOOSE_EVENT,"Escolha o que o terminal oferece, ou siga sem nada.","Choose what the terminal offers, or move on with nothing."
+ENDLESS_ROOMS_LEGEND,Salas,Rooms
+ENDLESS_BOSSES_LEGEND,Chefes possíveis,Possible bosses
+ENDLESS_FINAL_BOSS,Chefe final,Final boss
+ENDLESS_MODIFIERS,Modificadores,Modifiers
+ENDLESS_PASSIVES,Passivas,Passives
+ENDLESS_NO_PASSIVES,Nenhuma melhoria ainda.,No upgrades yet.
+ENDLESS_COMPANY,Reforços da operação,Operation reinforcements
+ENDLESS_EV_SKIP,Seguir sem nada,Move on with nothing
+ENDLESS_ROOM_COMBAT_INFO,"duas ondas de inimigos, vindas de vários pontos",two enemy waves from several entry points
+ENDLESS_ROOM_ELITE_INFO,três ondas com inimigos de elite,three waves with elite enemies
+ENDLESS_ROOM_REST_INFO,terminal que recupera 25 de vida,terminal that restores 25 health
+ENDLESS_ROOM_EVENT_INFO,terminal com duas ofertas à escolha,terminal with two offers to choose from
+ENDLESS_ROOM_BOSS_INFO,chefe único de três fases,unique three-phase boss
+ENDLESS_SHAPE_0,sala aberta,open room
+ENDLESS_SHAPE_1,sala de pilares,pillar room
+ENDLESS_SHAPE_2,sala em cruz,cross room
+ENDLESS_SHAPE_3,sala em L,L-shaped room
+ENDLESS_SHAPE_4,sala em anel,ring room
+ENDLESS_BOSS_COLOSSUS,Colosso de Ferro,Iron Colossus
+ENDLESS_BOSS_COLOSSUS_INFO,robô de assalto: dispara em leque e investe em linha reta depois de parar e mirar.,assault robot: fires in a fan and charges in a straight line after stopping to aim.
+ENDLESS_BOSS_COLOSSUS_0,Colosso · leque,Colossus · fan
+ENDLESS_BOSS_COLOSSUS_1,Colosso · drones,Colossus · drones
+ENDLESS_BOSS_COLOSSUS_2,Colosso · granadas,Colossus · shells
+ENDLESS_BOSS_OPERATOR,Operador de Enxame,Swarm Operator
+ENDLESS_BOSS_OPERATOR_INFO,"operador de robôs: mantém distância, protege os robôs e chama reforços a cada fase.","robot operator: keeps his distance, shields his robots and calls reinforcements each phase."
+ENDLESS_BOSS_OPERATOR_0,Operador · escolta,Operator · escort
+ENDLESS_BOSS_OPERATOR_1,Operador · enxame,Operator · swarm
+ENDLESS_BOSS_OPERATOR_2,Operador · reparo,Operator · repair
+ENDLESS_BOSS_WANDERER,Andarilho do Fluxo,Flow Wanderer
+ENDLESS_BOSS_WANDERER_INFO,"usuário do Fluxo: circula perto, desvia tiros com a lâmina e empurra com ondas de choque.","Flow user: circles close, deflects shots with his blade and pushes with shockwaves."
+ENDLESS_BOSS_WANDERER_0,Andarilho · lâmina,Wanderer · blade
+ENDLESS_BOSS_WANDERER_1,Andarilho · avanço,Wanderer · lunge
+ENDLESS_BOSS_WANDERER_2,Andarilho · tempestade,Wanderer · storm
+ENDLESS_EV_RECRUIT,Recrutar aliado,Recruit an ally
+ENDLESS_EV_RECRUIT_INFO,"Acompanha a operação nas próximas salas. Se cair, é perdido. No máximo dois.",Joins the operation for the next rooms. Lost if they fall. Two at most.
+ENDLESS_EV_POWER,Poder especial,Special power
+ENDLESS_EV_POWER_INFO,"Um poder extra num espaço livre, até o fim da operação.",An extra power in a free slot until the operation ends.
+ENDLESS_EV_BLOOD_PACT,Pacto de sangue,Blood pact
+ENDLESS_EV_BLOOD_PACT_INFO,Perde 20 de vida e ganha dois níveis de melhorias disponíveis.,Lose 20 health and gain two available upgrade levels.
+ENDLESS_EV_DEPOT,Depósito,Depot
+ENDLESS_EV_DEPOT_INFO,Três cargas de barreira.,Three barrier charges.
+ENDLESS_EV_SPRING,Fonte,Spring
+ENDLESS_EV_SPRING_INFO,Recupera 25 de vida.,Restore 25 health.
+ENDLESS_EV_TRAINING,Treinamento,Training
+ENDLESS_EV_TRAINING_INFO,"Um nível de melhoria disponível, sorteado.",One random available upgrade level.
+ENDLESS_CHUNK_POST,Posto,Post
+ENDLESS_CHUNK_GALLERY,Galeria,Gallery
+ENDLESS_CHUNK_HANGAR,Hangar,Hangar
+ENDLESS_CHUNK_LOCK,Eclusa,Lock

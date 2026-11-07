@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EndlessOpsBoss" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_boss.gd" id="script"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_phase_data.gd" id="phase_script"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="enemy_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/boss_colossus.png" id="icon"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/colossus_0.tres" id="colossus_0"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/colossus_1.tres" id="colossus_1"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/colossus_2.tres" id="colossus_2"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/crusher.tres" id="crusher"]
+
+[sub_resource type="Resource" id="p0"]
+script = ExtResource("phase_script")
+health_ratio = 1.0
+title_key = "ENDLESS_BOSS_COLOSSUS_0"
+enemy = ExtResource("colossus_0")
+strafe = 1.0
+movement = 1
+pace = 0.25
+charge_interval = 6.0
+charge_telegraph = 0.8
+charge_seconds = 0.9
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("phase_script")
+health_ratio = 0.6
+title_key = "ENDLESS_BOSS_COLOSSUS_1"
+enemy = ExtResource("colossus_1")
+strafe = 1.0
+movement = 1
+pace = 0.25
+charge_interval = 4.5
+charge_telegraph = 0.7
+charge_seconds = 0.9
+summons = Array[ExtResource("enemy_script")]([ExtResource("crusher"), ExtResource("crusher")])
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("phase_script")
+health_ratio = 0.3
+title_key = "ENDLESS_BOSS_COLOSSUS_2"
+enemy = ExtResource("colossus_2")
+strafe = 1.0
+movement = 1
+pace = 0.3
+charge_interval = 4.0
+charge_telegraph = 0.6
+charge_seconds = 1.0
+
+[resource]
+script = ExtResource("script")
+id = &"colossus"
+name_key = "ENDLESS_BOSS_COLOSSUS"
+description_key = "ENDLESS_BOSS_COLOSSUS_INFO"
+icon = ExtResource("icon")
+phases = Array[ExtResource("phase_script")]([SubResource("p0"), SubResource("p1"), SubResource("p2")])

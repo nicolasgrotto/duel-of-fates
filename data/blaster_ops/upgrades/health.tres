@@ -1,11 +1,13 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/up_health.png" id="icon"]
 
 [resource]
 script = ExtResource("script")
 id = &"health"
 name_key = "ENDLESS_UP_HEALTH"
+icon = ExtResource("icon")
 description_key = "ENDLESS_UP_HEALTH_DESC"
 property = &"health"
 amount = 15.0

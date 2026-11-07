@@ -19,6 +19,8 @@ func _init(mission: InfiltrationMissionData) -> void:
 	copied.resize(data.terminals.size())
 	recruited.resize(data.prisoner_spawns.size())
 	extracted.resize(recruited.size())
+	if data.prisoners_join:
+		recruited.fill(1)
 
 
 func nearby_object(sim: InfiltrationSimulation) -> int:

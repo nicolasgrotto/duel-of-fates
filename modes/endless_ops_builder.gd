@@ -2,7 +2,10 @@ class_name EndlessOpsBuilder
 extends RefCounted
 
 
-static func map_for(chunk: EndlessOpsChunk, modifiers: PackedInt32Array) -> BlasterOpsArenaData:
+const ALLY_OFFSET: float = 0.6
+
+
+static func map_for(chunk: EndlessOpsChunk, modifiers: PackedInt32Array, shape: int = EndlessOpsRun.Shape.OPEN) -> BlasterOpsArenaData:
 	var source: BlasterOpsArenaData = chunk.source.map as BlasterOpsArenaData
 	var map: BlasterOpsArenaData = BlasterOpsArenaData.new()
 	map.id = chunk.id
@@ -19,12 +22,13 @@ static func map_for(chunk: EndlessOpsChunk, modifiers: PackedInt32Array) -> Blas
 			var border: bool = x == 0 or y == 0 or x == chunk.region.size.x - 1 or y == chunk.region.size.y - 1
 			row += "#" if border else source.rows[chunk.region.position.y + y].substr(chunk.region.position.x + x, 1)
 		map.rows.append(row)
+	_apply_shape(map, chunk, shape)
 	var cover_scale: float = 1.0
 	for index in modifiers:
 		cover_scale *= EndlessOpsRun.CATALOG.modifiers[index].cover_scale
 	for original in source.covers:
 		var cell: Vector2i = original.cell - chunk.region.position
-		if cell.x <= 0 or cell.y <= 0 or cell.x >= chunk.region.size.x - 1 or cell.y >= chunk.region.size.y - 1:
+		if cell.x <= 0 or cell.y <= 0 or cell.x >= chunk.region.size.x - 1 or cell.y >= chunk.region.size.y - 1 or map.rows[cell.y].unicode_at(cell.x) == 35:
 			continue
 		var cover: BlasterOpsCoverData = original.duplicate() as BlasterOpsCoverData
 		cover.cell = cell
@@ -32,6 +36,109 @@ static func map_for(chunk: EndlessOpsChunk, modifiers: PackedInt32Array) -> Blas
 		cover.health *= cover_scale
 		map.covers.append(cover)
 	return map
+
+
+static func shape_walls(chunk: EndlessOpsChunk, shape: int) -> Array[Vector2i]:
+	var size: Vector2i = chunk.region.size
+	var walls: Array[Vector2i] = []
+	var inner: Rect2i = Rect2i(Vector2i.ONE, size - Vector2i(2, 2))
+	match shape:
+		EndlessOpsRun.Shape.PILLARS:
+			for y in range(3, size.y - 3):
+				for x in range(3, size.x - 3):
+					if (x - 3) % 6 < 2 and (y - 3) % 5 < 2:
+						walls.append(Vector2i(x, y))
+		EndlessOpsRun.Shape.CROSS:
+			var corner: Vector2i = Vector2i(maxi(size.x / 4, 2), maxi(size.y / 4, 2))
+			for y in range(1, size.y - 1):
+				for x in range(1, size.x - 1):
+					var near_x: bool = x <= corner.x or x >= size.x - 1 - corner.x
+					var near_y: bool = y <= corner.y or y >= size.y - 1 - corner.y
+					if near_x and near_y:
+						walls.append(Vector2i(x, y))
+		EndlessOpsRun.Shape.CORNER:
+			var reach: Vector2i = Vector2i(size.x * 2 / 5, size.y * 2 / 5)
+			var right: bool = chunk.entry.x < size.x / 2
+			var bottom: bool = chunk.entry.y < size.y / 2
+			for y in range(1, size.y - 1):
+				for x in range(1, size.x - 1):
+					var in_x: bool = x >= size.x - 1 - reach.x if right else x <= reach.x
+					var in_y: bool = y >= size.y - 1 - reach.y if bottom else y <= reach.y
+					if in_x and in_y:
+						walls.append(Vector2i(x, y))
+		EndlessOpsRun.Shape.RING:
+			var block: Vector2i = Vector2i(maxi(size.x / 3, 2), maxi(size.y / 3, 2))
+			var origin: Vector2i = (size - block) / 2
+			for y in range(origin.y, origin.y + block.y):
+				for x in range(origin.x, origin.x + block.x):
+					walls.append(Vector2i(x, y))
+	return walls.filter(func(cell: Vector2i) -> bool: return inner.has_point(cell))
+
+
+static func _apply_shape(map: BlasterOpsArenaData, chunk: EndlessOpsChunk, shape: int) -> void:
+	if shape == EndlessOpsRun.Shape.OPEN:
+		return
+	var keep: Array[Vector2i] = _key_cells(chunk)
+	var protected: Dictionary = {}
+	for cell in keep:
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				protected[cell + Vector2i(dx, dy)] = true
+	var rows: PackedStringArray = map.rows.duplicate()
+	for cell in shape_walls(chunk, shape):
+		if not protected.has(cell):
+			rows[cell.y] = rows[cell.y].substr(0, cell.x) + "#" + rows[cell.y].substr(cell.x + 1)
+	if _connected(rows, keep):
+		map.rows = rows
+
+
+static func _key_cells(chunk: EndlessOpsChunk) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = [chunk.entry, chunk.exit, chunk.terminal]
+	for spawn in chunk.spawns:
+		cells.append(Vector2i(spawn))
+	return cells
+
+
+static func _connected(rows: PackedStringArray, cells: Array[Vector2i]) -> bool:
+	var seen: Dictionary = {cells[0]: true}
+	var frontier: Array[Vector2i] = [cells[0]]
+	while not frontier.is_empty():
+		var cell: Vector2i = frontier.pop_back()
+		for step in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = cell + step
+			if seen.has(next) or next.y < 0 or next.y >= rows.size() or next.x < 0 or next.x >= rows[next.y].length():
+				continue
+			var tile: int = rows[next.y].unicode_at(next.x)
+			if tile == 35 or tile == 67:
+				continue
+			seen[next] = true
+			frontier.append(next)
+	for cell in cells:
+		if not seen.has(cell):
+			return false
+	return true
+
+
+static func wave_plan(run: EndlessOpsRun, room: EndlessOpsRoom, chunk: EndlessOpsChunk) -> Array:
+	var plan: Array = []
+	if room.pool.is_empty() or room.waves <= 0 or run.tutorial:
+		var fixed: Array = []
+		for index in room.enemies.size():
+			fixed.append([room.enemies[index], index % maxi(chunk.spawns.size(), 1)])
+		if not fixed.is_empty():
+			plan.append(fixed)
+		return plan
+	var node: Dictionary = run.nodes[run.current]
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = int(node.get("wave_seed", node.offer_seed))
+	var count: int = mini(room.wave_size + int(floor(node.step * room.wave_growth)), room.wave_cap)
+	for wave in room.waves:
+		var entries: Array = []
+		var start: int = rng.randi_range(0, maxi(chunk.spawns.size() - 1, 0))
+		for slot in count + (1 if wave == room.waves - 1 else 0):
+			entries.append([room.pool[rng.randi_range(0, room.pool.size() - 1)], (start + slot) % maxi(chunk.spawns.size(), 1)])
+		plan.append(entries)
+	return plan
 
 
 static func _point(cell: Vector2i, tile_size: float) -> Vector2:
@@ -58,7 +165,7 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 	mission.title_key = room.name_key
 	mission.briefing_key = "ENDLESS_INTRO"
 	mission.objective = InfiltrationMissionData.Objective.INCURSION
-	mission.map = map_for(chunk, run.modifiers)
+	mission.map = map_for(chunk, run.modifiers, int(node.get("shape", EndlessOpsRun.Shape.OPEN)))
 	mission.tutorial = run.tutorial
 	mission.intermission_seconds = catalog.stage_prep_seconds
 	mission.enemy_damage_scale = catalog.tutorial_damage_scale if run.tutorial else catalog.damage_scale
@@ -68,19 +175,19 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 	var speed_scale: float = 1.0
 	for index in run.modifiers:
 		speed_scale *= catalog.modifiers[index].speed_scale
-	for index in room.enemies.size():
-		var placement: InfiltrationEnemyPlacement = InfiltrationEnemyPlacement.new()
-		placement.reinforcement = true
-		placement.enemy = room.enemies[index].duplicate() as BlasterOpsEnemyData
-		placement.enemy.speed *= speed_scale
-		placement.position = (chunk.spawns[index] + Vector2.ONE * 0.5) * mission.map.tile_size
-		mission.map.enemies.append(placement)
-	if not room.enemies.is_empty():
+	var boss: EndlessOpsBoss = run.boss_data() if room.kind == EndlessOpsRoom.Kind.BOSS else null
+	var plan: Array = wave_plan(run, room, chunk)
+	if boss != null:
+		plan = [[[boss.phases[0].enemy, 0]]]
+	for entries in plan:
 		var wave: BlasterOpsWaveData = BlasterOpsWaveData.new()
-		wave.final_wave = true
-		for index in room.enemies.size():
-			wave.indices.append(index)
+		for entry in entries:
+			wave.indices.append(mission.map.enemies.size())
+			mission.map.enemies.append(_placement(entry[0], chunk.spawns[entry[1]], mission.map.tile_size, speed_scale))
 		mission.waves.append(wave)
+	if not mission.waves.is_empty():
+		mission.waves[-1].final_wave = true
+	_add_allies(run, mission)
 	if run.tutorial and node.step == 0:
 		for original in catalog.tutorial_actions:
 			mission.stages.append(original.duplicate() as BlasterOpsStageData)
@@ -93,16 +200,27 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 	elif room.kind == EndlessOpsRoom.Kind.BOSS:
 		mission.kind = BlasterOpsMissionData.Kind.BOSS
 		mission.phase_target = 0
-		for phase in room.phases:
+		for phase in (boss.phases if boss != null else room.phases):
 			var local: BlasterOpsPhaseData = phase.duplicate() as BlasterOpsPhaseData
 			local.enemy = phase.enemy.duplicate() as BlasterOpsEnemyData
 			local.enemy.speed *= speed_scale
+			local.summon_wave = -1
+			if not phase.summons.is_empty():
+				var opening: bool = mission.phases.is_empty()
+				var summon: BlasterOpsWaveData = mission.waves[0] if opening else BlasterOpsWaveData.new()
+				for index in phase.summons.size():
+					summon.indices.append(mission.map.enemies.size())
+					mission.map.enemies.append(_placement(phase.summons[index], chunk.spawns[(index + 1) % chunk.spawns.size()], mission.map.tile_size, speed_scale))
+				if not opening:
+					local.summon_wave = mission.waves.size()
+					mission.waves.append(summon)
 			mission.phases.append(local)
 		main.objective = BlasterOpsStageData.Objective.BOSS
 		main.title_key = "ENDLESS_BOSS"
-	if not room.enemies.is_empty():
+	if not plan.is_empty():
 		main.first_wave = 0
-		main.last_wave = 0
+		main.last_wave = 0 if room.kind == EndlessOpsRoom.Kind.BOSS else plan.size() - 1
+		main.wave_gap_seconds = 0.0 if room.kind == EndlessOpsRoom.Kind.BOSS or plan.size() < 2 else catalog.wave_gap_seconds
 	mission.stages.append(main)
 	if run.tutorial and node.step == 4:
 		var hold: BlasterOpsStageData = _stage(BlasterOpsStageData.Objective.HOLD, "ENDLESS_T_HOLD")
@@ -128,6 +246,42 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 		clear.last_wave = hold.last_wave
 		mission.stages.append(clear)
 	return mission
+
+
+static func _placement(enemy: BlasterOpsEnemyData, cell: Vector2, tile_size: float, speed_scale: float) -> InfiltrationEnemyPlacement:
+	var placement: InfiltrationEnemyPlacement = InfiltrationEnemyPlacement.new()
+	placement.reinforcement = true
+	placement.enemy = enemy.duplicate() as BlasterOpsEnemyData
+	placement.enemy.speed *= speed_scale
+	placement.position = (cell + Vector2.ONE * 0.5) * tile_size
+	return placement
+
+
+static func _add_allies(run: EndlessOpsRun, mission: BlasterOpsMissionData) -> void:
+	mission.prisoners_join = true
+	for index in run.allies.size():
+		var role: BlasterOpsAllyData = ally_role(run.allies[index])
+		if role == null:
+			continue
+		var side: float = ALLY_OFFSET if index % 2 == 0 else -ALLY_OFFSET
+		mission.prisoner_spawns.append(mission.map.player_spawn + Vector2(-ALLY_OFFSET, side) * mission.map.tile_size)
+		mission.ally_roles.append(role)
+
+
+static func ally_role(id: StringName) -> BlasterOpsAllyData:
+	for event in EndlessOpsRun.CATALOG.events:
+		for role in event.allies:
+			if role.id == id:
+				return role
+	return null
+
+
+static func event_power(id: StringName) -> BlasterOpsPowerData:
+	for event in EndlessOpsRun.CATALOG.events:
+		for power in event.powers:
+			if power.power.id == id:
+				return power
+	return null
 
 
 static func configuration(run: EndlessOpsRun) -> BlasterOpsConfig:
@@ -165,6 +319,25 @@ static func equipment(run: EndlessOpsRun) -> BlasterOpsLoadout:
 					loadout.power = power
 				else:
 					loadout.extra_powers[slot - 1] = power
+	for id in run.powers:
+		var extra: BlasterOpsPowerData = event_power(id)
+		if extra != null and loadout.slot_count() < BlasterOpsTraining.MAX_POWER_SLOTS:
+			loadout.extra_powers.append(extra)
+	_weaken_heal(loadout)
 	for index in run.modifiers:
 		loadout.heat_per_shot *= EndlessOpsRun.CATALOG.modifiers[index].heat_scale
 	return loadout
+
+
+static func _weaken_heal(loadout: BlasterOpsLoadout) -> void:
+	for slot in loadout.slot_count():
+		var entry: BlasterOpsPowerData = loadout.slot(slot)
+		if entry == null or entry.effect != BlasterOpsPowerData.Effect.HEAL:
+			continue
+		var weaker: BlasterOpsPowerData = entry.duplicate() as BlasterOpsPowerData
+		weaker.effect_scale *= EndlessOpsRun.CATALOG.heal_effect_scale
+		weaker.cooldown *= EndlessOpsRun.CATALOG.heal_cooldown_scale
+		if slot == 0:
+			loadout.power = weaker
+		else:
+			loadout.extra_powers[slot - 1] = weaker

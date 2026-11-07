@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EndlessOpsEvent" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_event.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/event_power.png" id="icon"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_power_data.gd" id="power_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/powers/lightning.tres" id="lightning"]
+[ext_resource type="Resource" path="res://data/blaster_ops/powers/freeze.tres" id="freeze"]
+[ext_resource type="Resource" path="res://data/blaster_ops/powers/pull.tres" id="pull"]
+[ext_resource type="Resource" path="res://data/blaster_ops/powers/absorption.tres" id="absorption"]
+
+[resource]
+script = ExtResource("script")
+id = &"power"
+name_key = "ENDLESS_EV_POWER"
+description_key = "ENDLESS_EV_POWER_INFO"
+icon = ExtResource("icon")
+kind = 1
+amount = 0.0
+levels = 0
+powers = Array[ExtResource("power_script")]([ExtResource("lightning"), ExtResource("freeze"), ExtResource("pull"), ExtResource("absorption")])

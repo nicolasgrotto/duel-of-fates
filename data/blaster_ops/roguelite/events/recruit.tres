@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EndlessOpsEvent" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_event.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/event_recruit.png" id="icon"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_ally_data.gd" id="ally_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/allies/rifleman.tres" id="rifleman"]
+[ext_resource type="Resource" path="res://data/blaster_ops/allies/medic.tres" id="medic"]
+[ext_resource type="Resource" path="res://data/blaster_ops/allies/gunner.tres" id="gunner"]
+[ext_resource type="Resource" path="res://data/blaster_ops/allies/blade.tres" id="blade"]
+
+[resource]
+script = ExtResource("script")
+id = &"recruit"
+name_key = "ENDLESS_EV_RECRUIT"
+description_key = "ENDLESS_EV_RECRUIT_INFO"
+icon = ExtResource("icon")
+kind = 0
+amount = 0.0
+levels = 0
+allies = Array[ExtResource("ally_script")]([ExtResource("rifleman"), ExtResource("medic"), ExtResource("gunner"), ExtResource("blade")])

@@ -4,6 +4,8 @@ const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const MARGIN: float = 44.0
 const GAP: int = 20
 const SIDE_WIDTH: float = 530.0
+const LINE_GAP: int = 12
+const SECTION_GAP: float = 6.0
 
 var run: EndlessOpsRun
 var checkpoint_path: String = EndlessOpsCheckpoint.PATH
@@ -95,7 +97,7 @@ func _refresh() -> void:
 		_home()
 		return
 	_heading.text = tr("ENDLESS_TUTORIAL" if run.tutorial else "ENDLESS_TITLE")
-	_instruction.text = tr("ENDLESS_CHOOSE_UPGRADE" if run.phase == EndlessOpsRun.Phase.UPGRADE else "ENDLESS_CHOOSE_ROUTE")
+	_instruction.text = tr("ENDLESS_CHOOSE_UPGRADE" if run.phase == EndlessOpsRun.Phase.UPGRADE else "ENDLESS_CHOOSE_EVENT" if run.phase == EndlessOpsRun.Phase.EVENT else "ENDLESS_CHOOSE_ROUTE")
 	if run.phase == EndlessOpsRun.Phase.ROUTE:
 		var route: EndlessOpsRoute = EndlessOpsRoute.new()
 		route.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -105,6 +107,8 @@ func _refresh() -> void:
 		route.show_run(run)
 	elif run.phase == EndlessOpsRun.Phase.UPGRADE:
 		_upgrades(_panel())
+	elif run.phase == EndlessOpsRun.Phase.EVENT:
+		_events(_panel())
 	else:
 		_result(_panel())
 	_details(_panel(SIDE_WIDTH))
@@ -130,18 +134,64 @@ func _home() -> void:
 	side.add_child(_seed)
 	side.add_child(_label(tr("INF_CHARACTER").format({"name": tr(InfiltrationMode.look_character().name_key)}) + "\n" + tr("OPS_WEAPON_ROW").format({"name": tr(BlasterOpsTraining.weapon_name_key(InfiltrationMode.look_character(), InfiltrationMode.look_weapon()))}), &"TacticalNoteLabel"))
 	side.add_child(_label(tr("ENDLESS_SAVE_RULE"), &"TacticalNoteLabel"))
+	_heading_line(side, tr("ENDLESS_ROOMS_LEGEND"))
+	for room in EndlessOpsRun.CATALOG.rooms:
+		_icon_line(side, room.icon, tr(room.name_key) + " · " + tr(room.name_key + "_INFO"))
+	_heading_line(side, tr("ENDLESS_BOSSES_LEGEND"))
+	for boss in EndlessOpsRun.CATALOG.bosses:
+		_icon_line(side, boss.icon, tr(boss.name_key) + " · " + tr(boss.description_key))
+
+
+func _heading_line(column: VBoxContainer, text: String) -> void:
+	var spacer: Control = Control.new()
+	spacer.custom_minimum_size.y = SECTION_GAP
+	column.add_child(spacer)
+	column.add_child(_label(text, &"TacticalBodyLabel"))
+
+
+func _icon_line(column: VBoxContainer, icon: Texture2D, text: String, extra: Control = null) -> void:
+	var line: HBoxContainer = HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", LINE_GAP)
+	if icon != null:
+		line.add_child(TacticalList.icon_rect(icon))
+	var label: Label = _label(text, &"TacticalNoteLabel")
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(label)
+	if extra != null:
+		extra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(extra)
+	column.add_child(line)
 
 
 func _details(column: VBoxContainer) -> void:
 	column.add_child(_label(tr("ENDLESS_RUN_STATUS").format({"seed": run.seed_value, "health": roundi(run.health), "max": roundi(run.maximum_health()), "rooms": run.visited.size(), "total": EndlessOpsRun.CATALOG.steps, "time": ChallengeMode.format_time(run.ticks * Ticks.DELTA)}), &"TacticalBodyLabel"))
+	var boss: EndlessOpsBoss = run.boss_data()
+	if boss != null:
+		_heading_line(column, tr("ENDLESS_FINAL_BOSS"))
+		_icon_line(column, boss.icon, tr(boss.name_key) + "\n" + tr(boss.description_key))
+	_heading_line(column, tr("ENDLESS_MODIFIERS"))
 	for index in run.modifiers:
 		var modifier: EndlessOpsModifier = EndlessOpsRun.CATALOG.modifiers[index]
-		column.add_child(_label(tr(modifier.name_key) + "\n" + tr(modifier.description_key), &"TacticalNoteLabel"))
-	var lines: PackedStringArray = []
+		_icon_line(column, modifier.icon, tr(modifier.name_key) + "\n" + tr(modifier.description_key))
+	_heading_line(column, tr("ENDLESS_PASSIVES"))
+	var any: bool = false
 	for index in run.levels.size():
 		if run.levels[index] > 0:
-			lines.append(tr("ENDLESS_LEVEL").format({"name": tr(EndlessOpsRun.CATALOG.upgrades[index].name_key), "level": run.levels[index], "max": EndlessOpsRun.CATALOG.upgrades[index].limit}))
-	column.add_child(_label("\n".join(lines), &"TacticalNoteLabel"))
+			var upgrade: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[index]
+			_icon_line(column, upgrade.icon, tr(upgrade.name_key), LevelPips.new(run.levels[index], upgrade.limit))
+			any = true
+	if not any:
+		column.add_child(_label(tr("ENDLESS_NO_PASSIVES"), &"TacticalNoteLabel"))
+	if not run.allies.is_empty() or not run.powers.is_empty():
+		_heading_line(column, tr("ENDLESS_COMPANY"))
+		var recruit: EndlessOpsEvent = _event_of(EndlessOpsEvent.Kind.RECRUIT)
+		var gift: EndlessOpsEvent = _event_of(EndlessOpsEvent.Kind.POWER)
+		for id in run.allies:
+			var role: BlasterOpsAllyData = EndlessOpsBuilder.ally_role(id)
+			_icon_line(column, recruit.icon if recruit != null else null, tr(role.name_key) if role != null else String(id))
+		for id in run.powers:
+			var power: BlasterOpsPowerData = EndlessOpsBuilder.event_power(id)
+			_icon_line(column, gift.icon if gift != null else null, tr(power.power.name_key) if power != null else String(id))
 	if run.phase in [EndlessOpsRun.Phase.ROUTE, EndlessOpsRun.Phase.UPGRADE]:
 		if not run.tutorial:
 			var save_button: Button = Button.new()
@@ -155,12 +205,44 @@ func _details(column: VBoxContainer) -> void:
 		column.add_child(_label(tr("ENDLESS_T_ROUTE" if run.tutorial and run.phase == EndlessOpsRun.Phase.ROUTE else "ENDLESS_T_UPGRADE" if run.tutorial else "ENDLESS_SAVE_RULE"), &"TacticalNoteLabel"))
 
 
+func _event_of(kind: EndlessOpsEvent.Kind) -> EndlessOpsEvent:
+	for event in EndlessOpsRun.CATALOG.events:
+		if event.kind == kind:
+			return event
+	return null
+
+
 func _upgrades(column: VBoxContainer) -> void:
 	_menu = _list(column)
 	for index in run.offers:
 		var upgrade: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[index]
-		_menu.add_item(StringName(str(index)), tr("ENDLESS_LEVEL").format({"name": tr(upgrade.name_key), "level": run.levels[index], "max": upgrade.limit}))
-		column.add_child(_label(tr(upgrade.name_key) + "\n" + tr(run.upgrade_description(index)), &"TacticalBodyLabel"))
+		_menu.add_icon_row(StringName(str(index)), upgrade.icon, tr("ENDLESS_LEVEL").format({"name": tr(upgrade.name_key), "level": run.levels[index], "max": upgrade.limit}), LevelPips.new(run.levels[index], upgrade.limit))
+	for index in run.offers:
+		var upgrade: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[index]
+		_icon_line(column, upgrade.icon, tr(upgrade.name_key) + "\n" + tr(run.upgrade_description(index)))
+
+
+func _events(column: VBoxContainer) -> void:
+	_menu = _list(column)
+	for index in run.event_offers:
+		var event: EndlessOpsEvent = EndlessOpsRun.CATALOG.events[index]
+		_menu.add_icon_row(StringName("event_%d" % index), event.icon, _event_title(index))
+	_menu.add_item(&"skip", tr("ENDLESS_EV_SKIP"))
+	for index in run.event_offers:
+		var event: EndlessOpsEvent = EndlessOpsRun.CATALOG.events[index]
+		_icon_line(column, event.icon, _event_title(index) + "\n" + tr(event.description_key))
+
+
+func _event_title(index: int) -> String:
+	var event: EndlessOpsEvent = EndlessOpsRun.CATALOG.events[index]
+	var choice: Dictionary = run.event_choice(index)
+	if choice.has("ally"):
+		var role: BlasterOpsAllyData = EndlessOpsBuilder.ally_role(choice.ally)
+		return tr(event.name_key) + " · " + tr(role.name_key)
+	if choice.has("power"):
+		var power: BlasterOpsPowerData = EndlessOpsBuilder.event_power(choice.power)
+		return tr(event.name_key) + " · " + tr(power.power.name_key)
+	return tr(event.name_key)
 
 
 func _result(column: VBoxContainer) -> void:
@@ -173,6 +255,11 @@ func _result(column: VBoxContainer) -> void:
 
 
 func _choose(id: StringName) -> void:
+	if run != null and run.phase == EndlessOpsRun.Phase.EVENT:
+		var picked: int = -1 if id == &"skip" else String(id).trim_prefix("event_").to_int()
+		if run.choose_event(picked):
+			_refresh()
+		return
 	if run != null and run.phase == EndlessOpsRun.Phase.UPGRADE:
 		if run.choose_upgrade(String(id).to_int()):
 			_refresh()
@@ -204,7 +291,13 @@ func _choose(id: StringName) -> void:
 func _highlight_room(index: int) -> void:
 	var node: Dictionary = run.nodes[index]
 	var room: EndlessOpsRoom = EndlessOpsRun.CATALOG.rooms[node.room]
-	_status.text = tr("ENDLESS_EVENT_%d" % node.event) if room.kind == EndlessOpsRoom.Kind.EVENT else tr("ENDLESS_ROOM_AVAILABLE" if run.reachable(index) else "ENDLESS_ROOM_VISITED" if index in run.visited else "ENDLESS_ROOM_LATER")
+	var state: String = tr("ENDLESS_ROOM_AVAILABLE" if run.reachable(index) else "ENDLESS_ROOM_VISITED" if index in run.visited else "ENDLESS_ROOM_LATER")
+	var about: String = tr("ENDLESS_EVENT_%d" % node.event) if room.kind == EndlessOpsRoom.Kind.EVENT and run.tutorial else tr(room.name_key + "_INFO")
+	if room.kind == EndlessOpsRoom.Kind.BOSS and run.boss_data() != null:
+		about = tr(run.boss_data().name_key) + " · " + tr(run.boss_data().description_key)
+	elif room.kind not in [EndlessOpsRoom.Kind.REST, EndlessOpsRoom.Kind.EVENT]:
+		about += " · " + tr("ENDLESS_SHAPE_%d" % int(node.get("shape", 0)))
+	_status.text = about + ". " + state
 
 
 func _enter(index: int) -> void:
@@ -237,7 +330,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if run == null:
 			_choose(&"back")
-		elif run.phase not in [EndlessOpsRun.Phase.ROUTE, EndlessOpsRun.Phase.UPGRADE] or run.tutorial:
+		elif run.phase not in [EndlessOpsRun.Phase.ROUTE, EndlessOpsRun.Phase.UPGRADE, EndlessOpsRun.Phase.EVENT] or run.tutorial:
 			run = null
 			_refresh()
 		else:

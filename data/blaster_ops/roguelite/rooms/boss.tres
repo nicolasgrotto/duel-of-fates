@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/blaster_ops/enemies/boss_0.tres" id="b0"]
 [ext_resource type="Resource" path="res://data/blaster_ops/enemies/boss_1.tres" id="b1"]
 [ext_resource type="Resource" path="res://data/blaster_ops/enemies/boss_2.tres" id="b2"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/room_boss.png" id="icon"]
 
 [sub_resource type="Resource" id="p0"]
 script = ExtResource("phase_script")
@@ -25,11 +26,11 @@ script = ExtResource("phase_script")
 health_ratio = 0.3
 title_key = "OPS_PHASE_2"
 enemy = ExtResource("b2")
-
 [resource]
 script = ExtResource("script")
 id = &"boss"
 name_key = "ENDLESS_ROOM_BOSS"
+icon = ExtResource("icon")
 kind = 4
 heal = 0.0
 enemies = Array[ExtResource("enemy_script")]([ExtResource("boss_0")])

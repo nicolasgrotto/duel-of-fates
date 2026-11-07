@@ -288,6 +288,9 @@ func _advance_phases(sim: BlasterOpsSimulation) -> void:
 		actor.burst_left = 0
 		actor.fire_ticks = 0
 		sim._emit(InfiltrationEvent.Type.PHASE_CHANGED, definition.phase_target + 1, phase_index, actor.position)
+		var summon: int = definition.phases[phase_index].summon_wave
+		if summon > wave_index and summon < definition.waves.size():
+			_start_wave(sim, summon)
 
 
 func current_stage() -> BlasterOpsStageData:

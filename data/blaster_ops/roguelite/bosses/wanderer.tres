@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EndlessOpsBoss" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_boss.gd" id="script"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_phase_data.gd" id="phase_script"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="enemy_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/boss_wanderer.png" id="icon"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/duelist.tres" id="duelist"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/wanderer_0.tres" id="wanderer_0"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/wanderer_1.tres" id="wanderer_1"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/endless/wanderer_2.tres" id="wanderer_2"]
+
+[sub_resource type="Resource" id="p0"]
+script = ExtResource("phase_script")
+health_ratio = 1.0
+title_key = "ENDLESS_BOSS_WANDERER_0"
+enemy = ExtResource("wanderer_0")
+strafe = 0.9
+movement = 0
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("phase_script")
+health_ratio = 0.6
+title_key = "ENDLESS_BOSS_WANDERER_1"
+enemy = ExtResource("wanderer_1")
+strafe = 1.0
+movement = 3
+pace = 1.0
+close_range = 90.0
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("phase_script")
+health_ratio = 0.3
+title_key = "ENDLESS_BOSS_WANDERER_2"
+enemy = ExtResource("wanderer_2")
+strafe = 1.0
+movement = 3
+pace = 1.0
+close_range = 80.0
+summons = Array[ExtResource("enemy_script")]([ExtResource("duelist")])
+
+[resource]
+script = ExtResource("script")
+id = &"wanderer"
+name_key = "ENDLESS_BOSS_WANDERER"
+description_key = "ENDLESS_BOSS_WANDERER_INFO"
+icon = ExtResource("icon")
+phases = Array[ExtResource("phase_script")]([SubResource("p0"), SubResource("p1"), SubResource("p2")])

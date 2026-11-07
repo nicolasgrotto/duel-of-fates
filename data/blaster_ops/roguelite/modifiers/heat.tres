@@ -1,10 +1,12 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_modifier.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/mod_heat.png" id="icon"]
 
 [resource]
 script = ExtResource("script")
 id = &"heat"
 name_key = "ENDLESS_MOD_HEAT"
+icon = ExtResource("icon")
 description_key = "ENDLESS_MOD_HEAT_DESC"
 heat_scale = 1.15
