@@ -6,7 +6,7 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 - [ ] **Áudio 1.2 — task 31: pronta para a revisão do autor.** 84 efeitos revisados, incluindo l?minas, contatos, todos os poderes e auxiliares, UI, disparos, avisos e naves. Duas gera??es id?nticas por hash; pico < ?1 dBFS; choque acima dos demais contatos em pico e RMS. Zumbido usa hum_pitch e hum_detune. IDs preservados. Pr?ximo: integra??o e valida??o final (32). Sem renomear a task antes da revisão final.
 
-- [ ] **Áudio 1.2 — task 30: pronta para a revisão do autor.** Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,50 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31). Sem renomear a task antes da revisão final.
+- [ ] **Áudio 1.2 — task 30: pronta para a revisão do autor.** Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,28 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31). Sem renomear a task antes da revisão final.
 
 - [ ] **Áudio 1.2 — task 29: pronta para a revisão do autor.** Pipeline offline e teste de menu de 30 s produzidos; WAV/OGG id?nticos por SHA-256 em duas renderiza??es, sem clipagem e emenda dentro de 0,004 ap?s Vorbis. Or?amento e ferramentas em `_production.md`; escuta do teste fica para revis?o final. Pr?ximo: cat?logo (30). Sem renomear a task antes da revisão final.
 

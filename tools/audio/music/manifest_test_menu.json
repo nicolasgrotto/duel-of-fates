@@ -4,10 +4,10 @@
     "samples": 1323000,
     "rate": 44100,
     "loop": true,
-    "peak_dbfs": -3.6698,
-    "seam_delta": 0.0033863952849060297,
-    "ogg_bytes": 124528,
-    "wav_sha256": "b28bb2075a5c1012d4fe23a1d238cb1e77c4229ede4af76ad7e6c8347b6a4703",
-    "ogg_sha256": "53bff3e949f13019fa4619ad88b2ced3a669bf09533d9c2c1f5b7d762c097c0a"
+    "peak_dbfs": -6.2846,
+    "seam_delta": 0.000871982250828296,
+    "ogg_bytes": 181598,
+    "wav_sha256": "9139807f52dbb6e2cb24ccccf77cb8bd17063b3ba8a31c20387417aa1bf62cc7",
+    "ogg_sha256": "ecb6f0958f6d455b19c168cbb11051d5644633109c3a177b9f02dbc7da31a35e"
   }
 ]

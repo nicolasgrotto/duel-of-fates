@@ -16,6 +16,8 @@ Or?amento incremental Web: at? 12 MiB para novos OGG; at? 160 MiB para o PCK com
 
 A aprova??o da faixa de teste e da dire??o ? item da revis?o final, por instru??o expressa do autor. N?o bloqueia a produ??o seguinte.
 
-Serial OGG derivado do SHA-256 do mestre, com CRC de cada p?gina recalculado: o cont?iner tamb?m ? determin?stico. Verifica??o com duas renderiza??es completas: 1 OGG de 124.528 bytes, 1.323.000 amostras, 30 s. Pico e emenda decodificados no manifesto.
+Serial OGG derivado do SHA-256 do mestre, com CRC de cada p?gina recalculado: o cont?iner tamb?m ? determin?stico. Verifica??o com duas renderiza??es completas: 1 OGG de 181.598 bytes, 1.323.000 amostras, 30 s. Pico e emenda decodificados no manifesto.
 
-Cat?logo da task 30: dez composi??es, trinta stems OGG mais teste; total de 3.674.736 bytes OGG (3,50 MiB), abaixo dos 12 MiB reservados. Duas renderiza??es independentes conferem hashes PCM e OGG de todos os 31 arquivos. Recursos legados de duelo, chefe e arenas apontam para os novos stems mantendo as transposi??es existentes.
+Cat?logo da task 30: dez composi??es, trinta stems OGG mais teste; total de 3.439.080 bytes OGG (3,28 MiB), abaixo dos 12 MiB reservados. Duas renderiza??es independentes conferem hashes PCM e OGG de todos os 31 arquivos. Recursos legados de duelo, chefe e arenas apontam para os novos stems mantendo as transposi??es existentes.
+
+Ajuste final de mixagem: os ganhos de pad previstos na composi??o agora s?o aplicados por nota (0,13 / 0,055 / 0,025), preservando baixo, motivo e percuss?o. Teste de menu atualizado: pico ?6,28 dBFS e salto de emenda 0,000872 ap?s Vorbis. Manifestos do teste e cat?logo foram regenerados e comparados novamente.

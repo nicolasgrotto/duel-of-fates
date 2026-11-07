@@ -710,7 +710,7 @@ Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_rev
 
 ## Áudio 1.2 — task 30
 
-Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,50 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31).
+Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,28 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31).
 
 Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
 

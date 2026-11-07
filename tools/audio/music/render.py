@@ -50,7 +50,7 @@ def compose(track):
         root = roots[bar % len(roots)]
         start = bar * 4 * beat
         for interval, gain in ((0, 0.13), (7, 0.055), (14, 0.025)):
-            place(stems[0], note(frequency(root + interval), 5 * beat, 0.15), start)
+            place(stems[0], note(frequency(root + interval), 5 * beat, 0.15) * gain, start)
         place(stems[0], note(frequency(root - 12), 3.8 * beat, 0.32) * 0.09, start)
         for index, interval in enumerate(track['motif']):
             offset = (0, 1.5, 2, 3)[index]
