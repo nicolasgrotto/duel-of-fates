@@ -26,6 +26,7 @@ const ORB_RADIUS: float = 16.0
 var length: float = 12.0
 var metal: Color = Color.GRAY
 var grip: Color = Color.DIM_GRAY
+var design: HiltDesign
 var caught: bool = false
 
 var _velocity: Vector2 = Vector2.ZERO
@@ -38,8 +39,9 @@ var _start_rotation: float = 0.0
 var _target: Callable
 
 
-func setup(hilt_length: float, colors: PackedColorArray) -> void:
+func setup(hilt_length: float, colors: PackedColorArray, hilt_design: HiltDesign = null) -> void:
 	length = hilt_length
+	design = hilt_design
 	metal = colors[0]
 	grip = colors[1]
 	z_index = FighterRig.BODY_DEPTH + 18
@@ -111,8 +113,11 @@ func _fly(delta: float) -> void:
 
 func _draw() -> void:
 	var half: Vector2 = Vector2(length * 0.5, 0.0)
-	draw_line(-half, half, metal, HILT_WIDTH)
-	draw_line((-half).lerp(half, GRIP_FROM), (-half).lerp(half, GRIP_TO), grip, GRIP_WIDTH)
+	if design != null:
+		HiltPainter.draw(self, design, -half, half, HILT_WIDTH, metal, grip)
+	else:
+		draw_line(-half, half, metal, HILT_WIDTH)
+		draw_line((-half).lerp(half, GRIP_FROM), (-half).lerp(half, GRIP_TO), grip, GRIP_WIDTH)
 	if not _pulling:
 		return
 	var glow: Color = PALETTE.flow_tiers[0]

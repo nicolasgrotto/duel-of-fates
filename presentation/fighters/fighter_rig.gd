@@ -4,6 +4,7 @@ extends Node2D
 const BACK_HAND_DEPTH: int = -8
 const MATERIAL_SHADER: Shader = preload("res://presentation/fighters/fighter_material.gdshader")
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
+const HILTS: HiltCatalog = preload("res://data/hilts/hilt_catalog.tres")
 const LIMB_BONES: Dictionary = {
 	MoveData.Limb.ARM: ["forearm_", "hand_"],
 	MoveData.Limb.LEG: ["shin_", "boot_"],
@@ -116,7 +117,7 @@ func build(data: CharacterData, look: CostumeData) -> void:
 	_add_sprite("hand_front", "hand", 15, Color.WHITE)
 	_hilt = HiltView.new()
 	_hilt.z_index = 14
-	_hilt.setup(data.weapon, costume)
+	_hilt.setup(data.weapon, costume, HILTS.design_for(data.id))
 	add_child(_hilt)
 	if data.weapon.sidearm == WeaponData.Sidearm.BLASTER:
 		_sidearm = SidearmView.new()
@@ -335,17 +336,22 @@ func hilt_segment() -> PackedVector2Array:
 	return PackedVector2Array([to_global(_hilt.geometry.hilt_from), to_global(_hilt.geometry.hilt_to)])
 
 
+func hilt_design() -> HiltDesign:
+	return _hilt.design
+
+
 func hilt_colors() -> PackedColorArray:
 	return PackedColorArray([_hilt.metal, _hilt.grip_color])
 
 
-func hold_borrowed_hilt(shown: bool, from: Vector2 = Vector2.ZERO, to: Vector2 = Vector2.ZERO, colors: PackedColorArray = PackedColorArray()) -> void:
+func hold_borrowed_hilt(shown: bool, from: Vector2 = Vector2.ZERO, to: Vector2 = Vector2.ZERO, colors: PackedColorArray = PackedColorArray(), design: HiltDesign = null) -> void:
 	_hilt.borrowed_shown = shown
 	if shown:
 		_hilt.borrowed_from = from
 		_hilt.borrowed_to = to
 		_hilt.borrowed_metal = colors[0]
 		_hilt.borrowed_grip = colors[1]
+		_hilt.borrowed_design = design
 	_hilt.queue_redraw()
 
 

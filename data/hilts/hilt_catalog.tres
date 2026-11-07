@@ -1,0 +1,160 @@
+[gd_resource type="Resource" script_class="HiltCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/hilts/hilt_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://data/hilts/hilt_design.gd" id="2_design"]
+
+[sub_resource type="Resource" id="guardian"]
+script = ExtResource("2_design")
+id = &"guardian"
+emitter = 0
+grip = 2
+pommel = 1
+guard = 0
+
+[sub_resource type="Resource" id="holster"]
+script = ExtResource("2_design")
+id = &"holster"
+emitter = 0
+grip = 3
+pommel = 5
+guard = 0
+
+[sub_resource type="Resource" id="elder"]
+script = ExtResource("2_design")
+id = &"elder"
+emitter = 4
+grip = 3
+pommel = 4
+guard = 0
+
+[sub_resource type="Resource" id="foretold"]
+script = ExtResource("2_design")
+id = &"foretold"
+emitter = 1
+grip = 2
+pommel = 1
+guard = 0
+
+[sub_resource type="Resource" id="foretold_eclipse"]
+script = ExtResource("2_design")
+id = &"foretold_eclipse"
+emitter = 1
+grip = 2
+pommel = 2
+guard = 2
+
+[sub_resource type="Resource" id="sovereign"]
+script = ExtResource("2_design")
+id = &"sovereign"
+emitter = 2
+grip = 0
+pommel = 3
+guard = 0
+
+[sub_resource type="Resource" id="shadow"]
+script = ExtResource("2_design")
+id = &"shadow"
+emitter = 3
+grip = 1
+pommel = 2
+guard = 0
+
+[sub_resource type="Resource" id="awakened_shadow"]
+script = ExtResource("2_design")
+id = &"awakened_shadow"
+emitter = 3
+grip = 2
+pommel = 2
+guard = 3
+
+[sub_resource type="Resource" id="bastion"]
+script = ExtResource("2_design")
+id = &"bastion"
+emitter = 6
+grip = 3
+pommel = 5
+guard = 3
+
+[sub_resource type="Resource" id="forge"]
+script = ExtResource("2_design")
+id = &"forge"
+emitter = 6
+grip = 4
+pommel = 5
+guard = 1
+
+[sub_resource type="Resource" id="wasp"]
+script = ExtResource("2_design")
+id = &"wasp"
+emitter = 5
+grip = 1
+pommel = 3
+guard = 0
+
+[sub_resource type="Resource" id="ember"]
+script = ExtResource("2_design")
+id = &"ember"
+emitter = 1
+grip = 3
+pommel = 4
+guard = 2
+
+[sub_resource type="Resource" id="heron"]
+script = ExtResource("2_design")
+id = &"heron"
+emitter = 5
+grip = 1
+pommel = 6
+guard = 0
+
+[sub_resource type="Resource" id="echo"]
+script = ExtResource("2_design")
+id = &"echo"
+emitter = 4
+grip = 1
+pommel = 2
+guard = 0
+
+[sub_resource type="Resource" id="corsair"]
+script = ExtResource("2_design")
+id = &"corsair"
+emitter = 1
+grip = 1
+pommel = 1
+guard = 4
+
+[sub_resource type="Resource" id="lynx"]
+script = ExtResource("2_design")
+id = &"lynx"
+emitter = 6
+grip = 4
+pommel = 1
+guard = 0
+
+[sub_resource type="Resource" id="mirror"]
+script = ExtResource("2_design")
+id = &"mirror"
+emitter = 5
+grip = 0
+pommel = 1
+guard = 0
+
+[sub_resource type="Resource" id="lance"]
+script = ExtResource("2_design")
+id = &"lance"
+emitter = 0
+grip = 4
+pommel = 0
+guard = 3
+
+[sub_resource type="Resource" id="reaper"]
+script = ExtResource("2_design")
+id = &"reaper"
+emitter = 7
+grip = 4
+pommel = 0
+guard = 5
+
+[resource]
+script = ExtResource("1_catalog")
+designs = Array[ExtResource("2_design")]([SubResource("guardian"), SubResource("holster"), SubResource("elder"), SubResource("foretold"), SubResource("foretold_eclipse"), SubResource("sovereign"), SubResource("shadow"), SubResource("awakened_shadow"), SubResource("bastion"), SubResource("forge"), SubResource("wasp"), SubResource("ember"), SubResource("heron"), SubResource("echo"), SubResource("corsair"), SubResource("lynx"), SubResource("mirror"), SubResource("lance"), SubResource("reaper")])

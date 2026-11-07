@@ -25,6 +25,7 @@ const TRIGGER_AT: float = 0.35
 const TRIGGER_RADIUS: float = 1.8
 
 var weapon: WeaponData
+var design: HiltDesign
 var metal: Color = Color.GRAY
 var grip_color: Color = Color.DIM_GRAY
 var geometry: WeaponPose = WeaponPose.new()
@@ -35,12 +36,14 @@ var borrowed_from: Vector2 = Vector2.ZERO
 var borrowed_to: Vector2 = Vector2.ZERO
 var borrowed_metal: Color = Color.GRAY
 var borrowed_grip: Color = Color.DIM_GRAY
+var borrowed_design: HiltDesign
 var emitter_glow: float = 0.0
 var emitter_color: Color = Color.WHITE
 
 
-func setup(weapon_data: WeaponData, costume: CostumeData) -> void:
+func setup(weapon_data: WeaponData, costume: CostumeData, hilt_design: HiltDesign = null) -> void:
 	weapon = weapon_data
+	design = hilt_design
 	metal = costume.color(CostumeData.Slot.METAL)
 	grip_color = costume.color(CostumeData.Slot.LEATHER).darkened(0.3)
 
@@ -52,20 +55,40 @@ func update_pose(pose: RigPose, _front_hand: Vector2, _back_hand: Vector2) -> vo
 
 func _draw() -> void:
 	if borrowed_shown:
-		draw_line(borrowed_from, borrowed_to, borrowed_metal, HILT_WIDTH)
-		draw_line(borrowed_from.lerp(borrowed_to, BORROWED_GRIP_FROM), borrowed_from.lerp(borrowed_to, BORROWED_GRIP_TO), borrowed_grip, GRIP_WIDTH)
+		_draw_borrowed()
 	if weapon == null or hidden_main:
 		return
 	var long_haft: bool = weapon.kind == WeaponData.Kind.LANCE or weapon.kind == WeaponData.Kind.STAFF
 	var width: float = HAFT_WIDTH if long_haft else HILT_WIDTH
-	draw_line(geometry.hilt_from, geometry.hilt_to, metal, width)
-	_draw_details(geometry.hilt_from, geometry.hilt_to, long_haft)
-	_draw_finish(geometry.hilt_from, geometry.hilt_to, width, long_haft)
+	if design != null:
+		HiltPainter.draw(self, design, geometry.hilt_from, geometry.hilt_to, width, metal, grip_color, weapon.kind == WeaponData.Kind.STAFF)
+		_draw_button(geometry.hilt_from, geometry.hilt_to, width)
+	else:
+		draw_line(geometry.hilt_from, geometry.hilt_to, metal, width)
+		_draw_details(geometry.hilt_from, geometry.hilt_to, long_haft)
+		_draw_finish(geometry.hilt_from, geometry.hilt_to, width, long_haft)
 	if weapon.sidearm == WeaponData.Sidearm.HILT_EMITTER:
 		_draw_emitter(geometry.hilt_from, geometry.hilt_to, width)
 	if geometry.has_second and weapon.kind == WeaponData.Kind.DUAL:
-		draw_line(geometry.second_hilt_from, geometry.second_hilt_to, metal, HILT_WIDTH)
-		_draw_grip(geometry.second_hilt_from, geometry.second_hilt_to)
+		if design != null:
+			HiltPainter.draw(self, design, geometry.second_hilt_from, geometry.second_hilt_to, HILT_WIDTH, metal, grip_color)
+		else:
+			draw_line(geometry.second_hilt_from, geometry.second_hilt_to, metal, HILT_WIDTH)
+			_draw_grip(geometry.second_hilt_from, geometry.second_hilt_to)
+
+
+func _draw_borrowed() -> void:
+	if borrowed_design != null:
+		HiltPainter.draw(self, borrowed_design, borrowed_from, borrowed_to, HILT_WIDTH, borrowed_metal, borrowed_grip)
+		return
+	draw_line(borrowed_from, borrowed_to, borrowed_metal, HILT_WIDTH)
+	draw_line(borrowed_from.lerp(borrowed_to, BORROWED_GRIP_FROM), borrowed_from.lerp(borrowed_to, BORROWED_GRIP_TO), borrowed_grip, GRIP_WIDTH)
+
+
+func _draw_button(from: Vector2, to: Vector2, width: float) -> void:
+	var side: Vector2 = (to - from).normalized().orthogonal()
+	var button: Vector2 = from.lerp(to, BUTTON_AT) + side * width * 0.5
+	draw_rect(Rect2(button - Vector2.ONE * BUTTON_SIZE * 0.5, Vector2.ONE * BUTTON_SIZE), button_color)
 
 
 func _draw_details(from: Vector2, to: Vector2, long_haft: bool) -> void:
