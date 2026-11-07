@@ -657,9 +657,9 @@ Base de História em `data/characters/holster/`, não selecionável, usa recurso
 Os recursos ficam em `data/finishers/<kind>.tres`, gerados por `tools/art/make_finishers.py`, que também escreve os pools nas famílias e valida a coreografia: edite o gerador e rode de novo, em vez de editar o `.tres`. `Finisher.Kind` só cresce no fim para as execuções já publicadas, porque os recursos salvam inteiros; as das famílias ainda não saíram em versão, e os inteiros delas vêm do gerador. `X_CUT` não tem movimento próprio, só vale em `split_as`: o `fighter_material` corta por dois planos e `FinisherPlayer` cria dois pedaços extras. Pose com `sidearm` precisa posicionar a mão (`off`) no blaster da Corsária; no Lince, `PoseSolver` usa a pose de tiro do cabo. `tests/simulation/test_finishers.gd` confere isso no disparo. `Finisher.BEHIND` marca as que terminam atrás da vítima. `accent` numa chave soma o giro do `FinisherStyle` (Corsária gira o corpo, Garça corpo e lâmina, Lince meia volta da lâmina): só marque golpes em que esse giro cabe, nunca estocada ou corte que deve sair reto. Para coreografar, `FinisherReaction` ganhou `front_leg_at`, `back_leg_at` e `split_as`, e `FinisherEffects` ganhou `extra_holes`; `FinisherPlayer` os interpreta. A Galeria tem `GalleryPanel.Section`, escolhida pelo `GalleryMode`: a seção de execuções junta `signature_finisher_entries` e `family_finisher_entries`, troca o personagem pelo dono do golpe e força a execução.
 
 
-### Zumbido desafinado (?udio 1.2, task 31)
+### Zumbido desafinado (áudio 1.2, task 31)
 
-`DuelAudio` pr?-aloca uma segunda voz por lutador e l? `WeaponData.hum_detune`, 6 dB abaixo da voz principal. Posi??o, volume e afina??o seguem a mesma apresenta??o; apenas armas com desafina??o iniciam essa voz. Ambas param e liberam o stream na sa?da. Nenhuma altera??o na simula??o.
+`DuelAudio` pré-aloca uma segunda voz por lutador e lê `WeaponData.hum_detune`, 6 dB abaixo da voz principal. Posição, volume e afinação seguem a mesma apresentação; apenas armas com desafinação iniciam a segunda voz. Ambas param e liberam o stream na saída. Nenhuma alteração na simulação.
 
 ### Música e mixagem 1.2 (tasks 28–32)
 
@@ -673,4 +673,4 @@ O recurso próprio `data/audio/runtime_bus_layout.tres` é carregado pelo AudioD
 
 Validação de áudio fica em `tools/audio/test_audio.tscn` (executável headless; sem tocar em tests/ de outras áreas), além da suíte completa e matriz. Revisão humana única: `docs/art-briefs/audio/_revisao_final.md`; tasks sem DONE_ até aprovação.
 
-A tabela de cenas locais declara o `PackedStringArray` exportado sem inicializador, conforme os testes de integridade: n?o usar literal vazio nem construtor como valor padr?o de packed array exportado. Os valores ficam no `.tres`.
+A tabela de cenas locais declara o `PackedStringArray` exportado sem inicializador, conforme os testes de integridade: não usar literal vazio nem construtor como valor padrão de packed array exportado. Os valores ficam no `.tres`.

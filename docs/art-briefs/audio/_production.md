@@ -1,25 +1,41 @@
-# Produ??o de ?udio 1.2
+# Produção de áudio 1.2
 
-Data: 07/11/2026. Ambiente offline: Python 3.13, numpy 2.4.5, ffmpeg 8.0 (codificador libvorbis). N?o h? downloads ou servi?os no pipeline nem no jogo. numpy ? ferramenta de desenvolvimento j? usada pelo projeto; ffmpeg ? execut?vel local, n?o ? incorporado ? distribui??o.
+Produção em 07/11/2026; validação final em 08/11/2026. Ambiente offline: Python 3.13, numpy 2.4.5, ffmpeg 8.0 com libvorbis. Não há downloads ou serviços no pipeline nem no jogo. numpy é ferramenta de desenvolvimento já usada no projeto; ffmpeg é um executável local e não é incorporado à distribuição.
 
-Comando na raiz: `python tools/audio/music/render.py --track test_menu --verify`. A mesma entrada produz WAV e OGG com SHA-256 id?nticos em duas renderiza??es independentes. O manifesto versionado registra hashes, amostras, pico decodificado, emenda e tamanho. `--track all --verify` regenera todo o cat?logo. Stems mono alinhados, mestre PCM WAV de 44.100 Hz e 16 bits; jogo OGG Vorbis qualidade 3. Mestre do teste fica ao lado do OGG; mestres das faixas ficam em `art/source/audio/`, fora do export e regener?veis.
+## Reprodução
 
-O teste dura exatamente 30 s e repete [0, 30). Composi??o e sementes em `compositions.json`. As caudas de notas e ecos somam circularmente; uma janela de 20 ms controla a descontinuidade na fronteira. Limite medido depois de decodificar Vorbis: |primeira ? ?ltima amostra| ? 0,004 (?48 dBFS). Cada stem tem exatamente a mesma contagem; pico individual e soma PCM abaixo de ?1 dBFS (alvo da soma ? ?3,74 dBFS). A emenda musical e a qualidade perceptiva dependem da escuta final nativa/Chrome.
+Na raiz do projeto:
 
-Or?amento incremental Web: at? 12 MiB para novos OGG; at? 160 MiB para o PCK completo, considerando o tamanho da arte existente. Os mestres de produ??o ficam fora do export; o WAV do teste (2,65 MB) entra como refer?ncia exigida pela task 29. Medir o PCK real ap?s exportar; n?o confundir tamanho do reposit?rio com pacote Web.
+```
+python tools/audio/music/render.py --track test_menu --verify
+python tools/audio/music/render.py --verify
+python tools/audio/synth_audio.py --sfx --verify
+```
 
-| Material | Origem e licen?a | Atribui??o e verifica??o |
+O primeiro comando regenera a referência do menu de 30 s. O segundo regenera o catálogo inteiro, incluindo o teste. O terceiro regenera os 84 efeitos. Cada verificação faz duas gerações independentes e exige igualdade dos hashes. As composições, sementes, andamentos, compassos, raízes, motivos e flags de loop ficam em `tools/audio/music/compositions.json`. Não há aleatoriedade da simulação envolvida.
+
+Stems mono alinhados, mestre PCM WAV de 44.100 Hz e 16 bits; jogo OGG Vorbis qualidade 3. O mestre do teste fica em `assets/audio/music/test_menu.wav`; os demais mestres em `art/source/audio/`, locais e fora do export, regeneráveis pelos comandos. Cada faixa tem três stems com a mesma contagem de amostras. Vitória e derrota não repetem; os demais OGG têm loop importado de zero até o fim. Os recursos `MusicData` e as transposições legadas continuam compatíveis.
+
+O serial OGG deriva do SHA-256 do mestre e o CRC de cada página é recalculado. Isso elimina a variação aleatória do contêiner sem modificar os pacotes Vorbis. Os manifestos versionados registram SHA-256 de PCM e OGG, taxa, amostras, pico decodificado, salto na fronteira e bytes. Repetibilidade garantida no ambiente de ferramentas documentado e verificada em duas renderizações.
+
+## Níveis, emenda e orçamento
+
+As caudas e os ecos somam circularmente; uma janela de 20 ms controla a fronteira. Limite depois de decodificar Vorbis: diferença absoluta entre primeira e última amostra ≤ 0,004 (−48 dBFS). Maior salto final entre os 31 OGG: 0,001077. Todos os picos ficam abaixo de −1 dBFS; o maior pico de arquivo musical é −6,28 dBFS. O teste dura exatamente 1.323.000 amostras (30 s), pico −6,28 dBFS e fronteira 0,000872. A continuidade perceptiva do loop depende da escuta final.
+
+Os ganhos de pad 0,13 / 0,055 / 0,025 são aplicados por nota, deixando baixo, motivo e percussão legíveis. A soma PCM das três camadas tem alvo de no máximo 0,65 linear; o jogo acrescenta ganho nominal de bus e limitador de proteção no Master. Os efeitos mantêm hierarquia por pico e RMS; o choque tem ambos acima dos demais contatos. Os 84 WAV também são idênticos por hash em duas gerações.
+
+Orçamento incremental Web: até 12 MiB para OGG novo e 160 MiB para o PCK completo. Resultado: 3.439.080 bytes de OGG (3,28 MiB), incluindo teste; PCK validado de 12.770.220 bytes (12,18 MiB). Mestres locais não entram no export. O WAV do teste permanece como referência exigida pela task 29.
+
+## Licenças e aprovação
+
+| Material | Origem/licença | Atribuição e verificação |
 | --- | --- | --- |
-| Composi??es, WAV e OGG novos | S?ntese e composi??o originais do projeto, mesma licen?a do projeto | Nenhum material externo; SHA-256 nos manifestos; data 07/11/2026 |
-| numpy | Ferramenta local existente, BSD-3-Clause | N?o distribu?da no jogo; nenhuma amostra proveniente da ferramenta |
-| ffmpeg/libvorbis | Ferramenta local de codifica??o | Execut?vel n?o distribu?do; OGG cont?m apenas ?udio pr?prio |
+| Composições, WAV e OGG | Síntese e composição originais; mesma licença do projeto | Sem conteúdo de terceiros; uma linha por arquivo em ASSETS e hashes nos manifestos |
+| numpy | Ferramenta local já existente, BSD-3-Clause | Não distribuída no jogo; não fornece amostras de áudio |
+| ffmpeg/libvorbis | Ferramenta local de codificação | Executável não distribuído; OGG contém apenas áudio próprio |
 
-A aprova??o da faixa de teste e da dire??o ? item da revis?o final, por instru??o expressa do autor. N?o bloqueia a produ??o seguinte.
+Por instrução expressa do autor, a aprovação do teste de menu e da direção foi transferida para a revisão final e não bloqueou a produção seguinte. A lista única de escuta é `_revisao_final.md`. Nenhuma task recebe DONE_ antes dessa revisão.
 
-Serial OGG derivado do SHA-256 do mestre, com CRC de cada p?gina recalculado: o cont?iner tamb?m ? determin?stico. Verifica??o com duas renderiza??es completas: 1 OGG de 181.598 bytes, 1.323.000 amostras, 30 s. Pico e emenda decodificados no manifesto.
+## Verificação
 
-Cat?logo da task 30: dez composi??es, trinta stems OGG mais teste; total de 3.439.080 bytes OGG (3,28 MiB), abaixo dos 12 MiB reservados. Duas renderiza??es independentes conferem hashes PCM e OGG de todos os 31 arquivos. Recursos legados de duelo, chefe e arenas apontam para os novos stems mantendo as transposi??es existentes.
-
-Ajuste final de mixagem: os ganhos de pad previstos na composi??o agora s?o aplicados por nota (0,13 / 0,055 / 0,025), preservando baixo, motivo e percuss?o. Teste de menu atualizado: pico ?6,28 dBFS e salto de emenda 0,000872 ap?s Vorbis. Manifestos do teste e cat?logo foram regenerados e comparados novamente.
-
-Valida??o da integra??o: `godot --headless --path . res://tools/audio/test_audio.tscn` ? 64 verifica??es, zero falhas (pol?tica de intensidade/resultados, alinhamento de stems, loops, transi??es r?pidas, pausa, volumes e filtros). Relat?rio completo de integra??o ser? acrescentado ap?s su?te, matriz e Web.
+`godot --headless --path . res://tools/audio/test_audio.tscn`: 64 verificações, zero falhas. Cobre intensidade e resultado, alinhamento dos stems, flags de loop, trocas rápidas, pausa, volumes, filtros e limitador. A suíte completa, matriz e execução nativa/Web são registradas em `_validation.md`; logs e capturas permanecem em `C:/dev/dof-audio/build/`.
