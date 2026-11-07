@@ -1,6 +1,6 @@
 # Medição do glow na Web (task 23, decisão D9)
 
-**Estado: aguardando a medição do autor.** Nada aqui foi decidido ainda. `EffectsConfig.web_glow` continua `false`, e o site usa o halo aditivo em camadas no próprio sabre.
+**Estado: aguardando a segunda medição do autor.** Nada aqui foi decidido ainda. `EffectsConfig.web_glow` continua `false`, e o site usa o halo aditivo em camadas no próprio sabre.
 
 ## Regra da decisão
 
@@ -25,7 +25,7 @@ Medido no nativo, GT 730, 1280×720, sem vsync, IA × IA por 12 s, com glow de t
 | Convés em Voo | 6,51 ms | 244 |
 | Plataforma de Treino | 6,33 ms | 205 |
 
-Vespa × Ceifador é o par com mais lâminas, e o único com quatro luzes no nativo. **Duelo da medição: Vespa × Ceifador na Mina de Cristal, CPU vs CPU no Difícil.** Na Web, o limite atual é de duas luzes por cena.
+Vespa × Ceifador é o par com mais lâminas, e o único com quatro luzes no nativo. **Duelo da medição: Vespa × Ceifador na Mina de Cristal, CPU vs CPU no Difícil.** Na Web, o limite é de quatro luzes por cena, como no nativo.
 
 ## Como medir
 
@@ -41,17 +41,43 @@ No Chrome do autor, sem DevTools aberto e, de preferência, com o editor da Godo
 
 Se a partida acabar antes dos 60 s, a janela recomeça com a próxima luta. Basta anotar o tempo que a linha mostrava, ou começar de novo.
 
-## Números do autor
+## Primeira medição do autor (build `dof-dccbd022`)
 
-GPU em `chrome://gpu`: *a preencher*. Canvas e WebGL acelerados por hardware: *a preencher*.
+GPU: nome não informado; `chrome://gpu` mostra Canvas e WebGL "Hardware accelerated". Janelas: 1440×773 e 1440×900, com o F3 aberto. Travadas visíveis nos dois estados, ao sair poderes e golpes fortes.
 
-| Resolução | Glow | FPS típico | 1% pior | Mínimo | Quadros acima de 25 ms | Tempo | Travada visível |
+| Janela | Glow | FPS típico | 1% pior | Mínimo | Acima de 25 ms | Tempo |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1440×773 | desligado | 39 (25,8 ms) | 15 | 1 | 872 | 39 s |
+| 1440×773 | ligado | 38 (26,1 ms) | 15 | 0 | 1425 | 66 s |
+| 1440×900 | desligado | 39 (25,9 ms) | 17 | 12 | 1118 | 50 s |
+| 1440×900 | ligado | 38 (26,1 ms) | 15 | 12 | 1184 | 45 s |
+
+**Leitura.** O glow custava cerca de 1 FPS. Os 39 FPS vinham de outras causas, medidas em seguida no Chrome sem interface com a mesma GT 730 (ver ARCHITECTURE, "Desempenho do cenário e da grade"): reproduzi 26,1 ms com o F3 aberto e 20,3 ms com ele fechado. A build de antes da task 23 dava 19 ms, então a task 23 não causou a queda. Com a regra "só ligar se mantiver 60 FPS", o glow **não** poderia ligar nessa build, nem desligado ela mantinha 60.
+
+## Depois da correção (automação com a GT 730; relativo, não decide)
+
+Mediana de quadro, sem limite de 60 Hz, 1280×720, 30 s, Vespa × Ceifador na Mina de Cristal:
+
+| Build | Mediana | p99 | Acima de 50 ms |
+| --- | --- | --- | --- |
+| Antes da task 23 (`7ece3aa`) | 19,0 ms | 59,9 ms | 28 |
+| Task 23, primeira entrega | 20,3–21,0 ms | 59 ms | 25–38 |
+| Só a grade estável | 21,1 ms | 37 ms | 4–8 |
+| Grade estável e cenário em malha | 10,8 ms | 25 ms | 0–1 |
+| Idem, 4 luzes e alcance do nativo | 10,8 ms | 24 ms | 0 |
+| Idem, com glow | 11,7 ms | 31,3 ms | 1 |
+
+## Segunda medição do autor
+
+*A preencher com a build nova. A decisão sai destes números.*
+
+| Janela | Glow | FPS típico | 1% pior | Mínimo | Acima de 25 ms | Tempo | Travada visível |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1280×720 | desligado | | | | | | |
-| 1280×720 | ligado | | | | | | |
+| Janela menor | desligado | | | | | | |
+| Janela menor | ligado | | | | | | |
 | Tela cheia | desligado | | | | | | |
 | Tela cheia | ligado | | | | | | |
 
 ## Decisão
 
-*Pendente dos números acima.*
+*Pendente da segunda medição.*

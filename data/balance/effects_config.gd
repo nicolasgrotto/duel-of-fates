@@ -94,7 +94,7 @@ extends Resource
 @export var blade_light_flare: float = 4.0
 @export_range(0.0, 1.0) var blade_second_light_share: float = 0.7
 @export var blade_light_limit: int = 4
-@export var web_blade_light_limit: int = 2
+@export var web_blade_light_limit: int = 4
 
 @export_group("Evade")
 @export var evade_glow_duration: float = 0.3
@@ -161,7 +161,7 @@ extends Resource
 
 @export_group("Web")
 @export var web_glow: bool = false
-@export var web_light_scale: float = 1.6
+@export var web_light_scale: float = 2.8
 @export var replay_ticks_per_frame: int = 240
 
 @export_group("Bolts")

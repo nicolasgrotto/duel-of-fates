@@ -8,7 +8,7 @@ const [scriptFile, widthArg, heightArg, outDir, urlArg] = process.argv.slice(2);
 const width = Number(widthArg);
 const height = Number(heightArg);
 const url = urlArg || 'http://127.0.0.1:8000/index.html';
-const port = 9300 + (width % 90);
+const port = Number(process.env.WEB_DRIVE_PORT) || 9300 + (width % 90);
 const steps = JSON.parse(fs.readFileSync(scriptFile, 'utf8'));
 fs.mkdirSync(outDir, { recursive: true });
 const profile = path.resolve(outDir, 'profile_' + width);
@@ -33,7 +33,7 @@ function getJson(address) {
 }
 
 (async () => {
-  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + profile, '--window-size=' + width + ',' + height, '--hide-scrollbars', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + profile, '--window-size=' + width + ',' + height, '--hide-scrollbars', ...(process.env.WEB_DRIVE_GPU ? ['--use-angle=d3d11', '--enable-gpu', '--disable-gpu-vsync', '--disable-frame-rate-limit'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
   let targets = null;
   for (let i = 0; i < 60 && !targets; i++) {
     await sleep(500);
@@ -54,6 +54,7 @@ function getJson(address) {
   const send = (method, params = {}) => new Promise((resolve) => { const n = ++id; pending.set(n, resolve); ws.send(JSON.stringify({ id: n, method, params })); });
   await send('Page.enable');
   await send('Runtime.enable');
+  await send('Performance.enable');
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
   if (steps.some((step) => step.padDown !== undefined || step.padConnect)) {
     await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
@@ -73,6 +74,8 @@ function getJson(address) {
 
   for (const step of steps) {
     if (step.wait) await sleep(step.wait);
+    if (step.metrics) { const out = await send('Performance.getMetrics'); const v = Object.fromEntries(out.metrics.map((m) => [m.name, m.value])); console.log('metrics', step.metrics, JSON.stringify({ t: v.Timestamp, task: v.TaskDuration, script: v.ScriptDuration, jsHeap: v.JSHeapUsedSize })); }
+    if (step.eval) { const out = await send('Runtime.evaluate', { expression: step.eval, returnByValue: true }); console.log('eval', JSON.stringify(out.result && out.result.value)); }
     if (step.key) { for (let i = 0; i < (step.times || 1); i++) { await keyDown(step.key); await sleep(step.hold || 120); await keyUp(step.key); await sleep(step.gap || 220); } }
     if (step.padConnect) await send('Runtime.evaluate', { expression: 'window.__testPad.connect()' });
     if (step.padDown !== undefined) await send('Runtime.evaluate', { expression: `window.__testPad.set(${step.padDown}, true)` });

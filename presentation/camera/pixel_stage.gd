@@ -3,6 +3,7 @@ extends Node
 
 const UPSCALE_SHADER: Shader = preload("res://presentation/camera/pixel_upscale.gdshader")
 const MARGIN_PIXELS: int = 2
+const CAPACITY_STEP: int = 64
 
 var units_per_pixel: float = 2.0
 var rig: Camera2D
@@ -52,12 +53,17 @@ func _process(_delta: float) -> void:
 	var screen: Vector2 = get_viewport().get_visible_rect().size
 	pixel_scale = maxf(rig.zoom.x * units_per_pixel, 1.0)
 	var grid: Vector2i = Vector2i(ceili(screen.x / pixel_scale) + MARGIN_PIXELS * 2, ceili(screen.y / pixel_scale) + MARGIN_PIXELS * 2)
-	if viewport.size != grid:
-		viewport.size = grid
+	if grid.x > viewport.size.x or grid.y > viewport.size.y:
+		viewport.size = _capacity_for(grid, viewport.size)
 	var center: Vector2 = rig.get_screen_center_position()
 	var grid_center: Vector2 = (center / units_per_pixel).round() * units_per_pixel
 	_camera.position = grid_center
 	var remainder: Vector2 = (center - grid_center) / units_per_pixel * pixel_scale
-	var shown: Vector2 = Vector2(grid) * pixel_scale
+	var shown: Vector2 = Vector2(viewport.size) * pixel_scale
 	_display.size = shown
 	_display.position = (screen - shown) * 0.5 - remainder
+
+
+static func _capacity_for(grid: Vector2i, current: Vector2i) -> Vector2i:
+	var needed: Vector2i = Vector2i(maxi(current.x, grid.x), maxi(current.y, grid.y))
+	return (needed + Vector2i(CAPACITY_STEP, CAPACITY_STEP) - Vector2i.ONE) / CAPACITY_STEP * CAPACITY_STEP

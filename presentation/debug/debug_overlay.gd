@@ -79,9 +79,10 @@ func _process(delta: float) -> void:
 	if not _header.visible:
 		return
 	_stats_clock += delta
-	if _stats_clock >= STATS_INTERVAL:
-		_stats_clock = 0.0
-		_stats.refresh()
+	if _stats_clock < STATS_INTERVAL:
+		return
+	_stats_clock = 0.0
+	_stats.refresh()
 	_header.text = _frame_lines() + "\n" + "FPS %d  tick %d  round %d  %s %d  lock cd %d  cinematic %d  contacts %d (%d)" % [
 		Engine.get_frames_per_second(), sim.tick, sim.round_number,
 		MatchSimulation.Phase.keys()[sim.phase].to_lower(), sim.phase_ticks, sim.lock_cooldown_ticks, sim.cinematic_ticks,
