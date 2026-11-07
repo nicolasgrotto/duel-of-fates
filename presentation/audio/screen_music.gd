@@ -4,7 +4,6 @@ const ROUTES: Resource = preload("res://data/audio/screen_music.tres")
 
 var _scene: Node
 var _result: Node
-var _selection_list: MenuList
 
 
 func _ready() -> void:
@@ -13,14 +12,12 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	_disconnect_selection()
 	get_tree().node_added.disconnect(_on_node_added)
 
 
 func _process(_delta: float) -> void:
 	var current: Node = get_tree().current_scene
 	if current != _scene:
-		_disconnect_selection()
 		_scene = current
 		_result = null
 		if is_instance_valid(_scene):
@@ -49,11 +46,6 @@ func _apply_scene(scene: Node) -> void:
 	if ROUTES.screens.has(path):
 		AudioDirector.play_music(ROUTES.screens[path] as MusicData)
 		AudioDirector.set_music_intensity(0.0)
-	if path == ROUTES.selection_scene:
-		_selection_list = _find_menu(scene)
-		if _selection_list != null:
-			_selection_list.highlighted.connect(_on_highlighted)
-			_on_highlighted(_selection_list.current_id())
 
 
 func _apply_result(node: Node) -> void:
@@ -74,29 +66,3 @@ func _apply_result(node: Node) -> void:
 	var key: StringName = AudioMusicPolicy.result_key(winner, local_player, cleared)
 	AudioDirector.play_music(ROUTES.results[key] as MusicData)
 	AudioDirector.set_music_intensity(0.65)
-
-
-func _find_menu(node: Node) -> MenuList:
-	if node is MenuList:
-		return node as MenuList
-	for child in node.get_children():
-		var found: MenuList = _find_menu(child)
-		if found != null:
-			return found
-	return null
-
-
-func _on_highlighted(id: StringName) -> void:
-	if not is_instance_valid(_scene) or _scene != get_tree().current_scene or _scene.scene_file_path != ROUTES.selection_scene:
-		return
-	if not CharacterRoster.IDS.has(id):
-		return
-	var character: CharacterData = load(CharacterRoster.PATH % [id, id]) as CharacterData
-	var key: StringName = &"eclipse" if character.path == CharacterData.Path.ECLIPSE else &"aurora"
-	AudioDirector.play_music(ROUTES.selection[key] as MusicData)
-
-
-func _disconnect_selection() -> void:
-	if is_instance_valid(_selection_list) and _selection_list.highlighted.is_connected(_on_highlighted):
-		_selection_list.highlighted.disconnect(_on_highlighted)
-	_selection_list = null

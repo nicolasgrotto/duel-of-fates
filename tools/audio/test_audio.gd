@@ -13,7 +13,7 @@ func _ready() -> void:
 	_check(AudioMusicPolicy.result_key(1, false, false) == &"victory", "Spectator and two player neutral result cue")
 	_check(AudioMusicPolicy.result_key(0, true, true) == &"arcade_final", "Arcade completion overrides victory cue")
 	_test_stems()
-	_test_stale_selection()
+	_test_menu_continuity()
 	await _test_transitions()
 	_test_muffle_and_mix()
 	print("Audio tests: %d passed, %d failed" % [_passed, _failed])
@@ -49,7 +49,7 @@ func _test_stems() -> void:
 		_check(absf(music.percussion.get_length() - length) < 1.0 / 44100.0 and absf(music.tension.get_length() - length) < 1.0 / 44100.0, name + " stems align to one sample")
 		_check((music.base as AudioStreamOggVorbis).loop != one_shot and (music.percussion as AudioStreamOggVorbis).loop != one_shot and (music.tension as AudioStreamOggVorbis).loop != one_shot, name + " loop flags")
 	var routes: Resource = load("res://data/audio/screen_music.tres")
-	_check(routes.selection[&"aurora"] != routes.selection[&"eclipse"], "Selection paths have distinct tracks")
+	_check(routes.screens["res://screens/select/character_select.tscn"] == routes.screens["res://screens/menu/main_menu.tscn"], "Selection shares menu music")
 	_check(routes.local_music_scenes.has("res://screens/infiltration/infiltration_screen.tscn"), "Local Operations music excludes global playback")
 
 
@@ -80,12 +80,17 @@ func _test_transitions() -> void:
 	_check(_playing_count() == 0 and AudioDirector._music.stream == null and AudioDirector._outgoing.stream == null, "Stop releases both tracks")
 
 
-func _test_stale_selection() -> void:
-	var music: MusicData = load("res://data/audio/arena_industrial_music.tres") as MusicData
+func _test_menu_continuity() -> void:
+	var music: MusicData = load("res://data/audio/menu_music.tres") as MusicData
 	AudioDirector.play_music(music)
+	var stream_before: AudioStream = AudioDirector._music.stream
 	var observer: Node = AudioDirector.get_child(AudioDirector.get_child_count() - 1)
-	observer.call("_on_highlighted", &"guardian")
-	_check(AudioDirector._current_music == music, "Selection event outside selection keeps arena music")
+	for path: String in ["res://screens/select/character_select.tscn", "res://screens/story/story_new.tscn", "res://screens/menu/main_menu.tscn"]:
+		var scene: Node = Node.new()
+		scene.scene_file_path = path
+		observer.call("_apply_scene", scene)
+		_check(AudioDirector._current_music == music and AudioDirector._music.stream == stream_before, "Preparation preserves menu playback: " + path)
+		scene.free()
 
 
 func _playing_count() -> int:

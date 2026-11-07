@@ -146,7 +146,7 @@ Crossfade linear de 0,8 s; stems sincronizados mantêm fase durante mudanças de
 
 Níveis nominais, antes do volume escolhido nas Opções: Master 0 dB (limitador em −1,2 dBFS), Music −8, Effects 0, Blades −3, Interface −4, Ambience −20. Music recebe ainda o volume padrão 8/10. Poderes permanecem 3 dB abaixo dos contatos no DuelAudio. A disputa reduz a música em 8 dB; K.O. reduz e abafa; parry perfeito abafa Effects/Ambience/Music e mantém lâminas claras. Pausa conserva o relógio da música; resultado toca enquanto o duelo está suspenso.
 
-Menus e abertura usam tabelas em `data/audio/`; seleção acompanha o caminho do lutador destacado. Operações preserva sua direção local por alerta/alarme com os novos stems industriais; não há duas trilhas ao entrar. Não foi alterada a apresentação visual.
+Menus e abertura usam tabelas em `data/audio/`. Menu, escolha de personagem, oponente e cenário compartilham a faixa de menu, sem reiniciar o loop. Destaques e etapas da preparação não mudam a composição. A entrada na partida mantém a identidade musical do modo ou arena; resultados conservam suas vinhetas. As faixas de seleção produzidas ficam disponíveis para uma futura distribuição entre modos, sem alternância por personagem. Operações preserva sua direção local por alerta/alarme com os novos stems industriais; não há duas trilhas ao entrar. Não foi alterada a apresentação visual.
 
 ### Retorno de escuta do autor (08/11/2026)
 

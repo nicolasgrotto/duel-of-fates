@@ -3,8 +3,6 @@
 [ext_resource type="Script" path="res://data/audio/screen_music_data.gd" id="script"]
 [ext_resource type="Resource" path="res://data/audio/opening_music.tres" id="opening"]
 [ext_resource type="Resource" path="res://data/audio/menu_music.tres" id="menu"]
-[ext_resource type="Resource" path="res://data/audio/select_aurora_music.tres" id="select_aurora"]
-[ext_resource type="Resource" path="res://data/audio/select_eclipse_music.tres" id="select_eclipse"]
 [ext_resource type="Resource" path="res://data/audio/victory_music.tres" id="victory"]
 [ext_resource type="Resource" path="res://data/audio/defeat_music.tres" id="defeat"]
 [ext_resource type="Resource" path="res://data/audio/arcade_final_music.tres" id="arcade_final"]
@@ -14,9 +12,9 @@ script = ExtResource("script")
 screens = Dictionary[String, Resource]({
 "res://screens/opening/opening_screen.tscn": ExtResource("opening"),
 "res://screens/menu/main_menu.tscn": ExtResource("menu"),
-"res://screens/select/character_select.tscn": ExtResource("select_aurora"),
+"res://screens/select/character_select.tscn": ExtResource("menu"),
 "res://screens/story/story_hub.tscn": ExtResource("menu"),
-"res://screens/story/story_new.tscn": ExtResource("select_aurora"),
+"res://screens/story/story_new.tscn": ExtResource("menu"),
 "res://screens/story/story_attributes.tscn": ExtResource("menu"),
 "res://screens/story/story_powers.tscn": ExtResource("menu"),
 "res://screens/story/story_arsenal.tscn": ExtResource("menu"),
@@ -29,9 +27,7 @@ screens = Dictionary[String, Resource]({
 "res://screens/space/space_screen.tscn": ExtResource("menu"),
 "res://screens/blaster_ops/endless_ops_screen.tscn": ExtResource("menu"),
 })
-selection = Dictionary[StringName, Resource]({&"aurora": ExtResource("select_aurora"), &"eclipse": ExtResource("select_eclipse")})
 results = Dictionary[StringName, Resource]({&"victory": ExtResource("victory"), &"defeat": ExtResource("defeat"), &"arcade_final": ExtResource("arcade_final")})
 local_music_scenes = PackedStringArray("res://screens/infiltration/infiltration_screen.tscn", "res://screens/blaster_ops/blaster_ops_training.tscn")
-selection_scene = "res://screens/select/character_select.tscn"
 result_scene = "res://screens/result/result_screen.tscn"
 duel_scene = "res://screens/duel/duel_screen.tscn"

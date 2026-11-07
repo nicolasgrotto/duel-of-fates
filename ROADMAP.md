@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Continuidade musical na preparação (08/11/2026):** a pedido do autor, menu e seleção de personagem, oponente e cenário mantêm a mesma música e posição do loop. Removida a troca por destaque; as composições ficam preservadas para distribuição entre modos. Validação: 68 verificações de áudio, zero falhas (`build/v12_audio/continuity_tests.log`). Próximo passo: ouvir o percurso menu → seleção → cenário → partida.
+
 - [x] **Ajuste de mixagem após escuta do autor (08/11/2026):** músicas aprovadas pelo autor; ambiência recuada em 10 dB, para −20 dB nominais, mantendo as composições e o nível de Music. Seleção antiga não pode substituir o tema do duelo; a ambiência da nova arena é reaplicada após a limpeza da cena anterior. **66 verificações de áudio, zero falhas** (`build/v12_audio/mix_tests.log`); percurso nativo menu → seleção → Refino → Santuário → Cidadela → menu conferido, com faixas corretas, sem trilha anterior presa e ambiência correta em cada troca (`mix_routes_after.log`). **Web `dof-24f7832c` atualizada e conferida no Chrome em 720p/1080p**, incluindo entrada no duelo, sem erros no console e com captura de áudio. Próximo passo: o autor ouvir o equilíbrio ajustado.
 
 - [x] **Correção local do parser de áudio (08/11/2026):** removida a declaração global duplicada do template `build/audio_policy.gd`; o índice volta a apontar `AudioMusicPolicy` para `presentation/audio/music_policy.gd`, que contém `result_key`. **64 verificações de áudio, zero falhas** no projeto principal (`build/v12_audio/parser_fix_tests.log`). Nenhuma alteração na simulação ou na reprodução sonora.
