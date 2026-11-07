@@ -83,6 +83,7 @@ var player_index: int = 0
 var intensity_floor: float = 0.0
 
 var _hums: Array[AudioStreamPlayer2D] = []
+var _detuned_hums: Array[AudioStreamPlayer2D] = []
 var _hum_pitch: PackedFloat32Array = []
 var _lock_loop: AudioStreamPlayer2D
 var _was_active: Array[bool] = [false, false]
@@ -112,6 +113,13 @@ func setup(simulation: MatchSimulation, fighter_views: Array[FighterView], local
 			hum.max_distance = AudioDirector.MAX_DISTANCE
 			add_child(hum)
 			_hums.append(hum)
+			var detuned: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+			detuned.stream = hum.stream
+			detuned.bus = hum.bus
+			detuned.attenuation = hum.attenuation
+			detuned.max_distance = hum.max_distance
+			add_child(detuned)
+			_detuned_hums.append(detuned)
 		_lock_loop = AudioStreamPlayer2D.new()
 		_lock_loop.stream = AudioDirector.stream(&"lock_loop")
 		_lock_loop.bus = &"Effects"
@@ -130,6 +138,10 @@ func setup(simulation: MatchSimulation, fighter_views: Array[FighterView], local
 		_hums[i].volume_db = HUM_DB
 		if not _hums[i].playing:
 			_hums[i].play()
+		_detuned_hums[i].volume_db = HUM_DB - 6.0
+		_detuned_hums[i].pitch_scale = weapon.hum_pitch * (1.0 + weapon.hum_detune)
+		if weapon.hum_detune > 0.0 and not _detuned_hums[i].playing:
+			_detuned_hums[i].play()
 
 
 func _exit_tree() -> void:
@@ -143,6 +155,9 @@ func stop() -> void:
 	for hum in _hums:
 		hum.stop()
 		hum.stream = null
+	for detuned in _detuned_hums:
+		detuned.stop()
+		detuned.stream = null
 	if _lock_loop != null:
 		_lock_loop.stop()
 		_lock_loop.stream = null
@@ -311,6 +326,10 @@ func _update_hum(i: int, fighter: FighterState, delta: float) -> void:
 	var weight: float = 1.0 - exp(-HUM_FOLLOW * delta)
 	hum.volume_db = lerpf(hum.volume_db, target_db, weight)
 	hum.pitch_scale = maxf(lerpf(hum.pitch_scale, target_pitch, weight), 0.05)
+	var detuned: AudioStreamPlayer2D = _detuned_hums[i]
+	detuned.global_position = hum.global_position
+	detuned.pitch_scale = hum.pitch_scale * (1.0 + fighter.character.weapon.hum_detune)
+	detuned.volume_db = hum.volume_db - 6.0 if fighter.character.weapon.hum_detune > 0.0 else AudioDirector.SILENT_DB
 
 
 func _update_flow(i: int, fighter: FighterState) -> void:

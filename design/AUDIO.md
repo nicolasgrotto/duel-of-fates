@@ -131,3 +131,11 @@ Família Versáteis (tasks 07 e 08): os personagens usam os mesmos sons, com afi
 Direção detalhada em `docs/art-briefs/audio/_direction.md`: paleta exclusivamente eletrônica de pads seno/FM, baixos saturados, drones, arpejos, coro sintético sem sílabas e percussão de osciladores/ruído. Faixa de 64–120 BPM, centro em Ré menor com abertura dórica em Aurora. Motivo original 0, 7, 10, 2; resposta Eclipse 0, -2, -5, -10. Esta direção substitui a instrumentação antiga da seção Música. Base/percussão/tensão correspondem a normal/vida baixa/clímax e conservam início e duração em amostras.
 
 Por instrução do autor em 07/11/2026, as aprovações de direção, teste do menu e faixas serão feitas juntas no fim das tasks 28–32. O teste de 30 s não bloqueia a task 30. Nenhuma task será renomeada para DONE_ antes da aprovação final.
+
+## Efeitos synth 1.2 — task 31
+
+As identidades de cada poder e seus IDs permanecem no banco. Revisão por síntese: núcleo escuro com saturação suave, ressonância FM por arquivo derivada do hash do caminho, transientes com rampas de 3 ms e caudas controladas. Loops têm valor de fronteira igualado em 20 ms. Toda fonte continua sendo oscilador/ruído original com semente; não há amostra externa.
+
+Picos de arquivo: choque −1,52 dBFS; forte −4,29; rápido −6,56; bloqueio −7,33; parry −6,20; perfeito −5,19; poderes em geral −6,02; UI −13,98; loops −11,06. O choque também tem RMS maior que os demais contatos, medido pelo gerador. Timbres dos lutadores continuam em `WeaponData.hum_pitch` e `hum_detune`; o segundo oscilador de apresentação fica 6 dB abaixo do principal quando há desafinação.
+
+Regenerar e verificar duas execuções: `python tools/audio/synth_audio.py --sfx --verify`. `tools/audio/sfx_manifest.json` registra cada WAV, SHA-256, pico, RMS, duração e fronteira. A tarefa de escuta inclui distinguir cada um dos 21 poderes e seus auxiliares, todas as vozes da UI e o choque acima dos outros contatos no jogo.
