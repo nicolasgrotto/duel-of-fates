@@ -1,15 +1,19 @@
 # Guardião — registro de geração (task 26)
 
+## Encerramento — 07/11/2026
+
+O autor aprovou as três poses em sequência: `idle_01.png`, `attack_09.png` e `hit_01.png`. Total: onze imagens geradas, três aprovadas e oito descartadas por chroma; nenhum limite do plano sinalizado. Reconferência conjunta das três selecionadas com o comando padrão, sem alterar tolerâncias: zero `magenta_residue` em cada uma. O relatório local atual contém as três imagens. Originais preservados fora do git; nenhuma peça do rig foi alterada. Próximo passo: task 27, por outro processo, para paleta, extração e comparação das peças.
+
 ## hit_01 — 07/11/2026
 
 - Ferramenta: `image_gen` integrado (gpt-image), sem API key; modelo específico não exposto.
 - Referências anexadas: `art/reference/guardian/guardian_idle_x4.png` e `art/source/guardian/idle_01.png`, aprovada pelo autor. Ataque `attack_09.png` aprovado pelo autor antes deste pedido.
 - Arquivo: `art/source/guardian/hit_01.png`, original intacto de 1202×1309 pixels, copiado sem redução, limpeza ou retoque.
-- Estado: **aceita pelo agente; aguardando aprovação do autor**. Corpo inteiro de lado para a direita, tronco recuando para a esquerda, guarda baixando e ambos os pés visíveis. Mantém rosto, cabelo, roupa e equipamento do idle aprovado; sem ferimento explícito, chão ou sombra. Nenhuma letra, logo, emblema, insígnia ou símbolo observado.
+- Estado: **aceita pelo agente; aprovada pelo autor em 07/11/2026**. Corpo inteiro de lado para a direita, tronco recuando para a esquerda, guarda baixando e ambos os pés visíveis. Mantém rosto, cabelo, roupa e equipamento do idle aprovado; sem ferimento explícito, chão ou sombra. Nenhuma letra, logo, emblema, insígnia ou símbolo observado.
 - Pipeline: `python tools/art/pipeline/run.py image art/source/guardian/hit_01.png --palette guardian --output art/processed/guardian`; **0 `magenta_residue`**, critério de chroma cumprido. Saída 1 por 210 `off_palette`, 43 `rim_light` na região da lâmina (x=78–114, y=102–124) e 1 `color_count`: 254 outros erros. Bloco 9, grade 134×146, 138 cores e três detalhes para revisão manual. Não declarar pipeline integralmente aprovado; paleta e extração das peças ficam para a task 27.
 - Relatórios atuais: `art/processed/guardian/report.txt` e `report.json`; resultados das poses anteriores preservados neste registro.
 - Limite do plano: não sinalizado; cota restante desconhecida.
-- Continuidade: aguardar aprovação do autor desta última pose. Só então concluir e renomear a task 26 com `DONE_`. Altura lógica exata e adequação ao rig não validadas nesta etapa.
+- Continuidade atualizada: última pose aprovada pelo autor; task 26 concluída. Altura lógica exata e adequação ao rig não validadas nesta etapa; revisão das peças na task 27.
 
 ### Prompt enviado
 

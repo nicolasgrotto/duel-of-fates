@@ -8,9 +8,9 @@ Piloto da task 26 iniciado em 07/11/2026. Aprovação do agente e do autor são 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Guardião | idle | 1 | 1 | 1 | 0 | geração ~32 s; pipeline ~4 s; revisão não cronometrada | Não sinalizado |
 | Guardião | attack | 9 | 1 | 1 | 8 | geração acumulada ~343 s; nove execuções do pipeline ~4 s cada; revisão não cronometrada | Não sinalizado |
-| Guardião | hit | 1 | 1 | 0 (aguardando) | 0 | geração ~85 s; pipeline ~4 s; revisão não cronometrada | Não sinalizado |
+| Guardião | hit | 1 | 1 | 1 | 0 | geração ~85 s; pipeline ~4 s; revisão não cronometrada | Não sinalizado |
 
-Parada atual: revisão do autor de `hit_01.png`, antes de concluir a task 26. O autor aprovou `idle_01.png` e `attack_09.png` em 07/11/2026. Total: onze imagens geradas, três aceitas pelo agente, duas aprovadas pelo autor e oito descartadas. A cota restante do plano não é exposta pela ferramenta.
+Task 26 concluída em 07/11/2026: o autor aprovou, em sequência, `idle_01.png`, `attack_09.png` e `hit_01.png`. Total: onze imagens geradas, três aprovadas pelo agente e pelo autor e oito descartadas. Nenhum limite do plano sinalizado; a cota restante não é exposta pela ferramenta. Continuidade: task 27, por outro processo, para extração, paleta e comparação das peças.
 
 ## Consistência entre imagens
 
@@ -19,6 +19,8 @@ O ataque usou a referência do jogo e o idle aprovado em todos os pedidos. Rosto
 ## Ajustes no prompt-base
 
 ## Pipeline
+
+Reconferência final conjunta das três selecionadas, com o comando padrão: **zero `magenta_residue` em cada imagem**, com os mesmos resultados dos registros individuais abaixo. O relatório local `art/processed/guardian/report.txt` agora contém as três. O retorno global continua 1 pelos demais erros, sem falha de chroma. Nenhuma tolerância alterada.
 
 `hit_01.png`: **zero `magenta_residue`** na primeira geração, com o comando e tolerâncias padrão. Saída 1 por 210 `off_palette`, 43 `rim_light` na lâmina e um `color_count`; três detalhes para revisão manual. Bloco 9, grade 134×146, original 1202×1309 intacto. Sem limpeza manual nem alteração do pipeline.
 
