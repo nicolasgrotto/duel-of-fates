@@ -4,6 +4,11 @@ Usage (from the project root): python tools/audio/synth_audio.py
 All sounds are generated from oscillators, noise and envelopes: no samples are used.
 """
 import math
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
 import os
 import wave
 
@@ -15,6 +20,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RNG = np.random.default_rng(1977)
 AMBIENCE_RATE = 22050
 AMBIENCE_SECONDS = 10.0
+SFX_REPORT = {}
+SFX_MODE = False
 THEME_RATE = 22050
 
 
@@ -95,12 +102,53 @@ def loop_crossfade(signal, fade_seconds, rate=RATE):
 def save(path, signal, rate=RATE, peak=0.89):
     full = os.path.join(ROOT, "assets", "audio", path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    data = (np.clip(normalize(signal, peak), -1, 1) * 32767).astype(np.int16)
+    if SFX_MODE:
+        seed = int.from_bytes(hashlib.sha256(path.encode()).digest()[:4], "little")
+        t = np.arange(len(signal)) / rate
+        dry = normalize(signal, 0.75)
+        dark = lowpass(dry, 4800, rate)
+        saturation = np.tanh(dark * 1.5) / 1.5
+        if "loop" not in path and "hum" not in path:
+            resonance = 110 + seed % 230
+            tail = np.sin(2 * np.pi * resonance * t + 0.7 * np.sin(2 * np.pi * resonance * 1.5 * t))
+            tail *= np.exp(-t * (7 + seed % 13)) * np.minimum(t / 0.004, 1)
+            signal = saturation * 0.85 + tail * (0.06 if path.startswith("powers/") else 0.025)
+            ramp = min(round(0.003 * rate), len(signal) // 4)
+            signal[:ramp] *= np.linspace(0, 1, ramp) ** 2
+            signal[-ramp:] *= np.linspace(1, 0, ramp) ** 2
+        else:
+            signal = saturation
+            ramp = min(round(0.02 * rate), len(signal) // 4)
+            edge = (signal[0] + signal[-1]) / 2
+            signal[:ramp] += (edge - signal[0]) * np.linspace(1, 0, ramp) ** 2
+            signal[-ramp:] += (edge - signal[-1]) * np.linspace(0, 1, ramp) ** 2
+        name = os.path.basename(path).removesuffix(".wav")
+        if name == "clash":
+            signal = np.tanh(signal * 3.0)
+        levels = {"clash": 0.84, "hit_light": 0.47, "hit_heavy": 0.61, "block": 0.43,
+                  "parry": 0.49, "perfect_parry": 0.55, "guard_break": 0.59,
+                  "blade_hum": 0.30, "ignition": 0.62, "extinguish": 0.44,
+                  "swing_light": 0.42, "swing_heavy": 0.53, "knockout": 0.72}
+        peak = levels.get(name, 0.50 if path.startswith("powers/") else 0.44)
+        if name.startswith("ui_"):
+            peak = 0.20
+        if "loop" in name:
+            peak = 0.28
+    data = np.rint(np.clip(normalize(signal, peak), -1, 1) * 32767).astype("<i2")
     with wave.open(full, "wb") as handle:
         handle.setnchannels(1)
         handle.setsampwidth(2)
         handle.setframerate(rate)
         handle.writeframes(data.tobytes())
+    if SFX_MODE:
+        scaled = data.astype(np.float64) / 32768
+        top = float(np.max(np.abs(scaled)))
+        assert top < 10 ** (-1 / 20), path
+        SFX_REPORT[path] = {"sha256": hashlib.sha256(open(full, "rb").read()).hexdigest(),
+                            "samples": len(data), "rate": rate,
+                            "peak_dbfs": round(20 * math.log10(top), 4),
+                            "rms_dbfs": round(20 * math.log10(float(np.sqrt(np.mean(scaled ** 2)))) , 4),
+                            "seam_delta": float(abs(scaled[0] - scaled[-1]))}
 
 
 def hum_core(seconds, base=82.0):
@@ -478,20 +526,31 @@ def space_sounds():
 
 
 if __name__ == "__main__":
-    blade_sounds()
-    impact_sounds()
-    blade_lock_sounds()
-    body_sounds()
-    interface_sounds()
-    music()
-    ambience()
-    power_sounds()
-    instinct_sounds()
-    singularity_sounds()
-    bolt_sounds()
-    magma_ambience()
-    arena_ambiences()
-    themes()
-    infiltration_sounds()
-    space_sounds()
-    print("audio written")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sfx", action="store_true")
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    SFX_MODE = True
+    generators = [blade_sounds, impact_sounds, blade_lock_sounds, body_sounds,
+                  interface_sounds, power_sounds, instinct_sounds,
+                  singularity_sounds, bolt_sounds, infiltration_sounds, space_sounds]
+    for generate in generators:
+        generate()
+    if args.verify:
+        original = dict(SFX_REPORT)
+        RNG = np.random.default_rng(1977)
+        for generate in generators:
+            generate()
+        assert original == SFX_REPORT, "Sound effects are not reproducible"
+    assert SFX_REPORT["sfx/clash.wav"]["peak_dbfs"] > max(SFX_REPORT["sfx/" + name + ".wav"]["peak_dbfs"] for name in ["block", "hit_light", "hit_heavy", "parry", "perfect_parry"])
+    assert SFX_REPORT["sfx/clash.wav"]["rms_dbfs"] > max(SFX_REPORT["sfx/" + name + ".wav"]["rms_dbfs"] for name in ["block", "hit_light", "hit_heavy", "parry", "perfect_parry"])
+    with open(os.path.join(ROOT, "tools/audio/sfx_manifest.json"), "w", encoding="utf-8") as report:
+        json.dump(SFX_REPORT, report, indent=2, sort_keys=True)
+        report.write("\n")
+    if not args.sfx:
+        SFX_MODE = False
+        ambience()
+        magma_ambience()
+        arena_ambiences()
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools/audio/music/render.py"), "--verify"], check=True)
+    print("%d sound effects written; exact hashes verified: %s" % (len(SFX_REPORT), args.verify))

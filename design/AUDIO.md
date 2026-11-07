@@ -125,3 +125,25 @@ Task 15: armas de coldre reutilizam os sons originais de disparo, impacto e desv
 Quatro sons originais em `synth_audio.py::bolt_sounds`, com semente própria: tiro seco e curto com queda rápida de frequência (`bolt_shot`), desvio na lâmina como um chiado curto e metálico (`bolt_deflect`), devolução com o chiado e um tom ascendente (`bolt_reflect`), acerto abafado e curto (`bolt_hit`). Nenhum lembra o som de armas da franquia: sem o "pew" ressonante com mola. Volume abaixo das lâminas.
 
 Família Versáteis (tasks 07 e 08): os personagens usam os mesmos sons, com afinação por disparo (`BoltData.pitch`): a Corsária um pouco mais grave (0,92), o Lince mais agudo e seco (1,12). A Rajada Desestabilizadora reaproveita os sons de disparo e de golpe.
+
+## Produção synth 1.2 — tasks 28–32
+
+Direção detalhada em `docs/art-briefs/audio/_direction.md`: paleta exclusivamente eletrônica de pads seno/FM, baixos saturados, drones, arpejos, coro sintético sem sílabas e percussão de osciladores/ruído. Faixa de 64–120 BPM, centro em Ré menor com abertura dórica em Aurora. Motivo original 0, 7, 10, 2; resposta Eclipse 0, -2, -5, -10. Esta direção substitui a instrumentação antiga da seção Música. Base/percussão/tensão correspondem a normal/vida baixa/clímax e conservam início e duração em amostras.
+
+Por instrução do autor em 07/11/2026, as aprovações de direção, teste do menu e faixas serão feitas juntas no fim das tasks 28–32. O teste de 30 s não bloqueia a task 30. Nenhuma task será renomeada para DONE_ antes da aprovação final.
+
+## Efeitos synth 1.2 — task 31
+
+As identidades de cada poder e seus IDs permanecem no banco. Revisão por síntese: núcleo escuro com saturação suave, ressonância FM por arquivo derivada do hash do caminho, transientes com rampas de 3 ms e caudas controladas. Loops têm valor de fronteira igualado em 20 ms. Toda fonte continua sendo oscilador/ruído original com semente; não há amostra externa.
+
+Picos de arquivo: choque −1,52 dBFS; forte −4,29; rápido −6,56; bloqueio −7,33; parry −6,20; perfeito −5,19; poderes em geral −6,02; UI −13,98; loops −11,06. O choque também tem RMS maior que os demais contatos, medido pelo gerador. Timbres dos lutadores continuam em `WeaponData.hum_pitch` e `hum_detune`; o segundo oscilador de apresentação fica 6 dB abaixo do principal quando há desafinação.
+
+Regenerar e verificar duas execuções: `python tools/audio/synth_audio.py --sfx --verify`. `tools/audio/sfx_manifest.json` registra cada WAV, SHA-256, pico, RMS, duração e fronteira. A tarefa de escuta inclui distinguir cada um dos 21 poderes e seus auxiliares, todas as vozes da UI e o choque acima dos outros contatos no jogo.
+
+## Integração e níveis 1.2 — task 32
+
+Crossfade linear de 0,8 s; stems sincronizados mantêm fase durante mudanças de intensidade de 2,5 s. Menor vida de 100% abre somente base; 25% abre percussão e parte da tensão; 0% ou piso de chefe 1 abre o clímax. Vinhetas de vitória/derrota não repetem; final do Arcade repete. As arenas continuam com transposição de até três semitons.
+
+Níveis nominais, antes do volume escolhido nas Opções: Master 0 dB (limitador em −1,2 dBFS), Music −8, Effects 0, Blades −3, Interface −4, Ambience −10. Music recebe ainda o volume padrão 8/10. Poderes permanecem 3 dB abaixo dos contatos no DuelAudio. A disputa reduz a música em 8 dB; K.O. reduz e abafa; parry perfeito abafa Effects/Ambience/Music e mantém lâminas claras. Pausa conserva o relógio da música; resultado toca enquanto o duelo está suspenso.
+
+Menus e abertura usam tabelas em `data/audio/`; seleção acompanha o caminho do lutador destacado. Operações preserva sua direção local por alerta/alarme com os novos stems industriais; não há duas trilhas ao entrar. Não foi alterada a apresentação visual.
