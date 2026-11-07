@@ -119,6 +119,8 @@ Todo asset do projeto (arte, fonte, som, música, shader de terceiros) tem uma l
 
 ## Dados de Operação contínua (task 19)
 
+| Asset | Origem | Licença |
+| --- | --- | --- |
 | `data/blaster_ops/roguelite/catalog.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
 | `data/blaster_ops/roguelite/chunks/approach.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
 | `data/blaster_ops/roguelite/chunks/core.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |

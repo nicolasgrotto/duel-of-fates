@@ -636,3 +636,22 @@ Menus:
 - 15.12 Em 720p e 1080p, em PT e EN: imagem e texto sem sobrepor, nos menus e nos resultados dos dois modos.
 - 15.13 Duelo e História: abrir Guardião, Sombra, Garça, Vespa, Ancião e Sombra Desperta com trajes e cores, que tinham sido afetados pela perda de dados.
 
+
+## 28. Operação contínua — task 19
+
+Abrir o projeto no worktree `C:/dev/dof-roguelite`, branch `roguelite/1.2`. Entrar em Jogar › Modos especiais › Operações › Operação contínua. Não requer concluir missões. O treino próprio é a primeira opção.
+
+| ID | Ação | Resultado esperado | Evidência automática |
+| --- | --- | --- | --- |
+| 28.1 | Fazer o treino inteiro | Uma instrução por vez, ação real, escolha de rota e melhoria, descanso, evento, elites, marca sob duas ondas e chefe; sem nota ou save | Teste atravessa sete salas/seis ofertas sem pulos; 171,92 s de simulação; capturas PT/EN |
+| 28.2 | Informar semente 197 e repetir escolhas | Mesmos 21 nós, trechos, modificadores e ofertas | 25 sementes comparadas; reexecução de 600 ticks com estado idêntico |
+| 28.3 | Jogar com Guardião só de lâmina | Todas as ofertas úteis; cadência reduz recuperação, capacidade aumenta Vigor e ventilação melhora regeneração | Alternativas e limites testados; piloto conclui rota e chefe |
+| 28.4 | Escolher uma das três melhorias e tentar superar três níveis | Só uma escolha por sala; teto impede nova oferta do item cheio | Testes de oferta única, recusa e empilhamento a partir da base |
+| 28.5 | Salvar na oferta, sair e retomar; entrar na próxima sala | Mesma vida, equipamento, rota, oferta e níveis; checkpoint consumido ao entrar | Arquivo isolado e fluxo nativo pelo roteador |
+| 28.6 | Pausar dentro de sala e abandonar | Pausa congela ticks; só continuar/abandonar, sem reiniciar ou salvar em sala | InputMap/pausa/abandono pelo runtime nativo |
+| 28.7 | Deixar checkpoint normal e abrir/abandonar tutorial | Checkpoint e recompensas normais intactos | Comparação do arquivo e desbloqueios antes/depois |
+| 28.8 | Vencer elite e chefe | Marcos cosméticos únicos, sem moeda ou atributos permanentes | Testes de marcos e fluxo completo com SaveService de captura |
+| 28.9 | Conferir mapa, ofertas, salas e três fases do chefe em PT/EN | Textos sem corte em 720p/1080p; evento anunciado com foco, concluídas marcadas por texto | Capturas nativas em `build/task19/captures_720_pt_BR_release/` e `captures_1080_en_release/` |
+| 28.10 | Jogar com controle físico e ouvir avisos na máquina de referência | Navegação, combate e áudio confortáveis, 60 FPS sustentados | Ainda exige validação humana; não foi medida estabilidade prolongada nem testada a build Web |
+
+Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s**, incluindo transições e um salvar/retomar; 85,250 s de ticks das salas. Semente 197, Guardião sem blaster, primeira oferta em cada sala, colunas esquerda → centro → direita → direita → direita → centro → esquerda. Piloto headless, sem tempo das telas/transições: **85,267 s**. A duração humana depende de combate e tempo de decisão; não foi medida. Tutorial automatizado: **171,917 s** de simulação (2 min 51,92 s).
