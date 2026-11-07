@@ -46,7 +46,7 @@ const TWO_PLAYER_KEYS: Array[Dictionary] = [
 
 const PRESETS: Array[StringName] = [&"default", &"arrows", &"custom"]
 const REBINDABLE: Array[String] = ["move_left", "move_right", "jump", "light_attack", "heavy_attack", "block", "dodge", "evade", "special", "power"]
-const RESERVED_KEYS: Array[Key] = [KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER, KEY_F3, KEY_F5, KEY_F6, KEY_F7]
+const RESERVED_KEYS: Array[Key] = [KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7]
 const RESERVED_BUTTONS: Array[JoyButton] = [JOY_BUTTON_START, JOY_BUTTON_BACK, JOY_BUTTON_GUIDE]
 
 const COMBAT_BUTTONS: Dictionary = {
@@ -103,6 +103,7 @@ const ALL_DEVICES: int = -1
 
 const TOOL_KEYS: Dictionary = {
 	"debug_overlay": [KEY_F3],
+	"debug_glow": [KEY_F4],
 	"training_dummy_behavior": [KEY_F5],
 	"training_record": [KEY_F6],
 	"training_playback": [KEY_F7],

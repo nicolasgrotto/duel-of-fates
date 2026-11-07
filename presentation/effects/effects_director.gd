@@ -8,7 +8,6 @@ signal rumbled(weak: float, strong: float, duration: float, source: int, target:
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const SPARK_POOL: int = 256
 const RING_POOL: int = 8
-const SPARK_WIDTH: float = 2.4
 const RING_WIDTH: float = 3.0
 
 var config: EffectsConfig
@@ -21,6 +20,7 @@ var _positions: PackedVector2Array = []
 var _velocities: PackedVector2Array = []
 var _lives: PackedFloat32Array = []
 var _colors: PackedColorArray = []
+var _widths: PackedFloat32Array = []
 var _next_spark: int = 0
 var _ring_positions: PackedVector2Array = []
 var _ring_ages: PackedFloat32Array = []
@@ -41,6 +41,7 @@ func _ready() -> void:
 	_velocities.resize(SPARK_POOL)
 	_lives.resize(SPARK_POOL)
 	_colors.resize(SPARK_POOL)
+	_widths.resize(SPARK_POOL)
 	_ring_positions.resize(RING_POOL)
 	_ring_ages.resize(RING_POOL)
 	_ring_radii.resize(RING_POOL)
@@ -169,7 +170,8 @@ func _ring_color(event: CombatEvent) -> Color:
 
 
 func _burst(recipe: EffectRecipe, origin: Vector2, direction: float, event: CombatEvent) -> void:
-	var count: int = randi_range(recipe.sparks_min, recipe.sparks_max)
+	var force: float = contact_force(event, config)
+	var count: int = roundi(randi_range(recipe.sparks_min, recipe.sparks_max) * force)
 	if reduced:
 		count = int(count * config.reduced_spark_scale)
 	var base_angle: float = -deg_to_rad(recipe.lift_degrees)
@@ -181,8 +183,28 @@ func _burst(recipe: EffectRecipe, origin: Vector2, direction: float, event: Comb
 		var angle: float = base_angle + randf_range(-spread, spread) * 0.5
 		if direction == 0.0:
 			angle = -PI * 0.5 + randf_range(-spread, spread)
-		var speed: float = recipe.spark_speed * randf_range(0.5, 1.1)
-		_spawn_spark(origin, Vector2.from_angle(angle) * speed, PALETTE.spark_hot if i % 2 == 0 else tint)
+		var speed: float = recipe.spark_speed * force * randf_range(0.5, 1.1)
+		_spawn_spark(origin, Vector2.from_angle(angle) * speed, _burst_color(event, i, tint), config.spark_width * force)
+
+
+static func contact_force(event: CombatEvent, effects: EffectsConfig) -> float:
+	match event.type:
+		CombatEvent.Type.TECHNIQUE_CLASH:
+			return effects.spark_force_technique
+		CombatEvent.Type.HIT, CombatEvent.Type.BLOCK, CombatEvent.Type.GUARD_BREAK, CombatEvent.Type.CLASH, CombatEvent.Type.PARRY, CombatEvent.Type.PERFECT_PARRY, CombatEvent.Type.RESPONSE:
+			return effects.spark_force_heavy if event.heavy else effects.spark_force_light
+	return 1.0
+
+
+func _burst_color(event: CombatEvent, index: int, tint: Color) -> Color:
+	if event.type == CombatEvent.Type.CLASH or event.type == CombatEvent.Type.TECHNIQUE_CLASH:
+		match index % 3:
+			1:
+				return blade_colors[event.source]
+			2:
+				return blade_colors[event.target]
+		return PALETTE.spark_hot
+	return PALETTE.spark_hot if index % 2 == 0 else tint
 
 
 func _spark_tint(event: CombatEvent) -> Color:
@@ -199,7 +221,8 @@ func _spark_tint(event: CombatEvent) -> Color:
 	return PALETTE.spark_warm
 
 
-func _spawn_spark(origin: Vector2, velocity: Vector2, color: Color) -> void:
+func _spawn_spark(origin: Vector2, velocity: Vector2, color: Color, width: float) -> void:
+	_widths[_next_spark] = width
 	_positions[_next_spark] = origin
 	_velocities[_next_spark] = velocity
 	_lives[_next_spark] = config.spark_life * randf_range(0.6, 1.0)
@@ -240,7 +263,7 @@ func _feed_lock(delta: float) -> void:
 		_lock_spark_clock = 0.0
 		for side in 2:
 			var angle: float = -PI * 0.5 + randf_range(-1.2, 1.2)
-			_spawn_spark(contact, Vector2.from_angle(angle) * randf_range(180.0, 380.0), _lock_spark_color(side))
+			_spawn_spark(contact, Vector2.from_angle(angle) * randf_range(180.0, 380.0), _lock_spark_color(side), config.spark_width)
 	_lock_pulse_clock += delta
 	if _lock_pulse_clock >= config.lock_pulse_interval:
 		_lock_pulse_clock = 0.0
@@ -262,7 +285,7 @@ func _draw() -> void:
 			continue
 		var fade: float = _banded(_lives[i] / config.spark_life)
 		var tail: Vector2 = _positions[i] - _velocities[i] * config.spark_length
-		draw_line(tail, _positions[i], Color(_colors[i], fade), SPARK_WIDTH)
+		draw_line(tail, _positions[i], Color(_colors[i], fade), _widths[i])
 	for i in RING_POOL:
 		var progress: float = _ring_ages[i] / config.ring_duration
 		if progress >= 1.0:

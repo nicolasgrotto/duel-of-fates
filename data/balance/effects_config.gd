@@ -35,6 +35,10 @@ extends Resource
 @export var spark_length: float = 0.022
 @export var ring_duration: float = 0.25
 @export var blade_contact_snap: float = 40.0
+@export var spark_width: float = 2.4
+@export var spark_force_light: float = 0.8
+@export var spark_force_heavy: float = 1.3
+@export var spark_force_technique: float = 1.6
 
 @export_group("Framing")
 @export var fighter_screen_ratio: float = 0.27
@@ -55,8 +59,42 @@ extends Resource
 @export_group("Blade")
 @export var ignition: float = 0.3
 @export var extinguish: float = 0.45
-@export var trail_duration: float = 0.12
+@export var trail_duration: float = 0.15
 @export var parry_flare: float = 0.15
+
+@export_group("Blade layers")
+@export var blade_core_width: float = 3.0
+@export var blade_color_width: float = 6.0
+@export var blade_halo_inner_width: float = 10.0
+@export var blade_halo_outer_width: float = 14.0
+@export var blade_halo_wide_width: float = 22.0
+@export_range(0.0, 1.0) var blade_color_alpha: float = 0.95
+@export_range(0.0, 1.0) var blade_halo_inner_alpha: float = 0.42
+@export_range(0.0, 1.0) var blade_halo_outer_alpha: float = 0.2
+@export_range(0.0, 1.0) var blade_halo_wide_alpha: float = 0.08
+@export var blade_flicker_amount: float = 0.1
+@export var blade_flicker_speed: float = 23.0
+@export var blade_light_flicker: float = 0.05
+@export_range(0.0, 1.0) var reduced_glow_scale: float = 0.6
+
+@export_group("Blade trail")
+@export_range(0.0, 1.0) var trail_new_alpha: float = 0.62
+@export_range(0.0, 1.0) var trail_mid_alpha: float = 0.36
+@export_range(0.0, 1.0) var trail_old_alpha: float = 0.16
+@export_range(0.0, 1.0) var trail_new_base: float = 0.3
+@export_range(0.0, 1.0) var trail_mid_base: float = 0.42
+@export_range(0.0, 1.0) var trail_old_base: float = 0.55
+@export_range(0.0, 1.0) var trail_edge_alpha: float = 0.8
+@export_range(0.0, 1.0) var trail_edge_white: float = 0.6
+
+@export_group("Blade light")
+@export var blade_light_energy: float = 1.1
+@export var blade_light_scale: float = 2.8
+@export var blade_light_height: float = 40.0
+@export var blade_light_flare: float = 4.0
+@export_range(0.0, 1.0) var blade_second_light_share: float = 0.7
+@export var blade_light_limit: int = 4
+@export var web_blade_light_limit: int = 2
 
 @export_group("Evade")
 @export var evade_glow_duration: float = 0.3

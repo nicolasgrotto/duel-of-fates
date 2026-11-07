@@ -19,6 +19,7 @@ const KEYS = {
 };
 for (const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') KEYS[ch] = [ch.toLowerCase(), 'Key' + ch, ch.charCodeAt(0)];
 for (const d of '0123456789') KEYS[d] = [d, 'Digit' + d, d.charCodeAt(0)];
+for (let f = 1; f <= 12; f++) KEYS['F' + f] = ['F' + f, 'F' + f, 111 + f];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function getJson(address) {

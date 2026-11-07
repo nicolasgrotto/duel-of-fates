@@ -11,10 +11,7 @@ const HIT_SHAKE: float = 2.5
 const WALK_PHASE_PER_UNIT: float = 0.06
 const ATTACK_FOLLOW: float = 60.0
 const POSE_FOLLOW: float = 16.0
-const LIGHT_ENERGY: float = 1.1
-const LIGHT_SCALE: float = 2.8
 const WEB_FEATURE: String = "web"
-const LIGHT_HEIGHT: float = 40.0
 const LIGHT_TEXTURE_SIZE: int = 256
 const CHARGE_FLARE: float = 0.08
 const TELEPORT_DISTANCE: float = 150.0
@@ -40,6 +37,7 @@ var afterimages: Afterimages
 var evade_glow: EvadeGlow
 var _emitter_left: float = 0.0
 var _light: PointLight2D
+var _second_light: PointLight2D
 var _solver: PoseSolver = PoseSolver.new()
 var _target: RigPose = RigPose.new()
 var _pose: RigPose = RigPose.new()
@@ -93,6 +91,8 @@ func set_blade_color(color: Color) -> void:
 	blade.color = color
 	rig.set_hilt_button(color)
 	_light.color = color
+	if _second_light != null:
+		_second_light.color = blade.second_tint()
 	afterimages.color = color
 	evade_glow.color = color
 
@@ -113,13 +113,10 @@ func _build(glow_layer: Node) -> void:
 		glow_layer.add_child(afterimages)
 		evade_glow = EvadeGlow.new()
 		glow_layer.add_child(evade_glow)
-		_light = PointLight2D.new()
-		_light.texture = _light_gradient()
-		_light.texture_scale = effects.web_light_scale if OS.has_feature(WEB_FEATURE) else LIGHT_SCALE
-		_light.height = LIGHT_HEIGHT
+		_light = _new_light()
 		add_child(_light)
 	blade.trail_duration = effects.trail_duration
-	blade.fade_steps = effects.fade_steps
+	blade.reduced = reduced_effects
 	blade.glint_duration = effects.heavy_glint
 	blade.width_scale = fighter.character.weapon.blade_width
 	blade.eyes_color = costume.color(CostumeData.Slot.EYES)
@@ -325,7 +322,7 @@ func drop_hilt() -> void:
 		return
 	loose_hilt = LooseHilt.new()
 	get_parent().add_child(loose_hilt)
-	loose_hilt.setup(fighter.character.weapon.hilt_length, rig.hilt_colors())
+	loose_hilt.setup(fighter.character.weapon.hilt_length, rig.hilt_colors(), rig.hilt_design())
 	loose_hilt.drop(rig.hilt_segment(), Vector2(-fighter.facing * HILT_DROP_TOSS.x, HILT_DROP_TOSS.y))
 
 
@@ -411,7 +408,7 @@ func _apply_borrowed() -> void:
 	_geometry.second_base = _geometry_hilt_to
 	_geometry.second_direction = direction
 	_geometry.second_length = _borrow_weapon.blade_length
-	rig.hold_borrowed_hilt(true, _geometry_hilt_from, _geometry_hilt_to, _borrow_colors)
+	rig.hold_borrowed_hilt(true, _geometry_hilt_from, _geometry_hilt_to, _borrow_colors, rival.rig.hilt_design() if rival != null else null)
 
 
 func _finisher_shot() -> void:
@@ -670,8 +667,60 @@ func _update_blade() -> void:
 	blade.set_blades(_geometry, _pose.trail, _pose.off_trail or (_pose.trail and fighter.character.weapon.kind == WeaponData.Kind.STAFF))
 	blade.eyes_visible = rig.shows_eyes() and _death_time < 0.0
 	blade.eyes_position = rig.to_global(rig.eye_position())
+	var energy: float = effects.blade_light_energy * blade.length_ratio * (1.0 + blade.flare * effects.blade_light_flare) * blade.light_flicker()
 	_light.global_position = blade.center()
-	_light.energy = LIGHT_ENERGY * blade.length_ratio * (1.0 + blade.flare * 4.0)
+	_light.energy = energy
+	if _second_light != null:
+		_second_light.visible = blade.has_second_blade()
+		if _second_light.visible:
+			_second_light.global_position = blade.second_center()
+			_second_light.color = blade.second_tint()
+			_second_light.energy = energy * blade.second_ratio * effects.blade_second_light_share
+
+
+func wants_second_light() -> bool:
+	return fighter.character.weapon.kind == WeaponData.Kind.DUAL or fighter.character.weapon.kind == WeaponData.Kind.STAFF
+
+
+func set_second_light(allowed: bool) -> void:
+	if allowed and _second_light == null:
+		_second_light = _new_light()
+		_second_light.color = blade.second_tint()
+		add_child(_second_light)
+	elif not allowed and _second_light != null:
+		_second_light.queue_free()
+		_second_light = null
+
+
+func light_count() -> int:
+	return 1 if _second_light == null else 2
+
+
+static func assign_lights(views: Array[FighterView], limit: int) -> void:
+	var wanted: Array[bool] = []
+	for view in views:
+		wanted.append(view.wants_second_light())
+	var grants: Array[bool] = second_light_grants(wanted, limit)
+	for i in views.size():
+		views[i].set_second_light(grants[i])
+
+
+static func second_light_grants(wanted: Array[bool], limit: int) -> Array[bool]:
+	var budget: int = limit - wanted.size()
+	var grants: Array[bool] = []
+	for want in wanted:
+		grants.append(want and budget > 0)
+		if grants[-1]:
+			budget -= 1
+	return grants
+
+
+func _new_light() -> PointLight2D:
+	var light: PointLight2D = PointLight2D.new()
+	light.texture = _light_gradient()
+	light.texture_scale = effects.web_light_scale if OS.has_feature(WEB_FEATURE) else effects.blade_light_scale
+	light.height = effects.blade_light_height
+	return light
 
 
 func _light_gradient() -> GradientTexture2D:

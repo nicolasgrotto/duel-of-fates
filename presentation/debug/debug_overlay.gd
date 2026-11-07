@@ -6,11 +6,19 @@ const MARGIN: float = 24.0
 const TOP: float = 150.0
 const BOX_ALPHA: float = 0.25
 const LINE_WIDTH: float = 1.5
+const STATS_INTERVAL: float = 0.5
+
+signal glow_toggle_requested
 
 var sim: MatchSimulation
 var runner: TickRunner
 var views: Array[FighterView] = []
 var always_show_boxes: bool = false
+var screen_glow: bool = false
+var stage: PixelStage
+
+var _stats: FrameStats = FrameStats.new()
+var _stats_clock: float = 0.0
 
 var _world_drawer: Node2D
 var _labels: Array[Label] = []
@@ -48,6 +56,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_overlay"):
 		_set_visible(not _header.visible)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"debug_glow") and _header.visible:
+		glow_toggle_requested.emit()
+		_stats.reset()
+		get_viewport().set_input_as_handled()
 
 
 func _set_visible(value: bool) -> void:
@@ -56,7 +68,8 @@ func _set_visible(value: bool) -> void:
 		label.visible = value
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_stats.tick()
 	if sim == null:
 		return
 	if _world_drawer != null:
@@ -64,7 +77,11 @@ func _process(_delta: float) -> void:
 		_world_drawer.queue_redraw()
 	if not _header.visible:
 		return
-	_header.text = "FPS %d  tick %d  round %d  %s %d  lock cd %d  cinematic %d  contacts %d (%d)" % [
+	_stats_clock += delta
+	if _stats_clock >= STATS_INTERVAL:
+		_stats_clock = 0.0
+		_stats.refresh()
+	_header.text = _frame_lines() + "\n" + "FPS %d  tick %d  round %d  %s %d  lock cd %d  cinematic %d  contacts %d (%d)" % [
 		Engine.get_frames_per_second(), sim.tick, sim.round_number,
 		MatchSimulation.Phase.keys()[sim.phase].to_lower(), sim.phase_ticks, sim.lock_cooldown_ticks, sim.cinematic_ticks,
 		sim.contact_streak, sim.contact_idle_ticks,
@@ -73,6 +90,19 @@ func _process(_delta: float) -> void:
 		_header.text += "\n" + "\n".join(runner.objective.debug_lines())
 	for i in 2:
 		_labels[i].text = "\n".join(_fighter_lines(i))
+
+
+func _frame_lines() -> String:
+	var screen: Vector2i = get_window().size
+	var grid: Vector2i = stage.viewport.size if stage != null else Vector2i.ZERO
+	var scale: float = stage.pixel_scale if stage != null else 0.0
+	var lights: int = 0
+	for view in views:
+		lights += view.light_count()
+	return "%s  %dx%d  grid %dx%d x%.2f  glow %s  lights %d\nwindow %ds: typical %.0f FPS (%.1f ms)  1%% low %.0f  min %.0f  over %.0f ms: %d" % [
+		RenderingServer.get_video_adapter_name(), screen.x, screen.y, grid.x, grid.y, scale, "on" if screen_glow else "off", lights,
+		int(_stats.seconds), FrameStats.fps(_stats.typical_ms), _stats.typical_ms, FrameStats.fps(_stats.low_ms), FrameStats.fps(_stats.worst_ms), FrameStats.SPIKE_MS, _stats.spikes,
+	]
 
 
 func _fighter_lines(i: int) -> PackedStringArray:

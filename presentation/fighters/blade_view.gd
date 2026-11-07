@@ -1,16 +1,16 @@
 class_name BladeView
 extends Node2D
 
+const DEFAULT_CONFIG: EffectsConfig = preload("res://data/balance/effects_config.tres")
+const THINNEST: float = 0.6
 const OUTER_WIDTH: float = 11.0
-const GRID: float = 2.0
-const OUTER_PIXELS: float = 7.0
-const GLOW_PIXELS: float = 5.0
-const INNER_PIXELS: float = 3.0
-const CORE_PIXELS: float = 1.5
 const TIP_WIDTH: float = 0.35
-const OUTER_ALPHA: float = 0.16
-const INNER_ALPHA: float = 0.78
-const TRAIL_ALPHA: float = 0.32
+const FLARE_GROWTH: float = 3.0
+const TREMBLE_MIN: float = 0.3
+const TREMBLE_REDUCED: float = 0.65
+const FLICKER_SECOND_RATE: float = 1.73
+const FLICKER_MAIN_SHARE: float = 0.6
+const FLICKER_SECOND_SHARE: float = 0.4
 const REFLECTION_ALPHA: float = 0.16
 const REFLECTION_WIDTH: float = 3.2
 const REFLECTION_SQUASH: float = 0.16
@@ -19,7 +19,9 @@ const EYE_HALO: float = 5.0
 const EYE_HALO_ALPHA: float = 0.25
 const GLINT_SIZE: float = 9.0
 const GLINT_CORE: float = 2.0
+const EMITTER_ALPHA: float = 0.9
 
+var config: EffectsConfig = DEFAULT_CONFIG
 var color: Color = Color.WHITE
 var second_color: Color = Color.WHITE
 var own_second_color: bool = false
@@ -28,11 +30,13 @@ var length_ratio: float = 0.0
 var second_ratio: float = 1.0
 var tremble: bool = false
 var flare: float = 0.0
-var trail_duration: float = 0.12
-var fade_steps: int = 3
+var trail_duration: float = 0.15
 var glint: float = 0.0
 var glint_duration: float = 0.2
 var reflect: bool = false
+var reduced: bool = false
+var wide_halo: bool = true
+var flicker: float = 1.0
 var eyes_visible: bool = false
 var eyes_position: Vector2 = Vector2.ZERO
 var eyes_color: Color = Color("#ffb22e")
@@ -43,6 +47,7 @@ var _blade_count: int = 0
 var _trails: Array[BladeTrail] = [BladeTrail.new(), BladeTrail.new()]
 var _trail_active: Array[bool] = [false, false]
 var _time: float = 0.0
+var _flicker_wave: float = 0.0
 var _beam: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 
 
@@ -71,12 +76,43 @@ func center() -> Vector2:
 	return _blades[0][0].lerp(_blades[0][1], 0.5)
 
 
-func _process(delta: float) -> void:
+func has_second_blade() -> bool:
+	return _blade_count == 2
+
+
+func second_center() -> Vector2:
+	return _blades[1][0].lerp(_blades[1][1], 0.5)
+
+
+func second_tint() -> Color:
+	return _tint(1)
+
+
+func advance_flicker(delta: float) -> void:
 	_time += delta
+	if reduced:
+		flicker = 1.0
+		_flicker_wave = 0.0
+		return
+	var phase: float = _time * config.blade_flicker_speed
+	_flicker_wave = sin(phase) * FLICKER_MAIN_SHARE + sin(phase * FLICKER_SECOND_RATE) * FLICKER_SECOND_SHARE
+	flicker = 1.0 + config.blade_flicker_amount * _flicker_wave
+
+
+func light_flicker() -> float:
+	return 1.0 + config.blade_light_flicker * _flicker_wave
+
+
+func halo_scale() -> float:
+	return flicker * (config.reduced_glow_scale if reduced else 1.0)
+
+
+func _process(delta: float) -> void:
+	advance_flicker(delta)
 	flare = maxf(flare - delta, 0.0)
 	glint = maxf(glint - delta, 0.0)
 	for i in _blade_count:
-		_trails[i].update(_time, trail_duration, _trail_active[i] and length_ratio > 0.0, _blades[i][0].lerp(_blades[i][1], 0.3), _blades[i][1])
+		_trails[i].update(_time, trail_duration, _trail_active[i] and length_ratio > 0.0, _blades[i][0], _blades[i][1])
 	queue_redraw()
 
 
@@ -87,7 +123,7 @@ func _draw() -> void:
 	if length_ratio <= 0.0:
 		return
 	for i in _blade_count:
-		_trails[i].draw_on(self, _tint(i), TRAIL_ALPHA, fade_steps)
+		_trails[i].draw_on(self, _tint(i), config)
 	for i in _blade_count:
 		_draw_blade(_blades[i][0], _blades[i][1], _tint(i))
 		if reflect:
@@ -108,25 +144,35 @@ func _draw_glint(at: Vector2) -> void:
 
 
 func _draw_blade(base: Vector2, tip: Vector2, tint: Color) -> void:
-	var outer_alpha: float = OUTER_ALPHA * (randf_range(0.3, 1.0) if tremble else 1.0)
-	var boost: float = 1.0 + flare * 3.0
-	var thickness: float = maxf(width_scale, 0.6)
-	_pixel_beam(base, tip, _odd(OUTER_PIXELS * thickness * boost), Color(tint, outer_alpha * 0.6 * boost), 0)
-	_pixel_beam(base, tip, _odd(GLOW_PIXELS * thickness * boost), Color(tint, outer_alpha * boost), 1)
-	_pixel_beam(base, tip, _odd(INNER_PIXELS * thickness), Color(tint, INNER_ALPHA), 1)
-	_pixel_beam(base, tip, CORE_PIXELS * thickness, Color.WHITE, 2)
-	var emitter: Vector2 = base.snapped(Vector2(GRID, GRID))
-	draw_rect(Rect2(emitter - Vector2(GRID, GRID), Vector2(GRID, GRID) * 2.0), Color(Color.WHITE, 0.9))
+	var grid: float = config.units_per_pixel
+	var alpha: float = halo_scale() * _tremble_scale()
+	var boost: float = 1.0 + flare * FLARE_GROWTH
+	var thickness: float = maxf(width_scale, THINNEST)
+	if wide_halo:
+		_pixel_beam(base, tip, layer_pixels(config.blade_halo_wide_width * thickness * boost, grid), Color(tint, config.blade_halo_wide_alpha * alpha * boost), 0)
+	_pixel_beam(base, tip, layer_pixels(config.blade_halo_outer_width * thickness * boost, grid), Color(tint, config.blade_halo_outer_alpha * alpha * boost), 0)
+	_pixel_beam(base, tip, layer_pixels(config.blade_halo_inner_width * thickness * boost, grid), Color(tint, config.blade_halo_inner_alpha * alpha * boost), 1)
+	_pixel_beam(base, tip, layer_pixels(config.blade_color_width * thickness, grid), Color(tint, config.blade_color_alpha), 1)
+	_pixel_beam(base, tip, config.blade_core_width * thickness / grid, Color.WHITE, 2)
+	var cell: Vector2 = Vector2(grid, grid)
+	draw_rect(Rect2(base.snapped(cell) - cell, cell * 2.0), Color(Color.WHITE, EMITTER_ALPHA))
+
+
+func _tremble_scale() -> float:
+	if not tremble:
+		return 1.0
+	return TREMBLE_REDUCED if reduced else randf_range(TREMBLE_MIN, 1.0)
 
 
 func _pixel_beam(base: Vector2, tip: Vector2, pixels: float, tint: Color, taper: int) -> void:
+	var grid: float = config.units_per_pixel
 	var span: Vector2 = tip - base
 	var length: float = span.length()
-	if length < GRID:
+	if length < grid:
 		return
 	var direction: Vector2 = span / length
-	var side: Vector2 = direction.orthogonal() * pixels * GRID * 0.5
-	var shoulder: Vector2 = base + direction * maxf(length - taper * GRID * 2.0, 0.0)
+	var side: Vector2 = direction.orthogonal() * pixels * grid * 0.5
+	var shoulder: Vector2 = base + direction * maxf(length - taper * grid * 2.0, 0.0)
 	var point: Vector2 = side * TIP_WIDTH
 	_beam[0] = base - side
 	_beam[1] = shoulder - side
@@ -137,8 +183,8 @@ func _pixel_beam(base: Vector2, tip: Vector2, pixels: float, tint: Color, taper:
 	draw_colored_polygon(_beam, tint)
 
 
-static func _odd(pixels: float) -> float:
-	var whole: int = maxi(int(round(pixels)), 1)
+static func layer_pixels(units: float, grid: float) -> float:
+	var whole: int = maxi(int(round(units / grid)), 1)
 	return float(whole if whole % 2 == 1 else whole + 1)
 
 

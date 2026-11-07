@@ -32,6 +32,7 @@ var _debug: DebugOverlay
 var _training: TrainingPanel
 var _gallery: GalleryPanel
 var _glow_layer: CanvasLayer
+var _screen_glow: WorldEnvironment
 var _stage: PixelStage
 var _desaturation: Desaturation
 var _audio: DuelAudio
@@ -88,10 +89,6 @@ func _start_exhibition() -> void:
 func _build_scene() -> void:
 	_stage = PixelStage.new(EFFECTS.units_per_pixel)
 	add_child(_stage)
-	if EFFECTS.web_glow or not OS.has_feature(WEB_FEATURE):
-		var environment: WorldEnvironment = WorldEnvironment.new()
-		environment.environment = ENVIRONMENT
-		_stage.viewport.add_child(environment)
 	_world = Node2D.new()
 	_stage.viewport.add_child(_world)
 	var arena: Node = setup.arena.scene.instantiate()
@@ -151,7 +148,10 @@ func _build_scene() -> void:
 	add_child(_screen)
 	_screen.setup(EFFECTS)
 	_debug = DebugOverlay.new()
+	_debug.stage = _stage
+	_debug.glow_toggle_requested.connect(_toggle_screen_glow)
 	add_child(_debug)
+	_set_screen_glow(EFFECTS.web_glow or not OS.has_feature(WEB_FEATURE))
 	_audio = DuelAudio.new()
 	add_child(_audio)
 	AudioDirector.play_music(duel_music(setup))
@@ -222,6 +222,26 @@ func _add_training_panel(dummy: DummyController) -> void:
 	_training.setup(_runner, dummy, TRAINING)
 
 
+func _toggle_screen_glow() -> void:
+	_set_screen_glow(_screen_glow == null)
+
+
+func _set_screen_glow(enabled: bool) -> void:
+	if enabled and _screen_glow == null:
+		_screen_glow = WorldEnvironment.new()
+		_screen_glow.environment = ENVIRONMENT.duplicate() as Environment
+		if Settings.reduced_effects:
+			_screen_glow.environment.glow_intensity *= EFFECTS.reduced_glow_scale
+		_stage.viewport.add_child(_screen_glow)
+	elif not enabled and _screen_glow != null:
+		_screen_glow.queue_free()
+		_screen_glow = null
+	_debug.screen_glow = enabled
+	for view in _views:
+		if view.blade != null:
+			view.blade.wide_halo = not enabled
+
+
 func _bind_presentation(simulation: MatchSimulation) -> void:
 	for i in 2:
 		_views[i].setup(simulation.fighters[i], simulation.fighters[1 - i], _runner, EFFECTS, _glow_layer, setup.costumes[i], setup.arena.reflective_floor)
@@ -258,6 +278,8 @@ func _bind_presentation(simulation: MatchSimulation) -> void:
 		_gallery.entry_staged.connect(_hud.refresh_flow_marks)
 	_debug.attach(_world, simulation, _runner)
 	_debug.views = _views
+	FighterView.assign_lights(_views, EFFECTS.web_blade_light_limit if OS.has_feature(WEB_FEATURE) else EFFECTS.blade_light_limit)
+	_set_screen_glow(_screen_glow != null)
 
 
 func _unhandled_input(event: InputEvent) -> void:
