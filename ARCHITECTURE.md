@@ -672,3 +672,5 @@ Os recursos ficam em `data/finishers/<kind>.tres`, gerados por `tools/art/make_f
 O recurso próprio `data/audio/runtime_bus_layout.tres` é carregado pelo AudioDirector, sem adicionar `buses/default_bus_layout` em `project.godot`. Ele preserva os filtros e adiciona limitador de proteção no Master (−1,2 dBFS). O diretor compõe níveis nominais e volumes de Settings, inclusive após aplicar opções de idioma/controle; volume zero também silencia o bus. `project.godot` conserva versão 1.1.1 e ícone.
 
 Validação de áudio fica em `tools/audio/test_audio.tscn` (executável headless; sem tocar em tests/ de outras áreas), além da suíte completa e matriz. Revisão humana única: `docs/art-briefs/audio/_revisao_final.md`; tasks sem DONE_ até aprovação.
+
+A tabela de cenas locais declara o `PackedStringArray` exportado sem inicializador, conforme os testes de integridade: n?o usar literal vazio nem construtor como valor padr?o de packed array exportado. Os valores ficam no `.tres`.
