@@ -116,3 +116,34 @@ Todo asset do projeto (arte, fonte, som, música, shader de terceiros) tem uma l
 | `assets/blaster_ops/previews/training_incursion.png` | imagem do Treino de Incursão, 480×170 px | original, `tools/blaster_ops/make_missions.py`, Layout/atlas de Infiltração | mesma licença do projeto | recorte do mapa real, sem arte externa |
 | `assets/blaster_ops/previews/siege_core.png` | imagem do Chefe, 480×170 px | original, `tools/blaster_ops/make_missions.py`, Layout/atlas de Infiltração | mesma licença do projeto | recorte do mapa real, sem arte externa |
 | `data/blaster_ops/missions/*.tres`, `data/blaster_ops/enemies/{turret,rival_*,boss_*}.tres` | sete Incursões, ondas, torres, rival e fases do chefe | dados originais, `tools/blaster_ops/make_missions.py` | mesma licença do projeto | reutilizam sprites e áudio existentes; nenhuma dependência nova |
+
+## Dados de Operação contínua (task 19)
+
+| Asset | Origem | Licença |
+| --- | --- | --- |
+| `data/blaster_ops/roguelite/catalog.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/chunks/approach.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/chunks/core.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/chunks/corridor.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/chunks/gate.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/chunks/relays.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/chunks/yard.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/modifiers/fragile.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/modifiers/haste.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/modifiers/heat.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rewards/elite.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rewards/veteran.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rewards/victory.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rooms/boss.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rooms/combat.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rooms/elite.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rooms/event.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/roguelite/rooms/rest.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/blade.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/cadence.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/capacity.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/cooling.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/deflection.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/dodge.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/health.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+| `data/blaster_ops/upgrades/power.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |

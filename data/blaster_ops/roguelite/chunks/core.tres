@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_chunk.gd" id="script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/siege_core.tres" id="source"]
+
+[resource]
+script = ExtResource("script")
+id = &"core"
+name_key = "ENDLESS_CHUNK_CORE"
+source = ExtResource("source")
+region = Rect2i(72, 10, 23, 25)
+entry = Vector2i(3, 12)
+exit = Vector2i(20, 12)
+terminal = Vector2i(11, 12)
+spawns = PackedVector2Array(19, 3, 19, 21, 11, 3, 11, 21, 17, 12)

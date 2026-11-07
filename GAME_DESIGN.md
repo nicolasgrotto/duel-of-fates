@@ -718,3 +718,19 @@ Suprema da Aurora (POWERS.md), com esquiva automática de acertos de lâmina cor
 ### Singularidade Devastadora
 
 Suprema Eclipse de Fluxo 7, custo 80: criação interrompível → suspensão → marcas e extrações → formação com mira fixa → arremesso físico. A sequência dura cerca de 4,5 s. Corrida lateral vence a atração no chão e deixa os avisos para trás; pular expõe à atração mais forte e as extrações levantam quem fica parado. Guarda, Barreira, Absorção e Arsenal não param o arremesso; Santuário protege a vida sem anular o deslocamento. Esquiva invulnerável e sair da trajetória funcionam. O Instinto não evita extração nem massa. Números e tempos em content/POWERS.md e singularity.tres.
+
+## Operação contínua (task 19)
+
+Camada opcional de Operações autorizada pelo autor após a task 18. Reutiliza o combate superior 1.1.1 e os blasters da base 1.2, sem alterar o duelo. Entrada Operação contínua / Endless Operation dentro de Operações, após Treinamento, sem item novo em Modos especiais.
+
+Run de sete etapas × três colunas. Primeira etapa de combate, última de chefe. As intermediárias oferecem combate, elite, descanso e evento. Só avança para a mesma coluna ou vizinha. Tipo, trecho artesanal e efeito de evento são conhecidos antes da escolha; dois modificadores aparecem no mapa. Semente numérica informável: rota, salas, ofertas e modificadores só dependem dela; mesmas escolhas e intenções reproduzem o resultado. Geometria usa recortes artesanais dos mapas atuais, nunca geração livre.
+
+Vida persiste entre salas; Vigor, calor e recargas reiniciam. Limpar inimigos e alcançar a saída conclui combate; elite inclui Esmagador/Duelista; chefe usa as três fases existentes. Descanso pede interação e cura 35. Evento pede interação e dá cura 20, duas barreiras ou um nível disponível. Após cada sala exceto chefe, escolher uma de três melhorias distintas, temporárias, com teto. Derrota ou abandono em sala encerra a tentativa; não há reinício da sala.
+
+Salvar e sair somente no mapa ou oferta, por comando explícito. Entrar em sala consome o checkpoint. Retomar conserva semente, equipamento, vida, caminho, oferta e níveis, sem snapshot de sala. Recompensas cosméticas únicas por elite, chefe e vitória com três elites; sem moeda, XP ou atributos permanentes.
+
+Tutorial próprio primeiro no submenu, sem travar runs. Usa mesma rota, dados, simulação e HUD; pede um passo por vez: escolher nó, mover, esquivar, cortar, defender, usar poder, limpar, extrair, escolher melhoria, operar descanso/evento, ocupar marca, vencer elites e chefe. Só avança por ação válida. Dicas por ControlHints, alvo de 2–4 minutos. Sem nota, recorde, recompensa ou alteração de save. Teste automatizado percorre cada passo e escolhas entre salas.
+
+**Melhorias com lâmina:** nenhuma oferta pode ser inútil por falta de blaster. Sem blaster, Cadência reduz a recuperação do corte em 8% da base por nível, Dissipador aumenta o Vigor máximo em 20 e Ventilação aumenta a regeneração de Vigor em 20%. Com blaster, conservam os efeitos de tiro/calor da tabela. O detalhe da oferta mostra o efeito correspondente ao equipamento fixo da run; limites continuam em três.
+
+**Marca do tutorial:** durante os 60 s de ocupação entram duas ondas de elite com os arquétipos existentes; ao fim, limpar sobreviventes antes de extrair. A permanência deve ensinar defender posição sob pressão, não esperar numa sala vazia. O catálogo define ondas e intervalo e o motor de etapas continua resolvendo tudo.

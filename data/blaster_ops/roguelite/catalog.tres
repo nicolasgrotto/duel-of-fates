@@ -1,0 +1,105 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_catalog.gd" id="script"]
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_chunk.gd" id="chunks_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/gate.tres" id="chunks_gate"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/yard.tres" id="chunks_yard"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/corridor.tres" id="chunks_corridor"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/relays.tres" id="chunks_relays"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/approach.tres" id="chunks_approach"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/chunks/core.tres" id="chunks_core"]
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_room.gd" id="rooms_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rooms/combat.tres" id="rooms_combat"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rooms/elite.tres" id="rooms_elite"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rooms/rest.tres" id="rooms_rest"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rooms/event.tres" id="rooms_event"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rooms/boss.tres" id="rooms_boss"]
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="upgrades_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/cadence.tres" id="upgrades_cadence"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/capacity.tres" id="upgrades_capacity"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/dodge.tres" id="upgrades_dodge"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/power.tres" id="upgrades_power"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/deflection.tres" id="upgrades_deflection"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/blade.tres" id="upgrades_blade"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/health.tres" id="upgrades_health"]
+[ext_resource type="Resource" path="res://data/blaster_ops/upgrades/cooling.tres" id="upgrades_cooling"]
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_modifier.gd" id="modifiers_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/modifiers/fragile.tres" id="modifiers_fragile"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/modifiers/haste.tres" id="modifiers_haste"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/modifiers/heat.tres" id="modifiers_heat"]
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_reward.gd" id="rewards_script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rewards/elite.tres" id="rewards_elite"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rewards/victory.tres" id="rewards_victory"]
+[ext_resource type="Resource" path="res://data/blaster_ops/roguelite/rewards/veteran.tres" id="rewards_veteran"]
+
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_stage_data.gd" id="stage_script"]
+
+[sub_resource type="Resource" id="tutorial_0"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_MOVE"
+action = 0
+action_count = 60
+hint_actions = PackedStringArray("right")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_1"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_DODGE"
+action = 7
+action_count = 1
+hint_actions = PackedStringArray("dodge")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_2"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_CUT"
+action = 4
+action_count = 1
+hint_actions = PackedStringArray("strike")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_3"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_GUARD"
+action = 5
+action_count = 60
+hint_actions = PackedStringArray("guard")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[sub_resource type="Resource" id="tutorial_4"]
+script = ExtResource("stage_script")
+objective = 7
+title_key = "ENDLESS_T_POWER"
+action = 8
+action_count = 1
+hint_actions = PackedStringArray("power")
+prep_seconds = 1.0
+supply_reward = 0
+repair_on_complete = 0.0
+
+[resource]
+script = ExtResource("script")
+chunks = Array[ExtResource("chunks_script")]([ExtResource("chunks_gate"), ExtResource("chunks_yard"), ExtResource("chunks_corridor"), ExtResource("chunks_relays"), ExtResource("chunks_approach"), ExtResource("chunks_core")])
+rooms = Array[ExtResource("rooms_script")]([ExtResource("rooms_combat"), ExtResource("rooms_elite"), ExtResource("rooms_rest"), ExtResource("rooms_event"), ExtResource("rooms_boss")])
+upgrades = Array[ExtResource("upgrades_script")]([ExtResource("upgrades_cadence"), ExtResource("upgrades_capacity"), ExtResource("upgrades_dodge"), ExtResource("upgrades_power"), ExtResource("upgrades_deflection"), ExtResource("upgrades_blade"), ExtResource("upgrades_health"), ExtResource("upgrades_cooling")])
+modifiers = Array[ExtResource("modifiers_script")]([ExtResource("modifiers_fragile"), ExtResource("modifiers_haste"), ExtResource("modifiers_heat")])
+rewards = Array[ExtResource("rewards_script")]([ExtResource("rewards_elite"), ExtResource("rewards_victory"), ExtResource("rewards_veteran")])
+tutorial_rooms = PackedInt32Array(0, 2, 3, 1, 0, 1, 4)
+tutorial_chunks = PackedInt32Array(0, 2, 3, 4, 1, 0, 5)
+tutorial_actions = Array[ExtResource("stage_script")]([SubResource("tutorial_0"), SubResource("tutorial_1"), SubResource("tutorial_2"), SubResource("tutorial_3"), SubResource("tutorial_4")])
+tutorial_hold_room = ExtResource("rooms_elite")
+tutorial_hold_waves = 2
+tutorial_hold_gap_seconds = 20.0
+tutorial_damage_scale = 0.2

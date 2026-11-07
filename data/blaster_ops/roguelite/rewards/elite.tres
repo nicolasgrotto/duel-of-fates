@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_reward.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"elite"
+name_key = "ENDLESS_REWARD_ELITE"
+unlock_key = "color:guardian:1"
+elites = 1
+victory = false

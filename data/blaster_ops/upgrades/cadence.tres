@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"cadence"
+name_key = "ENDLESS_UP_CADENCE"
+description_key = "ENDLESS_UP_CADENCE_DESC"
+property = &"fire_interval"
+amount = -0.08
+additive = false
+limit = 3
+blade_property = &"swing_recovery"
+blade_amount = -0.08
+blade_additive = false
+blade_description_key = "ENDLESS_UP_CADENCE_BLADE"

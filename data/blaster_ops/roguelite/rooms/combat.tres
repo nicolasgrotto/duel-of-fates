@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_room.gd" id="script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/soldier.tres" id="soldier"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/rusher.tres" id="rusher"]
+[ext_resource type="Resource" path="res://data/blaster_ops/enemies/marksman.tres" id="marksman"]
+[ext_resource type="Script" path="res://data/blaster_ops/blaster_ops_enemy_data.gd" id="enemy_script"]
+
+[resource]
+script = ExtResource("script")
+id = &"combat"
+name_key = "ENDLESS_ROOM_COMBAT"
+kind = 0
+heal = 0.0
+enemies = Array[ExtResource("enemy_script")]([ExtResource("soldier"), ExtResource("rusher"), ExtResource("marksman")])

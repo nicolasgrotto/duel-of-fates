@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_modifier.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"haste"
+name_key = "ENDLESS_MOD_HASTE"
+description_key = "ENDLESS_MOD_HASTE_DESC"
+speed_scale = 1.15

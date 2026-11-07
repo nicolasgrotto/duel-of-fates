@@ -1,0 +1,228 @@
+class_name EndlessOpsRun
+extends RefCounted
+
+enum Phase { ROUTE, ROOM, UPGRADE, WON, LOST }
+
+const CATALOG: EndlessOpsCatalog = preload("res://data/blaster_ops/roguelite/catalog.tres")
+const FORMAT_VERSION: int = 1
+
+var seed_value: int
+var tutorial: bool
+var character_id: StringName = &"guardian"
+var weapon_id: StringName = &""
+var costume: int = 0
+var blade: int = 0
+var phase: Phase = Phase.ROUTE
+var nodes: Array[Dictionary] = []
+var modifiers: PackedInt32Array = []
+var visited: PackedInt32Array = []
+var levels: PackedInt32Array = []
+var offers: PackedInt32Array = []
+var health: float = BlasterOpsTraining.CONFIG.health
+var ticks: int = 0
+var elites: int = 0
+var barriers: int = 0
+var current: int = -1
+
+
+func _init(run_seed: int = 1, guided: bool = false) -> void:
+	seed_value = clampi(run_seed, 0, CATALOG.seed_limit)
+	tutorial = guided
+	levels.resize(CATALOG.upgrades.size())
+	_generate()
+
+
+func _generate() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var available: Array[int] = []
+	for index in CATALOG.modifiers.size():
+		available.append(index)
+	for count in CATALOG.modifier_count:
+		var pick: int = rng.randi_range(0, available.size() - 1)
+		modifiers.append(available.pop_at(pick))
+	for step in CATALOG.steps:
+		for column in CATALOG.columns:
+			var room: int = rng.randi_range(0, CATALOG.rooms.size() - 2)
+			if step == 0:
+				room = 0
+			elif step == CATALOG.steps - 1:
+				room = CATALOG.rooms.size() - 1
+			if tutorial:
+				room = CATALOG.tutorial_rooms[step]
+			nodes.append({"step": step, "column": column, "room": room, "chunk": CATALOG.tutorial_chunks[step] if tutorial else rng.randi_range(0, CATALOG.chunks.size() - 1), "event": rng.randi_range(0, 2), "offer_seed": rng.randi()})
+
+
+func reachable(index: int) -> bool:
+	if phase != Phase.ROUTE or index < 0 or index >= nodes.size():
+		return false
+	var node: Dictionary = nodes[index]
+	if node.step != visited.size() or (tutorial and node.column != 1):
+		return false
+	return visited.is_empty() or absi(node.column - nodes[visited[-1]].column) <= 1
+
+
+func enter(index: int) -> bool:
+	if not reachable(index):
+		return false
+	current = index
+	phase = Phase.ROOM
+	return true
+
+
+func room() -> EndlessOpsRoom:
+	return CATALOG.rooms[nodes[current].room]
+
+
+func has_blaster() -> bool:
+	return BlasterOpsTraining.mission_loadout(CharacterRoster.character(character_id), weapon_id).blaster != null
+
+
+func upgrade_description(index: int) -> String:
+	var upgrade: EndlessOpsUpgrade = CATALOG.upgrades[index]
+	return upgrade.blade_description_key if not has_blaster() and upgrade.blade_description_key != "" else upgrade.description_key
+
+
+func maximum_health() -> float:
+	var maximum: float = BlasterOpsTraining.CONFIG.health
+	for index in levels.size():
+		if CATALOG.upgrades[index].property == &"health":
+			maximum += CATALOG.upgrades[index].amount * levels[index]
+	return maximum
+
+
+func complete(sim: BlasterOpsSimulation) -> bool:
+	if phase != Phase.ROOM or sim.mission == null or sim.mission.outcome == InfiltrationMissionState.Outcome.ACTIVE:
+		return false
+	ticks += sim.mission.finished_tick
+	health = clampf(sim.player.health, 0.0, maximum_health())
+	barriers = (sim.mission as BlasterOpsMissionState).barrier_charges
+	if sim.mission.outcome != InfiltrationMissionState.Outcome.COMPLETED:
+		phase = Phase.LOST
+		return true
+	visited.append(current)
+	if room().kind == EndlessOpsRoom.Kind.ELITE:
+		elites += 1
+	health = minf(health + room().heal, maximum_health())
+	if room().kind == EndlessOpsRoom.Kind.EVENT:
+		_apply_event()
+	if visited.size() == CATALOG.steps:
+		phase = Phase.WON
+	else:
+		phase = Phase.UPGRADE
+		_offer()
+	return true
+
+
+func _apply_event() -> void:
+	match int(nodes[current].event):
+		0:
+			health = minf(health + CATALOG.event_heal, maximum_health())
+		1:
+			barriers += CATALOG.event_barriers
+		2:
+			var pool: PackedInt32Array = _eligible()
+			if not pool.is_empty():
+				var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+				rng.seed = nodes[current].offer_seed
+				_grant(pool[rng.randi_range(0, pool.size() - 1)])
+
+
+func _eligible() -> PackedInt32Array:
+	var pool: PackedInt32Array = []
+	for index in levels.size():
+		if levels[index] < CATALOG.upgrades[index].limit:
+			pool.append(index)
+	return pool
+
+
+func _offer() -> void:
+	offers.clear()
+	var pool: PackedInt32Array = _eligible()
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = nodes[current].offer_seed
+	for count in mini(CATALOG.offer_count, pool.size()):
+		var pick: int = rng.randi_range(0, pool.size() - 1)
+		offers.append(pool[pick])
+		pool.remove_at(pick)
+
+
+func _grant(index: int) -> bool:
+	if index < 0 or index >= levels.size() or levels[index] >= CATALOG.upgrades[index].limit:
+		return false
+	levels[index] += 1
+	if CATALOG.upgrades[index].property == &"health":
+		health = minf(health + CATALOG.upgrades[index].amount, maximum_health())
+	return true
+
+
+func choose_upgrade(index: int) -> bool:
+	if phase != Phase.UPGRADE or not index in offers or not _grant(index):
+		return false
+	offers.clear()
+	phase = Phase.ROUTE
+	return true
+
+
+func abandon() -> void:
+	if phase == Phase.ROOM:
+		phase = Phase.LOST
+
+
+func reward_indices() -> PackedInt32Array:
+	var rewards: PackedInt32Array = []
+	if tutorial:
+		return rewards
+	for index in CATALOG.rewards.size():
+		var reward: EndlessOpsReward = CATALOG.rewards[index]
+		if elites >= reward.elites and (not reward.victory or phase == Phase.WON):
+			rewards.append(index)
+	return rewards
+
+
+func checkpoint() -> Dictionary:
+	if tutorial or phase not in [Phase.ROUTE, Phase.UPGRADE]:
+		return {}
+	return {"version": FORMAT_VERSION, "seed": seed_value, "character": String(character_id), "weapon": String(weapon_id), "costume": costume, "blade": blade, "phase": phase, "visited": visited.duplicate(), "levels": levels.duplicate(), "health": health, "ticks": ticks, "elites": elites, "barriers": barriers, "current": current}
+
+
+static func resume(value: Dictionary) -> EndlessOpsRun:
+	if value.get("version", -1) != FORMAT_VERSION or value.get("phase", -1) not in [Phase.ROUTE, Phase.UPGRADE]:
+		return null
+	if typeof(value.get("seed")) != TYPE_INT or value.seed < 0 or value.seed > CATALOG.seed_limit:
+		return null
+	var run: EndlessOpsRun = EndlessOpsRun.new(value.seed)
+	var saved_levels: Variant = value.get("levels")
+	var path: Variant = value.get("visited")
+	if typeof(saved_levels) != TYPE_PACKED_INT32_ARRAY or saved_levels.size() != run.levels.size() or typeof(path) != TYPE_PACKED_INT32_ARRAY or path.size() >= CATALOG.steps:
+		return null
+	for index in saved_levels.size():
+		if saved_levels[index] < 0 or saved_levels[index] > CATALOG.upgrades[index].limit:
+			return null
+	for node in path:
+		if not run.enter(node):
+			return null
+		run.visited.append(node)
+		run.phase = Phase.ROUTE
+	run.character_id = StringName(value.get("character", ""))
+	if not run.character_id in CharacterRoster.IDS:
+		return null
+	run.weapon_id = StringName(value.get("weapon", ""))
+	if run.weapon_id != &"" and BlasterOpsTraining.ARSENAL.weapon(run.weapon_id) == null:
+		return null
+	run.costume = int(value.get("costume", 0))
+	run.blade = int(value.get("blade", 0))
+	run.levels = saved_levels.duplicate()
+	run.phase = value.phase
+	run.current = int(value.get("current", -1))
+	if run.current != (-1 if path.is_empty() else path[-1]) or (run.phase == Phase.UPGRADE and path.is_empty()):
+		return null
+	run.health = float(value.get("health", 0.0))
+	if not is_finite(run.health) or run.health <= 0.0 or run.health > run.maximum_health():
+		return null
+	run.ticks = maxi(int(value.get("ticks", 0)), 0)
+	run.elites = maxi(int(value.get("elites", 0)), 0)
+	run.barriers = maxi(int(value.get("barriers", 0)), 0)
+	if run.phase == Phase.UPGRADE:
+		run._offer()
+	return run

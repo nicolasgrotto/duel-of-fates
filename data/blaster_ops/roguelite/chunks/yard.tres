@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_chunk.gd" id="script"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/encircled_yard.tres" id="source"]
+
+[resource]
+script = ExtResource("script")
+id = &"yard"
+name_key = "ENDLESS_CHUNK_YARD"
+source = ExtResource("source")
+region = Rect2i(22, 11, 25, 15)
+entry = Vector2i(2, 7)
+exit = Vector2i(22, 7)
+terminal = Vector2i(12, 7)
+spawns = PackedVector2Array(21, 3, 21, 11, 12, 3, 12, 11, 19, 7)

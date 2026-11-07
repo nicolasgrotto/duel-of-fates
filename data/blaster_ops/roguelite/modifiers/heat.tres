@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_modifier.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"heat"
+name_key = "ENDLESS_MOD_HEAT"
+description_key = "ENDLESS_MOD_HEAT_DESC"
+heat_scale = 1.15

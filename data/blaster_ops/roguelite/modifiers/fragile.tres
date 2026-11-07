@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_modifier.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"fragile"
+name_key = "ENDLESS_MOD_FRAGILE"
+description_key = "ENDLESS_MOD_FRAGILE_DESC"
+cover_scale = 0.5

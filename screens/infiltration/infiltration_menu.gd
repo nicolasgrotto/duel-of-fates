@@ -174,6 +174,8 @@ func open(params: Dictionary) -> void:
 	_list.add_heading(tr("OPS_MENU_TRAINING"))
 	for mission in BlasterOpsMode.TUTORIALS:
 		_list.add_row(mission.id, tr(mission.title_key), StatusGlyph.State.AVAILABLE, " ", " ")
+	_list.add_heading(tr("ENDLESS_TITLE"))
+	_list.add_row(&"endless", tr("ENDLESS_TITLE"))
 	_list.add_heading(tr("OPS_MENU_INFILTRATION"))
 	for mission in InfiltrationMode.MISSIONS:
 		_add_mission_row(mission)
@@ -229,6 +231,8 @@ func _highlight(id: StringName) -> void:
 		_highlight_weapon(id)
 	elif _characters_panel:
 		_highlight_character(id)
+	elif id == &"endless":
+		_show_panel(null, null, tr("ENDLESS_TITLE"), tr("ENDLESS_INTRO") + "\n\n" + tr("ENDLESS_SAVE_RULE"))
 	elif id == WEAPON_ROW:
 		var character: CharacterData = InfiltrationMode.look_character()
 		_show_panel(null, InfiltrationMode.current_look(), tr("OPS_WEAPON_TITLE"), _weapon_detail(character, InfiltrationMode.look_weapon()))
@@ -499,6 +503,8 @@ func _choose(id: StringName) -> void:
 		if id != BACK_ROW:
 			SaveService.set_infiltration_look(id, _costume, _blade)
 		_leave()
+	elif id == &"endless":
+		SceneRouter.change(&"endless_operations")
 	elif id == BACK_ROW:
 		_leave()
 	elif id == WEAPON_ROW:

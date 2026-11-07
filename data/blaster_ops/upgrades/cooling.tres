@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+id = &"cooling"
+name_key = "ENDLESS_UP_COOLING"
+description_key = "ENDLESS_UP_COOLING_DESC"
+property = &"cooling_rate"
+amount = 0.2
+additive = false
+limit = 3
+blade_property = &"vigor_regeneration"
+blade_amount = 0.2
+blade_additive = false
+blade_description_key = "ENDLESS_UP_COOLING_BLADE"
