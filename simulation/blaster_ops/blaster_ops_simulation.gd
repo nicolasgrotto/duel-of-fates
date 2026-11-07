@@ -1,7 +1,6 @@
 class_name BlasterOpsSimulation
 extends InfiltrationSimulation
 
-const ENEMY_PUSH_STEPS: int = 4
 const POWER_COMMANDS: Array[int] = [Intent.Command.POWER, InfiltrationIntent.POWER_2, InfiltrationIntent.POWER_3]
 const POWER_BOLT_SHOOTER: int = -2
 const SPREAD_PATTERN: PackedFloat32Array = [0.0, 1.0, -1.0, 0.5, -0.5]
@@ -55,6 +54,7 @@ func step(intent: InfiltrationIntent, enemy_intents: Array[InfiltrationIntent] =
 	_advance_player_timers()
 	_advance_operations()
 	_apply_intent(intent)
+	_advance_push()
 	_step_targets()
 	_resolve_swing()
 	_step_bolts()
@@ -468,6 +468,7 @@ func _start_dodge(intent: InfiltrationIntent) -> void:
 	state.dodge_cooldown = Ticks.from_seconds(operations.dodge_cooldown)
 	state.dodge_direction = intent.movement.normalized() if intent.movement.length_squared() > 0.0 else player.aim
 	state.precision_succeeded = false
+	state.push_ticks = 0
 	_interrupt_powers()
 	player.swing_tick = -1
 	_emit(InfiltrationEvent.Type.DODGED, 0, -1, player.position)
@@ -859,9 +860,17 @@ func _release_enemy_power(index: int, data: BlasterOpsEnemyData, actor: BlasterO
 	apply_area_damage(BlasterOpsFaction.Side.HOSTILE, actor.position, data.power_radius, data.power_damage * _enemy_scale(), index + 1, Ticks.from_seconds(data.power_flinch))
 	if not reached or aftermath or player.health <= 0.0:
 		return
-	var away: Vector2 = (player.position - actor.position).normalized()
-	for step in ENEMY_PUSH_STEPS:
-		player.position = InfiltrationGeometry.move_body(map, player.position, away * data.power_push / ENEMY_PUSH_STEPS, player.radius, live_bodies, player)
+	state.push_offset = (player.position - actor.position).normalized() * data.power_push
+	state.push_total = maxi(Ticks.from_seconds(operations.enemy_push_seconds), 1)
+	state.push_ticks = state.push_total
+
+
+func _advance_push() -> void:
+	if state.push_ticks <= 0:
+		return
+	var share: float = 2.0 * state.push_ticks / (state.push_total * (state.push_total + 1))
+	state.push_ticks -= 1
+	player.position = InfiltrationGeometry.move_body(map, player.position, state.push_offset * share, player.radius, live_bodies, player)
 
 
 func _deflects_bolt(index: int, bolt: BlasterOpsBolt) -> bool:

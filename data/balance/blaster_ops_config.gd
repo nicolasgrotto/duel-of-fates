@@ -30,6 +30,7 @@ extends InfiltrationConfig
 @export var aura_pulse_seconds: float = 0.5
 @export var repair_pulse_seconds: float = 0.5
 @export var blast_flinch: float = 0.3
+@export var enemy_push_seconds: float = 0.22
 
 @export_group("Limits")
 @export var max_active_enemies: int = 24

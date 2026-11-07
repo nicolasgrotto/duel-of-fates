@@ -135,6 +135,9 @@ func test_duelist_power_warns_then_hurts_and_pushes() -> void:
 	var distance: float = fixture.sim.player.position.distance_to(actor.position)
 	fixture.sim._release_enemy_power(0, data, actor)
 	assert_lt(fixture.sim.player.health, before)
+	assert_almost(fixture.sim.player.position.distance_to(actor.position), distance, 0.001, "the push slides over ticks instead of teleporting")
+	for tick in fixture.sim.state.push_total:
+		fixture.sim._advance_push()
 	assert_gt(fixture.sim.player.position.distance_to(actor.position), distance)
 	assert_false(actor.casting_power)
 

@@ -36,6 +36,9 @@ var channel_target: int = -1
 var area_ticks: int = 0
 var area_slot: int = 0
 var pulse_ticks: int = 0
+var push_offset: Vector2 = Vector2.ZERO
+var push_ticks: int = 0
+var push_total: int = 0
 
 
 func cooldown(slot: int) -> int:
