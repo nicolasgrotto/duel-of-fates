@@ -238,7 +238,7 @@ Caixas destrutíveis ocupam tiles marcados, têm 30 de vida e três estados visu
 
 Catálogos em `data/blaster_ops/roguelite/`, melhorias em `data/blaster_ops/upgrades/`. Cinco tipos de sala: combate, elite, descanso, evento e chefe. Sete etapas × três colunas, com arestas de distância de coluna até um. Primeira etapa combate, última chefe; rota de tutorial guiada na mesma estrutura.
 
-Seis trechos artesanais: portão e pátio de Pátio cercado, corredor e relés de Linha de ruptura, entrada de Vetor de recuo e núcleo de Núcleo de cerco. Resources definem recorte, entrada, saída, coberturas e pontos livres de inimigos. Borda sólida e conectividade validadas. Encontros reutilizam soldado, investidor, pesado, atirador, Esmagador, Duelista e chefe de três fases, sem mudar números dos inimigos. Escala de dano recebido 0,6; tutorial 0,35. Mesmos limites e pools de Operações.
+Seis trechos artesanais: portão e pátio de Pátio cercado, corredor e relés de Linha de ruptura, entrada de Vetor de recuo e núcleo de Núcleo de cerco. Resources definem recorte, entrada, saída, coberturas e pontos livres de inimigos. Borda sólida e conectividade validadas. Encontros reutilizam soldado, investidor, pesado, atirador, Esmagador, Duelista e chefe de três fases, sem mudar números dos inimigos. Escala de dano recebido 0,6; tutorial 0,2. Mesmos limites e pools de Operações.
 
 | Melhoria | Efeito aditivo por nível, sempre da base | Teto |
 | --- | --- | --- |
@@ -268,3 +268,5 @@ Checkpoint próprio só entre salas, com versão e validação. Nova tentativa n
 **Melhorias com lâmina:** nenhuma oferta pode ser inútil por falta de blaster. Sem blaster, Cadência reduz a recuperação do corte em 8% da base por nível, Dissipador aumenta o Vigor máximo em 20 e Ventilação aumenta a regeneração de Vigor em 20%. Com blaster, conservam os efeitos de tiro/calor da tabela. O detalhe da oferta mostra o efeito correspondente ao equipamento fixo da run; limites continuam em três.
 
 **Marca do tutorial:** durante os 60 s de ocupação entram duas ondas de elite com os arquétipos existentes; ao fim, limpar sobreviventes antes de extrair. A permanência deve ensinar defender posição sob pressão, não esperar numa sala vazia. O catálogo define ondas e intervalo e o motor de etapas continua resolvendo tudo.
+
+O dano recebido no tutorial é 20% da base, abaixo dos treinos curtos: ele atravessa sete salas com vida persistente e inclui duas ondas adicionais na marca. O combate e os números dos arquétipos continuam os mesmos; só a escala de treinamento muda, para permitir aprender a rota sem esgotar a vida antes do chefe. Runs normais conservam 60%.
