@@ -1,5 +1,36 @@
 # Lições do fluxo de arte
 
+## Piloto B — 08/11/2026
+
+image_gen integrado, uma imagem por pedido, sem CLI/API key. Referências de identidade e pose anexadas em todos os pedidos. Aceita pelo agente não equivale à aprovação do autor.
+
+| Quadro ou peça | Geradas | Aceitas pelo agente | Descartadas | Selecionada em art/source/guardian/pilot_b/ | IoU |
+| --- | --- | --- | --- | --- | --- |
+| corpo guard | 3 | 1 | 2 | body_guard03.png → body_guard.png | 0.908 |
+| corpo attack_1 | 1 | 1 | 0 | body_attack_101.png → body_attack_1.png | 0.890 |
+| corpo attack_2 | 2 | 1 | 1 | body_attack_202.png → body_attack_2.png | 0.950 |
+| corpo attack_3 | 1 | 1 | 0 | body_attack_301.png → body_attack_3.png | 0.915 |
+| corpo defense | 1 | 1 | 0 | body_defense01.png → body_defense.png | 0.920 |
+| corpo hit | 3 | 1 | 2 | body_hit03.png → body_hit.png | 0.986 |
+| corpo walk_1 | 2 | 1 | 1 | body_walk_102.png → body_walk_1.png | 0.982 |
+| corpo walk_2 | 3 | 1 | 2 | body_walk_203.png → body_walk_2.png | 0.945 |
+| corpo walk_3 | 2 | 1 | 1 | body_walk_302.png → body_walk_3.png | 0.954 |
+| corpo walk_4 | 1 | 1 | 0 | body_walk_401.png → body_walk_4.png | 0.905 |
+| corpo dodge_1 | 1 | 1 | 0 | body_dodge_101.png → body_dodge_1.png | 0.916 |
+| corpo dodge_2 | 1 | 1 | 0 | body_dodge_201.png → body_dodge_2.png | 0.976 |
+| peça upper_arm | 5 | 1 | 4 | armupper_arm_05.png → arm_upper_arm.png | não calculado para peças |
+| peça forearm | 5 | 1 | 4 | armforearm_05.png → arm_forearm.png | não calculado para peças |
+| peça hand | 3 | 1 | 2 | armhand_03.png → arm_hand.png | não calculado para peças |
+| peça hand_open | 5 | 1 | 4 | armhand_open_05.png → arm_hand_open.png | não calculado para peças |
+| **Total** | **39** | **16** | **23** | **12 corpos + 4 peças** | **mínimo 0,890 nos corpos** |
+
+**Limite do plano:** não sinalizado; nenhuma interrupção por cota; saldo não exposto. Duas solicitações recusadas pelo filtro de saída, sem arquivo, registradas separadamente em prompts.md, fora da contagem de imagens. Tempo manual: nenhum retoque; tempo de revisão e tempo total de geração não cronometrados com precisão.
+
+`python tools/art/pipeline/run.py frames guardian`: zero erros, todos os corpos com IoU >= 0,85, sem alteração de ferramenta ou tolerâncias. Originais preservados sem edição; seleção verificada por cópia byte a byte. A primeira conferência completa tinha zero erros mas cinco IoUs abaixo do mínimo: é necessário conferir os números, não só o código de saída. Priorizar o manequim como primeira referência, o contorno e as dimensões nativas resolveu os corpos. O enquadramento da peça isolada ampliava demais a grade; margem magenta ampla e pedidos com menos blocos reduziram as peças. Recortes finais: braço 24×5, antebraço 20×5, punho 5×5, mão aberta 7×6; igualdade exata com as peças antigas e encaixe ao girar não comprovados.
+
+A altura aproximada de 95–100 não substitui o manequim: as referências reais têm corpos de 79–91 células conforme a pose, e o resultado convertido tem 80–92. Não declarar correspondência estética perfeita, paleta exata das fontes nem aprovação jogando a partir de IoU. Originais, processados e guardian_drawn ficam locais. Revisão completa em art/source/guardian/pilot_b/_revisao.md. **Continuidade no ROADMAP:** integração do piloto B pelo Claude Code, conferir juntas/IK, comparação com idle e rig em 720p e 1080p, três trajes e cores de lâmina; aprovação humana antes de retomar tasks 34–45. Nenhum código, cena, dado do jogo ou tools/ editado; ROADMAP preservado pelo limite de três documentos versionados deste pedido.
+
+
 Piloto da task 26 iniciado em 07/11/2026. Aprovação do agente e do autor são registradas separadamente.
 
 ## Custo medido

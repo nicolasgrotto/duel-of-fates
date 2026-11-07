@@ -4,6 +4,7 @@ Todo asset do projeto (arte, fonte, som, música, shader de terceiros) tem uma l
 
 | Arquivo | Tipo | Autor / origem | Licença | Observação |
 | --- | --- | --- | --- | --- |
+| `art/source/guardian/pilot_b/*.png` e derivados locais em `art/processed/guardian/drawn/` e `assets/characters/guardian_drawn/` | piloto B: 12 corpos e 4 peças selecionados de 39 imagens | OpenAI image_gen integrado, 08/11/2026; referências próprias idle_01 e manequins do rig; prompts e descartes em `art/source/guardian/prompts.md` | mesmos termos de output do idle_01.png registrados neste arquivo; sem conteúdo externo novo | originais e derivados fora do commit; 16 aceitas pelo agente, 23 descartadas; revisão do autor e integração pendentes |
 | `assets/boot_splash_clean.png` | tela de carregamento, 1672×941 px | Nicolas Grotto (autor do projeto); emblema e texto retirados da imagem original | mesma licença do projeto | sabre, estrelas e nebulosa; sem logo nem texto da franquia |
 | `assets/icon.png` | ícone do jogo e do navegador, 256×256 px | recorte do punho de `assets/boot_splash_clean.png`, por `tools/art/make_icon.py` | mesma licença do projeto | sem logo nem texto |
 | `addons/godot_mcp_toolkit/` | addon de editor | NPGameDev, Godot MCP Toolkit 1.1.2 | MIT (código); logo e ícones do addon não licenciados para reuso, por isso `icon.svg` fica fora do repositório | ferramenta de desenvolvimento, fora dos builds |
