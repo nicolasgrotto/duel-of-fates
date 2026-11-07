@@ -354,3 +354,10 @@ As peças dos lutadores (`assets/characters/**`), as armas (`assets/blasters/**`
 | `assets/audio/space/missile.wav` | S?ntese original; `tools/audio/synth_audio.py --sfx --verify`, numpy 2.4.5, 07/11/2026; SHA-256 em `sfx_manifest.json` | Mesma licen?a do projeto; sem amostras externas ou atribui??o exigida |
 | `assets/audio/space/shield.wav` | S?ntese original; `tools/audio/synth_audio.py --sfx --verify`, numpy 2.4.5, 07/11/2026; SHA-256 em `sfx_manifest.json` | Mesma licen?a do projeto; sem amostras externas ou atribui??o exigida |
 | `assets/audio/space/shot.wav` | S?ntese original; `tools/audio/synth_audio.py --sfx --verify`, numpy 2.4.5, 07/11/2026; SHA-256 em `sfx_manifest.json` | Mesma licen?a do projeto; sem amostras externas ou atribui??o exigida |
+
+## Recursos de integração de áudio (task 32)
+
+| Arquivo | Origem / ferramenta / data | Licença / atribuição |
+| --- | --- | --- |
+| `data/audio/runtime_bus_layout.tres` | Layout original do projeto, filtros existentes e limitador do motor, 07/11/2026 | Mesma licença do projeto; sem conteúdo externo |
+| `data/audio/screen_music.tres` | Mapeamento original das telas para as faixas próprias, 07/11/2026 | Mesma licença do projeto |

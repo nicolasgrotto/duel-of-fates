@@ -298,7 +298,7 @@ func _process(delta: float) -> void:
 		lowest = minf(lowest, fighter.health_ratio())
 	if BladeLockResolver.is_active(sim):
 		AudioDirector.duck_music(LOCK_DUCK)
-	AudioDirector.set_music_intensity(maxf(1.0 - lowest, intensity_floor))
+	AudioDirector.set_music_intensity(AudioMusicPolicy.intensity(lowest, intensity_floor))
 	_update_heartbeat(delta)
 
 

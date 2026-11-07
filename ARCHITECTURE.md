@@ -660,3 +660,15 @@ Os recursos ficam em `data/finishers/<kind>.tres`, gerados por `tools/art/make_f
 ### Zumbido desafinado (?udio 1.2, task 31)
 
 `DuelAudio` pr?-aloca uma segunda voz por lutador e l? `WeaponData.hum_detune`, 6 dB abaixo da voz principal. Posi??o, volume e afina??o seguem a mesma apresenta??o; apenas armas com desafina??o iniciam essa voz. Ambas param e liberam o stream na sa?da. Nenhuma altera??o na simula??o.
+
+### Música e mixagem 1.2 (tasks 28–32)
+
+`tools/audio/music/compositions.json` contém as composições originais; `render.py --verify` sintetiza mestres PCM 44,1 kHz/16 bits e OGG, compara duas execuções e registra hashes/níveis/emendas em manifestos. Mestres em `art/source/audio/` são locais, excluídos do export; somente o WAV de teste exigido fica em `assets/audio/music/`. `synth_audio.py --sfx --verify` regenera os 84 efeitos com os mesmos IDs e manifesto próprio. Ferramentas offline; nenhuma dependência nova no runtime.
+
+`AudioDirector` mantém dois players de música, cada um com três stems em `AudioStreamSynchronized`. Crossfade linear de 0,8 s, sem tweens pendentes; troca rápida retém a voz mais audível e reutiliza a outra. Pedido da mesma `MusicData` não reinicia o loop. Ao fim sobra uma voz, ou zero após parar. `AudioMusicPolicy` é função pura para intensidade/níveis e `DuelAudio` só fornece menor vida e piso de chefe. Pausa conserva posição e relógio da transição; resultado pode tocar com o jogo pausado. O passa-baixas de parry/K.O. continua global aos buses definidos e nunca atinge Blades.
+
+`presentation/audio/screen_music.gd` observa a cena atual e a entrada do resultado no SceneTree; a tabela `data/audio/screen_music.tres` define faixas e exceções. Usa `MenuList.highlighted`, já existente, para Aurora/Eclipse na seleção, sem alterar telas. Resultado lê `MatchSimulation.match_winner` e `ArcadeMode.cleared`, sem alterar estado ou progresso. A apresentação do duelo continua decidindo tema de personagem antes do tema da arena. A tela de Operações conserva seus três players locais e recebe os novos stems pela mesma MusicData; o adaptador encerra a música global ao entrar nela, evitando sobreposição. Naves usa a faixa de menu, mantendo motor/efeitos locais. Não é necessária uma linha nova nas tasks 49/50.
+
+O recurso próprio `data/audio/runtime_bus_layout.tres` é carregado pelo AudioDirector, sem adicionar `buses/default_bus_layout` em `project.godot`. Ele preserva os filtros e adiciona limitador de proteção no Master (−1,2 dBFS). O diretor compõe níveis nominais e volumes de Settings, inclusive após aplicar opções de idioma/controle; volume zero também silencia o bus. `project.godot` conserva versão 1.1.1 e ícone.
+
+Validação de áudio fica em `tools/audio/test_audio.tscn` (executável headless; sem tocar em tests/ de outras áreas), além da suíte completa e matriz. Revisão humana única: `docs/art-briefs/audio/_revisao_final.md`; tasks sem DONE_ até aprovação.

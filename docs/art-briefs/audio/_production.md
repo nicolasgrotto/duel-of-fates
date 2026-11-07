@@ -21,3 +21,5 @@ Serial OGG derivado do SHA-256 do mestre, com CRC de cada p?gina recalculado: o 
 Cat?logo da task 30: dez composi??es, trinta stems OGG mais teste; total de 3.439.080 bytes OGG (3,28 MiB), abaixo dos 12 MiB reservados. Duas renderiza??es independentes conferem hashes PCM e OGG de todos os 31 arquivos. Recursos legados de duelo, chefe e arenas apontam para os novos stems mantendo as transposi??es existentes.
 
 Ajuste final de mixagem: os ganhos de pad previstos na composi??o agora s?o aplicados por nota (0,13 / 0,055 / 0,025), preservando baixo, motivo e percuss?o. Teste de menu atualizado: pico ?6,28 dBFS e salto de emenda 0,000872 ap?s Vorbis. Manifestos do teste e cat?logo foram regenerados e comparados novamente.
+
+Valida??o da integra??o: `godot --headless --path . res://tools/audio/test_audio.tscn` ? 64 verifica??es, zero falhas (pol?tica de intensidade/resultados, alinhamento de stems, loops, transi??es r?pidas, pausa, volumes e filtros). Relat?rio completo de integra??o ser? acrescentado ap?s su?te, matriz e Web.

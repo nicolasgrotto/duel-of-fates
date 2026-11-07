@@ -139,3 +139,11 @@ As identidades de cada poder e seus IDs permanecem no banco. Revisão por sínte
 Picos de arquivo: choque −1,52 dBFS; forte −4,29; rápido −6,56; bloqueio −7,33; parry −6,20; perfeito −5,19; poderes em geral −6,02; UI −13,98; loops −11,06. O choque também tem RMS maior que os demais contatos, medido pelo gerador. Timbres dos lutadores continuam em `WeaponData.hum_pitch` e `hum_detune`; o segundo oscilador de apresentação fica 6 dB abaixo do principal quando há desafinação.
 
 Regenerar e verificar duas execuções: `python tools/audio/synth_audio.py --sfx --verify`. `tools/audio/sfx_manifest.json` registra cada WAV, SHA-256, pico, RMS, duração e fronteira. A tarefa de escuta inclui distinguir cada um dos 21 poderes e seus auxiliares, todas as vozes da UI e o choque acima dos outros contatos no jogo.
+
+## Integração e níveis 1.2 — task 32
+
+Crossfade linear de 0,8 s; stems sincronizados mantêm fase durante mudanças de intensidade de 2,5 s. Menor vida de 100% abre somente base; 25% abre percussão e parte da tensão; 0% ou piso de chefe 1 abre o clímax. Vinhetas de vitória/derrota não repetem; final do Arcade repete. As arenas continuam com transposição de até três semitons.
+
+Níveis nominais, antes do volume escolhido nas Opções: Master 0 dB (limitador em −1,2 dBFS), Music −8, Effects 0, Blades −3, Interface −4, Ambience −10. Music recebe ainda o volume padrão 8/10. Poderes permanecem 3 dB abaixo dos contatos no DuelAudio. A disputa reduz a música em 8 dB; K.O. reduz e abafa; parry perfeito abafa Effects/Ambience/Music e mantém lâminas claras. Pausa conserva o relógio da música; resultado toca enquanto o duelo está suspenso.
+
+Menus e abertura usam tabelas em `data/audio/`; seleção acompanha o caminho do lutador destacado. Operações preserva sua direção local por alerta/alarme com os novos stems industriais; não há duas trilhas ao entrar. Não foi alterada a apresentação visual.
