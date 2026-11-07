@@ -99,3 +99,7 @@ rewards = Array[ExtResource("rewards_script")]([ExtResource("rewards_elite"), Ex
 tutorial_rooms = PackedInt32Array(0, 2, 3, 1, 0, 1, 4)
 tutorial_chunks = PackedInt32Array(0, 2, 3, 4, 1, 0, 5)
 tutorial_actions = Array[ExtResource("stage_script")]([SubResource("tutorial_0"), SubResource("tutorial_1"), SubResource("tutorial_2"), SubResource("tutorial_3"), SubResource("tutorial_4")])
+tutorial_hold_room = ExtResource("rooms_elite")
+tutorial_hold_waves = 2
+tutorial_hold_gap_seconds = 20.0
+tutorial_damage_scale = 0.2

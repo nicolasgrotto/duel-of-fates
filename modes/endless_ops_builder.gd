@@ -70,6 +70,7 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 		speed_scale *= catalog.modifiers[index].speed_scale
 	for index in room.enemies.size():
 		var placement: InfiltrationEnemyPlacement = InfiltrationEnemyPlacement.new()
+		placement.reinforcement = true
 		placement.enemy = room.enemies[index].duplicate() as BlasterOpsEnemyData
 		placement.enemy.speed *= speed_scale
 		placement.position = (chunk.spawns[index] + Vector2.ONE * 0.5) * mission.map.tile_size
@@ -108,7 +109,24 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 		hold.zone = _point(chunk.terminal, mission.map.tile_size)
 		hold.zone_radius = catalog.extraction_radius
 		hold.hold_seconds = catalog.tutorial_hold_seconds
+		hold.first_wave = mission.waves.size()
+		hold.wave_gap_seconds = catalog.tutorial_hold_gap_seconds
+		for wave_index in catalog.tutorial_hold_waves:
+			var wave: BlasterOpsWaveData = BlasterOpsWaveData.new()
+			for index in catalog.tutorial_hold_room.enemies.size():
+				var placement: InfiltrationEnemyPlacement = InfiltrationEnemyPlacement.new()
+				placement.reinforcement = true
+				placement.enemy = catalog.tutorial_hold_room.enemies[index].duplicate() as BlasterOpsEnemyData
+				placement.enemy.speed *= speed_scale
+				placement.position = (chunk.spawns[index] + Vector2.ONE * 0.5) * mission.map.tile_size
+				wave.indices.append(mission.map.enemies.size())
+				mission.map.enemies.append(placement)
+			mission.waves.append(wave)
+		hold.last_wave = mission.waves.size() - 1
 		mission.stages.append(hold)
+		var clear: BlasterOpsStageData = _stage(BlasterOpsStageData.Objective.CLEAR, "ENDLESS_CLEAR")
+		clear.last_wave = hold.last_wave
+		mission.stages.append(clear)
 	return mission
 
 

@@ -21,3 +21,6 @@ extends Resource
 @export var tutorial_rooms: PackedInt32Array
 @export var tutorial_chunks: PackedInt32Array
 @export var tutorial_actions: Array[BlasterOpsStageData] = []
+@export var tutorial_hold_room: EndlessOpsRoom
+@export var tutorial_hold_waves: int = 2
+@export var tutorial_hold_gap_seconds: float = 20.0

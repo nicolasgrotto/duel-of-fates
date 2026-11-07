@@ -32,16 +32,22 @@ func _walk(run: EndlessOpsRun, observed: PackedStringArray) -> BlasterOpsSimulat
 	var escorts: InfiltrationEscortController = InfiltrationEscortController.new(sim)
 	var progress: BlasterOpsMissionState = sim.mission as BlasterOpsMissionState
 	var previous: int = -1
+	var defended_under_attack: bool = false
 	for tick in ROOM_LIMIT:
 		if progress.stage_index != previous:
 			previous = progress.stage_index
 			if progress.current_stage() != null:
 				observed.append(progress.current_stage().title_key)
+		if run.tutorial and progress.current_stage() != null and progress.current_stage().objective == BlasterOpsStageData.Objective.HOLD:
+			for index in range(3, sim.targets.size()):
+				defended_under_attack = defended_under_attack or (sim.targets[index].spawned and sim.targets[index].health > 0.0)
 		sim.step(pilot.produce(sim), enemies.produce_all(sim), escorts.produce_all(sim))
 		if progress.outcome != InfiltrationMissionState.Outcome.ACTIVE:
 			break
 	assert_eq(progress.outcome, InfiltrationMissionState.Outcome.COMPLETED, "room %d stage %d health %f" % [run.current, progress.stage_index, sim.player.health])
 	assert_eq(progress.skip_report(), "")
+	if run.tutorial and run.nodes[run.current].step == 4:
+		assert_true(defended_under_attack, "hold wave must enter while defending")
 	return sim
 
 
@@ -256,6 +262,8 @@ func test_tutorial_waits_for_real_action_and_uses_shared_simulation() -> void:
 	assert_false(run.enter(0))
 	assert_true(run.enter(1))
 	var sim: BlasterOpsSimulation = _mode(run).create_simulation()
+	for actor in sim.targets:
+		assert_false(actor.spawned, "wave waits for the combat stage")
 	for tick in 120:
 		sim.step(InfiltrationIntent.new())
 	assert_eq((sim.mission as BlasterOpsMissionState).stage_index, 0)
@@ -281,6 +289,9 @@ func test_walk_every_tutorial_step_route_offer_and_boss_without_save() -> void:
 		var mode: EndlessOpsMode = _mode(run)
 		mode.finish(sim)
 		assert_eq(mode.sealed.rating, 0)
+		if run.nodes[run.current].step == 4:
+			assert_eq(sim.targets.size(), 9)
+			assert_eq((sim.mission as BlasterOpsMissionState).wave_index, 2)
 		if run.phase == EndlessOpsRun.Phase.ROOM:
 			break
 	assert_eq(run.phase, EndlessOpsRun.Phase.WON)
