@@ -3,7 +3,7 @@ extends CanvasLayer
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const MARGIN: float = 24.0
-const TOP: float = 150.0
+const TOP: float = 200.0
 const BOX_ALPHA: float = 0.25
 const LINE_WIDTH: float = 1.5
 const STATS_INTERVAL: float = 0.5
