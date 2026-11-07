@@ -706,3 +706,10 @@ Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_rev
 Pipeline offline e teste de menu de 30 s produzidos; WAV/OGG id?nticos por SHA-256 em duas renderiza??es, sem clipagem e emenda dentro de 0,004 ap?s Vorbis. Or?amento e ferramentas em `_production.md`; escuta do teste fica para revis?o final. Pr?ximo: cat?logo (30).
 
 Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.
+
+
+## Áudio 1.2 — task 30
+
+Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,50 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31).
+
+Escuta e aprovação do autor pendentes, reunidas em `docs/art-briefs/audio/_revisao_final.md`.

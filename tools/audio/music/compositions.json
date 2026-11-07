@@ -17,5 +17,191 @@
     ],
     "seed": 12029,
     "loop": true
+  },
+  {
+    "id": "opening",
+    "bpm": 64,
+    "bars": 8,
+    "roots": [
+      0,
+      -5,
+      -2,
+      0
+    ],
+    "motif": [
+      0,
+      7,
+      10,
+      2
+    ],
+    "seed": 12030,
+    "loop": true
+  },
+  {
+    "id": "menu",
+    "bpm": 64,
+    "bars": 8,
+    "roots": [
+      0,
+      -2,
+      -5,
+      0
+    ],
+    "motif": [
+      0,
+      7,
+      10,
+      2
+    ],
+    "seed": 12029,
+    "loop": true
+  },
+  {
+    "id": "select_aurora",
+    "bpm": 80,
+    "bars": 8,
+    "roots": [
+      0,
+      5,
+      -2,
+      0
+    ],
+    "motif": [
+      0,
+      7,
+      10,
+      2
+    ],
+    "seed": 12032,
+    "loop": true
+  },
+  {
+    "id": "select_eclipse",
+    "bpm": 80,
+    "bars": 8,
+    "roots": [
+      0,
+      -2,
+      -5,
+      -10
+    ],
+    "motif": [
+      0,
+      -2,
+      -5,
+      -10
+    ],
+    "seed": 12033,
+    "loop": true
+  },
+  {
+    "id": "arena_industrial",
+    "bpm": 96,
+    "bars": 8,
+    "roots": [
+      0,
+      -2,
+      -5,
+      0
+    ],
+    "motif": [
+      0,
+      7,
+      10,
+      2
+    ],
+    "seed": 12034,
+    "loop": true
+  },
+  {
+    "id": "arena_sacred",
+    "bpm": 80,
+    "bars": 8,
+    "roots": [
+      0,
+      5,
+      -2,
+      0
+    ],
+    "motif": [
+      0,
+      7,
+      10,
+      2
+    ],
+    "seed": 12035,
+    "loop": true
+  },
+  {
+    "id": "arena_boss",
+    "bpm": 120,
+    "bars": 8,
+    "roots": [
+      0,
+      -5,
+      -2,
+      -10
+    ],
+    "motif": [
+      0,
+      -2,
+      -5,
+      -10
+    ],
+    "seed": 12036,
+    "loop": true
+  },
+  {
+    "id": "victory",
+    "bpm": 96,
+    "bars": 2,
+    "roots": [
+      0,
+      5
+    ],
+    "motif": [
+      0,
+      7,
+      10,
+      2
+    ],
+    "seed": 12037,
+    "loop": false
+  },
+  {
+    "id": "defeat",
+    "bpm": 80,
+    "bars": 2,
+    "roots": [
+      0,
+      -5
+    ],
+    "motif": [
+      0,
+      -2,
+      -5,
+      -10
+    ],
+    "seed": 12038,
+    "loop": false
+  },
+  {
+    "id": "arcade_final",
+    "bpm": 80,
+    "bars": 8,
+    "roots": [
+      0,
+      5,
+      -2,
+      0
+    ],
+    "motif": [
+      0,
+      7,
+      10,
+      2
+    ],
+    "seed": 12039,
+    "loop": true
   }
 ]

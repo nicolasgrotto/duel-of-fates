@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [ ] **Áudio 1.2 — task 30: pronta para a revisão do autor.** Dez faixas e trinta stems produzidos e verificados por SHA-256 em duas renderiza??es; todos com 44,1 kHz, dura??o alinhada e emenda ? 0,004 ap?s Vorbis. Cat?logo OGG com teste: 3,50 MiB. Recursos de arenas e chefes mant?m API e transposi??o; escuta final pendente. Pr?ximo: efeitos (31). Sem renomear a task antes da revisão final.
+
 - [ ] **Áudio 1.2 — task 29: pronta para a revisão do autor.** Pipeline offline e teste de menu de 30 s produzidos; WAV/OGG id?nticos por SHA-256 em duas renderiza??es, sem clipagem e emenda dentro de 0,004 ap?s Vorbis. Or?amento e ferramentas em `_production.md`; escuta do teste fica para revis?o final. Pr?ximo: cat?logo (30). Sem renomear a task antes da revisão final.
 
 - [ ] **Áudio 1.2 — task 28: pronta para a revisão do autor.** Direção documentada em `_direction.md`: dez fichas, motivo original, BPM, tom, síntese, duração, loop, três intensidades e bus. Validação documental concluída; não altera código nem áudio. Próximo passo: produção repetível e teste de menu (29). Sem renomear a task antes da revisão final.
