@@ -386,6 +386,15 @@ Implementação provisória (fases 1 e 2, arte de formas simples, substituída n
 - **Replay do golpe final**: a cada round o executor guarda o snapshot do início e as intenções. Depois do K.O. decisivo, `DuelScreen` cria uma nova simulação, restaura o snapshot, re-simula até 3,5 s antes do K.O. e passa a mostrar essa simulação a 45% com `ReplayController`. Nenhuma lógica é reaproveitada da partida original: o replay é a própria simulação de novo.
 - **Verificação técnica do renderer** (fase 0): no Compatibility, o glow do `WorldEnvironment` com fundo Canvas funciona em LDR (limiar abaixo de 1); com intensidade alta aparecem blocos de baixa resolução, por isso o glow fica sutil e a maior parte do brilho vem das camadas aditivas da lâmina. `PointLight2D` ilumina corpos e cenário. HDR 2D não é usado. Mapas de normal e reflexos (BackBufferCopy) ficam para o protótipo de arte da fase 3.
 
+### Lâmina, cabos e medição (task 23)
+
+- `BladeView` desenha núcleo, cor e halo em degraus, com larguras em unidades (`EffectsConfig`, grupo Blade layers) convertidas em número ímpar de pixels por `layer_pixels`. Nada lê a grade por constante: vale `EffectsConfig.units_per_pixel`. `wide_halo` acrescenta o degrau largo quando não há glow de tela. `advance_flicker` só depende do tempo próprio e de `reduced`.
+- `BladeTrail` guarda os segmentos e decide a faixa pela idade (`band_alpha`, `band_base`).
+- `FighterView` tem uma `PointLight2D` e, para Vespa, Brasa e Ceifador (armas `DUAL` e `STAFF`), uma segunda opcional. `FighterView.assign_lights(views, limite)`, chamada por `DuelScreen`, reparte o limite por cena e dá prioridade à primeira lâmina de cada lutador.
+- `EffectsDirector.contact_force` traduz o evento existente em força das faíscas. Nenhum evento novo, nenhuma mudança em `simulation/`.
+- `HiltDesign` e `HiltCatalog` (`data/hilts/hilt_catalog.tres`) descrevem o cabo de cada personagem por id; `HiltPainter` desenha, para `HiltView` e `LooseHilt`. O enum `WeaponData.Hilt` fica só como reserva, para quem não estiver no catálogo.
+- `DuelScreen._set_screen_glow` cria e remove o `WorldEnvironment` em tempo de execução, sobre uma cópia de `duel_environment.tres`, e avisa as lâminas. No F3, `DebugOverlay` mostra `FrameStats` (janela desde o último reinício), GPU, grade e luzes; `F4` (`debug_glow`) alterna o glow e reinicia a janela. A decisão da Web está em [docs/tasks/_glow-web.md](docs/tasks/_glow-web.md).
+
 ### Grade de pixels (migração para pixel art)
 
 - `PixelStage` (`presentation/camera/pixel_stage.gd`): o mundo do duelo (arena, lutadores, camada de brilho, dessaturação, `WorldEnvironment`) vive num `SubViewport` com filtro nearest e transformações presas a pixels. Uma `Camera2D` interna com zoom fixo `1 / units_per_pixel` (`EffectsConfig.units_per_pixel` = 2 u por pixel) segue o `CameraRig`, que continua no viewport principal calculando o enquadramento (e servindo de ouvinte do áudio 2D).

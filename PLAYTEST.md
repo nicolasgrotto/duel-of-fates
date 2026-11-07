@@ -655,3 +655,17 @@ Abrir o projeto no worktree `C:/dev/dof-roguelite`, branch `roguelite/1.2`. Entr
 | 28.10 | Jogar com controle físico e ouvir avisos na máquina de referência | Navegação, combate e áudio confortáveis, 60 FPS sustentados | Ainda exige validação humana; não foi medida estabilidade prolongada nem testada a build Web |
 
 Run medida pelo roteador, com piloto por intenções e relógio real: **90,595 s**, incluindo transições e um salvar/retomar; 85,250 s de ticks das salas. Semente 197, Guardião sem blaster, primeira oferta em cada sala, colunas esquerda → centro → direita → direita → direita → centro → esquerda. Piloto headless, sem tempo das telas/transições: **85,267 s**. A duração humana depende de combate e tempo de decisão; não foi medida. Tutorial automatizado: **171,917 s** de simulação (2 min 51,92 s).
+
+## 29. Sabres — task 23
+
+| # | Teste | Esperado | Se falhar |
+| --- | --- | --- | --- |
+| 29.1 | Duelo em qualquer arena | A lâmina é o que mais chama a atenção, larga e clara, sem esconder o corpo | `EffectsConfig`, grupo Blade layers |
+| 29.2 | Parado em guarda | O halo respira de leve, sem pular de largura | `blade_flicker_*` |
+| 29.3 | Opções › Efeitos reduzidos | Sem flicker, halo e glow mais fracos | `reduced_glow_scale` |
+| 29.4 | Golpe forte no ar | Rastro em três faixas que termina em degraus, com fio claro na ponta | `trail_*` |
+| 29.5 | Vespa ou Ceifador num duelo | Cada lâmina acende o corpo com a própria luz | `blade_light_limit` |
+| 29.6 | Choque leve e choque forte | O forte solta mais faíscas, mais rápidas e mais grossas; as duas cores aparecem | `spark_force_*` |
+| 29.7 | Olhar os cabos na Seleção e no duelo | Cada personagem tem um cabo próprio | `data/hilts/hilt_catalog.tres` |
+| 29.8 | Medição do glow (`F3`, `F4`) | Números em `docs/tasks/_glow-web.md` | — |
+

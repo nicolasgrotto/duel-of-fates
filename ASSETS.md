@@ -147,3 +147,10 @@ Todo asset do projeto (arte, fonte, som, música, shader de terceiros) tem uma l
 | `data/blaster_ops/upgrades/dodge.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
 | `data/blaster_ops/upgrades/health.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
 | `data/blaster_ops/upgrades/power.tres` | Dados originais do projeto; trechos reutilizam mapas e atlas próprios de Operações | Mesma licença do projeto |
+
+## Cabos das lâminas (task 23)
+
+| Arquivo | Origem | Licença |
+| --- | --- | --- |
+| `data/hilts/hilt_catalog.tres` | Dados originais do projeto; o desenho é feito por código em `presentation/fighters/hilt_painter.gd` | Do projeto |
+
