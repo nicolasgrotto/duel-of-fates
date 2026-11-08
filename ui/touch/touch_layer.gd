@@ -10,6 +10,10 @@ const DEBUG_LINE_WIDTH: float = 2.0
 const DEBUG_ARC_POINTS: int = 32
 const BACK_MARGIN: Vector2 = Vector2(40.0, 32.0)
 const BACK_QUERY: StringName = &"touch_back_visible"
+const READABILITY: TouchReadabilityData = preload("res://data/touch/readability.tres")
+const DEBUG_ACTION: StringName = &"debug_overlay"
+const DEBUG_FINGERS: int = 4
+const DEBUG_FINGER_RADIUS: float = 40.0
 
 var debug_zones: bool = false:
 	set(value):
@@ -21,6 +25,9 @@ var _canvas: CanvasLayer
 var _root: Control
 var _debug: Control
 var _back: TouchActionBar
+var _rotate: RotateNotice
+var _touch_hardware: bool = false
+var _original_sizes: Dictionary = {}
 var _back_locale: String = ""
 var _sink: TouchActionSink = TouchActionSink.new()
 var _layout: TouchLayoutData
@@ -55,6 +62,15 @@ func _ready() -> void:
 	_back = TouchActionBar.new()
 	_back.position = BACK_MARGIN
 	_canvas.add_child(_back)
+	_touch_hardware = InputDevice.has_touch_hardware()
+	_rotate = RotateNotice.new()
+	_canvas.add_child(_rotate)
+	InputDevice.touch_active_changed.connect(_on_touch_active_changed)
+	_on_touch_active_changed(InputDevice.is_touch_active())
+
+
+func _on_touch_active_changed(active: bool) -> void:
+	READABILITY.apply(ThemeDB.get_project_theme(), active, _original_sizes)
 
 
 func show_layout(layout: TouchLayoutData, conditions: Callable = Callable()) -> void:
@@ -168,6 +184,7 @@ func _viewport_size() -> Vector2:
 
 
 func _process(delta: float) -> void:
+	_update_rotate()
 	_update_back()
 	var shown: bool = controls_shown()
 	if _root.visible != shown:
@@ -186,6 +203,21 @@ func _process(delta: float) -> void:
 			if finger["elapsed"] >= finger["hold"]:
 				finger["held"] = true
 				finger["on_hold"].call()
+
+
+func _update_rotate() -> void:
+	if _rotate == null:
+		return
+	var was_shown: bool = _rotate.visible
+	if _rotate.refresh(_viewport_size(), _touch_hardware) and not was_shown and controls_shown():
+		_sink.tap(_pause_action())
+
+
+func _pause_action() -> StringName:
+	for view in _buttons:
+		if view.data.glyph == TouchButtonData.Glyph.PAUSE and not view.data.actions.is_empty():
+			return view.data.actions[0]
+	return &""
 
 
 func _update_back() -> void:
@@ -214,6 +246,8 @@ func _condition(id: StringName) -> bool:
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(DEBUG_ACTION):
+		debug_zones = not debug_zones
 	if not (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		return
 	InputDevice.set_device(InputDevice.Device.TOUCH)
@@ -232,6 +266,9 @@ func _input(event: InputEvent) -> void:
 
 func _begin(index: int, point: Vector2) -> void:
 	_finish(index)
+	if _fingers.size() + 1 >= DEBUG_FINGERS:
+		_sink.tap(DEBUG_ACTION)
+		return
 	if _suppressed:
 		_sink.tap(_layout.tap_action)
 		return
@@ -240,7 +277,7 @@ func _begin(index: int, point: Vector2) -> void:
 		return
 	for view in _buttons:
 		if view.contains(point, HIT_SLOP):
-			_press_button(index, view)
+			_press_button(index, view, point)
 			return
 	for binding in _bound:
 		var control: Control = binding["control"]
@@ -250,16 +287,16 @@ func _begin(index: int, point: Vector2) -> void:
 	for stick in _sticks:
 		if not stick.active and stick.zone().has_point(point):
 			stick.begin(point)
-			_fingers[index] = {"stick": stick}
+			_fingers[index] = {"stick": stick, "point": point}
 			_apply_stick(stick)
 			return
 	if _layout.tap_action != &"":
 		_sink.tap(_layout.tap_action)
 
 
-func _press_button(index: int, view: TouchButtonView) -> void:
+func _press_button(index: int, view: TouchButtonView, point: Vector2) -> void:
 	var source: StringName = _source(index)
-	_fingers[index] = {"button": view}
+	_fingers[index] = {"button": view, "point": point}
 	view.pressed = true
 	for action in view.data.actions:
 		_sink.set_strength(source, action, 1.0)
@@ -286,6 +323,9 @@ func _tap_popup(point: Vector2) -> void:
 
 func _move(index: int, point: Vector2) -> void:
 	var finger: Dictionary = _fingers.get(index, {})
+	if finger.has("point"):
+		finger["point"] = point
+		_debug.queue_redraw()
 	if finger.has("stick"):
 		var stick: TouchStickView = finger["stick"]
 		stick.follow(point)
@@ -304,6 +344,7 @@ func _finish(index: int) -> void:
 	if finger.is_empty():
 		return
 	_fingers.erase(index)
+	_debug.queue_redraw()
 	if finger.has("stick"):
 		var stick: TouchStickView = finger["stick"]
 		stick.finish()
@@ -347,3 +388,6 @@ func _draw_debug() -> void:
 	for view in _buttons + _popup:
 		if view.visible:
 			_debug.draw_arc(view.center(), view.radius * HIT_SLOP, 0.0, TAU, DEBUG_ARC_POINTS, PALETTE.danger, DEBUG_LINE_WIDTH)
+	for finger in _fingers.values():
+		if finger.has("point"):
+			_debug.draw_arc(finger["point"], DEBUG_FINGER_RADIUS, 0.0, TAU, DEBUG_ARC_POINTS, PALETTE.text, DEBUG_LINE_WIDTH)

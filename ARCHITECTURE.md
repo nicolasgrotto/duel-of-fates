@@ -320,12 +320,32 @@ Implementação:
 
 Especificação visual e layouts em [design/UI_UX.md](design/UI_UX.md#toque-celular-e-tablet-no-navegador).
 
-- **`InputDevice`** (autoload, `core/input_device.gd`): dispositivo em uso (`KEYBOARD`, `PAD`, `TOUCH`) e sinal `device_changed`. Começa em `TOUCH` em `web_android`, `web_ios` ou tela de toque. Teclado e controle trocam para o dispositivo usado; `InputEventScreenTouch` volta para o toque. `Settings.touch_mode` força Ligado ou Desligado. Nada da simulação lê o dispositivo.
-- **A camada de toque é um controle a mais.** `TouchLayer` (`ui/touch/`) só produz **ações**: `Input.parse_input_event(InputEventAction)` com `strength`. Assim, a ação chega ao `handle_input` dos controladores (pelo `_unhandled_input`) e ao `Input.is_action_pressed`/`get_action_strength`, como uma tecla. `PlayerController`, `BlasterOpsPlayerController` e `SpacePlayerController` não sabem que o toque existe. O J1 é o único jogador de toque.
-- **Layouts são dados:** `TouchLayoutData` com `TouchStickData` e `TouchButtonData` (`data/touch/*.tres`). Cada um tem âncora, deslocamento na base 1080p, raio, ações e chave de tradução do rótulo. Cada tela de modo chama `TouchLayer.show_layout()` ao abrir e `TouchLayer.clear()` ao sair. A tela pode ligar um `Control` próprio como botão (`bind_control`); as Operações usam isso nos quadros de poder e na etiqueta de arma.
-- **Dedos:** cada dedo é seguido pelo `index` em `_input`. O evento de toque é consumido; o mouse emulado da Godot só existe para o primeiro dedo, então os botões de partida nunca dependem de clique, e as telas de menu dependem só do clique. Ao trocar de layout, pausar ou sair do toque, toda ação pressionada é solta (nenhuma fica presa).
-- **Mouse emulado nas Operações:** a Godot não separa o clique emulado pelo `device` no InputMap (medido na 4.7.2: evento de mouse só casa com binding de `device` -1). Com o toque ativo, `BlasterOpsBindings.set_mouse_enabled(false)` tira os botões do mouse de `fire` e `guard`, e as telas ignoram o `point_at` vindo de `InputEvent.DEVICE_ID_EMULATION`.
-- **Ordens diretas aos aliados:** `blaster_ops_order_follow`, `blaster_ops_order_hold` e `blaster_ops_order_guard` viram `InfiltrationIntent.ally_order` no controlador. A cruz de ordens do toque as envia; o controle continua usando segurar Back.
+- **`InputDevice`** (autoload, `core/input_device.gd`): dispositivo em uso (`KEYBOARD`, `PAD`, `TOUCH`), com os sinais `device_changed` e `touch_active_changed`. Começa em `TOUCH` em `web_android`, `web_ios` ou tela de toque. Teclado e controle trocam para o dispositivo usado; `InputEventScreenTouch` volta para o toque. O clique emulado (`DEVICE_ID_EMULATION`) não troca. `Settings.touch_mode` força Ligado ou Desligado. No navegador do celular, o primeiro toque pede tela cheia. Nada da simulação lê o dispositivo.
+- **A camada de toque é um controle a mais.** `TouchLayer` (autoload, `ui/touch/touch_layer.gd`) só produz **ações**, pelo `TouchActionSink`, que chama `Input.parse_input_event(InputEventAction)`. Assim, a ação chega ao `handle_input` dos controladores (pelo `_unhandled_input`) e ao `Input.is_action_pressed`/`get_action_strength`, como uma tecla. O sink junta várias origens por ação (dois dedos, ou o acorde do Poder 4) e só envia de novo uma ação já pressionada quando ela é analógica. Ação digital reenviada contaria como novo aperto (medido na 4.7.2). `PlayerController`, `BlasterOpsPlayerController` e `SpacePlayerController` não sabem que o toque existe. O J1 é o único jogador de toque.
+- **Layouts são dados:** `TouchLayoutData` (`data/touch/duel.tres`, `duel_watch.tres`, `operations.tres` com prefixo `infiltration_`, `blaster_ops.tres`, `space.tres`). Cada layout tem `TouchStickData` (zona, repouso, raio, zona morta, analógico ou digital, ações por direção e ação de disparo por raio) e `TouchButtonData` (âncora, deslocamento na base 1080p, diâmetro, ações, rótulo, `visible_when` e `lit_when`). `menu_buttons` guarda a cruz de ordens. `TouchStickMath` faz a conta do stick (função pura, testada).
+- **Contrato com as telas:**
+  - `TouchLayer.show_layout(layout, condition)` ao abrir e `TouchLayer.clear()` no `_exit_tree`. `condition(id)` responde `visible_when` e `lit_when` (quarto poder, aviso de interação, postura).
+  - `set_suppressed(true)` esconde os controles (cinemática, replay, pausa própria das Operações e das naves). Toques nessa hora só valem a `tap_action` do layout.
+  - `bind_control(control, actions, hold, on_hold)` transforma um `Control` da HUD em botão: quadros de poder e etiqueta de arma. Segurar a arma chama `show_popup(menu_buttons)`.
+  - A pausa por `SceneRouter.push` deixa a árvore pausada, e a camada some sozinha.
+- **Dedos:** cada dedo é seguido pelo `index` em `_input`, e o evento de toque é consumido. O mouse emulado da Godot só existe para o primeiro dedo. Por isso os botões de partida nunca dependem de clique, e as telas de menu dependem só do clique. Ao trocar de layout, pausar, suprimir ou sair do toque, toda ação pressionada é solta.
+- **Menus pelo toque:**
+  - `TouchActionBar` (`ui/widgets/`) é uma fileira de chips que só aparece no toque e envia uma ação por toque. Serve para traje, variante, poderes, cor, páginas, galeria e treino.
+  - `KeyFooter` vira chips quando a dica traz `touch`.
+  - `TapToAccept` avança telas de texto com um clique.
+  - `MenuList.set_item_adjustable` mostra as setas `‹ ›` no toque.
+  - O chip Voltar global é do `TouchLayer` e aparece quando não há layout de partida. A tela pode escondê-lo com `touch_back_visible() -> bool`; `SceneRouter.top_screen()` diz qual tela perguntar.
+- **Dicas:** com o toque ativo, `ControlHints.key_label`/`key_names`/`hint` procuram o rótulo do botão nos layouts (`TOUCH_*`). Ação sem botão de toque some da dica, e `line()` descarta entradas vazias. Os marcadores das lições (`DuelObjective.format_keys`) passam por aí.
+- **Mouse emulado nas Operações:** a Godot não separa o clique emulado pelo `device` no InputMap (medido na 4.7.2: evento de mouse só casa com binding de `device` -1). Com o toque ativo, `BlasterOpsBindings.set_mouse_enabled(false)` tira os botões do mouse de `fire` e `guard` (e das cópias `infiltration_*`). As telas ignoram o `point_at` vindo de `InputEvent.DEVICE_ID_EMULATION`.
+- **Ordens diretas aos aliados:** `*_order_follow`, `*_order_hold` e `*_order_guard` viram `InfiltrationIntent.ally_order` no controlador. Essas ações não têm tecla: só a cruz de ordens do toque as envia. O controle continua usando segurar Back.
+- **Celular no navegador:**
+  - `RotateNotice` cobre a tela em retrato quando há tela de toque, e envia a pausa do layout se a partida está rodando.
+  - `TouchReadabilityData` (`data/touch/readability.tres`) aumenta os textos de leitura do tema do projeto no toque e restaura ao sair.
+  - O preset Web traz `head_include` (sem gestos nem seleção do navegador no canvas, trava de paisagem na tela cheia) e o teclado virtual experimental, para o nome da protagonista.
+  - `EffectsConfig.mobile_glow` e `mobile_blade_light_limit` valem em `web_android`/`web_ios` (`InputDevice.is_mobile_browser()`). São valores iniciais conservadores, a confirmar no telefone do autor.
+  - `DuelRumble` também chama `Input.vibrate_handheld`.
+- **Debug:** `F3`, ou quatro dedos ao mesmo tempo, desenha as zonas dos sticks, a área de toque dos botões e os dedos ativos.
+- **Conferência no navegador:** `WEB_DRIVE_MOBILE=1 node tools/web/web_drive.js <passos> <largura> <altura> <saída> <url>` emula Android com toque. Os passos `touchStart`/`touchMove` (`[x, y, id]`), `touchEnd` (`id`) e `tap` (`[x, y]`) usam coordenadas CSS.
 
 ## Apresentação
 
@@ -518,7 +538,7 @@ Implementação: `SceneRouter.change(id, params)` troca a tela com fade, **sem t
 - **`Settings`**: opções, idioma, bindings (arquivo `ConfigFile` em `user://`).
 - **`SaveService`**: progresso (desbloqueios, recordes, campanha), com versão de formato e migração. Implementado na fase 6 (`core/save_service.gd`, `user://progress.cfg`, `FORMAT_VERSION`): Arcade concluído por personagem, recorde da Sobrevivência e do Desafio de parry, melhor tempo por desafio e chaves de desbloqueio (`unlock`, `is_unlocked`). Um arquivo de versão mais nova é ignorado, nunca sobrescrito pela leitura.
 - **`SceneRouter`**: navegação.
-- **`InputDevice`**: dispositivo em uso (teclado, controle, toque) e a camada de toque `TouchLayer`. Ver "Toque" em Controladores e entrada.
+- **`InputDevice`** e **`TouchLayer`**: dispositivo em uso (teclado, controle, toque) e a camada de toque. Ver "Toque" em Controladores e entrada.
 - **`AudioDirector`**: música dinâmica em camadas, barramentos, zumbido das lâminas.
 - **Localização**: tabelas da Godot (`TranslationServer`, `tr()`), uma chave por texto, marcadores com `format()`. A fonte é `localization/strings.csv` (colunas `pt_BR` e `en`); os `.translation` são gerados pelo import e ficam fora do git.
 - **Tema**: `ui/theme/main_theme.tres` (tema do projeto, fonte Oxanium e variações de tipo `TitleLabel`, `SubtitleLabel`, `MenuItemLabel`, `MenuItemSelectedLabel`, `HintLabel`, `HudNameLabel`, `HudWoundLabel`, `HudMessageLabel`, `DebugLabel`) e `ui/palette.tres` (`UiPalette`, cores de interface, HUD e efeitos). Scripts nunca escrevem cores soltas: leem a paleta.

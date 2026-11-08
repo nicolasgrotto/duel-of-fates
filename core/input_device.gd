@@ -11,6 +11,7 @@ const PAD_MOTION_THRESHOLD: float = 0.5
 
 var current: int = Device.KEYBOARD
 var _touch_active: bool = false
+var _fullscreen_requested: bool = false
 
 
 func _ready() -> void:
@@ -21,6 +22,10 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	set_device(device_for(event, current))
+	if event is InputEventScreenTouch and event.pressed and not _fullscreen_requested and is_mobile_browser():
+		_fullscreen_requested = true
+		Settings.fullscreen = true
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
 func set_device(device: int) -> void:
@@ -60,11 +65,15 @@ static func initial_device(touch_hardware: bool) -> int:
 	return Device.TOUCH if touch_hardware else Device.KEYBOARD
 
 
-static func has_touch_hardware() -> bool:
+static func is_mobile_browser() -> bool:
 	for feature in TOUCH_FEATURES:
 		if OS.has_feature(feature):
 			return true
-	return DisplayServer.is_touchscreen_available()
+	return false
+
+
+static func has_touch_hardware() -> bool:
+	return is_mobile_browser() or DisplayServer.is_touchscreen_available()
 
 
 static func device_for(event: InputEvent, fallback: int) -> int:

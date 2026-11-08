@@ -215,3 +215,24 @@ func test_space_layout_uses_space_actions_and_fits() -> void:
 				for other in circles:
 					assert_gt(center.distance_to(Vector2(other.x, other.y)), radius + other.z)
 				circles.append(Vector3(center.x, center.y, radius))
+
+
+func test_rotate_notice_shows_only_on_touch_hardware_in_portrait() -> void:
+	var notice: RotateNotice = RotateNotice.new()
+	assert_true(notice.refresh(Vector2(1920.0, 4266.0), true))
+	assert_false(notice.refresh(Vector2(2400.0, 1080.0), true))
+	assert_false(notice.refresh(Vector2(1080.0, 1920.0), false), "desktop windows never ask to rotate")
+	notice.free()
+
+
+func test_touch_readability_raises_reading_text_and_restores_it() -> void:
+	var readability: TouchReadabilityData = load("res://data/touch/readability.tres")
+	var theme: Theme = Theme.new()
+	theme.set_font_size(&"font_size", &"HintLabel", 20)
+	var originals: Dictionary = {}
+	readability.apply(theme, true, originals)
+	assert_eq(theme.get_font_size(&"font_size", &"HintLabel"), 27)
+	readability.apply(theme, false, originals)
+	assert_eq(theme.get_font_size(&"font_size", &"HintLabel"), 20)
+	for type in readability.font_sizes:
+		assert_true(readability.font_sizes[type] >= 24, type)

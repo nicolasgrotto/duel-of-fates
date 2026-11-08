@@ -55,7 +55,12 @@ function getJson(address) {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Performance.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+  const mobile = Boolean(process.env.WEB_DRIVE_MOBILE);
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: Number(process.env.WEB_DRIVE_DPR) || 1, mobile });
+  if (mobile) {
+    await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    await send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36', platform: 'Android' });
+  }
   if (steps.some((step) => step.padDown !== undefined || step.padConnect)) {
     await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
       const buttons = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 }));
@@ -72,6 +77,13 @@ function getJson(address) {
   async function keyDown(name) { const [key, code, vk] = KEYS[name]; await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); }
   async function keyUp(name) { const [key, code, vk] = KEYS[name]; await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); }
 
+  const touches = new Map();
+  async function touch(type, id, x, y) {
+    if (type === 'touchEnd') touches.delete(id);
+    else touches.set(id, { x, y, id });
+    await send('Input.dispatchTouchEvent', { type, touchPoints: [...touches.values()] });
+  }
+
   for (const step of steps) {
     if (step.wait) await sleep(step.wait);
     if (step.metrics) { const out = await send('Performance.getMetrics'); const v = Object.fromEntries(out.metrics.map((m) => [m.name, m.value])); console.log('metrics', step.metrics, JSON.stringify({ t: v.Timestamp, task: v.TaskDuration, script: v.ScriptDuration, jsHeap: v.JSHeapUsedSize })); }
@@ -84,6 +96,10 @@ function getJson(address) {
     if (step.up) await keyUp(step.up);
     if (step.mouseDown) await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: step.mouseDown[0], y: step.mouseDown[1], button: 'left', buttons: 1, clickCount: 1 });
     if (step.mouseUp) await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: step.mouseUp[0], y: step.mouseUp[1], button: 'left', buttons: 0, clickCount: 1 });
+    if (step.touchStart) await touch('touchStart', step.touchStart[2] || 0, step.touchStart[0], step.touchStart[1]);
+    if (step.touchMove) await touch('touchMove', step.touchMove[2] || 0, step.touchMove[0], step.touchMove[1]);
+    if (step.touchEnd !== undefined) await touch('touchEnd', step.touchEnd, 0, 0);
+    if (step.tap) { await touch('touchStart', 9, step.tap[0], step.tap[1]); await sleep(step.hold || 90); await touch('touchEnd', 9, 0, 0); }
     if (step.move) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: step.move[0], y: step.move[1], buttons: 0 });
     if (step.shot) {
       const shot = await send('Page.captureScreenshot', { format: 'png' });

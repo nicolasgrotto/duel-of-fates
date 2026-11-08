@@ -380,8 +380,9 @@ Vale também para Arcade, Sobrevivência, Treino, Tutorial, Desafios, lutas da H
 ### Menus e telas
 
 - Tocar é clicar: toda tela funciona com o mouse e, por isso, com o dedo. Toda lista, seta de opção, chip e página pode ser tocada.
-- Telas sem item Voltar ganham o chip **Voltar** no canto superior esquerdo, só com toque ou mouse. Ele usa o mesmo estilo de chip tático.
-- Telas de texto (abertura, diálogo, final, resultado) avançam com um toque em qualquer lugar.
+- O chip **Voltar** fica no canto superior esquerdo de toda tela de menu, só no toque, no mesmo estilo de chip tático. Ele some onde Voltar não faz sentido: abertura, diálogo, final, raiz do menu principal, pausa e partida.
+- Telas de texto (abertura, diálogo, final) avançam com um toque em qualquer lugar. No diálogo, o chip **Pular** fica no lugar do Voltar.
+- Ações de tela que não estão numa lista (traje, variante, poderes e cor na seleção; páginas; galeria; boneco de treino) viram uma fileira de chips tocáveis acima do rodapé, só no toque.
 - Opções com valor têm setas `‹ ›` tocáveis dos dois lados do valor.
 - Nome do protagonista: o teclado do aparelho abre no campo de texto.
 
@@ -391,6 +392,8 @@ Vale também para Arcade, Sobrevivência, Treino, Tutorial, Desafios, lutas da H
 - **Tela cheia:** o primeiro toque pede tela cheia e trava a paisagem quando o navegador permite (Android). No iPhone o navegador não permite, e o jogo usa a área visível.
 - **Legibilidade:** no toque, os textos de leitura (dicas, rodapés, briefing, diálogo) sobem para o mínimo de 27 px na base 1080p. Títulos e HUD não mudam.
 - **Vibração:** com Vibração ligada, golpes fortes, choques e K.O. vibram o aparelho quando o navegador permite (Android). No iPhone não vibra.
+- **Debug no toque:** tocar com quatro dedos ao mesmo tempo equivale ao `F3`. O overlay também desenha as zonas dos sticks, a área de toque de cada botão e os dedos ativos. São quatro dedos, e não três, porque nas Operações três dedos é jogo normal (dois sticks e um botão).
+- **Tamanhos de leitura no toque** (`data/touch/readability.tres`): HintLabel 20 → 27, CaptionLabel 18 → 24, InfoLabel 22 → 26, TacticalCaptionLabel 21 → 24. Os demais textos de leitura já têm 27 px ou mais.
 
 ## Não fazer
 

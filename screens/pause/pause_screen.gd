@@ -46,6 +46,10 @@ func _ready() -> void:
 	_list.chosen.connect(_on_chosen)
 
 
+func touch_back_visible() -> bool:
+	return false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"p1_pause") or event.is_action_pressed(&"p2_pause"):
 		get_viewport().set_input_as_handled()

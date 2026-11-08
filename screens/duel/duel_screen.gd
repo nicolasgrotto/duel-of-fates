@@ -180,7 +180,7 @@ func _build_scene() -> void:
 	_debug.stage = _stage
 	_debug.glow_toggle_requested.connect(_toggle_screen_glow)
 	add_child(_debug)
-	_set_screen_glow(EFFECTS.web_glow or not OS.has_feature(WEB_FEATURE))
+	_set_screen_glow(_platform_glow())
 	_audio = DuelAudio.new()
 	add_child(_audio)
 	AudioDirector.play_music(duel_music(setup))
@@ -251,6 +251,18 @@ func _add_training_panel(dummy: DummyController) -> void:
 	_training.setup(_runner, dummy, TRAINING)
 
 
+func _platform_glow() -> bool:
+	if InputDevice.is_mobile_browser():
+		return EFFECTS.mobile_glow
+	return EFFECTS.web_glow or not OS.has_feature(WEB_FEATURE)
+
+
+func _platform_light_limit() -> int:
+	if InputDevice.is_mobile_browser():
+		return EFFECTS.mobile_blade_light_limit
+	return EFFECTS.web_blade_light_limit if OS.has_feature(WEB_FEATURE) else EFFECTS.blade_light_limit
+
+
 func _toggle_screen_glow() -> void:
 	_set_screen_glow(_screen_glow == null)
 
@@ -307,7 +319,7 @@ func _bind_presentation(simulation: MatchSimulation) -> void:
 		_gallery.entry_staged.connect(_hud.refresh_flow_marks)
 	_debug.attach(_world, simulation, _runner)
 	_debug.views = _views
-	FighterView.assign_lights(_views, EFFECTS.web_blade_light_limit if OS.has_feature(WEB_FEATURE) else EFFECTS.blade_light_limit)
+	FighterView.assign_lights(_views, _platform_light_limit())
 	_set_screen_glow(_screen_glow != null)
 
 

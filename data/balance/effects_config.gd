@@ -166,6 +166,10 @@ extends Resource
 @export var web_light_scale: float = 2.8
 @export var replay_ticks_per_frame: int = 240
 
+@export_group("Mobile")
+@export var mobile_glow: bool = false
+@export var mobile_blade_light_limit: int = 2
+
 @export_group("Bolts")
 @export var bolt_guard_lead: float = 0.35
 @export var bolt_guard_segment: float = 60.0

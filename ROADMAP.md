@@ -12,8 +12,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
   - [x] 5. Dicas e lições pelo dispositivo em uso
   - [x] 6. Operações: mira e disparo pelo stick, poderes e arma na HUD, ordens aos aliados
   - [x] 7. Combate de naves
-  - [ ] 8. Web no celular: tela cheia, paisagem, teclado do aparelho, perfil de desempenho, vibração
-  - [ ] 9. Legibilidade no toque e debug (zonas e dedos no F3)
+  - [x] 8. Web no celular: tela cheia, paisagem, teclado do aparelho, perfil de desempenho, vibração
+  - [x] 9. Legibilidade no toque e debug (zonas e dedos no F3)
   - [ ] 10. Validação final (testes, matriz, Chrome em modo móvel) e PLAYTEST para o telefone do autor
 
 - [ ] **Operação contínua: ajustes depois de jogar (08/11/2026), aguarda o autor jogar.** Repulsão dos inimigos desliza o jogador por 0,22 s em vez de teleportá-lo (vale para todas as Operações). Corte da run parte de 18 de dano (1,8×) e cinco técnicas de lâmina entram nas melhorias: Giro (terceiro corte seguido em 360°), Resposta (corte forte depois de aparar ou devolver), Misericórdia (termina inimigos abaixo de 12%, nunca o chefe), Sifão (vida por corte) e Lâmina longa. Cerca de uma em três salas de combate ou elite tem um esconderijo atrás de porta trancada ou parede falsa, aberto por um interruptor escondido que se corta ou atinge com disparo; pegar o esconderijo dá um nível de melhoria ao concluir a sala. **1006 testes, zero falhas** (`build/v12_endless_fix/tests_full.log`), 15 novos em `test_endless_blade_and_secrets.gd`; o piloto ainda atravessa a run inteira. Capturas nativas das duas variantes do segredo (`build/v12_endless_fix/sheet_secret_*.png`). Nada do duelo mudou. **Para o autor:** jogar e dizer se o dano de corte e as técnicas acertaram o ritmo, e se o interruptor está escondido na medida (visível de perto, fácil de passar batido).
