@@ -75,3 +75,9 @@ Por lutador, com a ferramenta da task 27 pronta: geração de 2 a 8 minutos de i
 ## Recomendação para a decisão D1
 
 **Híbrido (b)**: rig mantido; cabeça, cabelo, tronco, aba ou capa e cabo da imagem gerada; braços e pernas por código. A decisão é do autor, depois do retoque e de jogar.
+
+## Task 47 — fontes dos ícones, 08/11/2026
+
+image_gen integrado: 23 geradas, 21 selecionadas como fontes, 2 descartadas. Absorção: 2/1/1, descarte por textura e grade irregular; Ira: 2/1/1, descarte por detalhe interno parecido com algarismo. Demais 19 poderes: 1/1/0 cada. Prompts e motivos em art/source/icons/prompts.md. Revisão local em art/source/icons/_revisao.md e contact_sheet.html, fora do commit.
+
+Pedidos de cores chapadas e grade uniforme ainda geram textura tonal. Fontes selecionadas exigem conversão, conferência de chroma e legibilidade a 16×16 por outro processo; nenhuma aprovação humana presumida. Não foi rodada conversão de ícones, fora dos comandos autorizados. Nenhum limite do plano sinalizado; saldo não exposto. Continuidade: task 48 e depois elenco; ROADMAP preservado pelo limite de escrita deste pedido.
