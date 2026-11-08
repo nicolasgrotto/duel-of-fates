@@ -418,9 +418,12 @@ func _draw_projectile(projectile: Projectile) -> void:
 
 func _draw_spinning_blade(at: Vector2, spin: float, half: float, tint: Color) -> void:
 	var direction: Vector2 = Vector2.from_angle(spin) * half
-	draw_line(at - direction, at + direction, Color(tint, 0.35), 12.0)
-	draw_line(at - direction, at + direction, Color(tint, 0.85), 4.5)
-	draw_line(at - direction, at + direction, Color.WHITE, 1.8)
+	var glow: float = EFFECTS.reduced_glow_scale if reduced else 1.0
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_wide_alpha * glow), EFFECTS.blade_halo_wide_width)
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_outer_alpha * glow), EFFECTS.blade_halo_outer_width)
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_inner_alpha * glow), EFFECTS.blade_halo_inner_width)
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_color_alpha), EFFECTS.blade_color_width)
+	draw_line(at - direction, at + direction, Color.WHITE, EFFECTS.blade_core_width)
 
 
 func _draw_dual_throw(projectile: Projectile, at: Vector2, weapon: WeaponData, tint: Color) -> void:

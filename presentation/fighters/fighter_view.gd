@@ -669,6 +669,10 @@ func _update_blade() -> void:
 	blade.eyes_position = rig.to_global(rig.eye_position())
 	var energy: float = effects.blade_light_energy * blade.length_ratio * (1.0 + blade.flare * effects.blade_light_flare) * blade.light_flicker()
 	_light.global_position = blade.center()
+	var thrown: Projectile = _thrown_blade() if fighter.blade_out and not _lost_blade else null
+	if thrown != null:
+		_light.global_position = get_parent().to_global(Vector2(thrown.x, -thrown.y))
+		energy = effects.blade_light_energy * blade.light_flicker()
 	_light.energy = energy
 	if _second_light != null:
 		_second_light.visible = blade.has_second_blade()
@@ -676,6 +680,15 @@ func _update_blade() -> void:
 			_second_light.global_position = blade.second_center()
 			_second_light.color = blade.second_tint()
 			_second_light.energy = energy * blade.second_ratio * effects.blade_second_light_share
+
+
+func _thrown_blade() -> Projectile:
+	if runner == null or runner.sim == null:
+		return null
+	for projectile in runner.sim.projectiles:
+		if projectile.active and projectile.owner == fighter.index and projectile.kind == Projectile.Kind.BLADE:
+			return projectile
+	return null
 
 
 func wants_second_light() -> bool:
