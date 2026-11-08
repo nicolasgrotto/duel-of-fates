@@ -20,7 +20,18 @@ capa longa até o chão, quase preta (`#1f2029`), corpo `#121319`; capuz levanta
 
 Só formas genéricas; conferência manual reforçada. Nunca citar franquia, obra ou personagem no prompt.
 
-## A definir na task
+## Direção definida para o caminho B — 08/11/2026
+
+- Silhueta: esguia, ombros estreitos, tronco adiantado, capuz alto pontudo e capa longa com barra irregular. Proporções e espessura seguem os manequins de shadow, sem copiar o corpo do piloto.
+- Roupa: tecido pesado quase preto em camadas grandes, costuras discretas nas bordas, dobras de tensão no quadril, botas altas de couro fosco; nenhuma decoração. Rosto lateral genérico parcialmente exposto sob o capuz, olho âmbar, sem máscara ou insígnia.
+- Paleta: rampas de Sombra em _palettes.md, 16 cores; sem luz colorida pintada no corpo. Lâmina do idle em ciano temporário para separação do magenta; a cor final é do jogo.
+- Cabo: grip curto escuro com pomo discretamente curvado e emissor metálico simples, sem guarda cruzada ou ornamento.
+- Produção: idle de identidade, depois os 12 corpos sem braços das poses exportadas e quatro peças de braço nas medidas próprias de arms_x6.png. Nos corpos, cabeça, tronco, capa e pernas inteiros; ombros fechados; sem mão, arma ou sombra no chão.
+- Prompts e contagens serão registrados em art/source/shadow/prompts.md. Seleção pelo agente não representa aprovação humana.
+
+Conferência técnica: 21 geradas, 17 selecionadas (idle, 12 corpos e 4 peças), 4 descartadas; frames shadow com zero erros, IoU 0,951–0,997. Prompts e motivos em art/source/shadow/prompts.md; revisão local em pilot_b/_revisao.md. Integração e aprovação do autor pendentes.
+
+## Entregáveis da task
 
 - **Silhueta distinta:** o que torna este lutador reconhecível pintado de preto.
 - **Roupa:** materiais e camadas, sem símbolo nem emblema.
