@@ -17,13 +17,14 @@ FRAME_BEVEL_STRENGTH = 0.3
 ARM_COVERAGE = 0.5
 
 
-def reduce_raw(path, palette, block=None):
+def reduce_raw(path, palette, block=None, *, strip_blade=True):
     source = steps.load_rgba(path)
     keyed, _ = steps.remove_chroma(source)
     period, offset_x, offset_y = steps.detect_block(keyed) if block is None else (block, 0.0, 0.0)
     reduced = steps.reduce_to_grid(keyed, period, offset_x, offset_y)
-    body, _ = extract.body_only(reduced, palette)
-    return body, period
+    if strip_blade:
+        reduced, _ = extract.body_only(reduced, palette)
+    return reduced, period
 
 
 def clean(color, palette):
@@ -43,7 +44,7 @@ def align(color, mannequin):
 
 
 def body_frame(path, mannequin, entry, palette, block=None):
-    raw, period = reduce_raw(path, palette, block)
+    raw, period = reduce_raw(path, palette, block, strip_blade=False)
     aligned, offset, score = align(raw, mannequin)
     size = (mannequin.shape[1], mannequin.shape[0])
     regions = extract.region_map(mannequin, palette, BODY_SLOTS, size)

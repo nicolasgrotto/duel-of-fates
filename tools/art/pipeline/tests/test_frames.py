@@ -50,7 +50,7 @@ class FramesTest(unittest.TestCase):
         body[15:19, 7:9] = (*SLOTS["body"][1], 255)
         steps.save_png(body, os.path.join(self.reference, "guard_body.png"))
         with open(os.path.join(self.reference, "poses.json"), "w", encoding="utf-8") as handle:
-            json.dump({"frames": [{"name": "guard", "source": "guard", "anchors": {"pelvis": [6.0, 15.0]}}]}, handle)
+            json.dump({"frames": [{"name": "guard", "source": "guard", "anchors": {"pelvis": [6.0, 15.0], "boot_front": [8.0, 19.0], "boot_back": [4.0, 19.0]}}]}, handle)
         bones = {name: {"at": [0, 0], "angle": 0.1 * index} for index, name in enumerate(frames.KEY_BONES)}
         with open(os.path.join(self.reference, "guard_layout.json"), "w", encoding="utf-8") as handle:
             json.dump({"bones": bones}, handle)
@@ -99,6 +99,28 @@ class FramesTest(unittest.TestCase):
             frame_set = handle.read()
         self.assertIn("pivot = Vector2(4.00, 13.00)", frame_set)
         self.assertIn("key = PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5)", frame_set)
+
+    def test_armless_frame_preserves_pale_cloth_near_the_blade_color(self):
+        slots = dict(SLOTS)
+        slots["cloak"] = [(117, 125, 144), (185, 188, 199), (249, 249, 250)]
+        palette = palettes.Palette("pale", slots, (232, 238, 255))
+        mannequin = steps.load_rgba(os.path.join(self.reference, "guard_body.png"))
+        for old, new in zip(SLOTS["cloak"], slots["cloak"]):
+            mannequin[np.all(mannequin[..., :3] == old, axis=-1), :3] = new
+        source = os.path.join(self.source, "pale_body.png")
+        magenta(mannequin, source)
+        entry = {"anchors": {"pelvis": [6.0, 15.0]}}
+
+        result = frames.body_frame(source, mannequin, entry, palette, block=SCALE)
+
+        self.assertEqual(result["iou"], 1.0)
+        self.assertEqual(np.count_nonzero(result["color"][..., 3]), np.count_nonzero(mannequin[..., 3]))
+        for color in slots["cloak"][1:]:
+            self.assertTrue(np.any(np.all(result["color"][..., :3] == color, axis=-1)))
+
+        extracted, _ = frames.reduce_raw(source, palette, block=SCALE)
+        for color in slots["cloak"][1:]:
+            self.assertFalse(np.any(np.all(extracted[..., :3] == color, axis=-1)))
 
 
 if __name__ == "__main__":
