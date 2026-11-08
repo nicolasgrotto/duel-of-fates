@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="TouchLayoutData" format=3]
+
+[ext_resource type="Script" path="res://ui/touch/touch_button_data.gd" id="1_adgyr"]
+[ext_resource type="Script" path="res://ui/touch/touch_layout_data.gd" id="2_yyosw"]
+[ext_resource type="Script" path="res://ui/touch/touch_stick_data.gd" id="3_47aig"]
+
+[sub_resource type="Resource" id="Resource_dpul5"]
+script = ExtResource("1_adgyr")
+id = &"light"
+label_key = "TOUCH_LIGHT"
+actions = Array[StringName]([&"p1_light_attack"])
+offset = Vector2(-150, -150)
+diameter = 128.0
+
+[sub_resource type="Resource" id="Resource_1pchg"]
+script = ExtResource("1_adgyr")
+id = &"block"
+label_key = "TOUCH_BLOCK"
+actions = Array[StringName]([&"p1_block"])
+offset = Vector2(-330, -150)
+
+[sub_resource type="Resource" id="Resource_lt35s"]
+script = ExtResource("1_adgyr")
+id = &"heavy"
+label_key = "TOUCH_HEAVY"
+actions = Array[StringName]([&"p1_heavy_attack"])
+offset = Vector2(-277, -277)
+
+[sub_resource type="Resource" id="Resource_gx0vc"]
+script = ExtResource("1_adgyr")
+id = &"jump"
+label_key = "TOUCH_JUMP"
+actions = Array[StringName]([&"p1_jump"])
+offset = Vector2(-150, -330)
+
+[sub_resource type="Resource" id="Resource_od2ck"]
+script = ExtResource("1_adgyr")
+id = &"dodge"
+label_key = "TOUCH_DODGE"
+actions = Array[StringName]([&"p1_dodge"])
+offset = Vector2(-490, -150)
+
+[sub_resource type="Resource" id="Resource_v4xp5"]
+script = ExtResource("1_adgyr")
+id = &"special"
+label_key = "TOUCH_SPECIAL"
+actions = Array[StringName]([&"p1_special"])
+offset = Vector2(-390, -390)
+
+[sub_resource type="Resource" id="Resource_nwth0"]
+script = ExtResource("1_adgyr")
+id = &"power"
+label_key = "TOUCH_POWER"
+actions = Array[StringName]([&"p1_power"])
+offset = Vector2(-150, -490)
+
+[sub_resource type="Resource" id="Resource_h3xb8"]
+script = ExtResource("1_adgyr")
+id = &"fourth"
+label_key = "TOUCH_FOURTH"
+actions = Array[StringName]([&"p1_power", &"p1_special"])
+offset = Vector2(-330, -584)
+visible_when = &"fourth_power"
+
+[sub_resource type="Resource" id="Resource_wx637"]
+script = ExtResource("1_adgyr")
+id = &"pause"
+glyph = 1
+actions = Array[StringName]([&"p1_pause"])
+anchor = Vector2(0.5, 0)
+offset = Vector2(0, 112)
+diameter = 72.0
+
+[sub_resource type="Resource" id="Resource_1jdt6"]
+script = ExtResource("3_47aig")
+id = &"move"
+zone = Rect2(0, 0.2, 0.5, 0.8)
+rest_offset = Vector2(280, -260)
+left_action = &"p1_move_left"
+right_action = &"p1_move_right"
+down_action = &"p1_evade"
+
+[resource]
+script = ExtResource("2_yyosw")
+id = &"duel"
+sticks = Array[ExtResource("3_47aig")]([SubResource("Resource_1jdt6")])
+buttons = Array[ExtResource("1_adgyr")]([SubResource("Resource_dpul5"), SubResource("Resource_1pchg"), SubResource("Resource_lt35s"), SubResource("Resource_gx0vc"), SubResource("Resource_od2ck"), SubResource("Resource_v4xp5"), SubResource("Resource_nwth0"), SubResource("Resource_h3xb8"), SubResource("Resource_wx637")])
+tap_action = &"ui_accept"

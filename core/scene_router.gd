@@ -150,6 +150,12 @@ func push(screen: StringName, params: Dictionary = {}) -> void:
 	_open(node, params)
 
 
+func top_screen() -> Node:
+	if not _stack.is_empty():
+		return _stack.back()
+	return get_tree().current_scene
+
+
 func pop() -> void:
 	if _stack.is_empty():
 		return

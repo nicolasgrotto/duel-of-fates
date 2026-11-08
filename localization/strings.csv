@@ -500,6 +500,15 @@ OPTION_TOUCH_CONTROLS,Controles de toque · {value},Touch controls · {value}
 OPTION_TOUCH_SIZE,Tamanho dos controles · {value},Control size · {value}
 OPTION_TOUCH_OPACITY,Opacidade dos controles · {value},Control opacity · {value}
 TOUCH_MODE_AUTO,Automático,Automatic
+TOUCH_LIGHT,RÁPIDO,LIGHT
+TOUCH_HEAVY,FORTE,HEAVY
+TOUCH_BLOCK,GUARDA,GUARD
+TOUCH_DODGE,ESQUIVA,DODGE
+TOUCH_JUMP,PULO,JUMP
+TOUCH_SPECIAL,HABIL.,ABILITY
+TOUCH_POWER,PODER,POWER
+TOUCH_FOURTH,PODER 4,POWER 4
+TOUCH_CONTROLS_PAGES,Duelo / Operações,Duel / Operations
 MENU_CONTROLS,Controles,Controls
 CONTROLS_TITLE,CONTROLES,CONTROLS
 CONTROL_MOVE,Mover,Move
@@ -626,6 +635,7 @@ CHALLENGE_COLOR_ECHO,Vencer fintando 5 vezes,Win feinting 5 times
 UNLOCK_COLOR,Nova cor de lâmina · {name} · {color},New blade color · {name} · {color}
 UNLOCK_COSTUME,Novo visual · {name} · {costume},New look · {name} · {costume}
 OPENING_PRESS,Pressione {key},Press {key}
+OPENING_TAP,Toque para começar,Tap to start
 SECRET_BALANCE,O EQUILÍBRIO DESPERTA,THE BALANCE AWAKENS
 SECRET_WARDROBE,TODOS OS TRAJES REVELADOS,ALL LOOKS REVEALED
 STORY_TRIAL_TITLE,O Teste,The Trial

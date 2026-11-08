@@ -11,6 +11,9 @@ const REFLECTION_DEPTH: int = -9
 const SKY_FALLBACK_DEPTH: int = -5
 const ENVIRONMENT: Environment = preload("res://presentation/duel_environment.tres")
 const PLAYER_INDEX: int = 0
+const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/duel.tres")
+const TOUCH_FOURTH_POWER: StringName = &"fourth_power"
+const TOUCH_WATCH_LAYOUT: TouchLayoutData = preload("res://data/touch/duel_watch.tres")
 const WEB_FEATURE: String = "web"
 
 var mode: DuelMode
@@ -73,8 +76,33 @@ func open(params: Dictionary) -> void:
 		_objective.finished.connect(_on_objective_finished)
 		_objective.announced.connect(_on_objective_announced)
 	_bind_presentation(sim)
+	_show_touch_layout()
 	if setup.bout != null:
 		_start_exhibition()
+
+
+func _show_touch_layout() -> void:
+	if setup.two_players or setup.gallery:
+		return
+	TouchLayer.show_layout(TOUCH_LAYOUT if _touch_fighter() >= 0 else TOUCH_WATCH_LAYOUT, _touch_condition)
+
+
+func touch_back_visible() -> bool:
+	return false
+
+
+func _touch_fighter() -> int:
+	for i in setup.controllers.size():
+		if setup.controllers[i] == DuelSetup.ControllerKind.PLAYER and setup.player_slots[i] == 0:
+			return i
+	return -1
+
+
+func _touch_condition(id: StringName) -> bool:
+	if id != TOUCH_FOURTH_POWER:
+		return false
+	var fighter: FighterState = sim.fighters[_touch_fighter()]
+	return sim.rules.powers and fighter.powers[FighterState.FOURTH_SLOT] != null
 
 
 func _start_exhibition() -> void:
@@ -314,6 +342,7 @@ func _move_lists() -> Array[Dictionary]:
 
 
 func _exit_tree() -> void:
+	TouchLayer.clear()
 	if setup != null and setup.two_players and InputBindings.end_two_player():
 		Settings.apply()
 	AudioDirector.stop_music()
@@ -337,6 +366,7 @@ func _on_ticked() -> void:
 		_show_objective_announcement()
 	var cinematic: bool = sim.phase == MatchSimulation.Phase.INTRO or sim.phase == MatchSimulation.Phase.KO
 	_screen.letterbox_target = 1.0 if (cinematic and not setup.training) or setup.bout != null else 0.0
+	TouchLayer.set_suppressed(cinematic)
 	if _training != null:
 		_training.on_ticked()
 	if _gallery != null:
@@ -444,6 +474,7 @@ func _start_replay() -> void:
 	_bind_presentation(replay_sim)
 	_hud.visible = false
 	_screen.letterbox_target = 1.0
+	TouchLayer.set_suppressed(true)
 	_screen.show_replay(true, ControlHints.hint(&"ui_accept", "HINT_SKIP"))
 
 

@@ -24,6 +24,11 @@ const DEFAULT_FLOW_TIERS: PackedColorArray = [Color("#9cc4ff"), Color("#5d8dff")
 @export var tactical_dim: Color = Color("#7f8aa3")
 @export var tactical_deep: Color = Color("#03060f")
 
+@export_group("Touch")
+@export var touch_fill: Color = Color(0.043, 0.078, 0.141, 0.55)
+@export var touch_line: Color = Color(0.624, 0.706, 0.851, 0.55)
+@export var touch_pressed: Color = Color(0.071, 0.125, 0.227, 0.85)
+
 @export_group("Duel HUD")
 @export var bar_back: Color = Color(0.91, 0.925, 0.96, 0.1)
 @export var health_ghost: Color = Color(0.91, 0.925, 0.96, 0.35)

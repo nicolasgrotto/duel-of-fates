@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TouchLayoutData" format=3]
+
+[ext_resource type="Script" path="res://ui/touch/touch_button_data.gd" id="1_im5is"]
+[ext_resource type="Script" path="res://ui/touch/touch_layout_data.gd" id="2_q5pfv"]
+
+[sub_resource type="Resource" id="Resource_3d62h"]
+script = ExtResource("1_im5is")
+id = &"pause"
+glyph = 1
+actions = Array[StringName]([&"p1_pause"])
+anchor = Vector2(0.5, 0)
+offset = Vector2(0, 112)
+diameter = 72.0
+
+[resource]
+script = ExtResource("2_q5pfv")
+id = &"duel_watch"
+buttons = Array[ExtResource("1_im5is")]([SubResource("Resource_3d62h")])
+tap_action = &"ui_accept"
