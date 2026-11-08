@@ -51,8 +51,11 @@ func test_drawn_body_replaces_the_body_parts_and_keeps_the_arms() -> void:
 	var pose: RigPose = RigPose.new()
 	probe.apply(pose, 1, 1.0 / 60.0)
 	var key: PackedFloat32Array = BodyFrameSet.key_from(probe._bones)
+	var drop: float = _drop(probe._bones, 1.0 / probe.art.pixels_per_unit)
 	probe.free()
-	var rig: FighterRig = _rig_with(_frames_with([key]))
+	var frames: BodyFrameSet = _frames_with([key])
+	frames.frames[0].foot_drop = drop
+	var rig: FighterRig = _rig_with(frames)
 	rig.apply(pose, 1, 1.0 / 60.0)
 	assert_true(rig.drawn_body_shown())
 	assert_false((rig._sprites["torso:torso"] as Sprite2D).visible, "the drawn body hides the torso part")
@@ -100,3 +103,65 @@ func test_toggle_turns_the_drawn_body_off() -> void:
 	assert_false(rig.drawn_body_shown())
 	assert_true(rig._drawn == null)
 	rig.free()
+
+
+func _drop(bones: Dictionary, texel: float) -> float:
+	var ankle: float = maxf((bones["boot_front"] as Node2D).position.y, (bones["boot_back"] as Node2D).position.y)
+	return (ankle - (bones["pelvis"] as Node2D).position.y) / texel
+
+
+func _bones(rotations: Array, ankle: float) -> Dictionary:
+	var bones: Dictionary = {}
+	for index in BodyFrameSet.KEY_BONES.size():
+		var bone: Bone2D = Bone2D.new()
+		bone.rotation = rotations[index]
+		bones[BodyFrameSet.KEY_BONES[index]] = bone
+	for name in ["pelvis", "boot_front", "boot_back"]:
+		bones[name] = Bone2D.new()
+	(bones["boot_front"] as Bone2D).position.y = ankle
+	(bones["boot_back"] as Bone2D).position.y = ankle
+	return bones
+
+
+func _free(bones: Dictionary) -> void:
+	for bone in bones.values():
+		bone.free()
+
+
+func test_a_new_frame_waits_the_minimum_hold() -> void:
+	var a: PackedFloat32Array = PackedFloat32Array([0, 0, 0, 0, 0, 0])
+	var b: PackedFloat32Array = PackedFloat32Array([0.4, 0, 0.4, 0, 0, 0])
+	var drawn: DrawnBody = DrawnBody.new()
+	drawn.setup(_frames_with([a, b]), 1.0, null, [])
+	var near_a: Dictionary = _bones(Array(a), 0.0)
+	var near_b: Dictionary = _bones(Array(b), 0.0)
+	drawn.update_pose(near_a, 0.0)
+	assert_eq(drawn.current, 0)
+	drawn.update_pose(near_b, 0.02)
+	assert_eq(drawn.current, 0, "a frame just shown is held")
+	drawn.update_pose(near_b, drawn.frame_set.min_hold_seconds)
+	assert_eq(drawn.current, 1, "the old frame was held long enough")
+	drawn.update_pose(near_a, 0.02)
+	assert_eq(drawn.current, 1, "a frame shown for less than the minimum stays")
+	drawn.update_pose(near_a, drawn.frame_set.min_hold_seconds)
+	assert_eq(drawn.current, 0)
+	_free(near_a)
+	_free(near_b)
+	drawn.free()
+
+
+func test_the_frame_follows_the_live_feet_within_a_limit() -> void:
+	var key: PackedFloat32Array = PackedFloat32Array([0, 0, 0, 0, 0, 0])
+	var frames: BodyFrameSet = _frames_with([key])
+	frames.frames[0].foot_drop = 10.0
+	var drawn: DrawnBody = DrawnBody.new()
+	drawn.setup(frames, 1.5, null, [])
+	var close: Dictionary = _bones(Array(key), 11.0 * 1.5)
+	drawn.update_pose(close, 1.0)
+	assert_almost(drawn.position.y, 1.5, 0.001, "one pixel lower, like the live feet")
+	var far: Dictionary = _bones(Array(key), 20.0 * 1.5)
+	drawn.update_pose(far, 1.0)
+	assert_almost(drawn.position.y, frames.foot_follow_limit * 1.5, 0.001, "never more than the limit")
+	_free(close)
+	_free(far)
+	drawn.free()

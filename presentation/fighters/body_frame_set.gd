@@ -8,6 +8,8 @@ const KEY_WEIGHTS: PackedFloat32Array = [1.5, 0.5, 1.0, 1.0, 1.0, 1.0]
 @export var parts: Array[String] = ["torso", "head", "hair", "thigh", "shin", "boot", "skirt"]
 @export var match_limit: float = 1.2
 @export var hysteresis: float = 0.08
+@export var min_hold_seconds: float = 0.05
+@export var foot_follow_limit: float = 2.0
 
 
 static func key_from(bones: Dictionary) -> PackedFloat32Array:

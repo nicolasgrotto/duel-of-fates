@@ -2,6 +2,7 @@ import json
 import os
 
 import numpy as np
+from PIL import Image
 
 import extract
 import image_steps as steps
@@ -13,6 +14,7 @@ BODY_SLOTS = ("cloak", "body", "trim", "skin", "hair", "metal", "leather", "eyes
 ARM_PARTS = {"upper_arm": ("cloak", "body", "trim", "leather"), "forearm": ("cloak", "body", "trim", "leather", "skin"), "hand": ("skin", "leather", "body"), "hand_open": ("skin", "leather", "body")}
 BODY_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 FRAME_BEVEL_STRENGTH = 0.3
+ARM_COVERAGE = 0.5
 
 
 def reduce_raw(path, palette, block=None):
@@ -51,11 +53,48 @@ def body_frame(path, mannequin, entry, palette, block=None):
     return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period}
 
 
-def arm_part(path, palette, part, block=None):
+def arm_part(path, palette, part, block=None, fit=None):
+    if fit is not None:
+        return fitted_part(path, palette, part, fit)
     color, period = reduce(path, palette, ARM_PARTS[part], block)
     cropped, _ = extract.crop(color, (0.0, 0.0))
     half = cropped.shape[0] * 0.5
     return {"color": cropped, "pivot": (half, half), "block": period}
+
+
+def fitted_part(path, palette, part, fit):
+    size, pivot = fit
+    keyed, _ = steps.remove_chroma(steps.load_rgba(path))
+    ys, xs = np.nonzero(keyed[..., 3] > 0)
+    box = keyed[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
+    alpha = box[..., 3:] / 255.0
+    premultiplied = np.concatenate([box[..., :3] * alpha, alpha], axis=-1)
+    image = Image.fromarray(np.clip(premultiplied * np.array([1.0, 1.0, 1.0, 255.0]), 0, 255).astype(np.uint8), "RGBA")
+    small = np.asarray(image.resize(size, Image.BOX), np.float32)
+    coverage = small[..., 3] / 255.0
+    rgba = np.zeros(small.shape, np.uint8)
+    solid = coverage >= ARM_COVERAGE
+    rgba[solid, :3] = np.clip(small[solid, :3] / coverage[solid, None], 0, 255).astype(np.uint8)
+    rgba[solid, 3] = 255
+    color = clean(extract.quantize_part(rgba, palette, ARM_PARTS[part]), palette)
+    return {"color": color, "pivot": pivot, "block": round((xs.max() - xs.min() + 1) / size[0], 2)}
+
+
+def arm_fits(base_folder, base_art):
+    with open(base_art, encoding="utf-8") as handle:
+        pivots = variant.read_pivots(handle.read())
+    fits = {}
+    for part in ARM_PARTS:
+        path = os.path.join(base_folder, f"{part}.png")
+        if os.path.exists(path) and part in pivots:
+            with Image.open(path) as image:
+                fits[part] = (image.size, pivots[part])
+    return fits
+
+
+def foot_drop(entry):
+    anchors = entry["anchors"]
+    return round(max(anchors["boot_front"][1], anchors["boot_back"][1]) - anchors["pelvis"][1], 2)
 
 
 def frame_key(reference, name):
@@ -88,14 +127,15 @@ def build(identifier, reference, source, root, palette, report):
         steps.save_png(data["color"], os.path.join(processed, f"body_{entry['name']}_color.png"))
         steps.save_png(steps.material_map(data["color"], palette, palette_module.SLOT_INDEX), os.path.join(frames_folder, f"{entry['name']}.png"))
         steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{entry['name']}_n.png"))
-        frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"])})
+        frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry)})
     arms = {}
+    base_art = os.path.join(root, "assets", "characters", identifier, "art.tres")
+    fits = arm_fits(os.path.dirname(base_art), base_art) if os.path.exists(base_art) else {}
     for part in ARM_PARTS:
         path = os.path.join(source, f"arm_{part}.png")
         if os.path.exists(path):
-            arms[part] = arm_part(path, palette, part)
+            arms[part] = arm_part(path, palette, part, fit=fits.get(part))
             report.stat(part, "size", f"{arms[part]['color'].shape[1]}x{arms[part]['color'].shape[0]}")
-    base_art = os.path.join(root, "assets", "characters", identifier, "art.tres")
     variant.write_variant(base_art, target, arms, palette, processed, root=root)
     _write_frame_set(target, frames, root)
     _link_frames(os.path.join(target, "art.tres"), target, root)
@@ -110,7 +150,7 @@ def _write_frame_set(target, frames, root):
         lines.append(f'[ext_resource type="Texture2D" path="{folder}/frames/{frame["name"]}_n.png" id="n_{frame["name"]}"]')
     for frame in frames:
         key = ", ".join(f"{value}" for value in frame["key"])
-        lines += ["", f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})"]
+        lines += ["", f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})", f'foot_drop = {frame.get("foot_drop", 0.0)}']
     items = ", ".join(f'SubResource("f_{frame["name"]}")' for frame in frames)
     lines += ["", "[resource]", 'script = ExtResource("set_script")', f'frames = Array[ExtResource("frame_script")]([{items}])']
     with open(os.path.join(target, "body_frames.tres"), "w", encoding="utf-8", newline="\n") as handle:

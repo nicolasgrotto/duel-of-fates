@@ -6,6 +6,7 @@ extends Resource
 @export var normal: Texture2D
 @export var pivot: Vector2 = Vector2.ZERO
 @export var key: PackedFloat32Array
+@export var foot_drop: float = 0.0
 
 var _canvas: CanvasTexture
 

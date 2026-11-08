@@ -287,7 +287,7 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 		_carried_blaster.update_pose(pose)
 	_simulate_cloths(pose, pelvis, facing, delta)
 	if _drawn != null:
-		_drawn.update_pose(_bones)
+		_drawn.update_pose(_bones, delta)
 	_update_marks(delta)
 
 

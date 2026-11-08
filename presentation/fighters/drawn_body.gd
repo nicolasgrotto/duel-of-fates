@@ -6,6 +6,7 @@ var blocked: bool = false
 var current: int = -1
 var _parts: Array[CanvasItem] = []
 var _texel: float = 1.0
+var _held: float = 0.0
 
 
 func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, parts: Array[CanvasItem]) -> void:
@@ -18,18 +19,31 @@ func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, par
 	visible = false
 
 
-func update_pose(bones: Dictionary) -> void:
+func update_pose(bones: Dictionary, delta: float = 0.0) -> void:
+	_held += delta
 	var pick: int = -1 if blocked else frame_set.nearest(BodyFrameSet.key_from(bones), current)
+	if pick >= 0 and current >= 0 and pick != current and _held < frame_set.min_hold_seconds:
+		pick = current
 	if pick != current:
 		current = pick
+		_held = 0.0
 		if pick >= 0:
 			var frame: BodyFrame = frame_set.frames[pick]
 			texture = frame.canvas_texture()
 			offset = -frame.pivot
 	visible = pick >= 0
-	position = (bones["pelvis"] as Bone2D).position
+	var pelvis: Vector2 = (bones["pelvis"] as Bone2D).position
+	position = pelvis + Vector2(0.0, _foot_shift(bones, pelvis) * _texel)
 	for part in _parts:
 		part.visible = pick < 0 and not part.has_meta(&"severed")
+
+
+func _foot_shift(bones: Dictionary, pelvis: Vector2) -> float:
+	if current < 0:
+		return 0.0
+	var ankle: float = maxf((bones["boot_front"] as Node2D).position.y, (bones["boot_back"] as Node2D).position.y)
+	var live: float = (ankle - pelvis.y) / _texel
+	return clampf(live - frame_set.frames[current].foot_drop, -frame_set.foot_follow_limit, frame_set.foot_follow_limit)
 
 
 func showing() -> bool:
