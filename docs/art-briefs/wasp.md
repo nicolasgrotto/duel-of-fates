@@ -27,7 +27,7 @@ túnica curta cor de areia (`#5c4a33`), corpo `#2a2219`; sem capuz; rabo de cava
 
 ## Resultado das fontes — 08/11/2026
 
-31 geradas, 17 selecionadas e 14 descartadas. Idle, 12 corpos sem braços e quatro peças completos; frames wasp com saída 0, zero erros, IoU 0,883–0,979. Contagens por item, cada descarte e seleção final em art/source/wasp/prompts.md. Revisão e folha HTML locais em art/source/wasp/pilot_b/, fora do commit. Duas lâminas preservadas no idle; nenhuma mudança de golpe, coreografia ou integração. Aprovação humana pendente.
+31 geradas, 17 selecionadas e 14 descartadas. Idle, 12 corpos sem braços e quatro peças completos; reconferência frames wasp após correção autorizada da extração (a892d98): saída 0, zero erros, IoU 0,942–0,989. A medição anterior 0,883–0,979 perdeu alguns tons claros; fontes e contagens não mudaram. Contagens por item, cada descarte e seleção final em art/source/wasp/prompts.md. Revisão e folha HTML locais em art/source/wasp/pilot_b/, fora do commit. Duas lâminas preservadas no idle; nenhuma mudança de golpe, coreografia ou integração. Aprovação humana pendente.
 
 ## Entregáveis da task
 

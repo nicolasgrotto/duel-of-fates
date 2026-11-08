@@ -100,3 +100,10 @@ Correção de método: o canvas do export inclui espaço para braços; subtrair 
 ## Fontes — Vespa, 08/11/2026
 
 31 geradas, 17 selecionadas, 14 descartadas. Contagem por item e cada motivo em art/source/wasp/prompts.md. frames wasp: saída 0, zero erros, IoU 0.883–0.979. O próprio manequim definiu a espessura; duas lâminas somente no idle, sem alteração de golpe ou coreografia. Peças reduzidas às medidas originais 26×11, 24×10, 8×7, 10×9. A caminhada 4 final mede 40×83 células, igual à caixa ocupada do manequim. Revisão e HTML locais em art/source/wasp/pilot_b/, fora do commit. Sem retoque, integração ou aprovação humana. Sem limite do plano sinalizado.
+
+
+## Reconferência da task 34 após correção autorizada
+
+O autor autorizou corrigir a remoção de cores de lâmina nos corpos sem braços do caminho B. a892d98 preserva os tons claros nesse fluxo; padrão dos outros fluxos intacto, sem mudar paletas ou tolerâncias. Teste reproduziu a perda do manto claro e a suíte passou com 31 testes. Diagnóstico em _mirror-pipeline.md. Nem todo IoU baixo é desvio de grade: o filtro também apagava tons legítimos da Vespa.
+
+frames shadow, bastion e wasp executados novamente: saída 0 e zero erros nos três. IoUs atuais: Sombra 0,951–0,997; Bastião 0,853–0,993; Vespa 0,942–0,989. Fontes, contagens e seleção inalteradas; tabelas atuais nos prompts e revisões locais. Dados e motivos anteriores permanecem como histórico, medidos antes da correção. Nenhuma imagem nova, retoque ou integração nesta reconferência. Continuidade: terminar Espelho e Haste, depois Brasa e lotes seguintes; protagonista aguarda manequins próprios conforme decisão do autor.

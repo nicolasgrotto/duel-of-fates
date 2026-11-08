@@ -334,33 +334,23 @@ Descartes preservados: defense01 IoU 0,639; walk_101 0,801; walk_201–204 0,560
 frames wasp: saída 0, Erros: 0, sem mudar pipeline ou tolerâncias. O próprio manequim definiu a espessura; duas lâminas somente no idle, sem alteração de golpe ou coreografia. Peças reduzidas às medidas originais 26×11, 24×10, 8×7, 10×9. A caminhada 4 final mede 40×83 células, igual à caixa ocupada do manequim. Nenhum retoque. Originais preservados. Sem texto ou marca reconhecidos nas selecionadas. Nenhum limite do plano sinalizado. Revisão e folha HTML locais em pilot_b/, fora do commit. Integração e validação humana pendentes.
 
 
+## Reconferência após correção autorizada de extração
 
+08/11/2026, pipeline a892d98. Mesmas fontes, nenhum retoque ou nova imagem. Saída 0, Erros: 0; estes números prevalecem sobre os medidos antes da correção. 31 geradas, 17 selecionadas, 14 descartadas, contagens inalteradas. Os motivos e números de descarte anteriores são históricos, medidos no fluxo anterior; não demonstram que a grade fosse a única causa.
 
+| Corpo | IoU atual | Medida atual |
+| --- | --- | --- |
+| guard | 0.954 | 34x85 |
+| attack_1 | 0.975 | 33x83 |
+| attack_2 | 0.986 | 43x76 |
+| attack_3 | 0.957 | 40x79 |
+| defense | 0.953 | 37x83 |
+| hit | 0.989 | 51x78 |
+| walk_1 | 0.942 | 25x85 |
+| walk_2 | 0.944 | 27x87 |
+| walk_3 | 0.944 | 42x84 |
+| walk_4 | 0.955 | 40x83 |
+| dodge_1 | 0.963 | 39x76 |
+| dodge_2 | 0.986 | 38x76 |
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+A extração de corpos sem lâmina preserva agora os tons claros. Outros fluxos mantêm o filtro de lâmina; paletas e tolerâncias inalteradas. Correção autorizada e teste em docs/art-briefs/_mirror-pipeline.md; 31 testes passaram. Identidade, juntas e movimento ainda dependem de integração e aprovação humana.

@@ -239,3 +239,24 @@ Create ONE tiny OPEN HAND pixel art game sprite. Image 1 is this fighter's own a
 
 python tools/art/pipeline/run.py frames shadow: código de saída 0, Erros: 0, nenhum retoque manual ou limpeza reportados. IoU por corpo: guard=0.995, attack_1=0.992, attack_2=0.991, attack_3=0.951, defense=0.988, hit=0.974, walk_1=0.990, walk_2=0.993, walk_3=0.970, walk_4=0.997, dodge_1=0.988, dodge_2=0.991. Peças ajustadas pelo pipeline às medidas originais: upper_arm 26×11, forearm 24×10, hand 8×7, hand_open 10×9. Derivados locais em assets/characters/shadow_drawn/, sem stage ou edição manual. Sem aprovação humana presumida. Nenhum limite do plano sinalizado, saldo não exposto. Próximo: Bastião e Vespa para fechar lote 34.
 
+
+## Reconferência após correção autorizada de extração
+
+08/11/2026, pipeline a892d98. Mesmas fontes, nenhum retoque ou nova imagem. Saída 0, Erros: 0; estes números prevalecem sobre os medidos antes da correção. 21 geradas, 17 selecionadas, 4 descartadas, contagens inalteradas. Os motivos e números de descarte anteriores são históricos, medidos no fluxo anterior; não demonstram que a grade fosse a única causa.
+
+| Corpo | IoU atual | Medida atual |
+| --- | --- | --- |
+| guard | 0.996 | 44x103 |
+| attack_1 | 0.992 | 45x106 |
+| attack_2 | 0.991 | 48x98 |
+| attack_3 | 0.951 | 44x103 |
+| defense | 0.988 | 45x103 |
+| hit | 0.975 | 62x92 |
+| walk_1 | 0.99 | 48x105 |
+| walk_2 | 0.993 | 45x104 |
+| walk_3 | 0.97 | 44x105 |
+| walk_4 | 0.997 | 45x106 |
+| dodge_1 | 0.988 | 55x95 |
+| dodge_2 | 0.992 | 53x96 |
+
+A extração de corpos sem lâmina preserva agora os tons claros. Outros fluxos mantêm o filtro de lâmina; paletas e tolerâncias inalteradas. Correção autorizada e teste em docs/art-briefs/_mirror-pipeline.md; 31 testes passaram. Identidade, juntas e movimento ainda dependem de integração e aprovação humana.
