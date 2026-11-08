@@ -24,3 +24,11 @@ sobretudo longo e fechado até o pescoço, mangas justas, botas altas, cabelo cu
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Sobretudo verde-ardósia comprido e fechado com gola alta, mangas justas, botas escuras altas e cabelo curto com laterais raspadas. Costuras e dobras amplas dentro do contorno próprio. Cabo com anel lateral simples para emissor, lâmina lima à frente e mão livre recolhida atrás. Corpos sem braços/armas e quatro peças próprias; sem luz de borda.
+
+## Resultado das fontes —08/11/2026
+
+19 geradas,17 selecionadas,2 descartadas. Idle,12 corpos e4 peças completos; frames lynx: saída0,zero erros,IoU 0.888–0.998. Seleção/descartes por item em art/source/lynx/prompts.md. attack_202 e walk_402 usam o próprio manequim como referência única e materiais descritos; casaco longo verde-ardósia, gola clara e cabelo comparados ao idle. attack_1 vira à esquerda conforme seu manequim próprio. A lente lateral do punho não se resolveu claramente no idle; conferir emissor e arma desenhados pelo jogo na integração. Revisão e HTML locais em art/source/lynx/pilot_b/, fora do commit. Integração e aprovação humana pendentes.

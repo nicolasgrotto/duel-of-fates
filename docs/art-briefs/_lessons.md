@@ -143,3 +143,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Eco,08/11/2026
 
 21 geradas,17 selecionadas,4 descartadas. Contagem e motivo por item em art/source/echo/prompts.md. frames echo: saída0,zero erros,IoU 0.956–0.996. guard03 e walk_203 usam só os manequins e materiais descritos; máscara cinza com fenda escura comparada ao idle. As peças de braço são compartilhadas; rasgo exclusivo da manga dianteira e continuidade entre braços frente/trás exigem conferência na integração. Revisão e HTML locais em art/source/echo/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Lince,08/11/2026
+
+19 geradas,17 selecionadas,2 descartadas. Contagem e motivo por item em art/source/lynx/prompts.md. frames lynx: saída0,zero erros,IoU 0.888–0.998. attack_202 e walk_402 usam o próprio manequim como referência única e materiais descritos; casaco longo verde-ardósia, gola clara e cabelo comparados ao idle. attack_1 vira à esquerda conforme seu manequim próprio. A lente lateral do punho não se resolveu claramente no idle; conferir emissor e arma desenhados pelo jogo na integração. Revisão e HTML locais em art/source/lynx/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
