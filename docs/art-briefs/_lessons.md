@@ -115,3 +115,7 @@ frames shadow, bastion e wasp executados novamente: saída 0 e zero erros nos tr
 ## Fontes — Brasa,08/11/2026
 
 22 geradas,17 selecionadas,5 descartadas. Contagem e motivo por item em art/source/ember/prompts.md. frames ember: saída0,zero erros,IoU 0.872–0.998. A identidade manteve a lâmina longa invertida e a curta à frente, sem mudar golpes. As três primeiras walk_2 falharam na detecção da grade; a quarta passou. Corpos sem capa ou equipamentos. Revisão e HTML locais em art/source/ember/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Haste,08/11/2026
+
+45 geradas,17 selecionadas,28 descartadas. Contagem e motivo por item em art/source/lance/prompts.md. frames lance: saída0,zero erros,IoU 0.864–0.998. Os 12 primeiros corpos foram descartados por botas claras, mesmo quando a pose passou; o conjunto final usa botas escuras. A tentativa09 de guard usou o manequim como única referência geométrica e a paleta no texto; identidade comparada visualmente ao idle. Cabo em haste e alcance dos golpes preservados, sem alteração de dados. Revisão e HTML locais em art/source/lance/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
