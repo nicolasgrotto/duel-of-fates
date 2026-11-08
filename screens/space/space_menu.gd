@@ -450,7 +450,7 @@ func _fill_track_list() -> void:
 func _set_hangar_footer() -> void:
 	_footer.set_hints([
 		{"keys": PackedStringArray(["↑", "↓"]), "text": tr("HINT_CHANGE")},
-		{"keys": PackedStringArray(["←", "→"]), "text": tr("SPACE_HANGAR_SWITCH")},
+		{"keys": PackedStringArray(["←", "→"]), "text": tr("SPACE_HANGAR_SWITCH"), "touch": [TouchActionBar.entry(&"ui_right", tr("SPACE_HANGAR_SWITCH"))]},
 		{"keys": PackedStringArray([ControlHints.key_label(&"ui_accept")]), "text": tr("SPACE_HANGAR_CONFIRM_SHIP" if _ship_list.active else "SPACE_HANGAR_CONFIRM_BUY")},
 		{"keys": PackedStringArray([ControlHints.key_label(&"ui_cancel")]), "text": tr("HINT_BACK")},
 	])

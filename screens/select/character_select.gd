@@ -26,6 +26,7 @@ const PREVIEW_FLOOR: float = 760.0
 const THUMBNAIL_CENTER: float = 520.0
 const INFO_WIDTH: float = 640.0
 const FOOTER_MARGIN: float = 36.0
+const TOUCH_BAR_GAP: float = 16.0
 
 var mode: DuelMode
 var _characters: Dictionary = {}
@@ -59,6 +60,7 @@ var _blade: Label
 var _variant: Label
 var _requirement: Label
 var _footer: Label
+var _touch_bar: TouchActionBar
 
 
 func required_resources(_params: Dictionary) -> PackedStringArray:
@@ -135,6 +137,9 @@ func _build() -> void:
 	_footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_footer.offset_top = -FOOTER_MARGIN - FOOTER_HEIGHT
 	_footer.offset_bottom = -FOOTER_MARGIN
+	_touch_bar = TouchActionBar.new()
+	add_child(_touch_bar)
+	_touch_bar.dock_bottom(FOOTER_MARGIN + FOOTER_HEIGHT + TOUCH_BAR_GAP)
 
 
 func _label(variation: StringName, at: Vector2) -> Label:
@@ -183,6 +188,11 @@ func _show_character_hints() -> void:
 		ControlHints.hint(&"menu_powers", "HINT_POWERS"),
 		ControlHints.hint(&"ui_accept", "HINT_CONFIRM"), ControlHints.hint(&"ui_cancel", "HINT_BACK"),
 	]))
+	_touch_bar.set_actions([
+		TouchActionBar.entry(&"ui_left", "‹  " + tr("HINT_BLADE")), TouchActionBar.entry(&"ui_right", tr("HINT_BLADE") + "  ›"),
+		TouchActionBar.entry(&"menu_costume", tr("HINT_LOOK")), TouchActionBar.entry(&"menu_variant", tr("HINT_VARIANT")),
+		TouchActionBar.entry(&"menu_powers", tr("HINT_POWERS")),
+	])
 
 
 func _show_arena_step() -> void:
@@ -197,6 +207,7 @@ func _show_arena_step() -> void:
 	_footer.text = ControlHints.line(PackedStringArray([
 		"↑ ↓  " + tr("HINT_CHANGE"), ControlHints.hint(&"ui_accept", "HINT_CONFIRM"), ControlHints.hint(&"ui_cancel", "HINT_BACK"),
 	]))
+	_touch_bar.set_actions([])
 
 
 func _on_highlighted(id: StringName) -> void:
@@ -311,6 +322,7 @@ func _open_editor() -> void:
 	_footer.text = ControlHints.line(PackedStringArray([
 		"↑ ↓  " + tr("HINT_CHANGE"), "← →  " + tr("HINT_EDIT_POWER"), ControlHints.hint(&"ui_cancel", "HINT_BACK"),
 	]))
+	_touch_bar.set_actions([TouchActionBar.entry(&"ui_left", "‹  " + tr("HINT_EDIT_POWER")), TouchActionBar.entry(&"ui_right", tr("HINT_EDIT_POWER") + "  ›")])
 
 
 func _close_editor() -> void:

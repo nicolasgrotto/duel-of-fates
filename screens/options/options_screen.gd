@@ -8,6 +8,7 @@ const LOCALE_KEYS: Dictionary = {"pt_BR": "LANGUAGE_PT_BR", "en": "LANGUAGE_EN"}
 const PRESET_KEYS: Dictionary = {&"default": "PRESET_DEFAULT", &"arrows": "PRESET_ARROWS", &"custom": "PRESET_CUSTOM"}
 const TOUCH_MODE_KEYS: Array[String] = ["TOUCH_MODE_AUTO", "VALUE_ON", "VALUE_OFF"]
 const KEYBOARD_ONLY: Array[StringName] = [&"key_preset", &"keys"]
+const ACTION_ROWS: Array[StringName] = [&"keys", &"back"]
 
 var _list: MenuList
 var _title: Label
@@ -42,6 +43,8 @@ func _ready() -> void:
 	_scroll.add_child(_list)
 	for id in _ids():
 		_list.add_item(id, "")
+		if not ACTION_ROWS.has(id):
+			_list.set_item_adjustable(id)
 	_list.chosen.connect(_on_chosen)
 	_list.adjusted.connect(_on_adjusted)
 	_list.highlighted.connect(_on_highlighted)

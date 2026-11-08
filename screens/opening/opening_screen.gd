@@ -49,19 +49,21 @@ func _ready() -> void:
 	_title = _label(tr("GAME_TITLE"), &"TitleLabel")
 	column.add_child(_title)
 	_tagline = _label(tr("GAME_TAGLINE"), &"SubtitleLabel")
-	_tagline.mouse_filter = Control.MOUSE_FILTER_STOP
-	_tagline.gui_input.connect(_on_tagline_input)
 	column.add_child(_tagline)
 	_secret = _label("", &"SubtitleLabel")
 	_secret.add_theme_color_override(&"font_color", PALETTE.flow_tiers[3])
 	column.add_child(_secret)
 	_prompt = _label("", &"HintLabel")
-	_prompt.text = tr("OPENING_PRESS").format({"key": ControlHints.key_label(&"ui_accept")})
+	_prompt.text = tr("OPENING_TAP") if InputDevice.is_touch_device() else tr("OPENING_PRESS").format({"key": ControlHints.key_label(&"ui_accept")})
 	_prompt.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_prompt.offset_bottom = -120.0
 	add_child(_prompt)
+	var tap: TapToAccept = TapToAccept.new()
+	tap.auto_accept = false
+	tap.tapped.connect(_on_tapped)
+	add_child(tap)
 	_title.modulate.a = 0.0
 	_tagline.modulate.a = 0.0
 	_prompt.modulate.a = 0.0
@@ -171,12 +173,18 @@ func _enter(direction: StringName) -> void:
 		_reveal(Unlocks.WARDROBE_KEY, "SECRET_WARDROBE", &"ui_confirm")
 
 
-func _on_tagline_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_taps += 1
-		if _taps >= TAGLINE_TAPS:
-			_taps = 0
-			_reveal(Unlocks.WARDROBE_KEY, "SECRET_WARDROBE", &"ui_confirm")
+func _on_tapped(point: Vector2) -> void:
+	if not _tagline.get_global_rect().has_point(point):
+		TouchLayer.sink().tap(&"ui_accept")
+		return
+	_taps += 1
+	if _taps >= TAGLINE_TAPS:
+		_taps = 0
+		_reveal(Unlocks.WARDROBE_KEY, "SECRET_WARDROBE", &"ui_confirm")
+
+
+func touch_back_visible() -> bool:
+	return false
 
 
 func _reveal(key: String, phrase_key: String, sound: StringName) -> void:

@@ -1,6 +1,7 @@
 extends Control
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
+const TOUCH_BAR_DISTANCE: float = 110.0
 const COMBAT: CombatConfig = preload("res://data/balance/combat_config.tres")
 const BLADE_SLOT_KEYS: Array[String] = ["TREE_BLADE_FORWARD", "TREE_BLADE_BACK", "TREE_BLADE_AIR"]
 const SLOT_KEYS: Array[String] = ["TREE_SLOT_NEUTRAL", "TREE_SLOT_FORWARD", "TREE_SLOT_BACK"]
@@ -84,6 +85,7 @@ var _tab_icons: Array[Array] = []
 var _tabs: TabContainer
 var _buy_button: Button
 var _points: Label
+var _touch_bar: TouchActionBar
 var _footer: Label
 
 
@@ -198,6 +200,10 @@ func _build() -> void:
 	_footer = _label("", &"HintLabel")
 	_footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_footer.offset_top = -65.0
+	_touch_bar = TouchActionBar.new()
+	add_child(_touch_bar)
+	_touch_bar.dock_bottom(TOUCH_BAR_DISTANCE)
+	_touch_bar.set_actions([TouchActionBar.entry(&"ui_accept", tr("TREE_ACTION")), TouchActionBar.entry(&"menu_variant", tr("TREE_SWITCH_TAB"))])
 	_footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_footer)
 	_tabs.tab_changed.connect(_tab_changed)

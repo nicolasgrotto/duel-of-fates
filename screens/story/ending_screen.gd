@@ -58,6 +58,11 @@ func _build() -> void:
 	_hint.offset_top = -BAR_HEIGHT * 0.5 - 15.0
 	_hint.text = ControlHints.hint(&"ui_accept", "HINT_CONFIRM")
 	add_child(_hint)
+	add_child(TapToAccept.new())
+
+
+func touch_back_visible() -> bool:
+	return false
 
 
 func _line(text: String, variation: StringName) -> Label:

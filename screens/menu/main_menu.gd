@@ -113,6 +113,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func touch_back_visible() -> bool:
+	return _group != ROOT
+
+
 func _go_back() -> void:
 	var group: StringName = _group
 	_show_group(GROUPS[group].get("parent", ROOT))

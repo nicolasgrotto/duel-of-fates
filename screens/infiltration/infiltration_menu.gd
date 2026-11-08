@@ -540,8 +540,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _set_footer(characters: bool) -> void:
 	var hints: Array[Dictionary] = [{"keys": PackedStringArray(["↑", "↓"]), "text": tr("HINT_CHANGE")}]
 	if characters:
-		hints.append({"keys": PackedStringArray(["←", "→"]), "text": tr("OPS_MENU_COSTUME")})
-		hints.append({"keys": PackedStringArray([ControlHints.key_label(&"menu_variant")]), "text": tr("INF_CHARACTER_BLADE_HINT")})
+		hints.append({"keys": PackedStringArray(["←", "→"]), "text": tr("OPS_MENU_COSTUME"), "touch": [
+			TouchActionBar.entry(&"ui_left", "‹  " + tr("OPS_MENU_COSTUME")), TouchActionBar.entry(&"ui_right", tr("OPS_MENU_COSTUME") + "  ›")]})
+		hints.append({"keys": PackedStringArray([ControlHints.key_label(&"menu_variant")]), "text": tr("INF_CHARACTER_BLADE_HINT"), "touch": [
+			TouchActionBar.entry(&"menu_variant", tr("INF_CHARACTER_BLADE_HINT"))]})
 	hints.append({"keys": PackedStringArray([ControlHints.key_label(&"ui_accept")]), "text": tr("HINT_CONFIRM")})
 	hints.append({"keys": PackedStringArray([ControlHints.key_label(&"ui_cancel")]), "text": tr("HINT_BACK")})
 	_footer.set_hints(hints)

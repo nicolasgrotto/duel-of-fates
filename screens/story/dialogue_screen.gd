@@ -1,6 +1,7 @@
 extends Control
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
+const TOUCH_SKIP_POSITION: Vector2 = Vector2(40.0, 32.0)
 const CHARACTER_PATH: String = "res://data/characters/%s/%s.tres"
 const BACKDROP_GRID: Vector2i = Vector2i(480, 270)
 const PIXEL_SCALE: float = 4.0
@@ -96,6 +97,15 @@ func _build() -> void:
 	hints.offset_right = -TEXT_MARGIN
 	hints.text = ControlHints.line(PackedStringArray([ControlHints.hint(&"ui_accept", "HINT_CONFIRM"), ControlHints.hint(&"ui_cancel", "HINT_SKIP")]))
 	add_child(hints)
+	add_child(TapToAccept.new())
+	var skip: TouchActionBar = TouchActionBar.new()
+	skip.position = TOUCH_SKIP_POSITION
+	add_child(skip)
+	skip.set_actions([TouchActionBar.entry(&"ui_cancel", tr("HINT_SKIP"))])
+
+
+func touch_back_visible() -> bool:
+	return false
 
 
 func _process(delta: float) -> void:

@@ -15,6 +15,7 @@ const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const CATALOG: PowerCatalog = preload("res://data/powers/catalog.tres")
 const TOP_MARGIN: float = 120.0
 const BOTTOM_MARGIN: float = 36.0
+const TOUCH_BAR_DISTANCE: float = 86.0
 const CHIP_GAP: int = 18
 const CHIP_LINE: float = 2.0
 const TARGET_POWERS: Dictionary = {
@@ -159,6 +160,28 @@ func _build() -> void:
 	_footer.offset_bottom = -BOTTOM_MARGIN
 	add_child(_footer)
 	_footer.text = ControlHints.line(_footer_hints())
+	var touch_bar: TouchActionBar = TouchActionBar.new()
+	add_child(touch_bar)
+	touch_bar.dock_bottom(TOUCH_BAR_DISTANCE)
+	touch_bar.set_actions(_touch_entries())
+
+
+func _touch_entries() -> Array[Dictionary]:
+	var entries: Array[Dictionary] = [
+		TouchActionBar.entry(&"ui_left", "‹  " + tr("HINT_GALLERY_FINISHER_ENTRY" if section == Section.FINISHERS else "HINT_GALLERY_ENTRY")),
+		TouchActionBar.entry(&"ui_right", tr("HINT_GALLERY_FINISHER_ENTRY" if section == Section.FINISHERS else "HINT_GALLERY_ENTRY") + "  ›"),
+	]
+	if section == Section.POWERS:
+		entries.append_array([
+			TouchActionBar.entry(&"ui_up", tr("HINT_GALLERY_TIER") + " +"), TouchActionBar.entry(&"gallery_target", tr("HINT_GALLERY_TARGET")),
+			TouchActionBar.entry(&"gallery_swap", tr("HINT_GALLERY_SWAP")), TouchActionBar.entry(&"gallery_finisher", tr("HINT_GALLERY_FINISHER")),
+		])
+	entries.append_array([
+		TouchActionBar.entry(&"gallery_repeat", tr("HINT_GALLERY_REPEAT")),
+		TouchActionBar.entry(&"ui_accept", tr("HINT_GALLERY_REPLAY" if section == Section.FINISHERS else "HINT_GALLERY_CAST")),
+		TouchActionBar.entry(&"p1_pause", tr("HINT_PAUSE")),
+	])
+	return entries
 
 
 func _footer_hints() -> PackedStringArray:

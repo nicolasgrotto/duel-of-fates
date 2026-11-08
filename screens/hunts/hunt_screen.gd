@@ -2,6 +2,7 @@ extends Control
 
 const MARGIN: float = 110.0
 const TOP: float = 180.0
+const TOUCH_BAR_DISTANCE: float = 110.0
 const LIST_WIDTH: float = 520.0
 const COLUMN_GAP: int = 100
 const DETAIL_GAP: int = 12
@@ -16,6 +17,7 @@ var _phases: Label
 var _reward: Label
 var _record: Label
 var _action: Label
+var _touch_bar: TouchActionBar
 var _selected: HuntData
 var _epilogue: bool = false
 
@@ -79,6 +81,9 @@ func _ready() -> void:
 	footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	footer.offset_top = -60.0
 	add_child(footer)
+	_touch_bar = TouchActionBar.new()
+	add_child(_touch_bar)
+	_touch_bar.dock_bottom(TOUCH_BAR_DISTANCE)
 	_highlight(HuntMode.HUNTS[0].id)
 
 
@@ -129,7 +134,10 @@ func _adjust(id: StringName, _step: int) -> void:
 
 
 func _refresh_action() -> void:
-	_action.text = tr("HUNT_ACTION").format({"action": tr("HUNT_EPILOGUE" if _epilogue else "HUNT_START")}) if SaveService.hunt_best.has(String(_selected.id)) else tr("HUNT_START")
+	var finished: bool = SaveService.hunt_best.has(String(_selected.id))
+	_action.text = tr("HUNT_ACTION").format({"action": tr("HUNT_EPILOGUE" if _epilogue else "HUNT_START")}) if finished else tr("HUNT_START")
+	if _touch_bar != null:
+		_touch_bar.set_actions([TouchActionBar.entry(&"ui_right", tr("HUNT_START" if _epilogue else "HUNT_EPILOGUE"))] if finished else [])
 
 
 func _choose(id: StringName) -> void:

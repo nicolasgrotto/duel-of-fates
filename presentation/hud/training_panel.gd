@@ -2,6 +2,7 @@ class_name TrainingPanel
 extends CanvasLayer
 
 const BOTTOM_MARGIN: float = 64.0
+const TOUCH_BAR_MARGIN: Vector2 = Vector2(56.0, 100.0)
 const FRAME_EVENTS: Array[CombatEvent.Type] = [
 	CombatEvent.Type.HIT,
 	CombatEvent.Type.BLOCK,
@@ -50,6 +51,17 @@ func setup(tick_runner: TickRunner, dummy_controller: DummyController, training_
 	_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_label.offset_bottom = -BOTTOM_MARGIN
 	add_child(_label)
+	var touch_bar: TouchActionBar = TouchActionBar.new()
+	add_child(touch_bar)
+	touch_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	touch_bar.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	touch_bar.offset_left = -TOUCH_BAR_MARGIN.x
+	touch_bar.offset_right = -TOUCH_BAR_MARGIN.x
+	touch_bar.offset_top = TOUCH_BAR_MARGIN.y
+	touch_bar.set_actions([
+		TouchActionBar.entry(&"training_dummy_behavior", tr("HINT_DUMMY")), TouchActionBar.entry(&"training_record", tr("HINT_RECORD")),
+		TouchActionBar.entry(&"training_playback", tr("HINT_PLAYBACK")), TouchActionBar.entry(&"debug_overlay", tr("HINT_BOXES")),
+	])
 
 
 func _unhandled_input(event: InputEvent) -> void:

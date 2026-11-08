@@ -10,6 +10,9 @@ const DASH_SIZE: Vector2 = Vector2(22.0, 2.0)
 const ROW_SEPARATION: int = 18
 const DASH_GAP: int = 14
 const TINTED_IDLE_ALPHA: float = 0.6
+const ARROW_LEFT: String = "‹"
+const ARROW_RIGHT: String = "›"
+const ARROW_WIDTH: float = 56.0
 
 var selected: int = 0
 var centered: bool = false
@@ -17,10 +20,52 @@ var _ids: Array[StringName] = []
 var _labels: Array[Label] = []
 var _dashes: Array[ColorRect] = []
 var _tinted: Array[bool] = []
+var _arrows: Array[Control] = []
 
 
 func _ready() -> void:
 	add_theme_constant_override(&"separation", ROW_SEPARATION)
+	InputDevice.touch_active_changed.connect(_on_touch_changed)
+
+
+func set_item_adjustable(id: StringName) -> void:
+	var index: int = _ids.find(id)
+	if index < 0:
+		return
+	var label: Label = _labels[index]
+	var row: HBoxContainer = label.get_parent()
+	var left: Label = _arrow(ARROW_LEFT, index, -1)
+	row.add_child(left)
+	row.move_child(left, label.get_index())
+	var right: Label = _arrow(ARROW_RIGHT, index, 1)
+	row.add_child(right)
+	row.move_child(right, label.get_index() + 1)
+
+
+func _arrow(text: String, index: int, step: int) -> Label:
+	var arrow: Label = Label.new()
+	arrow.text = text
+	arrow.theme_type_variation = &"MenuItemLabel"
+	arrow.custom_minimum_size.x = ARROW_WIDTH
+	arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	arrow.mouse_filter = Control.MOUSE_FILTER_STOP
+	arrow.visible = InputDevice.is_touch_active()
+	arrow.gui_input.connect(_on_arrow_input.bind(index, step))
+	_arrows.append(arrow)
+	return arrow
+
+
+func _on_arrow_input(event: InputEvent, index: int, step: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		accept_event()
+		_select(index)
+		AudioDirector.play_ui(&"ui_move")
+		adjusted.emit(_ids[index], step)
+
+
+func _on_touch_changed(active: bool) -> void:
+	for arrow in _arrows:
+		arrow.visible = active
 
 
 func add_item(id: StringName, text: String) -> void:
@@ -112,6 +157,7 @@ func clear_items() -> void:
 	_labels.clear()
 	_dashes.clear()
 	_tinted.clear()
+	_arrows.clear()
 	selected = 0
 
 

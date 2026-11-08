@@ -5,6 +5,7 @@ const TABLE_TOP: float = 210.0
 const COLUMN_GAP: int = 64
 const ROW_GAP: int = 10
 const FOOTER_MARGIN: float = 36.0
+const TOUCH_BAR_DISTANCE: float = 86.0
 const PREFIX: String = "p1_"
 
 var _table: GridContainer
@@ -42,6 +43,10 @@ func _ready() -> void:
 	footer.offset_bottom = -FOOTER_MARGIN
 	footer.text = tr("BOPS_CONTROLS_PAGES") + ControlHints.SEPARATOR + ControlHints.hint(&"ui_cancel", "HINT_BACK")
 	add_child(footer)
+	var touch_bar: TouchActionBar = TouchActionBar.new()
+	add_child(touch_bar)
+	touch_bar.dock_bottom(TOUCH_BAR_DISTANCE)
+	touch_bar.set_actions([TouchActionBar.entry(&"ui_right", tr("TOUCH_CONTROLS_PAGES"))])
 
 
 func _rows() -> Array:
