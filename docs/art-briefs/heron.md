@@ -32,3 +32,7 @@ Túnica curta azul-acinzentada, botas altas escuras e cabelo em coque, sem capuz
 ## Resultado das fontes —08/11/2026
 
 19 geradas,17 selecionadas,2 descartadas. Idle,12 corpos e4 peças completos; frames heron: saída0,zero erros,IoU 0.851–0.975. Seleção/descartes por item em art/source/heron/prompts.md. A guarda manteve mão diante do peito e lâmina para trás na altura do ombro, com rosto/coque livres. walk_2 ficou em0,851, perto do mínimo. Revisar continuidade das pontas do cachecol e do coque em movimento; não foi validada animação do acessório nem variantes de rosto/cabelo. Revisão e HTML locais em art/source/heron/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/heron.png`; tentativa `art/source/portraits/heron_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Coque e cachecol azul-acinzentado preservados, rosto livre; rim verde-água #5fffc0. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

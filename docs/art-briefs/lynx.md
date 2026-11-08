@@ -32,3 +32,7 @@ Sobretudo verde-ardósia comprido e fechado com gola alta, mangas justas, botas 
 ## Resultado das fontes —08/11/2026
 
 19 geradas,17 selecionadas,2 descartadas. Idle,12 corpos e4 peças completos; frames lynx: saída0,zero erros,IoU 0.888–0.998. Seleção/descartes por item em art/source/lynx/prompts.md. attack_202 e walk_402 usam o próprio manequim como referência única e materiais descritos; casaco longo verde-ardósia, gola clara e cabelo comparados ao idle. attack_1 vira à esquerda conforme seu manequim próprio. A lente lateral do punho não se resolveu claramente no idle; conferir emissor e arma desenhados pelo jogo na integração. Revisão e HTML locais em art/source/lynx/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/lynx.png`; tentativa `art/source/portraits/lynx_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabelo curto e gola alta fechada verde-ardósia preservados; rim lima #e0ff3f. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

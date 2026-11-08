@@ -36,3 +36,7 @@ Silhueta baixa e torta, túnica curta escura e capuz, máscara oval lisa genéri
 ## Resultado das fontes —08/11/2026
 
 21 geradas,17 selecionadas,4 descartadas. Idle,12 corpos e4 peças completos; frames echo: saída0,zero erros,IoU 0.956–0.996. Seleção/descartes por item em art/source/echo/prompts.md. guard03 e walk_203 usam só os manequins e materiais descritos; máscara cinza com fenda escura comparada ao idle. As peças de braço são compartilhadas; rasgo exclusivo da manga dianteira e continuidade entre braços frente/trás exigem conferência na integração. Revisão e HTML locais em art/source/echo/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/echo.png`; tentativa `art/source/portraits/echo_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Máscara cinza opaca com fenda vazia, capuz baixo irregular e manga frontal rasgada preservados; rim rosa-claro #ffa6e0. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

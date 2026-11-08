@@ -39,3 +39,7 @@ Conferência técnica: 21 geradas, 17 selecionadas (idle, 12 corpos e 4 peças),
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/shadow.png`; tentativa `art/source/portraits/shadow_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Capuz pontudo, rosto angular genérico e tecido quase preto preservados; rim rosa #ff3f9e distinto do fundo magenta. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

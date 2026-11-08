@@ -32,3 +32,7 @@ Mesma identidade genérica da Sombra, com máscara oval lisa e capuz, capa muito
 ## Resultado das fontes —09/11/2026
 
 23 geradas,17 selecionadas,6 descartadas. Idle,12 corpos e4 peças completos; frames awakened_shadow: saída0,zero erros,IoU 0.855–0.996. attack_102/guard02/walk_302/walk_402/walk_203 usaram só os próprios manequins como referência geométrica, com identidade e paleta no prompt; comparação visual com idle. walk_1 está em0,855, próximo do mínimo, e exige conferir a capa em movimento. Lâmina ciano temporária alta atrás da cabeça no idle, com margem esquerda estreita, sem corte reconhecido; cor final e espessura ficam na integração. Contagem e motivos por item em art/source/awakened_shadow/prompts.md. Revisão/HTML locais em pilot_b/, fora do commit. Aprovação humana e integração pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/awakened_shadow.png`; tentativa `art/source/portraits/awakened_shadow_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Capuz angular, máscara cinza genérica e placas largas preservados; rim rosa #ff3f9e distinto do fundo. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

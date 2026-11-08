@@ -32,3 +32,7 @@ Casaco curto de couro castanho com abas, colete azul-escuro justo, faixa diagona
 ## Resultado das fontes —08/11/2026
 
 18 geradas,17 selecionadas,1 descartadas. Idle,12 corpos e4 peças completos; frames corsair: saída0,zero erros,IoU 0.941–0.996. Seleção/descartes por item em art/source/corsair/prompts.md. walk_102 usa o manequim como única referência geométrica e mantém casaco marrom, colete azul, cabelo preso e coldre vazio; identidade comparada ao idle. Arma de fogo só no idle, sem embuti-la nos corpos ou braços; montagem e apontamento ficam na integração. Revisão e HTML locais em art/source/corsair/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/corsair.png`; tentativa `art/source/portraits/corsair_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabelo preso baixo, lapelas de couro, colete azul e faixa cruzada preservados; rim azul #3f6bff. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

@@ -36,3 +36,7 @@ túnica curta vermelho-queimado (`#5a2c1e`), corpo `#24140f`; capuz levantado, s
 ## Resultado das fontes —08/11/2026
 
 22 geradas,17 selecionadas,5 descartadas. Idle,12 corpos e4 peças completos; frames ember: saída0,zero erros,IoU 0.872–0.998. Seleção/descartes por item em art/source/ember/prompts.md. A identidade manteve a lâmina longa invertida e a curta à frente, sem mudar golpes. As três primeiras walk_2 falharam na detecção da grade; a quarta passou. Corpos sem capa ou equipamentos. Revisão e HTML locais em art/source/ember/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/ember.png`; tentativa `art/source/portraits/ember_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Capuz curto vermelho-queimado, sem capa, preservado; rim laranja #ff7a2a. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

@@ -41,3 +41,7 @@ Máscara própria, só formas genéricas. Nunca citar franquia, obra ou personag
 ## Resultado das fontes —08/11/2026
 
 41 geradas,17 selecionadas,24 descartadas. Idle,12 corpos e4 peças completos; frames mirror: saída0,zero erros,IoU 0.851–0.921. Seleção/descartes por item em art/source/mirror/prompts.md. A correção autorizada preservou os tecidos claros. attack_1, guard e dodge_2 ficaram próximos do mínimo: revisar altura e encaixe no jogo. Revisão e HTML locais em art/source/mirror/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/mirror.png`; tentativa `art/source/portraits/mirror_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Manto claro e máscara oval genérica com fenda única preservados; rim branco-frio #e8eeff. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

@@ -44,3 +44,7 @@ O autor informou que Claude criou Coldre; poses/arms_x6.png e arms.png foram enc
 ## Resultado das fontes —09/11/2026
 
 21 geradas,17 selecionadas,4 descartadas. Idle,12 corpos e4 peças completos; frames holster: saída0,zero erros,IoU 0.85–1. Esta seleção final substitui o ponto de parada de17 candidatas. A dependência foi resolvida por Claude no commit94d05be: base de rig lida dos próprios dados de Coldre, sem copiar recursos para uma pasta nova. frames holster repetido após essa correção, saída0 e16 arquivos no relatório. attack_302/hit02/walk_102/walk_402 usam manequins próprios como única referência geométrica, com materiais no prompt, comparados ao idle. walk_2 ficou exatamente em0,850, no limite adotado: conferir transição e pés em movimento. Túnica curta terrosa sem acrescentar capa ou arma de fogo; variantes da História ficam na integração. Contagem e motivos por item em art/source/holster/prompts.md. Revisão/HTML locais em pilot_b/, fora do commit. Aprovação humana e integração pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/holster.png`; tentativa `art/source/portraits/holster_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Túnica base terrosa em camadas e cabeça descoberta preservadas; rim ciano #7fe4ff. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

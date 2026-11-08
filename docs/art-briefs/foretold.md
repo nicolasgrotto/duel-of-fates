@@ -34,3 +34,12 @@ Apenas visual base: túnica curta clara cor de areia, acabamento azul em gola e 
 ## Resultado das fontes —09/11/2026
 
 20 geradas,17 selecionadas,3 descartadas. Idle,12 corpos e4 peças completos; frames foretold: saída0,zero erros,IoU 0.912–0.993. Somente traje base. attack_302 e walk_202 usaram os próprios manequins como referência única e materiais no prompt, comparados ao idle areia/azul. Não foram gerados os trajes excluídos pelo autor; variante Eclipse fica para conferência na integração. Contagem e motivos por item em art/source/foretold/prompts.md. Revisão/HTML locais em pilot_b/, fora do commit. Aprovação humana e integração pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/foretold.png`; tentativa `art/source/portraits/foretold_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Somente túnica base areia/azul e cabelo castanho curto; rim azul #6fb2ff. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.
+
+
+## Retrato — task46,09/11/2026 — variante Eclipse
+
+Fonte: `art/source/portraits/foretold_eclipse.png`; tentativa `art/source/portraits/foretold_eclipse_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Mesmo rosto e túnica areia do retrato base, acabamento vinho #8a2a36, olhos âmbar com centro vermelho e rim #ff2b45, conforme dados da variante. Sem traje adicional e sem símbolos identificados. Não existe pasta própria art/reference/foretold_eclipse; usadas referências próprias da base e cores dos dados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

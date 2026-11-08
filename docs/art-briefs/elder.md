@@ -32,3 +32,7 @@ Manto longo de pergaminho, túnica interna oliva escura, acabamento areia, sem c
 ## Resultado das fontes —08–09/11/2026
 
 18 geradas,17 selecionadas,1 descartadas. Idle,12 corpos e4 peças completos; frames elder: saída0,zero erros,IoU 0.878–0.991. Seleção/descartes por item em art/source/elder/prompts.md. guard02 usa só o manequim como referência geométrica, com barba branca e materiais descritos, comparados ao idle. Última execução completa de frames saiu0; a execução anterior interrompida foi repetida sem alteração no pipeline. Conferir continuidade da barba longa e da barra do manto nas transições; variante Eremita não verificada. Revisão e HTML locais em art/source/elder/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/elder.png`; tentativa `art/source/portraits/elder_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabelo e barba longos brancos, sem capuz, e manto pergaminho preservados; rim jade #3fd07a. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

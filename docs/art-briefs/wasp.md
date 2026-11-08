@@ -37,3 +37,7 @@ túnica curta cor de areia (`#5c4a33`), corpo `#2a2219`; sem capuz; rabo de cava
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/wasp.png`; tentativa `art/source/portraits/wasp_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Rabo de cavalo castanho-claro e túnica leve preservados; rim amarelo #ffd23f. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

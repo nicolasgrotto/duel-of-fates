@@ -36,3 +36,7 @@ túnica cinza-violeta (`#3b3348`), corpo `#1c1924`; sem capuz; cabelo curto; cin
 ## Resultado das fontes —08/11/2026
 
 45 geradas,17 selecionadas,28 descartadas. Idle,12 corpos e4 peças completos; frames lance: saída0,zero erros,IoU 0.864–0.998. Seleção/descartes por item em art/source/lance/prompts.md. Os 12 primeiros corpos foram descartados por botas claras, mesmo quando a pose passou; o conjunto final usa botas escuras. A tentativa09 de guard usou o manequim como única referência geométrica e a paleta no texto; identidade comparada visualmente ao idle. Cabo em haste e alcance dos golpes preservados, sem alteração de dados. Revisão e HTML locais em art/source/lance/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/lance.png`; tentativa `art/source/portraits/lance_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabelo curto escuro e gola violeta preservados; rim violeta #a46bff. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

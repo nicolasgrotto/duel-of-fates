@@ -1,0 +1,465 @@
+{
+  "count": 19,
+  "generated": 19,
+  "selected": 19,
+  "discarded": 0,
+  "images": [
+    {
+      "id": "guardian",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "1a42b54e59437b783be5309a91c75785327f8d311a0001e7aadbaabd6af02843",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          243,
+          17,
+          241
+        ],
+        [
+          248,
+          17,
+          242
+        ]
+      ],
+      "top_edge_max_chroma_distance": 25.08,
+      "top_margin_present": true
+    },
+    {
+      "id": "shadow",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "d8b9e5488140b08b52bc5a46227f89cbc9235a91995c51abfccb4e4cca221f12",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          244,
+          15,
+          241
+        ],
+        [
+          248,
+          18,
+          244
+        ]
+      ],
+      "top_edge_max_chroma_distance": 23.28,
+      "top_margin_present": true
+    },
+    {
+      "id": "bastion",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "0488fd5e774a6141fed036c7fb11e5bd9fa3f196abcb744a3e734794309e6e68",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          238,
+          15,
+          240
+        ],
+        [
+          245,
+          18,
+          244
+        ]
+      ],
+      "top_edge_max_chroma_distance": 27.18,
+      "top_margin_present": true
+    },
+    {
+      "id": "wasp",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "8b69ac830e6d3f34a50b25debc94eda8d12fd51343fcebe40b375bfc0eb615c8",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          241,
+          12,
+          240
+        ],
+        [
+          245,
+          16,
+          241
+        ]
+      ],
+      "top_edge_max_chroma_distance": 23.77,
+      "top_margin_present": true
+    },
+    {
+      "id": "mirror",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "907825e51adf8dc9a7f60ebaff891eb3b7c6f780883858e6e02bb425c6d35ff5",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          244,
+          17,
+          242
+        ],
+        [
+          246,
+          20,
+          243
+        ]
+      ],
+      "top_edge_max_chroma_distance": 25.0,
+      "top_margin_present": true
+    },
+    {
+      "id": "lance",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "93efabffc9c40f60671238f597135784c231666af9bfbc9dbcbc0b2a44a8f3f7",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          241,
+          13,
+          242
+        ],
+        [
+          247,
+          17,
+          241
+        ]
+      ],
+      "top_edge_max_chroma_distance": 23.43,
+      "top_margin_present": true
+    },
+    {
+      "id": "ember",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "658938b3bf785df9c34a5d88893f4fbf846175d69f41dba12bd6f2794297b9d2",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          243,
+          14,
+          241
+        ],
+        [
+          246,
+          16,
+          241
+        ]
+      ],
+      "top_edge_max_chroma_distance": 23.15,
+      "top_margin_present": true
+    },
+    {
+      "id": "forge",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "2be1e14e8bc08ce56b5493579a246b608baf5f16d8ae64a243f1c6ca365dc3b2",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          242,
+          12,
+          241
+        ],
+        [
+          245,
+          16,
+          244
+        ]
+      ],
+      "top_edge_max_chroma_distance": 22.56,
+      "top_margin_present": true
+    },
+    {
+      "id": "heron",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "fad5fd610e35421c5a556b384be753ad7d3df3c2cad3bd5cad8b003b1099de2f",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          244,
+          18,
+          243
+        ],
+        [
+          247,
+          19,
+          244
+        ]
+      ],
+      "top_edge_max_chroma_distance": 24.27,
+      "top_margin_present": true
+    },
+    {
+      "id": "reaper",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "7796fd78c389834988b844c39f9859049d3c05af4559400f83fa41654673e2b2",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          239,
+          15,
+          240
+        ],
+        [
+          246,
+          17,
+          243
+        ]
+      ],
+      "top_edge_max_chroma_distance": 26.57,
+      "top_margin_present": true
+    },
+    {
+      "id": "echo",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "09f9e449167121e4096c7b6c432da08dee3e8742b8150bb9747d1c04d9b9eb0c",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          242,
+          14,
+          242
+        ],
+        [
+          246,
+          17,
+          242
+        ]
+      ],
+      "top_edge_max_chroma_distance": 23.22,
+      "top_margin_present": true
+    },
+    {
+      "id": "corsair",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "1adb3a357fb09cdc18ab8f2b96891be16e771e75976b6d0e90f166f3883681d8",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          239,
+          13,
+          240
+        ],
+        [
+          245,
+          17,
+          243
+        ]
+      ],
+      "top_edge_max_chroma_distance": 25.5,
+      "top_margin_present": true
+    },
+    {
+      "id": "lynx",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "9a364e82dd1352d3aa3b24f7285f72876a147abd73c820d77912382773defd3b",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          238,
+          15,
+          240
+        ],
+        [
+          245,
+          19,
+          243
+        ]
+      ],
+      "top_edge_max_chroma_distance": 27.18,
+      "top_margin_present": true
+    },
+    {
+      "id": "sovereign",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "b185aa75c774b2aee8d781964f8c927b49a981bb68c13190bd0287b0f35f72f1",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          245,
+          16,
+          243
+        ],
+        [
+          248,
+          16,
+          244
+        ]
+      ],
+      "top_edge_max_chroma_distance": 22.36,
+      "top_margin_present": true
+    },
+    {
+      "id": "elder",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "d2c0603712429f9fe1c4daa2292aa470b204c12c659778483c5cbac0e9076f6f",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          243,
+          15,
+          241
+        ],
+        [
+          247,
+          17,
+          241
+        ]
+      ],
+      "top_edge_max_chroma_distance": 23.77,
+      "top_margin_present": true
+    },
+    {
+      "id": "foretold",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "ed5f9b62ddc719c360f7e39319cac0d81fcde255d530afd79ec94aff03691957",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          244,
+          16,
+          243
+        ],
+        [
+          248,
+          16,
+          243
+        ]
+      ],
+      "top_edge_max_chroma_distance": 22.83,
+      "top_margin_present": true
+    },
+    {
+      "id": "awakened_shadow",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "264b65f7491f8356e784aaf95d851bfa769962f835d4f24ac7d98d924bcb67e2",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          243,
+          16,
+          242
+        ],
+        [
+          247,
+          17,
+          243
+        ]
+      ],
+      "top_edge_max_chroma_distance": 23.85,
+      "top_margin_present": true
+    },
+    {
+      "id": "holster",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "4b4edbf5e566fa7c1e0bfce5e59ae79fa88909d849130e0cfd84dd2e0dbad19f",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          243,
+          14,
+          241
+        ],
+        [
+          248,
+          19,
+          242
+        ]
+      ],
+      "top_edge_max_chroma_distance": 24.06,
+      "top_margin_present": true
+    },
+    {
+      "id": "foretold_eclipse",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "c64c6089df4ef0c21af44f1d9f317d015f9c4ecf570c4273b99d55aff4fd6323",
+      "copy_equal": true,
+      "top_corners": [
+        [
+          243,
+          16,
+          241
+        ],
+        [
+          248,
+          18,
+          243
+        ]
+      ],
+      "top_edge_max_chroma_distance": 24.41,
+      "top_margin_present": true
+    }
+  ],
+  "top_edge_max_chroma_distance": 27.18
+}

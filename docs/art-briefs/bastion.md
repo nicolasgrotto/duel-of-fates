@@ -37,3 +37,7 @@ túnica de armadura verde-oliva (`#3d4636`), corpo `#1f231c`, ombreiras grandes,
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/bastion.png`; tentativa `art/source/portraits/bastion_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabeça raspada, pele escura e ombreiras largas oliva preservadas; rim verde #9dff3f. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

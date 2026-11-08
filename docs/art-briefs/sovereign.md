@@ -36,3 +36,7 @@ Manto quase preto até o chão, capuz fundo, gola alta e ombros estreitos adiant
 ## Resultado das fontes —08–09/11/2026
 
 20 geradas,17 selecionadas,3 descartadas. Idle,12 corpos e4 peças completos; frames sovereign: saída0,zero erros,IoU 0.897–1. Seleção/descartes por item em art/source/sovereign/prompts.md. Idle02 selecionado e copiado byte a byte para idle_01; primeiro idle preservado como idle_01_discard por barra parecida com glifos. Todos os mantos selecionados têm barra lisa sem os desenhos do manequim. guard02/dodge_202 usam manequim como referência única, mantendo capuz sem rosto e olho âmbar; comparar transição das dobras na integração. Revisão e HTML locais em art/source/sovereign/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/sovereign.png`; tentativa `art/source/portraits/sovereign_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Capuz profundo com rosto totalmente oculto e apenas olhos âmbar; tecido liso sem adornos. Rim carmesim #ff3040. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

@@ -32,3 +32,7 @@ Túnica curta muito escura, faixa carmesim no pescoço e pontas no cinto, cabeç
 ## Resultado das fontes —08/11/2026
 
 20 geradas,17 selecionadas,3 descartadas. Idle,12 corpos e4 peças completos; frames reaper: saída0,zero erros,IoU 0.889–1. Seleção/descartes por item em art/source/reaper/prompts.md. A guarda03 usou só o manequim como referência geométrica e materiais/paleta no prompt; identidade comparada visualmente ao idle. Bastão longo com duas lâminas curtas mantido no idle, sem trocar golpes. Capa temporária de introdução permanece por código, fora destes corpos de combate. Revisão e HTML locais em art/source/reaper/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/reaper.png`; tentativa `art/source/portraits/reaper_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabeça descoberta, cabelo rente e faixa carmesim no pescoço preservados; rim vermelho #ff2a2a. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.

@@ -96,3 +96,7 @@ Use opaque charcoal or brown squares for clean silhouette boundaries. Exact flat
 ## Resultado e continuidade
 
 Piloto concluído em 07/11/2026. `idle_01.png`, `attack_09.png` e `hit_01.png` aprovadas pelo autor, nessa ordem. Ataque: nove gerações, oito descartadas por resíduo de magenta; idle e hit aceitas na primeira geração. As três selecionadas têm zero `magenta_residue`, confirmado novamente em execução conjunta do pipeline; os demais erros de paleta e as marcações de recorte na lâmina estão registrados para a task 27. Total: onze gerações, três aprovadas e oito descartes; nenhum limite do plano sinalizado. Os prompts acima são os das tentativas aceitas. Prompts completos e resultados por tentativa em `art/source/guardian/prompts.md`; contagem em `_lessons.md`. Próximo passo: extração e comparação das peças na task 27, sem alterar o rig nesta task.
+
+## Retrato — task46,09/11/2026
+
+Fonte: `art/source/portraits/guardian.png`; tentativa `art/source/portraits/guardian_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabelo curto castanho, rosto sem barba e capuz baixado preservados; rim ciano #7fe4ff. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.
