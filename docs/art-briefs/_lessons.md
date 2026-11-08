@@ -155,3 +155,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Ancião,08–09/11/2026
 
 18 geradas,17 selecionadas,1 descartadas. Contagem e motivo por item em art/source/elder/prompts.md. frames elder: saída0,zero erros,IoU 0.878–0.991. guard02 usa só o manequim como referência geométrica, com barba branca e materiais descritos, comparados ao idle. Última execução completa de frames saiu0; a execução anterior interrompida foi repetida sem alteração no pipeline. Conferir continuidade da barba longa e da barra do manto nas transições; variante Eremita não verificada. Revisão e HTML locais em art/source/elder/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Predestinado,09/11/2026
+
+20 geradas,17 selecionadas,3 descartadas. frames foretold: saída0,zero erros,IoU 0.912–0.993. Somente traje base. attack_302 e walk_202 usaram os próprios manequins como referência única e materiais no prompt, comparados ao idle areia/azul. Não foram gerados os trajes excluídos pelo autor; variante Eclipse fica para conferência na integração. Contagens e motivos por item em art/source/foretold/prompts.md; revisão/HTML locais fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
