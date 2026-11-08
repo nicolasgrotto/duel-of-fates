@@ -6,6 +6,8 @@ const FOOTER_MARGIN: float = 36.0
 const WEB_FEATURE: String = "web"
 const LOCALE_KEYS: Dictionary = {"pt_BR": "LANGUAGE_PT_BR", "en": "LANGUAGE_EN"}
 const PRESET_KEYS: Dictionary = {&"default": "PRESET_DEFAULT", &"arrows": "PRESET_ARROWS", &"custom": "PRESET_CUSTOM"}
+const TOUCH_MODE_KEYS: Array[String] = ["TOUCH_MODE_AUTO", "VALUE_ON", "VALUE_OFF"]
+const KEYBOARD_ONLY: Array[StringName] = [&"key_preset", &"keys"]
 
 var _list: MenuList
 var _title: Label
@@ -60,7 +62,10 @@ func _on_highlighted(_id: StringName) -> void:
 
 func _ids() -> Array[StringName]:
 	var ids: Array[StringName] = [&"language", &"difficulty", &"effects", &"intros", &"replay", &"finishers", &"powers", &"hold_p1", &"hold_p2",
-		&"key_preset", &"keys", &"vibration", &"master", &"music", &"sfx", &"fullscreen"]
+		&"key_preset", &"keys", &"vibration", &"touch_mode", &"touch_scale", &"touch_opacity", &"master", &"music", &"sfx", &"fullscreen"]
+	if InputDevice.is_touch_device():
+		for id in KEYBOARD_ONLY:
+			ids.erase(id)
 	if not OS.has_feature(WEB_FEATURE):
 		ids.append(&"vsync")
 	ids.append(&"back")
@@ -116,10 +121,17 @@ func _on_adjusted(id: StringName, step: int) -> void:
 			Settings.cycle_key_preset(step)
 		&"vibration":
 			Settings.vibration = not Settings.vibration
+		&"touch_mode":
+			Settings.cycle_touch_mode(step)
+		&"touch_scale":
+			Settings.cycle_touch_scale(step)
+		&"touch_opacity":
+			Settings.cycle_touch_opacity(step)
 		_:
 			return
 	Settings.apply()
 	Settings.save_settings()
+	InputDevice.refresh()
 	_refresh()
 
 
@@ -142,6 +154,9 @@ func _refresh() -> void:
 	_list.set_item_text(&"key_preset", tr("OPTION_KEY_PRESET").format({"value": tr(PRESET_KEYS[Settings.key_preset])}))
 	_list.set_item_text(&"keys", tr("OPTION_KEYS"))
 	_list.set_item_text(&"vibration", tr("OPTION_VIBRATION").format({"value": _on_off(Settings.vibration)}))
+	_list.set_item_text(&"touch_mode", tr("OPTION_TOUCH_CONTROLS").format({"value": tr(TOUCH_MODE_KEYS[Settings.touch_mode])}))
+	_list.set_item_text(&"touch_scale", tr("OPTION_TOUCH_SIZE").format({"value": "%d%%" % Settings.touch_scale}))
+	_list.set_item_text(&"touch_opacity", tr("OPTION_TOUCH_OPACITY").format({"value": "%d%%" % Settings.touch_opacity}))
 	_list.set_item_text(&"back", tr("MENU_BACK"))
 	_footer.text = ControlHints.line(PackedStringArray([
 		"↑ ↓  " + tr("HINT_CHANGE"), "← →  " + tr("HINT_ADJUST"),

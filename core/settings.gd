@@ -8,6 +8,11 @@ const VOLUME_STEPS: int = 10
 const EFFECT_BUSES: Array[StringName] = [&"Effects", &"Blades", &"Ambience", &"Interface"]
 const HEADLESS_DISPLAY: String = "headless"
 const WEB_FEATURE: String = "web"
+const TOUCH_SCALES: Array[int] = [100, 120, 140]
+const TOUCH_OPACITY_MIN: int = 40
+const TOUCH_OPACITY_MAX: int = 100
+const TOUCH_OPACITY_STEP: int = 20
+const TOUCH_MODES: int = 3
 
 var locale: String = "pt_BR"
 var difficulty: StringName = &"normal"
@@ -28,6 +33,9 @@ var custom_keys: Dictionary = {}
 var custom_buttons: Dictionary = {}
 var blaster_ops_keys: Dictionary = {}
 var blaster_ops_buttons: Dictionary = {}
+var touch_mode: int = 0
+var touch_scale: int = 100
+var touch_opacity: int = 100
 
 
 func _ready() -> void:
@@ -99,6 +107,18 @@ func set_custom_keys(keys: Dictionary) -> void:
 	key_preset = &"custom"
 
 
+func cycle_touch_mode(step: int) -> void:
+	touch_mode = posmod(touch_mode + step, TOUCH_MODES)
+
+
+func cycle_touch_scale(step: int) -> void:
+	touch_scale = TOUCH_SCALES[posmod(TOUCH_SCALES.find(touch_scale) + step, TOUCH_SCALES.size())]
+
+
+func cycle_touch_opacity(step: int) -> void:
+	touch_opacity = clampi(touch_opacity + step * TOUCH_OPACITY_STEP, TOUCH_OPACITY_MIN, TOUCH_OPACITY_MAX)
+
+
 func cycle_locale(step: int) -> void:
 	locale = LOCALES[posmod(LOCALES.find(locale) + step, LOCALES.size())]
 
@@ -141,6 +161,11 @@ func load_settings(path: String = SETTINGS_PATH) -> void:
 	custom_buttons = file.get_value("input", "custom_buttons", {})
 	blaster_ops_keys = _load_operations_keys(file)
 	blaster_ops_buttons = file.get_value("blaster_ops", "buttons", {})
+	touch_mode = clampi(file.get_value("touch", "mode", touch_mode), 0, TOUCH_MODES - 1)
+	touch_scale = file.get_value("touch", "scale", touch_scale)
+	if not TOUCH_SCALES.has(touch_scale):
+		touch_scale = TOUCH_SCALES[0]
+	touch_opacity = clampi(file.get_value("touch", "opacity", touch_opacity), TOUCH_OPACITY_MIN, TOUCH_OPACITY_MAX)
 	if not InputBindings.PRESETS.has(key_preset):
 		key_preset = &"default"
 	if not LOCALES.has(locale):
@@ -170,6 +195,9 @@ func save_settings(path: String = SETTINGS_PATH) -> void:
 	file.set_value("blaster_ops", "keys", blaster_ops_keys)
 	file.set_value("blaster_ops", "operations_layout", BlasterOpsBindings.LAYOUT_VERSION)
 	file.set_value("blaster_ops", "buttons", blaster_ops_buttons)
+	file.set_value("touch", "mode", touch_mode)
+	file.set_value("touch", "scale", touch_scale)
+	file.set_value("touch", "opacity", touch_opacity)
 	for slot in hold_to_lock.size():
 		file.set_value("accessibility", "hold_to_lock_p%d" % (slot + 1), hold_to_lock[slot])
 	file.save(path)

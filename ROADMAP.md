@@ -6,7 +6,7 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 - [ ] **Suporte mobile (toque no navegador), pedido do autor (08/11/2026).** Mesma build Web no celular, todos os modos menos 2 Jogadores. Especificação em UI_UX › Toque; estrutura em ARCHITECTURE › Toque.
   - [x] 1. Documentação (UI_UX, DESIGN, ARCHITECTURE, ROADMAP)
-  - [ ] 2. Dispositivo em uso (`InputDevice`) e Opções › Toque
+  - [x] 2. Dispositivo em uso (`InputDevice`) e Opções › Toque
   - [ ] 3. Camada de toque (stick, botões, layouts em dados) e layout do duelo
   - [ ] 4. Todas as telas pelo mouse e pelo toque, chip Voltar, avançar com toque
   - [ ] 5. Dicas e lições pelo dispositivo em uso

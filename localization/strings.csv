@@ -496,6 +496,10 @@ PRESET_ARROWS,Setas,Arrows
 PRESET_CUSTOM,Personalizado,Custom
 OPTION_KEYS,Teclas e botões,Keys and buttons
 OPTION_VIBRATION,Vibração · {value},Vibration · {value}
+OPTION_TOUCH_CONTROLS,Controles de toque · {value},Touch controls · {value}
+OPTION_TOUCH_SIZE,Tamanho dos controles · {value},Control size · {value}
+OPTION_TOUCH_OPACITY,Opacidade dos controles · {value},Control opacity · {value}
+TOUCH_MODE_AUTO,Automático,Automatic
 MENU_CONTROLS,Controles,Controls
 CONTROLS_TITLE,CONTROLES,CONTROLS
 CONTROL_MOVE,Mover,Move

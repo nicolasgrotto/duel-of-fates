@@ -24,6 +24,7 @@ general/default_playback_type.web=0
 [autoload]
 
 Settings="*res://core/settings.gd"
+InputDevice="*res://core/input_device.gd"
 SceneRouter="*res://core/scene_router.gd"
 AudioDirector="*res://core/audio_director.gd"
 SaveService="*res://core/save_service.gd"
