@@ -67,6 +67,7 @@ res://
   screens/        abertura, menu, seleção, duelo, pausa, resultado, história, diálogos, listas, opções
   modes/          fluxo de cada modo (versus, arcade, sobrevivência, história, tutorial, treino...)
   ui/             tema, paleta, widgets compartilhados (lista de menu, barra, dica de controles)
+    touch/        camada de toque (stick, botões, layouts); layouts em data/touch/
   localization/   tabelas de tradução (pt_BR, en)
   assets/         arte, fontes, áudio (com registro em ASSETS.md)
   tests/          testes da simulação e dos dados
@@ -314,6 +315,18 @@ Implementação:
 - `AiPowers` (`controllers/ai/ai_powers.gd`): funções puras que a IA consulta — espaço pronto (medidor, nível, recargas), poder desejável pela situação (zona, distância, auto-reforço, cura, fuga apanhando), defesa (Absorção/Barreira contra o poder que vem), ameaça de marca no chão e de projétil. O `AiController` agenda o toque com direção (`_press_direction`) e segura o canal (`_channel_ticks`). `offensive_slot` testa o quarto espaço primeiro e, com `save_for_fourth`, pula os poderes que gastariam a reserva do quarto (`spends_fourth_reserve`); o Truque Mental espera o oponente se comprometer com uma direção. Chances em `AiDifficultyData` (`power_chance`, `power_defense_chance`) e preferências em `AiProfileData` (`power_bias`, `technique_bias`).
 - `GalleryCaster` e `GalleryTarget` (Galeria de poderes): o lançador repete o poder ou a técnica escolhida; o alvo fica parado, em guarda, com Barreira, com Absorção, no ar ou atacando com Raio.
 
+
+### Toque (celular no navegador)
+
+Especificação visual e layouts em [design/UI_UX.md](design/UI_UX.md#toque-celular-e-tablet-no-navegador).
+
+- **`InputDevice`** (autoload, `core/input_device.gd`): dispositivo em uso (`KEYBOARD`, `PAD`, `TOUCH`) e sinal `device_changed`. Começa em `TOUCH` em `web_android`, `web_ios` ou tela de toque. Teclado e controle trocam para o dispositivo usado; `InputEventScreenTouch` volta para o toque. `Settings.touch_mode` força Ligado ou Desligado. Nada da simulação lê o dispositivo.
+- **A camada de toque é um controle a mais.** `TouchLayer` (`ui/touch/`) só produz **ações**: `Input.parse_input_event(InputEventAction)` com `strength`. Assim, a ação chega ao `handle_input` dos controladores (pelo `_unhandled_input`) e ao `Input.is_action_pressed`/`get_action_strength`, como uma tecla. `PlayerController`, `BlasterOpsPlayerController` e `SpacePlayerController` não sabem que o toque existe. O J1 é o único jogador de toque.
+- **Layouts são dados:** `TouchLayoutData` com `TouchStickData` e `TouchButtonData` (`data/touch/*.tres`). Cada um tem âncora, deslocamento na base 1080p, raio, ações e chave de tradução do rótulo. Cada tela de modo chama `TouchLayer.show_layout()` ao abrir e `TouchLayer.clear()` ao sair. A tela pode ligar um `Control` próprio como botão (`bind_control`); as Operações usam isso nos quadros de poder e na etiqueta de arma.
+- **Dedos:** cada dedo é seguido pelo `index` em `_input`. O evento de toque é consumido; o mouse emulado da Godot só existe para o primeiro dedo, então os botões de partida nunca dependem de clique, e as telas de menu dependem só do clique. Ao trocar de layout, pausar ou sair do toque, toda ação pressionada é solta (nenhuma fica presa).
+- **Mouse emulado nas Operações:** a Godot não separa o clique emulado pelo `device` no InputMap (medido na 4.7.2: evento de mouse só casa com binding de `device` -1). Com o toque ativo, `BlasterOpsBindings.set_mouse_enabled(false)` tira os botões do mouse de `fire` e `guard`, e as telas ignoram o `point_at` vindo de `InputEvent.DEVICE_ID_EMULATION`.
+- **Ordens diretas aos aliados:** `blaster_ops_order_follow`, `blaster_ops_order_hold` e `blaster_ops_order_guard` viram `InfiltrationIntent.ally_order` no controlador. A cruz de ordens do toque as envia; o controle continua usando segurar Back.
+
 ## Apresentação
 
 - **`DuelScreen`**: monta arena, `FighterView` ×2, `CameraRig`, `Hud`, `EffectsDirector`; um executor de tick chama a simulação e despacha os eventos do tick para quem escuta (sinais).
@@ -505,6 +518,7 @@ Implementação: `SceneRouter.change(id, params)` troca a tela com fade, **sem t
 - **`Settings`**: opções, idioma, bindings (arquivo `ConfigFile` em `user://`).
 - **`SaveService`**: progresso (desbloqueios, recordes, campanha), com versão de formato e migração. Implementado na fase 6 (`core/save_service.gd`, `user://progress.cfg`, `FORMAT_VERSION`): Arcade concluído por personagem, recorde da Sobrevivência e do Desafio de parry, melhor tempo por desafio e chaves de desbloqueio (`unlock`, `is_unlocked`). Um arquivo de versão mais nova é ignorado, nunca sobrescrito pela leitura.
 - **`SceneRouter`**: navegação.
+- **`InputDevice`**: dispositivo em uso (teclado, controle, toque) e a camada de toque `TouchLayer`. Ver "Toque" em Controladores e entrada.
 - **`AudioDirector`**: música dinâmica em camadas, barramentos, zumbido das lâminas.
 - **Localização**: tabelas da Godot (`TranslationServer`, `tr()`), uma chave por texto, marcadores com `format()`. A fonte é `localization/strings.csv` (colunas `pt_BR` e `en`); os `.translation` são gerados pelo import e ficam fora do git.
 - **Tema**: `ui/theme/main_theme.tres` (tema do projeto, fonte Oxanium e variações de tipo `TitleLabel`, `SubtitleLabel`, `MenuItemLabel`, `MenuItemSelectedLabel`, `HintLabel`, `HudNameLabel`, `HudWoundLabel`, `HudMessageLabel`, `DebugLabel`) e `ui/palette.tres` (`UiPalette`, cores de interface, HUD e efeitos). Scripts nunca escrevem cores soltas: leem a paleta.
@@ -543,7 +557,7 @@ godot --headless --path . --script res://tools/simulate.gd -- --duels 100 --diff
 - **Áudio**: `audio/general/default_playback_type.web=0` (Stream). O modo Sample, padrão da Web, não toca a música em camadas (`AudioStreamSynchronized`) nem aplica os filtros de abafar dos barramentos. Em build sem threads o mixer roda na thread principal: pode chiar se o quadro pesar.
 - **Gráficos**: tudo roda no Compatibility (WebGL 2): `pixel_upscale.gdshader` usa `fwidth` (GLSL ES 3.0), o material dos lutadores usa um array de 8 cores, a dessaturação lê a tela (`hint_screen_texture`), as lâminas usam `PointLight2D` com mapas de normal e o duelo usa o glow do `WorldEnvironment`. As luzes são o maior custo de GPU.
 - Tamanho: `index.wasm` ~39 MB (motor), `index.pck` ~2,7 MB (jogo).
-- **Perfil gráfico da Web** (`EffectsConfig`, grupo Web): sem o glow do `WorldEnvironment` (`web_glow = false`) e luzes das lâminas com alcance menor (`web_light_scale` 1,6 em vez de 2,8). Medido no Chrome (puppeteer, contagem de `requestAnimationFrame`, GT 730): Galeria de poderes de 14–21 para 45–58 FPS; duelo a 1280×720 de 14–34 para ~48 FPS. O GDScript da apresentação gasta menos de 1 ms por quadro no desktop (simulação e IA 0,14 ms, os dois lutadores 0,37 ms), então o custo na Web é de GPU/WebGL. No desktop nada muda.
+- **Perfil gráfico da Web** (`EffectsConfig`, grupo Web): hoje `web_glow = true` e `web_light_scale` 2,8, iguais ao desktop, pela medição do autor na task 23 ([docs/tasks/_glow-web.md](docs/tasks/_glow-web.md)). Registro anterior: sem glow e alcance 1,6. Medido no Chrome (puppeteer, contagem de `requestAnimationFrame`, GT 730): Galeria de poderes de 14–21 para 45–58 FPS; duelo a 1280×720 de 14–34 para ~48 FPS. O GDScript da apresentação gasta menos de 1 ms por quadro no desktop (simulação e IA 0,14 ms, os dois lutadores 0,37 ms), então o custo na Web é de GPU/WebGL. No desktop nada muda.
 - **Replay sem pico**: a re-simulação do replay do golpe final avança `replay_ticks_per_frame` (240) ticks por quadro em vez de tudo de uma vez.
 - `ControlHints` não converte tecla física para o layout na Web (o `DisplayServer` da Web não suporta e registrava erro a cada dica).
 - **Recursos em texto na exportação** (`editor/export/convert_text_resources_to_binary=false`): com a conversão para binário ligada (padrão da Godot), a build exportada da 4.7.2 perdia as propriedades `PackedStringArray`/`PackedColorArray` dos recursos (`FighterArt.default_parts` vazio, `UiPalette.flow_tiers` nulo): sumiam capas, cabelos, capuzes, ombreiras e as cores de tier. Os `.tres` vão em texto; o pacote fica do mesmo tamanho. Para conferir uma build, rode o pacote com `godot --main-pack build/check/game.pck` (ver README).

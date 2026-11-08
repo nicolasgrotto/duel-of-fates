@@ -19,7 +19,7 @@ Português (padrão) e inglês, escolhidos nas Opções e salvos. Todo texto de 
 
 - Listas verticais e centralizadas. Cima/baixo mudam a opção; a lista dá a volta. Confirmar entra; voltar sai.
 - Opção selecionada: cor de texto principal com um traço curto de destaque à esquerda; as outras em cor secundária.
-- Teclado, gamepad e mouse navegam igual. Dicas de controle no rodapé no formato `Tecla  ação`, separadas por `·`, sempre geradas a partir dos bindings atuais e do tipo de controle em uso (ícones do gamepad quando for o caso).
+- Teclado, gamepad, mouse e toque navegam igual. Dicas de controle no rodapé no formato `Tecla  ação`, separadas por `·`, sempre geradas a partir dos bindings atuais e do tipo de controle em uso (ícones do gamepad quando for o caso; nome do botão da tela no toque, ver [Toque](#toque-celular-e-tablet-no-navegador)).
 - O menu lembra de onde o jogador saiu.
 
 ## Telas
@@ -270,6 +270,8 @@ Idioma, dificuldade, efeitos, som, música, volumes, teclado (preset e Configura
 
 > Implementada na fase 6 (`screens/options/`): título OPÇÕES, lista centralizada `Opção · valor` (← → ajustam, Confirmar avança, Voltar ou `Esc` voltam ao menu), com Idioma, Dificuldade, Efeitos, Replay do golpe final, Finalizações, Poderes, Segurar para disputar J1 e J2, Volume geral, Música, Efeitos sonoros (passos de 10%), Tela cheia e V-Sync (fora da Web). Tudo aplica na hora e é salvo. Faltam o teclado (Configurar teclas) e a vibração, que entram com o remapeamento.
 
+> Toque (08/11/2026): Controles de toque, Tamanho e Opacidade entram depois de Vibração. Preset de teclas e Configurar teclas ficam escondidos quando o dispositivo é o toque. Cada linha com valor tem as setas `‹ ›` tocáveis.
+
 ### Configurar teclas
 
 Lista "Ação: teclas", Restaurar padrão, Voltar. Confirmar escolhe a ação e pede a nova tecla; tecla repetida troca de lugar; teclas reservadas avisam. Qualquer mudança ativa o preset Personalizado.
@@ -288,11 +290,107 @@ Tabela de duas colunas (ação e teclas atuais). Combinações com `+`; ações 
 - **Efeitos reduzidos** (ver VFX).
 - **Segurar para disputar** na disputa de lâminas.
 - Remapeamento completo de teclado e gamepad (tela Teclas e botões).
+- No toque: tamanho e opacidade dos controles, e textos de leitura maiores.
 - Legendas sempre ativas nas falas (o jogo é todo em texto; se houver voz, legendas continuam).
 
-## Toque (futuro)
+## Toque (celular e tablet no navegador)
 
-Se houver versão para celular: joystick flutuante à esquerda, seis botões circulares à direita (habilidade, forte, pulo, esquiva, guarda, rápido) mais Poder, arrastar para baixo para a esquiva de precisão, botão contextual "Poder 4" só para quem tem quarto poder. Botões discretos (fundo escuro translúcido, borda de destaque), sem cores novas nem glow. Em retrato, pedir para girar o aparelho.
+Decisão do autor (08/11/2026): o jogo roda no celular pela **mesma build Web**, aberta no navegador. Não há app. Todos os modos funcionam no toque. A única exceção é **2 Jogadores**, que continua pedindo teclado ou controles.
+
+### Dispositivo em uso
+
+- O jogo sabe se o jogador está no teclado (com mouse), no controle ou no toque.
+- Em celular e tablet, começa no toque. Apertar uma tecla ou um botão do controle troca para aquele dispositivo; tocar na tela volta para o toque.
+- **Os controles de toque só aparecem quando o dispositivo é o toque.** No PC nada muda.
+- Dicas, rodapés e lições seguem o dispositivo. No toque, mostram o nome do botão da tela (`Rápido  atacar`, "Toque em Rápido"). Telas de remapear teclas e botões não aparecem no toque.
+- **Opções › Toque:**
+  - **Controles de toque:** Automático (padrão), Ligado ou Desligado
+  - **Tamanho:** 100, 120 ou 140%
+  - **Opacidade:** 40 a 100%, em passos de 20
+
+### Estilo dos controles
+
+- Círculos com fundo escuro translúcido (`touch_fill`, o painel tático a 55%) e borda fina de destaque (`touch_line`, o destaque a 55%).
+- Rótulo curto em Oxanium, maiúsculo, na cor do texto, vindo da tabela de tradução.
+- Pressionado: o fundo fica `touch_pressed` (painel elevado a 85%) e a borda fica com o destaque cheio.
+- Botão indisponível (sem quarto poder, poder em recarga nas Operações) fica a 35%. Não muda de cor.
+- **Sem ícones de desenho, sem cores novas, sem glow, sem animação** além da troca de estado.
+- Medidas na base 1080p, multiplicadas pelo Tamanho:
+  - botão principal com 128 px de diâmetro (cerca de 10 mm num telefone de 6,5")
+  - botões secundários com 104 px
+  - stick com base de 150 px de raio e pino de 56 px
+  - nada a menos de 40 px da borda da tela
+- **Stick flutuante:** nasce onde o dedo encosta dentro da zona do stick (metade esquerda da tela, abaixo da faixa da HUD). Fora de uso, aparece só como um contorno apagado no ponto de descanso. Zona morta de 25% do raio.
+- **Multitoque:** cada dedo é seguido sozinho. Stick e botões funcionam ao mesmo tempo, e um dedo que sai de cima de um botão sem soltar continua segurando o botão.
+- Os controles de partida somem nas cinemáticas com letterbox (introdução, replay do golpe final, execuções), na pausa e nas telas de resultado.
+- **Pausa:** botão pequeno de 72 px no alto, ao centro, sobre a faixa vazia entre as barras. Duas barras verticais desenhadas, sem texto.
+
+### Duelo
+
+Vale também para Arcade, Sobrevivência, Treino, Tutorial, Desafios, lutas da História e Caçada.
+
+```
+ [vida]                    (II)                    [vida]
+
+
+      ( )                                  (HAB) (POD)
+     (   )  stick                     (ESQ)  (PULO)
+      ( )                         (GUA) (FOR) (RÁPIDO)
+```
+
+- **Esquerda:** stick flutuante. Esquerda e direita andam. Puxar para baixo é a **esquiva** (`evade`), igual ao stick do controle; a esquiva de precisão é a mesma esquiva no tempo certo.
+- **Direita:** arco centrado perto do canto.
+  - **Rápido** é o botão principal, no canto.
+  - No primeiro anel: Forte, Guarda e Pulo.
+  - No segundo anel: Esquiva (`dodge`), Habilidade e Poder.
+- **Poder 4:** só para quem tem o quarto espaço, acima de Habilidade e Poder. Aperta Poder e Habilidade no mesmo tick, que é o acorde do quarto poder.
+- Fora da luta (introdução, entre rounds, replay), tocar na área vazia vale Confirmar (pular, continuar).
+
+### Operações, Infiltração e Operação contínua
+
+```
+ [vitais]              [cartão de objetivo]
+
+
+ [aliados·barreiras]                     (P1)(P2)(P3)  [arma]
+      ( )                        (GUA)
+     (   )  mover          (COR) (ESQ)      ( )  mirar
+      ( )                (INT)             (   ) e atirar
+```
+
+- **Stick esquerdo:** mover, analógico.
+- **Stick direito** (zona do quarto inferior direito, fora dos botões): mira na direção do dedo. Passar de 60% do raio **atira** (segurar mantém o fogo automático). Ao soltar, a mira fica onde estava.
+- **Botões:**
+  - Guarda: segurar defende, tocar apara
+  - Esquiva
+  - Corte (`strike`; na Infiltração, `takedown`)
+  - Interagir: só aparece enquanto o aviso de contexto está na tela
+- **Correr** e **Furtivo** são dois botões pequenos (80 px) que alternam, acima do stick esquerdo, e ficam com a borda cheia enquanto ligados.
+- **Poderes e arma:** os quadros de poder da HUD e a etiqueta de arma **são os botões**.
+  - Tocar num quadro lança aquele poder.
+  - Tocar na arma troca de arma.
+  - Segurar a arma por 0,33 s abre a cruz de ordens (Seguir, Segurar aqui, Proteger) como três botões. Tocar num deles dá a ordem; soltar fora fecha sem mudar nada. É o mesmo menu do controle.
+- No toque, as etiquetas Aliados/Barreiras/Suprimentos sobem para cima da zona do stick esquerdo.
+
+### Combate de naves
+
+- **Stick esquerdo:** os lados giram a nave, para cima acelera e para baixo dá ré, tudo analógico.
+- **Botões à direita:** Disparo (segurar mantém o fogo), Secundária e Impulso.
+
+### Menus e telas
+
+- Tocar é clicar: toda tela funciona com o mouse e, por isso, com o dedo. Toda lista, seta de opção, chip e página pode ser tocada.
+- Telas sem item Voltar ganham o chip **Voltar** no canto superior esquerdo, só com toque ou mouse. Ele usa o mesmo estilo de chip tático.
+- Telas de texto (abertura, diálogo, final, resultado) avançam com um toque em qualquer lugar.
+- Opções com valor têm setas `‹ ›` tocáveis dos dois lados do valor.
+- Nome do protagonista: o teclado do aparelho abre no campo de texto.
+
+### Celular no navegador
+
+- **Paisagem obrigatória.** Em retrato, uma tela escura pede para girar o aparelho, com texto centralizado. Ela pausa a partida.
+- **Tela cheia:** o primeiro toque pede tela cheia e trava a paisagem quando o navegador permite (Android). No iPhone o navegador não permite, e o jogo usa a área visível.
+- **Legibilidade:** no toque, os textos de leitura (dicas, rodapés, briefing, diálogo) sobem para o mínimo de 27 px na base 1080p. Títulos e HUD não mudam.
+- **Vibração:** com Vibração ligada, golpes fortes, choques e K.O. vibram o aparelho quando o navegador permite (Android). No iPhone não vibra.
 
 ## Não fazer
 

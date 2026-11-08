@@ -4,6 +4,18 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [ ] **Suporte mobile (toque no navegador), pedido do autor (08/11/2026).** Mesma build Web no celular, todos os modos menos 2 Jogadores. Especificação em UI_UX › Toque; estrutura em ARCHITECTURE › Toque.
+  - [x] 1. Documentação (UI_UX, DESIGN, ARCHITECTURE, ROADMAP)
+  - [ ] 2. Dispositivo em uso (`InputDevice`) e Opções › Toque
+  - [ ] 3. Camada de toque (stick, botões, layouts em dados) e layout do duelo
+  - [ ] 4. Todas as telas pelo mouse e pelo toque, chip Voltar, avançar com toque
+  - [ ] 5. Dicas e lições pelo dispositivo em uso
+  - [ ] 6. Operações: mira e disparo pelo stick, poderes e arma na HUD, ordens aos aliados
+  - [ ] 7. Combate de naves
+  - [ ] 8. Web no celular: tela cheia, paisagem, teclado do aparelho, perfil de desempenho, vibração
+  - [ ] 9. Legibilidade no toque e debug (zonas e dedos no F3)
+  - [ ] 10. Validação final (testes, matriz, Chrome em modo móvel) e PLAYTEST para o telefone do autor
+
 - [ ] **Operação contínua: ajustes depois de jogar (08/11/2026), aguarda o autor jogar.** Repulsão dos inimigos desliza o jogador por 0,22 s em vez de teleportá-lo (vale para todas as Operações). Corte da run parte de 18 de dano (1,8×) e cinco técnicas de lâmina entram nas melhorias: Giro (terceiro corte seguido em 360°), Resposta (corte forte depois de aparar ou devolver), Misericórdia (termina inimigos abaixo de 12%, nunca o chefe), Sifão (vida por corte) e Lâmina longa. Cerca de uma em três salas de combate ou elite tem um esconderijo atrás de porta trancada ou parede falsa, aberto por um interruptor escondido que se corta ou atinge com disparo; pegar o esconderijo dá um nível de melhoria ao concluir a sala. **1006 testes, zero falhas** (`build/v12_endless_fix/tests_full.log`), 15 novos em `test_endless_blade_and_secrets.gd`; o piloto ainda atravessa a run inteira. Capturas nativas das duas variantes do segredo (`build/v12_endless_fix/sheet_secret_*.png`). Nada do duelo mudou. **Para o autor:** jogar e dizer se o dano de corte e as técnicas acertaram o ritmo, e se o interruptor está escondido na medida (visível de perto, fácil de passar batido).
 
 - [x] **Continuidade musical na preparação (08/11/2026):** a pedido do autor, menu e seleção de personagem, oponente e cenário mantêm a mesma música e posição do loop. Removida a troca por destaque; as composições ficam preservadas para distribuição entre modos. Validação: 68 verificações de áudio, zero falhas (`build/v12_audio/continuity_tests.log`). Próximo passo: ouvir o percurso menu → seleção → cenário → partida.
@@ -378,4 +390,3 @@ Retorno do autor (plano em sete frentes; bloco A sem tocar no trabalho do Codex,
 | Decisão | Onde | Recomendação |
 | --- | --- | --- |
 | Voz gravada | AUDIO | fora do escopo inicial |
-| Versão para toque | UI_UX | depois do lançamento no PC |
