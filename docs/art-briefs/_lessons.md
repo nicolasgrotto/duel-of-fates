@@ -127,3 +127,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Garça,08/11/2026
 
 19 geradas,17 selecionadas,2 descartadas. Contagem e motivo por item em art/source/heron/prompts.md. frames heron: saída0,zero erros,IoU 0.851–0.975. A guarda manteve mão diante do peito e lâmina para trás na altura do ombro, com rosto/coque livres. walk_2 ficou em0,851, perto do mínimo. Revisar continuidade das pontas do cachecol e do coque em movimento; não foi validada animação do acessório nem variantes de rosto/cabelo. Revisão e HTML locais em art/source/heron/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Forja,08/11/2026
+
+33 geradas,17 selecionadas,16 descartadas. Contagem e motivo por item em art/source/forge/prompts.md. frames forge: saída0,zero erros,IoU 0.882–0.996. As tentativas04 de defense/walk_1/walk_2/walk_4 usaram só os manequins como referência geométrica, com identidade e paleta no prompt; comparação visual com idle manteve túnica, avental, barba e botas. As dobras ficaram mais simples nessas quatro fontes para manter a grade. Braços próprios mais grossos que os de Garça/Ceifador; sem trocar proporções. Revisão e HTML locais em art/source/forge/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.

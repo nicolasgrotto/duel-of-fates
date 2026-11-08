@@ -24,3 +24,11 @@ túnica de couro (`#4a3a30`), corpo `#211a15`, ombros largos; sem capuz, cabeça
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Ombros largos, cabeça grande e barba curta, sem capuz. Túnica de couro terroso, avental escuro em camadas e botas pesadas; costuras e dobras amplas sem ornamentos. Braçadeiras grossas; cabo com guarda transversal simples e lâmina vermelha muito larga alta sobre o ombro. O próprio manequim determina volumes e posição; detalhes ficam dentro do contorno. Corpos sem braços ou equipamento, quatro peças isoladas da espessura própria. Sem luz de borda. Variantes, retrato e integração ficam pendentes.
+
+## Resultado das fontes —08/11/2026
+
+33 geradas,17 selecionadas,16 descartadas. Idle,12 corpos e4 peças completos; frames forge: saída0,zero erros,IoU 0.882–0.996. Seleção/descartes por item em art/source/forge/prompts.md. As tentativas04 de defense/walk_1/walk_2/walk_4 usaram só os manequins como referência geométrica, com identidade e paleta no prompt; comparação visual com idle manteve túnica, avental, barba e botas. As dobras ficaram mais simples nessas quatro fontes para manter a grade. Braços próprios mais grossos que os de Garça/Ceifador; sem trocar proporções. Revisão e HTML locais em art/source/forge/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
