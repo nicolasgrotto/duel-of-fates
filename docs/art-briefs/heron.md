@@ -24,3 +24,11 @@ túnica curta azul-acinzentada (`#2f4a52`), corpo `#16232a`; **cachecol longo** 
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Túnica curta azul-acinzentada, botas altas escuras e cabelo em coque, sem capuz. Cachecol longo mantém o contorno do próprio manequim; dobras amplas ficam dentro dele. Corpo estreito e inclinado, sem copiar volumes de outro lutador. Cabo com anel simples; mão diante do peito, lâmina verde-menta voltada para trás na altura dos ombros, rosto e cabelo livres. Corpos sem braços ou armas e quatro peças finas próprias. Sem luz de borda. Variantes de cabelo/rosto e encaixe no rig dependem da integração.
+
+## Resultado das fontes —08/11/2026
+
+19 geradas,17 selecionadas,2 descartadas. Idle,12 corpos e4 peças completos; frames heron: saída0,zero erros,IoU 0.851–0.975. Seleção/descartes por item em art/source/heron/prompts.md. A guarda manteve mão diante do peito e lâmina para trás na altura do ombro, com rosto/coque livres. walk_2 ficou em0,851, perto do mínimo. Revisar continuidade das pontas do cachecol e do coque em movimento; não foi validada animação do acessório nem variantes de rosto/cabelo. Revisão e HTML locais em art/source/heron/pilot_b/, fora do commit. Integração e aprovação humana pendentes.

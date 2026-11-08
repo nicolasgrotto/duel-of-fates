@@ -123,3 +123,7 @@ frames shadow, bastion e wasp executados novamente: saída 0 e zero erros nos tr
 ## Inventário individual das primeiras tentativas
 
 ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Bastião e Vespa que apareciam apenas em grupos ou faixas. Inclui cópias de preservação com _discard; essas cópias não são novas gerações e não alteram as contagens registradas. Nenhuma imagem foi criada ou retocada nesta conferência.
+
+## Fontes — Garça,08/11/2026
+
+19 geradas,17 selecionadas,2 descartadas. Contagem e motivo por item em art/source/heron/prompts.md. frames heron: saída0,zero erros,IoU 0.851–0.975. A guarda manteve mão diante do peito e lâmina para trás na altura do ombro, com rosto/coque livres. walk_2 ficou em0,851, perto do mínimo. Revisar continuidade das pontas do cachecol e do coque em movimento; não foi validada animação do acessório nem variantes de rosto/cabelo. Revisão e HTML locais em art/source/heron/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
