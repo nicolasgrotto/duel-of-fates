@@ -107,3 +107,7 @@ Correção de método: o canvas do export inclui espaço para braços; subtrair 
 O autor autorizou corrigir a remoção de cores de lâmina nos corpos sem braços do caminho B. a892d98 preserva os tons claros nesse fluxo; padrão dos outros fluxos intacto, sem mudar paletas ou tolerâncias. Teste reproduziu a perda do manto claro e a suíte passou com 31 testes. Diagnóstico em _mirror-pipeline.md. Nem todo IoU baixo é desvio de grade: o filtro também apagava tons legítimos da Vespa.
 
 frames shadow, bastion e wasp executados novamente: saída 0 e zero erros nos três. IoUs atuais: Sombra 0,951–0,997; Bastião 0,853–0,993; Vespa 0,942–0,989. Fontes, contagens e seleção inalteradas; tabelas atuais nos prompts e revisões locais. Dados e motivos anteriores permanecem como histórico, medidos antes da correção. Nenhuma imagem nova, retoque ou integração nesta reconferência. Continuidade: terminar Espelho e Haste, depois Brasa e lotes seguintes; protagonista aguarda manequins próprios conforme decisão do autor.
+
+## Fontes — Espelho,08/11/2026
+
+41 geradas,17 selecionadas,24 descartadas. Contagem e motivo por item em art/source/mirror/prompts.md. frames mirror: saída0,zero erros,IoU 0.851–0.921. A correção autorizada preservou os tecidos claros. attack_1, guard e dodge_2 ficaram próximos do mínimo: revisar altura e encaixe no jogo. Revisão e HTML locais em art/source/mirror/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.

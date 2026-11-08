@@ -25,3 +25,7 @@ Nova execução frames mirror: saída 0, zero erros; não há mais vazios no man
 ## Estado das fontes
 
 20 imagens geradas: um idle, 12 corpos, sete peças. Idle e quatro peças selecionados como fontes visuais; três peças descartadas e preservadas (braço com mão anexada, antebraço com traços pequenos suspeitos, mão aberta com manga anexada). Os 12 corpos ficam pendentes de nova extração e revisão, sem aceite para integração. Prompts completos em art/source/mirror/prompts.md. Nenhum limite do plano sinalizado.
+
+## Seleção final após novas gerações
+
+41 imagens geradas, 17 selecionadas e 24 descartadas preservadas. Os 12 corpos e quatro peças passaram: frames mirror, saída 0, zero erros; IoU 0,851–0,921. O estado de 20 fontes acima é histórico. Contagem por item e motivos em art/source/mirror/prompts.md. Aprovação humana e integração pendentes.
