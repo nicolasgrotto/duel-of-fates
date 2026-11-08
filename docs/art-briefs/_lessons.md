@@ -139,3 +139,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Corsária,08/11/2026
 
 18 geradas,17 selecionadas,1 descartadas. Contagem e motivo por item em art/source/corsair/prompts.md. frames corsair: saída0,zero erros,IoU 0.941–0.996. walk_102 usa o manequim como única referência geométrica e mantém casaco marrom, colete azul, cabelo preso e coldre vazio; identidade comparada ao idle. Arma de fogo só no idle, sem embuti-la nos corpos ou braços; montagem e apontamento ficam na integração. Revisão e HTML locais em art/source/corsair/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Eco,08/11/2026
+
+21 geradas,17 selecionadas,4 descartadas. Contagem e motivo por item em art/source/echo/prompts.md. frames echo: saída0,zero erros,IoU 0.956–0.996. guard03 e walk_203 usam só os manequins e materiais descritos; máscara cinza com fenda escura comparada ao idle. As peças de braço são compartilhadas; rasgo exclusivo da manga dianteira e continuidade entre braços frente/trás exigem conferência na integração. Revisão e HTML locais em art/source/echo/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.

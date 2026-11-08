@@ -28,3 +28,11 @@ Máscara própria, só formas genéricas. Nunca citar franquia, obra ou personag
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Silhueta baixa e torta, túnica curta escura e capuz, máscara oval lisa genérica sem feições, uma fenda simples. Manga da frente com barra irregular, sem marcas decorativas; cinto e botas escuros. Cabo de empunhadura simples, lâmina rosa-pálido baixa à frente. Corpos sem braços/armas, contorno próprio e quatro peças próprias; sem luz de borda.
+
+## Resultado das fontes —08/11/2026
+
+21 geradas,17 selecionadas,4 descartadas. Idle,12 corpos e4 peças completos; frames echo: saída0,zero erros,IoU 0.956–0.996. Seleção/descartes por item em art/source/echo/prompts.md. guard03 e walk_203 usam só os manequins e materiais descritos; máscara cinza com fenda escura comparada ao idle. As peças de braço são compartilhadas; rasgo exclusivo da manga dianteira e continuidade entre braços frente/trás exigem conferência na integração. Revisão e HTML locais em art/source/echo/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
