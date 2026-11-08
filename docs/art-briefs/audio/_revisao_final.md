@@ -1,6 +1,6 @@
 # Revisão final única de áudio — tasks 28–32
 
-Status: músicas aprovadas pelo autor em 08/11/2026; revisão de efeitos, loops individuais e mixagem ainda pendente. Após relato de ambiência alta nos duelos, Ambience foi reduzido de −10 para −20 dB, preservando as faixas e o volume de Music. As tasks continuam com os nomes originais. Nenhuma tag ou publicação. Este documento reúne as aprovações antes pedidas entre etapas.
+Status: tasks 28–32 encerradas com autorização do autor em 08/11/2026, após os ajustes de ambiência e continuidade musical. Arquivos locais renomeados com `DONE_`. A lista abaixo fica como referência; suas caixas individuais não representam uma auditoria de escuta item a item realizada pelo agente. Sem pendência de aprovação para encerrar essas tasks. Nenhuma tag ou publicação.
 
 Ouvir com música e efeitos ligados, volume padrão e depois volume baixo. Repetir no nativo e no Chrome em 1280×720 e 1920×1080. Nas faixas em loop, ouvir ao menos duas voltas; em cada tema de arena, comparar normal, vida baixa (≤25%) e clímax/chefe. Os testes de pico, hash e amostras não substituem a escuta.
 
