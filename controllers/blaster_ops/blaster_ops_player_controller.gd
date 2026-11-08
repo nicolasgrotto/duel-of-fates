@@ -13,6 +13,11 @@ const COMMANDS: Dictionary = {
 const STANCES: int = InfiltrationIntent.RUN | InfiltrationIntent.SNEAK
 const COMMAND_HOLD_TICKS: int = 20
 const STICK_DEADZONE: float = 0.25
+const ORDER_ACTIONS: Dictionary = {
+	"order_follow": BlasterOpsMissionState.AllyOrder.FOLLOW,
+	"order_hold": BlasterOpsMissionState.AllyOrder.HOLD,
+	"order_guard": BlasterOpsMissionState.AllyOrder.GUARD,
+}
 const MENU_ORDERS: Dictionary = {
 	JOY_BUTTON_DPAD_UP: BlasterOpsMissionState.AllyOrder.FOLLOW,
 	JOY_BUTTON_DPAD_LEFT: BlasterOpsMissionState.AllyOrder.HOLD,
@@ -41,6 +46,10 @@ func handle_input(event: InputEvent) -> void:
 		return
 	if _handle_command_button(event):
 		return
+	for suffix in ORDER_ACTIONS:
+		if InputMap.has_action(prefix + suffix) and event.is_action_pressed(prefix + suffix):
+			_menu_choice = ORDER_ACTIONS[suffix]
+			return
 	for command in commands:
 		if event.is_action_pressed(commands[command]):
 			_pending |= command

@@ -1,7 +1,7 @@
 class_name InfiltrationBindings
 extends RefCounted
 
-const ALIASES: Dictionary = {"left": "left", "right": "right", "up": "up", "down": "down", "attack": "fire", "guard": "guard", "run": "run", "sneak": "sneak", "takedown": "strike", "order_allies": "order_allies", "interact": "interact", "dodge": "dodge", "power": "power", "power_2": "power_2", "power_3": "power_3", "switch_weapon": "switch_weapon", "aim_left": "aim_left", "aim_right": "aim_right", "aim_up": "aim_up", "aim_down": "aim_down"}
+const ALIASES: Dictionary = {"left": "left", "right": "right", "up": "up", "down": "down", "attack": "fire", "guard": "guard", "run": "run", "sneak": "sneak", "takedown": "strike", "order_allies": "order_allies", "interact": "interact", "dodge": "dodge", "power": "power", "power_2": "power_2", "power_3": "power_3", "switch_weapon": "switch_weapon", "aim_left": "aim_left", "aim_right": "aim_right", "aim_up": "aim_up", "aim_down": "aim_down", "order_follow": "order_follow", "order_hold": "order_hold", "order_guard": "order_guard"}
 const KEYS: Dictionary = {
 	&"infiltration_left": BlasterOpsBindings.KEYS.left, &"infiltration_right": BlasterOpsBindings.KEYS.right,
 	&"infiltration_up": BlasterOpsBindings.KEYS.up, &"infiltration_down": BlasterOpsBindings.KEYS.down,

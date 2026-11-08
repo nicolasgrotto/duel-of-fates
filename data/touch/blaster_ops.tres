@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="TouchLayoutData" format=3]
+
+[ext_resource type="Script" path="res://ui/touch/touch_button_data.gd" id="1_fm6lb"]
+[ext_resource type="Script" path="res://ui/touch/touch_layout_data.gd" id="2_ge3lk"]
+[ext_resource type="Script" path="res://ui/touch/touch_stick_data.gd" id="3_6y1qx"]
+
+[sub_resource type="Resource" id="Resource_eoy4u"]
+script = ExtResource("1_fm6lb")
+id = &"dodge"
+label_key = "TOUCH_DODGE"
+actions = Array[StringName]([&"blaster_ops_dodge"])
+offset = Vector2(-110, -330)
+
+[sub_resource type="Resource" id="Resource_oj664"]
+script = ExtResource("1_fm6lb")
+id = &"guard"
+label_key = "TOUCH_BLOCK"
+actions = Array[StringName]([&"blaster_ops_guard"])
+offset = Vector2(-110, -470)
+
+[sub_resource type="Resource" id="Resource_hx2d0"]
+script = ExtResource("1_fm6lb")
+id = &"strike"
+label_key = "TOUCH_STRIKE"
+actions = Array[StringName]([&"blaster_ops_strike"])
+offset = Vector2(-250, -400)
+
+[sub_resource type="Resource" id="Resource_0jyfl"]
+script = ExtResource("1_fm6lb")
+id = &"interact"
+label_key = "TOUCH_INTERACT"
+actions = Array[StringName]([&"blaster_ops_interact"])
+offset = Vector2(-250, -540)
+visible_when = &"interact"
+
+[sub_resource type="Resource" id="Resource_fp2i3"]
+script = ExtResource("1_fm6lb")
+id = &"run"
+label_key = "TOUCH_RUN"
+lit_when = &"running"
+actions = Array[StringName]([&"blaster_ops_run"])
+anchor = Vector2(0, 1)
+offset = Vector2(110, -540)
+diameter = 100.0
+
+[sub_resource type="Resource" id="Resource_2enw3"]
+script = ExtResource("1_fm6lb")
+id = &"sneak"
+label_key = "TOUCH_SNEAK"
+lit_when = &"sneaking"
+actions = Array[StringName]([&"blaster_ops_sneak"])
+anchor = Vector2(0, 1)
+offset = Vector2(230, -540)
+diameter = 100.0
+
+[sub_resource type="Resource" id="Resource_f8h72"]
+script = ExtResource("1_fm6lb")
+id = &"pause"
+glyph = 1
+actions = Array[StringName]([&"p1_pause"])
+anchor = Vector2(1, 0)
+offset = Vector2(-90, 90)
+diameter = 72.0
+
+[sub_resource type="Resource" id="Resource_l3opk"]
+script = ExtResource("1_fm6lb")
+id = &"power"
+label_key = "TOUCH_POWER"
+actions = Array[StringName]([&"blaster_ops_power"])
+offset = Vector2(-250, -260)
+
+[sub_resource type="Resource" id="Resource_bf8gp"]
+script = ExtResource("1_fm6lb")
+id = &"order_follow"
+label_key = "TOUCH_ORDER_FOLLOW"
+actions = Array[StringName]([&"blaster_ops_order_follow"])
+offset = Vector2(-500, -470)
+
+[sub_resource type="Resource" id="Resource_h4ove"]
+script = ExtResource("1_fm6lb")
+id = &"order_hold"
+label_key = "TOUCH_ORDER_HOLD"
+actions = Array[StringName]([&"blaster_ops_order_hold"])
+offset = Vector2(-640, -360)
+
+[sub_resource type="Resource" id="Resource_sv152"]
+script = ExtResource("1_fm6lb")
+id = &"order_guard"
+label_key = "TOUCH_ORDER_GUARD"
+actions = Array[StringName]([&"blaster_ops_order_guard"])
+offset = Vector2(-360, -360)
+
+[sub_resource type="Resource" id="Resource_e0vbr"]
+script = ExtResource("3_6y1qx")
+id = &"move"
+zone = Rect2(0, 0.2, 0.45, 0.8)
+analog = true
+left_action = &"blaster_ops_left"
+right_action = &"blaster_ops_right"
+up_action = &"blaster_ops_up"
+down_action = &"blaster_ops_down"
+
+[sub_resource type="Resource" id="Resource_kxf66"]
+script = ExtResource("3_6y1qx")
+id = &"aim"
+zone = Rect2(0.55, 0.2, 0.45, 0.8)
+rest_anchor = Vector2(1, 1)
+rest_offset = Vector2(-620, -250)
+analog = true
+left_action = &"blaster_ops_aim_left"
+right_action = &"blaster_ops_aim_right"
+up_action = &"blaster_ops_aim_up"
+down_action = &"blaster_ops_aim_down"
+fire_action = &"blaster_ops_fire"
+
+[resource]
+script = ExtResource("2_ge3lk")
+id = &"blaster_ops"
+sticks = Array[ExtResource("3_6y1qx")]([SubResource("Resource_e0vbr"), SubResource("Resource_kxf66")])
+buttons = Array[ExtResource("1_fm6lb")]([SubResource("Resource_eoy4u"), SubResource("Resource_oj664"), SubResource("Resource_hx2d0"), SubResource("Resource_0jyfl"), SubResource("Resource_fp2i3"), SubResource("Resource_2enw3"), SubResource("Resource_f8h72"), SubResource("Resource_l3opk")])
+menu_buttons = Array[ExtResource("1_fm6lb")]([SubResource("Resource_bf8gp"), SubResource("Resource_h4ove"), SubResource("Resource_sv152")])

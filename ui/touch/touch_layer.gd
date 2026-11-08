@@ -179,6 +179,7 @@ func _process(delta: float) -> void:
 		return
 	for view in _buttons:
 		view.visible = _condition(view.data.visible_when)
+		view.lit = view.data.lit_when != &"" and _condition(view.data.lit_when)
 	for finger in _fingers.values():
 		if finger.has("hold") and not finger["held"]:
 			finger["elapsed"] += delta

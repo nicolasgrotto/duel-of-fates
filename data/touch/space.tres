@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="TouchLayoutData" format=3]
+
+[ext_resource type="Script" path="res://ui/touch/touch_button_data.gd" id="1_gd7fg"]
+[ext_resource type="Script" path="res://ui/touch/touch_layout_data.gd" id="2_w3nwr"]
+[ext_resource type="Script" path="res://ui/touch/touch_stick_data.gd" id="3_yglxl"]
+
+[sub_resource type="Resource" id="Resource_ktkxs"]
+script = ExtResource("1_gd7fg")
+id = &"fire"
+label_key = "TOUCH_FIRE"
+actions = Array[StringName]([&"space_fire"])
+offset = Vector2(-150, -150)
+diameter = 128.0
+
+[sub_resource type="Resource" id="Resource_r2m1b"]
+script = ExtResource("1_gd7fg")
+id = &"secondary"
+label_key = "TOUCH_SECONDARY"
+actions = Array[StringName]([&"space_secondary"])
+offset = Vector2(-330, -150)
+
+[sub_resource type="Resource" id="Resource_ymeuh"]
+script = ExtResource("1_gd7fg")
+id = &"boost"
+label_key = "TOUCH_BOOST"
+actions = Array[StringName]([&"space_boost"])
+offset = Vector2(-150, -330)
+
+[sub_resource type="Resource" id="Resource_wlsls"]
+script = ExtResource("1_gd7fg")
+id = &"pause"
+glyph = 1
+actions = Array[StringName]([&"p1_pause"])
+anchor = Vector2(0.5, 0)
+offset = Vector2(0, 112)
+diameter = 72.0
+
+[sub_resource type="Resource" id="Resource_slq4t"]
+script = ExtResource("3_yglxl")
+id = &"steer"
+zone = Rect2(0, 0.2, 0.5, 0.8)
+analog = true
+left_action = &"space_left"
+right_action = &"space_right"
+up_action = &"space_thrust"
+down_action = &"space_reverse"
+
+[resource]
+script = ExtResource("2_w3nwr")
+id = &"space"
+sticks = Array[ExtResource("3_yglxl")]([SubResource("Resource_slq4t")])
+buttons = Array[ExtResource("1_gd7fg")]([SubResource("Resource_ktkxs"), SubResource("Resource_r2m1b"), SubResource("Resource_ymeuh"), SubResource("Resource_wlsls")])

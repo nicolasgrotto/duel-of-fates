@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="TouchLayoutData" format=3]
+
+[ext_resource type="Script" path="res://ui/touch/touch_button_data.gd" id="1_n7ywa"]
+[ext_resource type="Script" path="res://ui/touch/touch_layout_data.gd" id="2_thpm4"]
+[ext_resource type="Script" path="res://ui/touch/touch_stick_data.gd" id="3_mjkdj"]
+
+[sub_resource type="Resource" id="Resource_culk6"]
+script = ExtResource("1_n7ywa")
+id = &"dodge"
+label_key = "TOUCH_DODGE"
+actions = Array[StringName]([&"infiltration_dodge"])
+offset = Vector2(-110, -330)
+
+[sub_resource type="Resource" id="Resource_4vdei"]
+script = ExtResource("1_n7ywa")
+id = &"guard"
+label_key = "TOUCH_BLOCK"
+actions = Array[StringName]([&"infiltration_guard"])
+offset = Vector2(-110, -470)
+
+[sub_resource type="Resource" id="Resource_nbkeo"]
+script = ExtResource("1_n7ywa")
+id = &"strike"
+label_key = "TOUCH_STRIKE"
+actions = Array[StringName]([&"infiltration_takedown"])
+offset = Vector2(-250, -400)
+
+[sub_resource type="Resource" id="Resource_y0kgp"]
+script = ExtResource("1_n7ywa")
+id = &"interact"
+label_key = "TOUCH_INTERACT"
+actions = Array[StringName]([&"infiltration_interact"])
+offset = Vector2(-250, -540)
+visible_when = &"interact"
+
+[sub_resource type="Resource" id="Resource_ges08"]
+script = ExtResource("1_n7ywa")
+id = &"run"
+label_key = "TOUCH_RUN"
+lit_when = &"running"
+actions = Array[StringName]([&"infiltration_run"])
+anchor = Vector2(0, 1)
+offset = Vector2(110, -540)
+diameter = 100.0
+
+[sub_resource type="Resource" id="Resource_7i0yh"]
+script = ExtResource("1_n7ywa")
+id = &"sneak"
+label_key = "TOUCH_SNEAK"
+lit_when = &"sneaking"
+actions = Array[StringName]([&"infiltration_sneak"])
+anchor = Vector2(0, 1)
+offset = Vector2(230, -540)
+diameter = 100.0
+
+[sub_resource type="Resource" id="Resource_5o0em"]
+script = ExtResource("1_n7ywa")
+id = &"pause"
+glyph = 1
+actions = Array[StringName]([&"p1_pause"])
+anchor = Vector2(1, 0)
+offset = Vector2(-90, 90)
+diameter = 72.0
+
+[sub_resource type="Resource" id="Resource_fuipx"]
+script = ExtResource("1_n7ywa")
+id = &"order_follow"
+label_key = "TOUCH_ORDER_FOLLOW"
+actions = Array[StringName]([&"infiltration_order_follow"])
+offset = Vector2(-500, -470)
+
+[sub_resource type="Resource" id="Resource_rtovb"]
+script = ExtResource("1_n7ywa")
+id = &"order_hold"
+label_key = "TOUCH_ORDER_HOLD"
+actions = Array[StringName]([&"infiltration_order_hold"])
+offset = Vector2(-640, -360)
+
+[sub_resource type="Resource" id="Resource_ulk5n"]
+script = ExtResource("1_n7ywa")
+id = &"order_guard"
+label_key = "TOUCH_ORDER_GUARD"
+actions = Array[StringName]([&"infiltration_order_guard"])
+offset = Vector2(-360, -360)
+
+[sub_resource type="Resource" id="Resource_55j8s"]
+script = ExtResource("3_mjkdj")
+id = &"move"
+zone = Rect2(0, 0.2, 0.45, 0.8)
+analog = true
+left_action = &"infiltration_left"
+right_action = &"infiltration_right"
+up_action = &"infiltration_up"
+down_action = &"infiltration_down"
+
+[sub_resource type="Resource" id="Resource_p0iam"]
+script = ExtResource("3_mjkdj")
+id = &"aim"
+zone = Rect2(0.55, 0.2, 0.45, 0.8)
+rest_anchor = Vector2(1, 1)
+rest_offset = Vector2(-620, -250)
+analog = true
+left_action = &"infiltration_aim_left"
+right_action = &"infiltration_aim_right"
+up_action = &"infiltration_aim_up"
+down_action = &"infiltration_aim_down"
+fire_action = &"infiltration_attack"
+
+[resource]
+script = ExtResource("2_thpm4")
+id = &"operations"
+sticks = Array[ExtResource("3_mjkdj")]([SubResource("Resource_55j8s"), SubResource("Resource_p0iam")])
+buttons = Array[ExtResource("1_n7ywa")]([SubResource("Resource_culk6"), SubResource("Resource_4vdei"), SubResource("Resource_nbkeo"), SubResource("Resource_y0kgp"), SubResource("Resource_ges08"), SubResource("Resource_7i0yh"), SubResource("Resource_5o0em")])
+menu_buttons = Array[ExtResource("1_n7ywa")]([SubResource("Resource_fuipx"), SubResource("Resource_rtovb"), SubResource("Resource_ulk5n")])

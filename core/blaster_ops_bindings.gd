@@ -17,7 +17,10 @@ const MOVE_AXES: Dictionary = {"left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AX
 const AIM_AXES: Dictionary = {"aim_left": [JOY_AXIS_RIGHT_X, -1.0], "aim_right": [JOY_AXIS_RIGHT_X, 1.0], "aim_up": [JOY_AXIS_RIGHT_Y, -1.0], "aim_down": [JOY_AXIS_RIGHT_Y, 1.0]}
 const DPAD: Dictionary = {"left": JOY_BUTTON_DPAD_LEFT, "right": JOY_BUTTON_DPAD_RIGHT, "up": JOY_BUTTON_DPAD_UP, "down": JOY_BUTTON_DPAD_DOWN}
 const DEADZONE: float = 0.25
+const ORDER_ACTIONS: Array[String] = ["order_follow", "order_hold", "order_guard"]
+const MOUSE_BUTTONS: Dictionary = {"fire": MOUSE_BUTTON_LEFT, "guard": MOUSE_BUTTON_RIGHT}
 static var _users: int = 0
+static var _mouse_enabled: bool = true
 
 
 static func install(keys: Dictionary = {}, buttons: Dictionary = {}) -> void:
@@ -54,16 +57,41 @@ static func apply(keys: Dictionary, buttons: Dictionary) -> void:
 					InputMap.action_add_event(action, event.duplicate())
 		if MOVE_AXES.has(suffix):
 			_add_axis(action, MOVE_AXES[suffix])
-		if suffix in ["fire", "guard"]:
-			var mouse: InputEventMouseButton = InputEventMouseButton.new()
-			mouse.button_index = MOUSE_BUTTON_LEFT if suffix == "fire" else MOUSE_BUTTON_RIGHT
-			InputMap.action_add_event(action, mouse)
+		if MOUSE_BUTTONS.has(suffix) and _mouse_enabled:
+			_add_mouse(action, MOUSE_BUTTONS[suffix])
+	for suffix in ORDER_ACTIONS:
+		if not InputMap.has_action(PREFIX + suffix):
+			InputMap.add_action(PREFIX + suffix, DEADZONE)
 	for suffix in AIM_AXES:
 		var action: StringName = StringName(PREFIX + suffix)
 		if not InputMap.has_action(action):
 			InputMap.add_action(action, DEADZONE)
 		InputMap.action_erase_events(action)
 		_add_axis(action, AIM_AXES[suffix])
+
+
+static func set_mouse_enabled(enabled: bool) -> void:
+	_mouse_enabled = enabled
+	if _users == 0:
+		return
+	for suffix in MOUSE_BUTTONS:
+		var action: StringName = StringName(PREFIX + suffix)
+		for event in InputMap.action_get_events(action):
+			if event is InputEventMouseButton:
+				InputMap.action_erase_event(action, event)
+		if enabled:
+			_add_mouse(action, MOUSE_BUTTONS[suffix])
+	InfiltrationBindings.refresh()
+
+
+static func mouse_enabled() -> bool:
+	return _mouse_enabled
+
+
+static func _add_mouse(action: StringName, button: MouseButton) -> void:
+	var mouse: InputEventMouseButton = InputEventMouseButton.new()
+	mouse.button_index = button
+	InputMap.action_add_event(action, mouse)
 
 
 static func _button_taken(buttons: Dictionary, code: JoyButton) -> bool:
@@ -141,6 +169,6 @@ static func uninstall() -> void:
 	_users = maxi(_users - 1, 0)
 	if _users > 0:
 		return
-	for suffix in ACTIONS + AIM_AXES.keys():
+	for suffix in ACTIONS + AIM_AXES.keys() + ORDER_ACTIONS:
 		if InputMap.has_action(PREFIX + suffix):
 			InputMap.erase_action(PREFIX + suffix)

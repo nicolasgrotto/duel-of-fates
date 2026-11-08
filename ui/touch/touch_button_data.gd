@@ -11,3 +11,4 @@ enum Glyph { LABEL, PAUSE }
 @export var offset: Vector2 = Vector2.ZERO
 @export var diameter: float = 104.0
 @export var visible_when: StringName = &""
+@export var lit_when: StringName = &""

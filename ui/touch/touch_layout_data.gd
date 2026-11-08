@@ -5,3 +5,4 @@ extends Resource
 @export var sticks: Array[TouchStickData] = []
 @export var buttons: Array[TouchButtonData] = []
 @export var tap_action: StringName = &""
+@export var menu_buttons: Array[TouchButtonData] = []

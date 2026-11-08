@@ -365,7 +365,7 @@ Vale também para Arcade, Sobrevivência, Treino, Tutorial, Desafios, lutas da H
   - Esquiva
   - Corte (`strike`; na Infiltração, `takedown`)
   - Interagir: só aparece enquanto o aviso de contexto está na tela
-- **Correr** e **Furtivo** são dois botões pequenos (80 px) que alternam, acima do stick esquerdo, e ficam com a borda cheia enquanto ligados.
+- **Correr** e **Furtivo** são dois botões menores (100 px) que alternam, acima do stick esquerdo, e ficam com a borda cheia enquanto ligados.
 - **Poderes e arma:** os quadros de poder da HUD e a etiqueta de arma **são os botões**.
   - Tocar num quadro lança aquele poder.
   - Tocar na arma troca de arma.

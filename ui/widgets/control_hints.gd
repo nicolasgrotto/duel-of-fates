@@ -3,7 +3,10 @@ class_name ControlHints
 const SEPARATOR: String = "  ·  "
 const WEB_FEATURE: String = "web"
 const DPAD_ARROWS: Dictionary = {"up": "↑", "down": "↓", "left": "←", "right": "→"}
-const TOUCH_LAYOUTS: Array[TouchLayoutData] = [preload("res://data/touch/duel.tres")]
+const TOUCH_LAYOUTS: Array[TouchLayoutData] = [
+	preload("res://data/touch/duel.tres"), preload("res://data/touch/blaster_ops.tres"),
+	preload("res://data/touch/operations.tres"), preload("res://data/touch/space.tres"),
+]
 const TOUCH_HOLD_WEAPON: String = "TOUCH_HOLD_WEAPON"
 
 
@@ -110,7 +113,7 @@ static func hold_command_label() -> String:
 static func blaster_ops_hud_key(suffix: String) -> String:
 	var action: StringName = StringName(BlasterOpsBindings.PREFIX + suffix)
 	if touch_active():
-		return TranslationServer.translate(TOUCH_HOLD_WEAPON) if suffix == "order_allies" else touch_label(action)
+		return TranslationServer.translate(TOUCH_HOLD_WEAPON) if suffix == "order_allies" else ""
 	var label: String = ""
 	if not Input.get_connected_joypads().is_empty():
 		var buttons: PackedStringArray = button_names(action)

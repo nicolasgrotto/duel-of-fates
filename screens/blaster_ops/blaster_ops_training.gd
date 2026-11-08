@@ -1,5 +1,8 @@
 extends Node2D
 
+const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/blaster_ops.tres")
+const TOUCH_RUNNING: StringName = &"running"
+const TOUCH_SNEAKING: StringName = &"sneaking"
 const CONFIG: BlasterOpsConfig = BlasterOpsTraining.CONFIG
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const MAX_STEPS: int = 5
@@ -53,6 +56,9 @@ func open(params: Dictionary) -> void:
 	_arena = params.get("arena", BlasterOpsTraining.ARENA)
 	_equipment = params.get("loadout", BlasterOpsTraining.equipment(_character, _power_index))
 	controller = BlasterOpsPlayerController.new()
+	TouchLayer.show_layout(TOUCH_LAYOUT, _touch_condition)
+	InputDevice.touch_active_changed.connect(_on_touch_active_changed)
+	_on_touch_active_changed(InputDevice.is_touch_active())
 	sim = BlasterOpsSimulation.new(CONFIG, _arena, _equipment)
 	enemy_controller = BlasterOpsEnemyController.new(sim.map, sim.targets.size())
 	_stage = PixelStage.new(CONFIG.units_per_pixel)
@@ -170,9 +176,23 @@ func _build_pause() -> void:
 	_set_paused(false)
 
 
+func _touch_condition(id: StringName) -> bool:
+	match id:
+		TOUCH_RUNNING:
+			return controller.stance() == InfiltrationIntent.RUN
+		TOUCH_SNEAKING:
+			return controller.stance() == InfiltrationIntent.SNEAK
+	return false
+
+
+func _on_touch_active_changed(active: bool) -> void:
+	BlasterOpsBindings.set_mouse_enabled(not active)
+
+
 func _process(delta: float) -> void:
 	if sim == null:
 		return
+	TouchLayer.set_suppressed(paused)
 	if not paused and sim.player.health > 0.0:
 		_accumulator += delta
 		var steps: int = 0
@@ -243,7 +263,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_set_paused(not paused)
 		get_viewport().set_input_as_handled()
 	elif not paused:
-		if event is InputEventMouseMotion:
+		if event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION:
 			controller.point_at(get_global_mouse_position())
 		controller.handle_input(event)
 
@@ -294,5 +314,6 @@ func _restart() -> void:
 
 
 func _exit_tree() -> void:
+	TouchLayer.clear()
 	if sim != null:
 		BlasterOpsBindings.uninstall()

@@ -47,6 +47,14 @@ func setup(loadout: BlasterOpsLoadout, multiplier: float) -> void:
 		_slots.append(slot)
 
 
+func slot_count() -> int:
+	return _slots.size()
+
+
+func slot_control(index: int) -> Control:
+	return _slots[index]
+
+
 func show_state(state: BlasterOpsState) -> void:
 	for index in _slots.size():
 		var slot: AbilitySlot = _slots[index]

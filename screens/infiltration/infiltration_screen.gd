@@ -24,6 +24,12 @@ const GUIDE_REFRESH_FRAMES: int = 15
 const ABILITY_BOTTOM: float = 40.0
 const ABILITY_RESERVE: float = 356.0
 const WEAPON_CHIP_BOTTOM: float = 136.0
+const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/operations.tres")
+const TOUCH_ORDER_HOLD_SECONDS: float = 0.33
+const TOUCH_CHIP_LIFT: float = 600.0
+const TOUCH_INTERACT: StringName = &"interact"
+const TOUCH_RUNNING: StringName = &"running"
+const TOUCH_SNEAKING: StringName = &"sneaking"
 const TICK_COST_WINDOW: int = 300
 const SOUNDS: Dictionary = {
 	InfiltrationEvent.Type.SWING_STARTED: &"swing_light",
@@ -55,6 +61,8 @@ var _heat: HeatBar
 var _heat_row: HBoxContainer
 var _heat_label: Label
 var _abilities: AbilityBar
+var _mission_chips: VBoxContainer
+var _hints_box: CenterContainer
 var _weapon_chip: HudChip
 var _allies_chip: HudChip
 var _barrier_chip: HudChip
@@ -150,7 +158,8 @@ func _build_hud() -> void:
 	hud.add_child(top)
 	_card = ObjectiveCard.new()
 	top.add_child(_card)
-	hud.add_child(_build_mission_chips())
+	_mission_chips = _build_mission_chips()
+	hud.add_child(_mission_chips)
 	var prompt_box: CenterContainer = CenterContainer.new()
 	prompt_box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	prompt_box.offset_top = -PROMPT_BOTTOM
@@ -168,7 +177,8 @@ func _build_hud() -> void:
 	_prompt.visible = false
 	_prompt.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	prompt_column.add_child(_prompt)
-	hud.add_child(_build_hints())
+	_hints_box = _build_hints()
+	hud.add_child(_hints_box)
 	_abilities = AbilityBar.new()
 	_abilities.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	_abilities.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -194,6 +204,41 @@ func _build_hud() -> void:
 	_debug.offset_top = 190.0
 	_debug.visible = false
 	hud.add_child(_debug)
+	_show_touch_layout()
+	InputDevice.touch_active_changed.connect(_on_touch_active_changed)
+	_on_touch_active_changed(InputDevice.is_touch_active())
+
+
+func _show_touch_layout() -> void:
+	TouchLayer.show_layout(TOUCH_LAYOUT, _touch_condition)
+	for index in _abilities.slot_count():
+		TouchLayer.bind_control(_abilities.slot_control(index), [StringName(controller.prefix + AbilityBar.SUFFIXES[index])])
+	TouchLayer.bind_control(_weapon_chip, [StringName(controller.prefix + "switch_weapon")], TOUCH_ORDER_HOLD_SECONDS, _open_touch_orders)
+
+
+func _touch_condition(id: StringName) -> bool:
+	match id:
+		TOUCH_INTERACT:
+			return _prompt.visible
+		TOUCH_RUNNING:
+			return controller.stance() == InfiltrationIntent.RUN
+		TOUCH_SNEAKING:
+			return controller.stance() == InfiltrationIntent.SNEAK
+	return false
+
+
+func _open_touch_orders() -> void:
+	var progress: BlasterOpsMissionState = sim.mission as BlasterOpsMissionState
+	if progress != null and progress.living_allies(sim) > 0:
+		TouchLayer.show_popup(TOUCH_LAYOUT.menu_buttons)
+
+
+func _on_touch_active_changed(active: bool) -> void:
+	BlasterOpsBindings.set_mouse_enabled(not active)
+	var lift: float = TOUCH_CHIP_LIFT if active else 0.0
+	_mission_chips.offset_top = -ABILITY_BOTTOM - lift
+	_mission_chips.offset_bottom = -ABILITY_BOTTOM - lift
+	_hints_box.visible = not active
 
 
 func _build_hints() -> CenterContainer:
@@ -388,6 +433,7 @@ func _on_shop_purchase(offer: int) -> void:
 func _process(delta: float) -> void:
 	if sim == null:
 		return
+	TouchLayer.set_suppressed(paused or _finished)
 	if not paused and not _finished and sim.player.health > 0.0:
 		_accumulator += delta
 		var steps: int = 0
@@ -762,7 +808,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_set_paused(not paused)
 		get_viewport().set_input_as_handled()
 	elif not paused:
-		if event is InputEventMouseMotion:
+		if event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION:
 			controller.point_at(get_global_mouse_position())
 		controller.handle_input(event)
 
@@ -807,6 +853,7 @@ func _on_pause_chosen(option: StringName) -> void:
 			_restart_hints()
 			controller.reset_stance()
 			_setup_abilities()
+			_show_touch_layout()
 			_map_view.attach(sim)
 			_view.setup(sim, mode.mission_look() if mode != null else InfiltrationMode.current_look())
 			_set_paused(false)
@@ -821,6 +868,7 @@ func _on_pause_chosen(option: StringName) -> void:
 
 
 func _exit_tree() -> void:
+	TouchLayer.clear()
 	InfiltrationBindings.uninstall()
 	if is_instance_valid(_hum):
 		_hum.stop()
