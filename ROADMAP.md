@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Protagonista sem corpo próprio (decisão do autor, 09/11/2026):** usa o corpo desenhado do lutador do estilo (Guardião, Sombra, Garça ou Coldre). O item de imagens da protagonista na task 44 fica encerrado sem geração; na task 45, conferir cabelo e barba do jogador sobre cada corpo de estilo. Pipeline: arte-base resolvida pelos dados do personagem (`94d05be`); Coldre passou com zero erros.
+
 - [ ] **Suporte mobile (toque no navegador), pedido do autor (08/11/2026): implementado, aguarda o autor jogar no celular (PLAYTEST 33).** Mesma build Web no celular, todos os modos menos 2 Jogadores. Especificação em UI_UX › Toque; estrutura em ARCHITECTURE › Toque.
   - **O que entrou:**
     - controles de toque discretos (stick flutuante, botões redondos) que só aparecem quando o jogador usa o toque
