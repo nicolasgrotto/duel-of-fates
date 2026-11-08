@@ -303,3 +303,25 @@ Padrões de movimento (dados da fase, executados pelo controlador, nunca pela si
 Os sprites dos chefes reaproveitam os existentes (andador, Duelista e o atirador do atlas), com raio de corpo e cor de fase próprios; arte exclusiva fica para depois. O piloto automático dos testes completa a run com dano recebido reduzido a 12%: ele valida o fluxo, não o equilíbrio, que depende do autor jogando.
 
 **Cura.** Na Operação contínua, o poder Cura cura 45% do valor normal e recarrega 50% mais devagar. O descanso cura 25 (antes, 35). O resto de Operações não muda.
+
+## Ajustes depois de jogar a ampliação (1.2)
+
+Pedido do autor depois de jogar a run ampliada.
+
+**Repulsão dos inimigos.** A onda de choque do Duelista e do Andarilho do Fluxo empurra o jogador por **0,22 s**, com o deslocamento diminuindo a cada tick (soma igual aos 96 u de antes), em vez de levá-lo inteiro num único tick, o que parecia um teletransporte. Paredes e corpos continuam parando o deslize; a esquiva o interrompe. Vale para todas as Operações.
+
+**Dano de corte na run.** O corte da Operação contínua parte de **18** (1,8× os 10 dos outros modos de Operações). Sem nenhuma melhoria, um soldado cai em dois cortes, um Duelista em cinco e um chefe deixa de exigir mais de quarenta. Fio preciso continua somando 15% da base por nível.
+
+**Técnicas de lâmina.** Cinco melhorias novas, oferecidas a qualquer equipamento (todo personagem corta):
+
+| Técnica | Efeito por nível | Teto |
+| --- | --- | --- |
+| Giro | cada terceiro corte seguido (até 0,6 s entre eles) vira um giro de 360°, com +40% de dano | 2 |
+| Resposta | depois de aparar um corte ou devolver um disparo, o próximo corte em até 2 s causa +75% de dano | 2 |
+| Misericórdia | o corte termina inimigos que fiquem abaixo de 12% da vida máxima; nunca o chefe | 2 |
+| Sifão | cada corte que acerta devolve 1,5 de vida | 2 |
+| Lâmina longa | alcance do corte +14 u | 2 |
+
+Os efeitos ficam desligados (zero) no recurso de Operações e só a run os liga, por cópia local, como as outras melhorias.
+
+**Salas secretas.** Cerca de uma em três salas de combate ou elite (pela semente, nunca no tutorial nem no chefe) tem um esconderijo: um bolso de 3×3 aberto além da borda do trecho. Ele fica fechado por uma **porta trancada** visível ou por uma **parede falsa**, igual às outras. Um **interruptor escondido** numa parede do trecho, longe da entrada do bolso, abre a passagem quando é cortado ou atingido por um disparo do jogador. Pegar o esconderijo concede **um nível de melhoria** disponível, sorteado pela semente, aplicado ao concluir a sala; morrer na sala perde o prêmio. O bolso nunca guarda inimigo, saída nem terminal, e a sala pode ser vencida sem encontrá-lo.
