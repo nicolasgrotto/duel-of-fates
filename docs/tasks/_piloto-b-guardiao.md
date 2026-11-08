@@ -2,7 +2,7 @@
 
 08/11/2026. Corpo desenhado por pose (12 quadros em seis categorias) e braços desenhados presos ao rig, a partir das imagens do Codex em `art/source/guardian/pilot_b/` (revisão do Codex em `_revisao.md`, local). O Guardião aponta para `assets/characters/guardian_drawn/art.tres`; o Coldre e a protagonista continuam na arte original. A chave `FighterArt.drawn_body` (ligada por padrão no recurso derivado) volta ao rig se desligada; a arte original continua em `assets/characters/guardian/art.tres`, e trocar uma linha de `data/characters/guardian/guardian.tres` desfaz o piloto.
 
-**Nada aprovado ainda: a decisão é do autor, jogando.** As tasks 34 a 45 continuam suspensas.
+**Aprovado pelo autor em 08/11/2026** ("não ficou exatamente igual e detalhado na imagem, mas ficou bem parecido"), com três pedidos atendidos no mesmo dia: braço mais grosso, fim das piscadas e pés no chão. As tasks 34 a 45 estão liberadas.
 
 ## O que mudou na integração
 
@@ -43,7 +43,16 @@ As imagens de referência são as de baixo. O material completo (39 recortes por
 
 Folhas dos outros trajes: [Viajante](img/piloto_b_sheet_c1_b1.png), [Sentinela](img/piloto_b_sheet_c2_b2.png).
 
-## Limitações e propostas
+## Ajustes depois da aprovação
+
+- **Braço:** as peças de braço passam a ser reduzidas direto para as medidas e o pivô das peças originais: braço 26×11, antebraço 24×10, mão 8×7 e mão aberta 10×9 (antes 24×5, 20×5, 5×5 e 7×6). As fontes do Codex já chegavam finas (proporção 4,6:1).
+- **Piscadas:** tempo mínimo de 0,05 s por quadro. Em 20 s de IA × IA, as trocas de até 2 quadros caíram de 24 para 2, com o desenho ainda em 99,3% dos quadros.
+- **Pés:** o quadro acompanha os tornozelos vivos, com limite de 2 px. A distância entre a sola e o tornozelo ficou constante em cada quadro (p5 = p95), em vez de variar até 3 px.
+- **Sabre arremessado:** a luz acompanha o sabre em voo, e o desenho em voo usa as mesmas camadas da lâmina na mão.
+
+![Sabre arremessado com a luz acompanhando](img/sabre_arremessado.png)
+
+## Limitações e propostas (antes dos ajustes)
 
 - **Piscadas na troca de quadro.** Cerca de 20% das trocas duram 1 ou 2 quadros de tela. Proposta: tempo mínimo de permanência de 3 ticks no `DrawnBody` (só apresentação), medido de novo depois. A histerese maior não foi conclusiva: a taxa de quadros desta máquina variou muito entre as medições, por carga de outro processo.
 - **Pés ancorados na pelve.** Quando a pose viva difere da pose do quadro, os pés saem de 1 a 3 px do chão. Proposta: pivô no pé de apoio quando os dois pés estão no chão. É uma mudança só de apresentação, com risco de abrir a emenda do ombro; testar antes de decidir.

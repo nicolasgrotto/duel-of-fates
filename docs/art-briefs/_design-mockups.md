@@ -2,6 +2,8 @@
 
 Task 33. Este documento diz o que cada mockup precisa mostrar **antes** de qualquer tela ser implementada (tasks 48 a 51). O autor gera os mockups no Claude Design a partir daqui, compara com os critérios de aprovação de cada tela e aprova ou pede ajuste. Nenhum código muda nesta task.
 
+**Aprovado pelo autor em 08/11/2026.** A task 48 (fundos, Codex) pode começar, e as tasks 49 a 51 implementam a partir das pranchas.
+
 ## Regras para todos os mockups
 
 - **Mesma família.** As telas novas estendem o tema tático aprovado na 1.1 (design/UI_UX.md, "Componentes táticos"). Nada de tema novo, cor fora do `UiPalette` ou segunda fonte.
