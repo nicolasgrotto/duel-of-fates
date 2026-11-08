@@ -100,7 +100,7 @@ def run_parts(args):
         code = subprocess.call([godot, "--path", ROOT, "--resolution", "640x360", "res://tools/art/pipeline/rig_export.tscn", "--", args.id, os.path.abspath(layout_folder)])
         if code != 0:
             raise SystemExit(code)
-    base_art = os.path.join(ROOT, "assets", "characters", args.id, "art.tres")
+    base_art = variant.base_art_path(ROOT, args.id)
     with open(base_art, encoding="utf-8") as handle:
         pivots = variant.read_pivots(handle.read())
     source = steps.load_rgba(args.image)
@@ -154,7 +154,7 @@ def run_poses(args):
     output = os.path.join(ROOT, "art", "reference", args.id, "poses")
     palette = palettes.load(args.palette or args.id)
     mannequin.export(raw, ROOT, palette, output)
-    mannequin.arm_reference(os.path.join(ROOT, "assets", "characters", args.id), palette, output)
+    mannequin.arm_reference(os.path.dirname(variant.base_art_path(ROOT, args.id)), palette, output)
     return Report(), output
 
 

@@ -130,7 +130,7 @@ def build(identifier, reference, source, root, palette, report):
         steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{entry['name']}_n.png"))
         frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry)})
     arms = {}
-    base_art = os.path.join(root, "assets", "characters", identifier, "art.tres")
+    base_art = variant.base_art_path(root, identifier)
     fits = arm_fits(os.path.dirname(base_art), base_art) if os.path.exists(base_art) else {}
     for part in ARM_PARTS:
         path = os.path.join(source, f"arm_{part}.png")

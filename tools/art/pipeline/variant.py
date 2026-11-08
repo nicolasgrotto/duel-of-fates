@@ -9,6 +9,32 @@ NEWLINE = chr(10)
 DICT_LINE = "^{key} = \\{{(.*)\\}}$"
 
 
+BASE_REFERENCE = re.compile(r'path="res://([^"]+)" id="base_art"')
+ART_REFERENCE = re.compile(r'path="res://(assets/characters/[^"]+/art\.tres)"')
+
+
+def base_art_path(root, identifier):
+    data = os.path.join(root, "data", "characters", identifier, f"{identifier}.tres")
+    if os.path.exists(data):
+        with open(data, encoding="utf-8") as handle:
+            found = ART_REFERENCE.search(handle.read())
+        if found:
+            return original_art(root, os.path.join(root, *found.group(1).split("/")))
+    return os.path.join(root, "assets", "characters", identifier, "art.tres")
+
+
+def original_art(root, art_path):
+    seen = set()
+    while os.path.exists(art_path) and art_path not in seen:
+        seen.add(art_path)
+        with open(art_path, encoding="utf-8") as handle:
+            found = BASE_REFERENCE.search(handle.read())
+        if not found:
+            break
+        art_path = os.path.join(root, *found.group(1).split("/"))
+    return art_path
+
+
 def read_pivots(art_text):
     line = PIVOT_LINE.search(art_text).group(1)
     return {name: (float(x), float(y)) for name, x, y in re.findall(r'"(\w+)": Vector2\(([-0-9.]+), ([-0-9.]+)\)', line)}
