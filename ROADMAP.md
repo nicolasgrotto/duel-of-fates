@@ -4,7 +4,23 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
-- [ ] **Suporte mobile (toque no navegador), pedido do autor (08/11/2026).** Mesma build Web no celular, todos os modos menos 2 Jogadores. Especificação em UI_UX › Toque; estrutura em ARCHITECTURE › Toque.
+- [ ] **Suporte mobile (toque no navegador), pedido do autor (08/11/2026): implementado, aguarda o autor jogar no celular (PLAYTEST 33).** Mesma build Web no celular, todos os modos menos 2 Jogadores. Especificação em UI_UX › Toque; estrutura em ARCHITECTURE › Toque.
+  - **O que entrou:**
+    - controles de toque discretos (stick flutuante, botões redondos) que só aparecem quando o jogador usa o toque
+    - layouts em dados para duelo, Operações/Infiltração, treino de Operações e naves
+    - quadros de poder e arma da HUD tocáveis; cruz de ordens segurando a arma
+    - toda tela navegável por toque, com chip Voltar e chips de ação
+    - dicas e lições com o nome dos botões da tela
+    - aviso de retrato, tela cheia no Android, textos de leitura maiores
+    - perfil gráfico móvel conservador (sem glow, 2 luzes de lâmina)
+    - vibração do aparelho; debug com quatro dedos
+  - **Validação:**
+    - **1030 testes, zero falhas** (`build/mobile/tests_step8.log`), 23 novos em `tests/ui/test_touch_controls.gd`, `tests/core/test_input_device.gd` e `tests/blaster_ops/test_touch_operations.gd`
+    - **matriz idêntica à base** (hit 50801, clash 2350, lock 105, press 1; `build/mobile/matrix.log`); nenhum arquivo de `simulation/`, IA, personagens ou poderes mudou
+    - capturas nativas 20:9 de duelo, menus, Operações (dois sticks atirando) e naves (`build/mobile/shots/`)
+    - Web `dof-7cafe4ca` no Chrome em modo Android com toque, em 1600×720 e 915×412 (DPR 2): menu, Opções, seleção, duelo com dois dedos, pausa e retrato, sem erros no console (`build/mobile/webshots/`)
+    - desktop em 1280×720 e 1920×1080 sem controles de toque e sem erros
+  - **Não verificado (precisa do aparelho do autor):** sensação e alcance dos botões, FPS real em GPU de celular, tela cheia e trava de paisagem fora do Chrome headless, Safari no iPhone e teclado do aparelho no nome da História.
   - [x] 1. Documentação (UI_UX, DESIGN, ARCHITECTURE, ROADMAP)
   - [x] 2. Dispositivo em uso (`InputDevice`) e Opções › Toque
   - [x] 3. Camada de toque (stick, botões, layouts em dados) e layout do duelo
@@ -14,7 +30,7 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
   - [x] 7. Combate de naves
   - [x] 8. Web no celular: tela cheia, paisagem, teclado do aparelho, perfil de desempenho, vibração
   - [x] 9. Legibilidade no toque e debug (zonas e dedos no F3)
-  - [ ] 10. Validação final (testes, matriz, Chrome em modo móvel) e PLAYTEST para o telefone do autor
+  - [x] 10. Validação final (testes, matriz, Chrome em modo móvel) e PLAYTEST para o telefone do autor
 
 - [ ] **Operação contínua: ajustes depois de jogar (08/11/2026), aguarda o autor jogar.** Repulsão dos inimigos desliza o jogador por 0,22 s em vez de teleportá-lo (vale para todas as Operações). Corte da run parte de 18 de dano (1,8×) e cinco técnicas de lâmina entram nas melhorias: Giro (terceiro corte seguido em 360°), Resposta (corte forte depois de aparar ou devolver), Misericórdia (termina inimigos abaixo de 12%, nunca o chefe), Sifão (vida por corte) e Lâmina longa. Cerca de uma em três salas de combate ou elite tem um esconderijo atrás de porta trancada ou parede falsa, aberto por um interruptor escondido que se corta ou atinge com disparo; pegar o esconderijo dá um nível de melhoria ao concluir a sala. **1006 testes, zero falhas** (`build/v12_endless_fix/tests_full.log`), 15 novos em `test_endless_blade_and_secrets.gd`; o piloto ainda atravessa a run inteira. Capturas nativas das duas variantes do segredo (`build/v12_endless_fix/sheet_secret_*.png`). Nada do duelo mudou. **Para o autor:** jogar e dizer se o dano de corte e as técnicas acertaram o ritmo, e se o interruptor está escondido na medida (visível de perto, fácil de passar batido).
 

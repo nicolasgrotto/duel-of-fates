@@ -722,3 +722,27 @@ Logs completos em `C:/dev/dof-audio/build/`: `audio_tests_release.log` (976/0 an
 O autor gostou das músicas e relatou ambiência áspera e alta nos duelos. Ambience passa de −10 para −20 dB; faixas e nível de Music são mantidos. A seleção anterior deixa de poder substituir o tema da cena atual, e a ambiência da nova arena é reaplicada na troca de duelo. Validação: **66 verificações de áudio, zero falhas** (`build/v12_audio/mix_tests.log`); no nativo, menu → seleção → Refino → Santuário → Cidadela → menu, com os três temas de arena e as três ambiências corretos, nenhuma voz de música anterior após o crossfade e Ambience a −20 dB (`mix_routes_after.log`). Escuta do equilíbrio ajustado fica para o autor.
 
 Web atualizada após o commit: `dof-24f7832c`, servida em `127.0.0.1:8000` pelo worktree de áudio. Chrome em **1280×720 e 1920×1080**, percurso menu → seleção → duelo real, sem erros no console e com áudio capturado; picos de saída observados 0,374 e 0,399 lineares, abaixo de −1 dBFS. Evidências em `C:/dev/dof-audio/build/audio_mix_web_{1280,1920}.json`, `audio_mix_duel_*.png` e `audio_mix_web_*_0.webm`. A alteração não toca na simulação nem recompõe as faixas.
+
+## 33. Suporte mobile (toque no navegador)
+
+Abrir o link da build Web no celular (Chrome no Android; Safari no iPhone), em paisagem.
+
+| # | Teste | Esperado | Se falhar |
+| --- | --- | --- | --- |
+| 33.1 | Abrir em retrato | Tela escura pede para girar; em paisagem some | `RotateNotice` |
+| 33.2 | Primeiro toque (Android) | Tela cheia e paisagem travada; no iPhone o jogo usa a área visível | `InputDevice._input`, `head_include` |
+| 33.3 | Abertura, menus, Opções | Toque avança e escolhe; chip Voltar no alto à esquerda; setas `‹ ›` nas Opções; textos de leitura legíveis | `TouchActionBar`, `MenuList`, `readability.tres` |
+| 33.4 | Seleção de lutador | Chips de lâmina, visual, variante e poderes funcionam | `character_select.gd` |
+| 33.5 | Duelo: stick e botões | Andar, esquiva pelo stick para baixo, Rápido, Forte, Guarda (tocar apara), Esquiva, Pulo, Habilidade, Poder; dois dedos ao mesmo tempo | `data/touch/duel.tres`, `TouchLayer` |
+| 33.6 | Tamanho e alcance dos botões | O polegar alcança tudo sem cobrir a luta; se apertado, testar Tamanho 120/140% | `duel.tres` (posições), Opções › Tamanho |
+| 33.7 | Poder 4 (personagem com quarto poder) | Botão aparece só para ele e lança o quarto poder | `fourth_power`, `_touch_condition` |
+| 33.8 | Tutorial | Textos dizem "RÁPIDO", "GUARDA", "stick ↓" em vez de teclas | `ControlHints.touch_label` |
+| 33.9 | Treino e Galeria | Chips de boneco, gravar, reproduzir, caixas; galeria troca poder e tier | `training_panel.gd`, `gallery_panel.gd` |
+| 33.10 | Incursão | Stick esquerdo move, direito mira e atira; nenhum tiro ao tocar só o esquerdo; quadros de poder e arma tocáveis | `operations.tres`, `set_mouse_enabled` |
+| 33.11 | Ordens aos aliados | Segurar a arma abre Seguir/Ficar/Proteger; tocar dá a ordem | `_open_touch_orders`, `*_order_*` |
+| 33.12 | Infiltração | Correr e Furtivo acendem enquanto ligados; Usar aparece perto de terminal/porta | `lit_when`, `visible_when` |
+| 33.13 | Combate de naves | Stick gira e acelera; Disparo, Secundária e Impulso | `space.tres` |
+| 33.14 | História: nome | Teclado do aparelho abre no campo de nome | `experimental_virtual_keyboard` |
+| 33.15 | Desempenho | Duelo pesado e Incursão fluidos; se travar, anotar o aparelho e o FPS do `F3` (quatro dedos) | `EffectsConfig.mobile_*` |
+| 33.16 | Vibração (Android) | Golpe forte, choque e K.O. vibram; desligar em Opções para | `DuelRumble` |
+| 33.17 | Teclado ou controle no celular/tablet | Os controles de toque somem ao usar tecla ou controle e voltam ao tocar | `InputDevice` |
