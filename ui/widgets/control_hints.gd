@@ -3,15 +3,49 @@ class_name ControlHints
 const SEPARATOR: String = "  ·  "
 const WEB_FEATURE: String = "web"
 const DPAD_ARROWS: Dictionary = {"up": "↑", "down": "↓", "left": "←", "right": "→"}
+const TOUCH_LAYOUTS: Array[TouchLayoutData] = [preload("res://data/touch/duel.tres")]
+const TOUCH_HOLD_WEAPON: String = "TOUCH_HOLD_WEAPON"
+
+
+static func touch_active() -> bool:
+	return InputDevice.is_touch_active()
+
+
+static func touch_label(action: StringName) -> String:
+	for layout in TOUCH_LAYOUTS:
+		for button in layout.buttons:
+			if button.label_key != "" and button.actions.size() == 1 and button.actions[0] == action:
+				return TranslationServer.translate(button.label_key)
+		for stick in layout.sticks:
+			var key: String = _stick_key(stick, action)
+			if key != "":
+				return TranslationServer.translate(key)
+	return ""
+
+
+static func _stick_key(stick: TouchStickData, action: StringName) -> String:
+	if action == stick.fire_action:
+		return "TOUCH_STICK_AIM"
+	for direction in ["left", "right", "up", "down"]:
+		if action == stick.get(direction + "_action"):
+			return "TOUCH_STICK_" + direction.to_upper()
+	return ""
 
 
 static func key_label(action: StringName) -> String:
+	if touch_active():
+		return touch_label(action)
 	var keys: PackedStringArray = key_names(action)
 	return keys[0] if not keys.is_empty() else ""
 
 
 static func key_names(action: StringName) -> PackedStringArray:
 	var names: PackedStringArray = []
+	if touch_active():
+		var label: String = touch_label(action)
+		if label != "":
+			names.append(label)
+		return names
 	if not InputMap.has_action(action):
 		return names
 	for event in InputMap.action_get_events(action):
@@ -48,14 +82,23 @@ static func key_name(physical: Key) -> String:
 
 
 static func hint(action: StringName, text_key: String) -> String:
-	return "%s  %s" % [key_label(action), TranslationServer.translate(text_key)]
+	var label: String = key_label(action)
+	if label == "" and touch_active():
+		return ""
+	return "%s  %s" % [label, TranslationServer.translate(text_key)]
 
 
 static func line(hints: PackedStringArray) -> String:
-	return SEPARATOR.join(hints)
+	var shown: PackedStringArray = []
+	for entry in hints:
+		if entry != "":
+			shown.append(entry)
+	return SEPARATOR.join(shown)
 
 
 static func blaster_ops_hud_hint(suffix: String) -> String:
+	if touch_active() and blaster_ops_hud_key(suffix) == "":
+		return ""
 	return "%s  %s" % [blaster_ops_hud_key(suffix), TranslationServer.translate("BOPS_ACTION_" + suffix.to_upper())]
 
 
@@ -66,6 +109,8 @@ static func hold_command_label() -> String:
 
 static func blaster_ops_hud_key(suffix: String) -> String:
 	var action: StringName = StringName(BlasterOpsBindings.PREFIX + suffix)
+	if touch_active():
+		return TranslationServer.translate(TOUCH_HOLD_WEAPON) if suffix == "order_allies" else touch_label(action)
 	var label: String = ""
 	if not Input.get_connected_joypads().is_empty():
 		var buttons: PackedStringArray = button_names(action)
@@ -84,6 +129,9 @@ static func blaster_ops_hud_key(suffix: String) -> String:
 
 static func blaster_ops_hint(suffix: String) -> String:
 	var action: StringName = StringName(BlasterOpsBindings.PREFIX + suffix)
+	if touch_active():
+		var label: String = TranslationServer.translate(TOUCH_HOLD_WEAPON) if suffix == "order_allies" else touch_label(action)
+		return "%s  %s" % [label, TranslationServer.translate("BOPS_ACTION_" + suffix.to_upper())] if label != "" else ""
 	var names: PackedStringArray = key_names(action)
 	for event in InputMap.action_get_events(action):
 		if event is InputEventMouseButton:

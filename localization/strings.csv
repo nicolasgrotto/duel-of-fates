@@ -509,6 +509,12 @@ TOUCH_SPECIAL,HABIL.,ABILITY
 TOUCH_POWER,PODER,POWER
 TOUCH_FOURTH,PODER 4,POWER 4
 TOUCH_CONTROLS_PAGES,Duelo / Operações,Duel / Operations
+TOUCH_STICK_LEFT,stick ←,stick ←
+TOUCH_STICK_RIGHT,stick →,stick →
+TOUCH_STICK_UP,stick ↑,stick ↑
+TOUCH_STICK_DOWN,stick ↓,stick ↓
+TOUCH_STICK_AIM,stick direito,right stick
+TOUCH_HOLD_WEAPON,segure a arma,hold the weapon
 MENU_CONTROLS,Controles,Controls
 CONTROLS_TITLE,CONTROLES,CONTROLS
 CONTROL_MOVE,Mover,Move

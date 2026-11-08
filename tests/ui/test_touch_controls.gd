@@ -177,3 +177,15 @@ func _drag(layer: Node, index: int, point: Vector2) -> void:
 	event.index = index
 	event.position = point
 	layer._input(event)
+
+
+func test_hints_and_lessons_follow_the_touch_device() -> void:
+	var previous_mode: int = Settings.touch_mode
+	Settings.touch_mode = TOUCH_ON
+	assert_eq(ControlHints.key_label(&"p1_light_attack"), String(TranslationServer.translate("TOUCH_LIGHT")))
+	assert_eq(ControlHints.key_label(&"p1_evade"), String(TranslationServer.translate("TOUCH_STICK_DOWN")))
+	assert_eq(ControlHints.hint(&"ui_accept", "HINT_CONFIRM"), "")
+	assert_eq(ControlHints.line(PackedStringArray(["", "a", ""])), "a")
+	assert_eq(DuelObjective.format_keys("{block} + {light_attack}"), "%s + %s" % [TranslationServer.translate("TOUCH_BLOCK"), TranslationServer.translate("TOUCH_LIGHT")])
+	assert_eq(ControlHints.key_names(&"p1_pause"), PackedStringArray())
+	Settings.touch_mode = previous_mode
