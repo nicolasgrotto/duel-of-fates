@@ -24,3 +24,11 @@ túnica curta escura (`#1c1517`), corpo `#0f0c0d`, acabamento carmesim (`#7a1f24
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Túnica curta muito escura, faixa carmesim no pescoço e pontas no cinto, cabeça genérica descoberta sem marcas, cabelo curto e olhos âmbar. Ombros estreitos e tronco adiantado conforme manequins próprios. Bastão longo com empunhadura central lisa e duas lâminas vermelhas curtas, uma em cada ponta. A capa temporária da introdução fica na apresentação por código; não entra nos corpos de combate. Corpos sem braços ou armas, quatro peças da espessura própria, sem luz de borda.
+
+## Resultado das fontes —08/11/2026
+
+20 geradas,17 selecionadas,3 descartadas. Idle,12 corpos e4 peças completos; frames reaper: saída0,zero erros,IoU 0.889–1. Seleção/descartes por item em art/source/reaper/prompts.md. A guarda03 usou só o manequim como referência geométrica e materiais/paleta no prompt; identidade comparada visualmente ao idle. Bastão longo com duas lâminas curtas mantido no idle, sem trocar golpes. Capa temporária de introdução permanece por código, fora destes corpos de combate. Revisão e HTML locais em art/source/reaper/pilot_b/, fora do commit. Integração e aprovação humana pendentes.

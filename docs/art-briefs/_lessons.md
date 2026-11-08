@@ -131,3 +131,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Forja,08/11/2026
 
 33 geradas,17 selecionadas,16 descartadas. Contagem e motivo por item em art/source/forge/prompts.md. frames forge: saída0,zero erros,IoU 0.882–0.996. As tentativas04 de defense/walk_1/walk_2/walk_4 usaram só os manequins como referência geométrica, com identidade e paleta no prompt; comparação visual com idle manteve túnica, avental, barba e botas. As dobras ficaram mais simples nessas quatro fontes para manter a grade. Braços próprios mais grossos que os de Garça/Ceifador; sem trocar proporções. Revisão e HTML locais em art/source/forge/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Ceifador,08/11/2026
+
+20 geradas,17 selecionadas,3 descartadas. Contagem e motivo por item em art/source/reaper/prompts.md. frames reaper: saída0,zero erros,IoU 0.889–1. A guarda03 usou só o manequim como referência geométrica e materiais/paleta no prompt; identidade comparada visualmente ao idle. Bastão longo com duas lâminas curtas mantido no idle, sem trocar golpes. Capa temporária de introdução permanece por código, fora destes corpos de combate. Revisão e HTML locais em art/source/reaper/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
