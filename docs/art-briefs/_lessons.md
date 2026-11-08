@@ -159,3 +159,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Predestinado,09/11/2026
 
 20 geradas,17 selecionadas,3 descartadas. frames foretold: saída0,zero erros,IoU 0.912–0.993. Somente traje base. attack_302 e walk_202 usaram os próprios manequins como referência única e materiais no prompt, comparados ao idle areia/azul. Não foram gerados os trajes excluídos pelo autor; variante Eclipse fica para conferência na integração. Contagens e motivos por item em art/source/foretold/prompts.md; revisão/HTML locais fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Sombra Desperta,09/11/2026
+
+23 geradas,17 selecionadas,6 descartadas. frames awakened_shadow: saída0,zero erros,IoU 0.855–0.996. attack_102/guard02/walk_302/walk_402/walk_203 usaram só os próprios manequins como referência geométrica, com identidade e paleta no prompt; comparação visual com idle. walk_1 está em0,855, próximo do mínimo, e exige conferir a capa em movimento. Lâmina ciano temporária alta atrás da cabeça no idle, com margem esquerda estreita, sem corte reconhecido; cor final e espessura ficam na integração. Contagens e motivos por item em art/source/awakened_shadow/prompts.md; revisão/HTML locais fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
