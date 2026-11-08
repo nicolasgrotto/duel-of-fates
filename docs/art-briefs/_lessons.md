@@ -89,3 +89,9 @@ Menu: 3/3/0 (céu, nebulosa, estrelas próximas). Arena-piloto Refino: 3/3/0 (fo
 ## Task 34 — Sombra, 08/11/2026
 
 21 geradas, 17 selecionadas e 4 descartadas: idle 1/1/0; guard, attack_2, walk_3, walk_4 2/1/1 cada; demais oito corpos e quatro peças 1/1/0 cada. Primeiras tentativas descartadas por IoU 0,668, 0,686, 0,792 e 0,706. Reforçar as dimensões exatas e aumentar os blocos corrigiu a grade sem retocar originais. frames shadow: zero erros, IoU 0,951–0,997 nos 12 corpos e peças nas dimensões originais. Revisão local em art/source/shadow/pilot_b/_revisao.md; prompts completos em art/source/shadow/prompts.md. Identidade, costura, IK, trajes e desempenho integrados ainda dependem do outro agente e do autor. Nenhum limite do plano sinalizado. Próximos: Bastião e Vespa, sem DONE antes da aprovação humana.
+
+## Task 34 — Bastião, 08/11/2026
+
+36 geradas, 17 selecionadas, 19 descartadas. Contagem por pose e motivo de cada descarte em art/source/bastion/prompts.md. frames bastion: saída 0, zero erros, IoU 0,853–0,993 nos 12 corpos; quatro peças 28×13, 25×12, 8×7, 10×9. Guarda convertida 44×97 contra ocupado 42×92 no manequim; conferir em escala real antes de integrar. Riqueza, emenda e consistência animada não são comprovadas pelo IoU. Revisão e HTML locais em art/source/bastion/pilot_b/, fora do commit; nenhuma edição de original ou integração.
+
+Correção de método: o canvas do export inclui espaço para braços; subtrair 12 de largura/altura não encontra sempre o corpo ocupado. Medir a caixa de pixels do manequim e registrá-la antes do prompt. Referências de acabamento de outra pose podem induzir proporções erradas; manter o manequim prioritário e uma grade única grossa. Nenhuma ferramenta ou tolerância alterada. Sem limite do plano sinalizado. Continuidade: concluir dois quadros de caminhada da Vespa, depois task 36.
