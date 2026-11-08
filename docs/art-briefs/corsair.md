@@ -24,3 +24,11 @@ casaco curto de abas, colete justo e faixa cruzada no peito, cabelo preso; cinto
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Casaco curto de couro castanho com abas, colete azul-escuro justo, faixa diagonal simples e cabelo preso. Cinto e coldre mantidos dentro do próprio contorno. Cabo simples metálico de lâmina cobalto; mão auxiliar baixa diante do quadril conforme referência, arma compacta desenhada pelo jogo. Corpos sem braços/armas, quatro peças próprias; sem luz de borda.
+
+## Resultado das fontes —08/11/2026
+
+18 geradas,17 selecionadas,1 descartadas. Idle,12 corpos e4 peças completos; frames corsair: saída0,zero erros,IoU 0.941–0.996. Seleção/descartes por item em art/source/corsair/prompts.md. walk_102 usa o manequim como única referência geométrica e mantém casaco marrom, colete azul, cabelo preso e coldre vazio; identidade comparada ao idle. Arma de fogo só no idle, sem embuti-la nos corpos ou braços; montagem e apontamento ficam na integração. Revisão e HTML locais em art/source/corsair/pilot_b/, fora do commit. Integração e aprovação humana pendentes.

@@ -135,3 +135,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Ceifador,08/11/2026
 
 20 geradas,17 selecionadas,3 descartadas. Contagem e motivo por item em art/source/reaper/prompts.md. frames reaper: saída0,zero erros,IoU 0.889–1. A guarda03 usou só o manequim como referência geométrica e materiais/paleta no prompt; identidade comparada visualmente ao idle. Bastão longo com duas lâminas curtas mantido no idle, sem trocar golpes. Capa temporária de introdução permanece por código, fora destes corpos de combate. Revisão e HTML locais em art/source/reaper/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Corsária,08/11/2026
+
+18 geradas,17 selecionadas,1 descartadas. Contagem e motivo por item em art/source/corsair/prompts.md. frames corsair: saída0,zero erros,IoU 0.941–0.996. walk_102 usa o manequim como única referência geométrica e mantém casaco marrom, colete azul, cabelo preso e coldre vazio; identidade comparada ao idle. Arma de fogo só no idle, sem embuti-la nos corpos ou braços; montagem e apontamento ficam na integração. Revisão e HTML locais em art/source/corsair/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
