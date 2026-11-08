@@ -24,3 +24,11 @@ manto longo cor de pergaminho (`#8a7c5c`), corpo `#3c3a2c`, acabamento `#c9b98a`
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Manto longo de pergaminho, túnica interna oliva escura, acabamento areia, sem capuz. Cabeça genérica com barba longa branca e cabelo claro, ombros estreitos levemente curvados; mangas largas. Cabo cilíndrico simples de metal fosco, lâmina jade em guarda alta. Dobras amplas dentro dos manequins próprios. Corpos sem braços/armas, quatro peças próprias, sem luz de borda. Eremita e encaixe das variantes ficam na integração.
+
+## Resultado das fontes —08–09/11/2026
+
+18 geradas,17 selecionadas,1 descartadas. Idle,12 corpos e4 peças completos; frames elder: saída0,zero erros,IoU 0.878–0.991. Seleção/descartes por item em art/source/elder/prompts.md. guard02 usa só o manequim como referência geométrica, com barba branca e materiais descritos, comparados ao idle. Última execução completa de frames saiu0; a execução anterior interrompida foi repetida sem alteração no pipeline. Conferir continuidade da barba longa e da barra do manto nas transições; variante Eremita não verificada. Revisão e HTML locais em art/source/elder/pilot_b/, fora do commit. Integração e aprovação humana pendentes.

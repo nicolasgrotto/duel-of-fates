@@ -151,3 +151,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Soberano,08–09/11/2026
 
 20 geradas,17 selecionadas,3 descartadas. Contagem e motivo por item em art/source/sovereign/prompts.md. frames sovereign: saída0,zero erros,IoU 0.897–1. Idle02 selecionado e copiado byte a byte para idle_01; primeiro idle preservado como idle_01_discard por barra parecida com glifos. Todos os mantos selecionados têm barra lisa sem os desenhos do manequim. guard02/dodge_202 usam manequim como referência única, mantendo capuz sem rosto e olho âmbar; comparar transição das dobras na integração. Revisão e HTML locais em art/source/sovereign/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Ancião,08–09/11/2026
+
+18 geradas,17 selecionadas,1 descartadas. Contagem e motivo por item em art/source/elder/prompts.md. frames elder: saída0,zero erros,IoU 0.878–0.991. guard02 usa só o manequim como referência geométrica, com barba branca e materiais descritos, comparados ao idle. Última execução completa de frames saiu0; a execução anterior interrompida foi repetida sem alteração no pipeline. Conferir continuidade da barba longa e da barra do manto nas transições; variante Eremita não verificada. Revisão e HTML locais em art/source/elder/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
