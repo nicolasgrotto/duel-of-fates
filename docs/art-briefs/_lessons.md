@@ -168,9 +168,13 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 
 17 geradas,17 candidatas selecionadas visualmente,0 descartadas; idle,12 corpos e4 peças. Referências próprias usadas; não alongar capa ausente no manequim-base. frames holster saiu1: base art.tres ausente, embora dados usem Guardião. Claude disponibilizará a base por decisão do autor; pipeline não foi alterado. Conversão/IoU/medidas finais pendentes; não liberar o conjunto. Detalhes em art/source/holster/prompts.md e docs/art-briefs/_holster-pipeline.md; revisão/HTML locais fora do commit.
 
-## Protagonista — referências pendentes,09/11/2026
+## Protagonista — histórico da pendência,09/11/2026
 
-0 geradas,0 selecionadas,0 descartadas. O autor escolheu manequins próprios, ainda não disponíveis nesta conferência. Não reaproveitar silhuetas de outros lutadores para contornar a dependência. Ponto de parada em art/source/protagonist/prompts.md; revisão local sem folha de contato, pois não há imagens.
+0 geradas,0 selecionadas,0 descartadas. A solicitação anterior de manequins próprios estava pendente nesta conferência; foi substituída pela decisão do autor de09/11/2026 registrada abaixo. Não representa um bloqueio atual.
+
+## Protagonista — encerrada sem geração,09/11/2026
+
+Por decisão do autor, Técnica usa Guardião, Fúria usa Sombra, Voo usa Garça e Coldre usa Coldre (rig do Guardião). Não gerar corpo, manequins ou peças próprios; usar as fontes e a saída de pipeline de cada lutador de estilo. A task45, de integração pelo Claude Code, deve conferir todas as combinações de cabelo e barba escolhidas pelo jogador sobre os quatro corpos desenhados. Totais da sequência inalterados:457 geradas,316 selecionadas,141 descartadas; protagonista0/0/0. Brief e registro atualizados, revisões locais fora do commit. Nenhum asset novo ou alteração de pipeline nesta decisão.
 
 ## Fontes — Coldre,09/11/2026
 

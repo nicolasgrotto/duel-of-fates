@@ -1,7 +1,14 @@
-# Protagonista — registro de dependência e ponto de parada
+# Protagonista — item encerrado sem geração
 
 09/11/2026. 0 imagens geradas,0 selecionadas,0 descartadas. Nenhum pedido enviado ao gerador para este item.
 
-O autor escolheu usar manequins próprios que indicará/disponibilizará. A pasta art/reference/protagonist/ continua ausente na conferência final. Não substituir por Guardião, Sombra ou Garça e não inventar proporções. Faltam os 12 pares <pose>_body_x6.png/<pose>_full_x6.png e arms_x6.png próprios, com a base necessária ao comando frames protagonist.
+Decisão do autor em 09/11/2026, registrada no ROADMAP pelo commit d9c5f24 e no brief: a protagonista usa o corpo do lutador do estilo escolhido na campanha. Essa decisão substitui a solicitação anterior de manequins próprios. Não há imagens ou referências próprias a gerar/exportar, nem comando frames protagonist a executar nesta etapa.
 
-Ponto de continuidade: quando o autor indicar essas referências, conferir o brief, proporções, traje-base e paleta; gerar idle,12 corpos e4 braços próprios, uma imagem por pedido; preservar todas as tentativas e rodar frames protagonist. Só liberar com zero erros e conferência do encaixe. As roupas configuráveis, variantes e integração não foram verificadas. Nenhuma task marcada DONE. Os demais itens disponíveis foram executados. Sem limite do plano sinalizado.
+| Estilo | Corpo reutilizado |
+| --- | --- |
+| Técnica | Guardião |
+| Fúria | Sombra |
+| Voo | Garça |
+| Coldre | Coldre, com rig do Guardião |
+
+Ponto de continuidade: integração da task 45, com Claude Code, para conferir no jogo cada combinação de cabelo e barba escolhida pelo jogador sobre os quatro corpos desenhados. As roupas configuráveis, variantes e integração não foram verificadas por este agente. Nenhuma task marcada DONE; a aprovação visual do restante do lote continua pendente. Totais da sequência inalterados:457 geradas,316 selecionadas,141 descartadas. Sem limite do plano sinalizado.
