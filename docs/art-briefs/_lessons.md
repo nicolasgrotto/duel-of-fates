@@ -95,3 +95,8 @@ Menu: 3/3/0 (céu, nebulosa, estrelas próximas). Arena-piloto Refino: 3/3/0 (fo
 36 geradas, 17 selecionadas, 19 descartadas. Contagem por pose e motivo de cada descarte em art/source/bastion/prompts.md. frames bastion: saída 0, zero erros, IoU 0,853–0,993 nos 12 corpos; quatro peças 28×13, 25×12, 8×7, 10×9. Guarda convertida 44×97 contra ocupado 42×92 no manequim; conferir em escala real antes de integrar. Riqueza, emenda e consistência animada não são comprovadas pelo IoU. Revisão e HTML locais em art/source/bastion/pilot_b/, fora do commit; nenhuma edição de original ou integração.
 
 Correção de método: o canvas do export inclui espaço para braços; subtrair 12 de largura/altura não encontra sempre o corpo ocupado. Medir a caixa de pixels do manequim e registrá-la antes do prompt. Referências de acabamento de outra pose podem induzir proporções erradas; manter o manequim prioritário e uma grade única grossa. Nenhuma ferramenta ou tolerância alterada. Sem limite do plano sinalizado. Continuidade: concluir dois quadros de caminhada da Vespa, depois task 36.
+
+
+## Fontes — Vespa, 08/11/2026
+
+31 geradas, 17 selecionadas, 14 descartadas. Contagem por item e cada motivo em art/source/wasp/prompts.md. frames wasp: saída 0, zero erros, IoU 0.883–0.979. O próprio manequim definiu a espessura; duas lâminas somente no idle, sem alteração de golpe ou coreografia. Peças reduzidas às medidas originais 26×11, 24×10, 8×7, 10×9. A caminhada 4 final mede 40×83 células, igual à caixa ocupada do manequim. Revisão e HTML locais em art/source/wasp/pilot_b/, fora do commit. Sem retoque, integração ou aprovação humana. Sem limite do plano sinalizado.

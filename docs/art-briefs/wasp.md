@@ -16,7 +16,20 @@ Herda [_style-base.md](_style-base.md). Referência: `art/reference/wasp/`. Task
 
 túnica curta cor de areia (`#5c4a33`), corpo `#2a2219`; sem capuz; rabo de cavalo castanho-claro; faixas nos antebraços. Muito inclinada para a frente, baixa. **Duas lâminas curtas e finas**: uma à frente, outra invertida para trás. Cabos com empunhadura.
 
-## A definir na task
+## Direção definida para o caminho B — 08/11/2026
+
+- Silhueta: baixa, ágil, muito inclinada para a frente, túnica curta e rabo de cavalo castanho-claro sem capuz. Corpo e braços seguem a espessura do próprio manequim; não copiar outro lutador.
+- Roupa: tecido de areia com grandes dobras e costura discreta, roupa de baixo marrom-escura, faixas foscas nos antebraços, botas leves e cinto simples; nenhuma marca ou ornamento.
+- Paleta: rampas da Vespa em _palettes.md, 16 cores. Rosto feminino genérico e cabelo preso legível na grade. Sem luz de lâmina pintada nos corpos ou peças.
+- Armas: duas lâminas curtas finas amarelas, cabos curtos escuros com emissor metálico simples. Uma alta à frente e outra baixa invertida atrás conforme o manequim full. Nenhum pedido muda golpe, mão que corta ou coreografia.
+- Produção: idle de identidade; depois 12 corpos inteiros sem braços, mãos, cabos ou lâminas, nas poses exatas; quatro peças de braço guiadas pelo próprio arms_x6.png. Tronco completo e ombros fechados.
+- Prompts e contagens em art/source/wasp/prompts.md; seleção do agente separada da aprovação humana.
+
+## Resultado das fontes — 08/11/2026
+
+31 geradas, 17 selecionadas e 14 descartadas. Idle, 12 corpos sem braços e quatro peças completos; frames wasp com saída 0, zero erros, IoU 0,883–0,979. Contagens por item, cada descarte e seleção final em art/source/wasp/prompts.md. Revisão e folha HTML locais em art/source/wasp/pilot_b/, fora do commit. Duas lâminas preservadas no idle; nenhuma mudança de golpe, coreografia ou integração. Aprovação humana pendente.
+
+## Entregáveis da task
 
 - **Silhueta distinta:** o que torna este lutador reconhecível pintado de preto.
 - **Roupa:** materiais e camadas, sem símbolo nem emblema.
