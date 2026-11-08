@@ -213,6 +213,9 @@ func _event_of(kind: EndlessOpsEvent.Kind) -> EndlessOpsEvent:
 
 
 func _upgrades(column: VBoxContainer) -> void:
+	if run.secret_upgrade >= 0:
+		var found: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[run.secret_upgrade]
+		_icon_line(column, found.icon, tr("ENDLESS_SECRET_REWARD") % tr(found.name_key))
 	_menu = _list(column)
 	for index in run.offers:
 		var upgrade: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[index]

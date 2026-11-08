@@ -14,6 +14,7 @@ var cover_revision: int = 0
 var aura_indices: PackedInt32Array = []
 var _aura_pulse_ticks: int = 0
 var _close_strike_ready_tick: int = 0
+var secret_cache_point: Vector2 = Vector2.INF
 
 
 func _init(configuration: BlasterOpsConfig, data: InfiltrationMapData, equipment: BlasterOpsLoadout, mission_data: InfiltrationMissionData = null) -> void:
@@ -36,6 +37,8 @@ func _init(configuration: BlasterOpsConfig, data: InfiltrationMapData, equipment
 		var enemy: BlasterOpsEnemyData = target_data[index] as BlasterOpsEnemyData
 		if enemy != null and enemy.aura != BlasterOpsEnemyData.Aura.NONE:
 			aura_indices.append(index)
+	if data is BlasterOpsArenaData and (data as BlasterOpsArenaData).secret_cache.x >= 0:
+		secret_cache_point = (Vector2((data as BlasterOpsArenaData).secret_cache) + Vector2.ONE * 0.5) * data.tile_size
 	if mission_data is BlasterOpsMissionData:
 		mission = BlasterOpsMissionState.new(mission_data as BlasterOpsMissionData)
 		arena.reserve_barriers(operations.barrier_slots, operations.field_barrier.health)
@@ -55,6 +58,7 @@ func step(intent: InfiltrationIntent, enemy_intents: Array[InfiltrationIntent] =
 	_advance_operations()
 	_apply_intent(intent)
 	_advance_push()
+	_claim_secret()
 	_step_targets()
 	_resolve_swing()
 	_step_bolts()
@@ -301,6 +305,8 @@ func _advance_operations() -> void:
 			state.blade_drawn = state.switch_to_blade
 			_emit(InfiltrationEvent.Type.WEAPON_SWITCHED, 0, int(state.blade_drawn), player.position)
 	state.absorb_ticks = maxi(state.absorb_ticks - 1, 0)
+	state.chain_ticks = maxi(state.chain_ticks - 1, 0)
+	state.riposte_ticks = maxi(state.riposte_ticks - 1, 0)
 	state.boost_ticks = maxi(state.boost_ticks - 1, 0)
 	if state.heal_ticks > 0:
 		state.heal_ticks -= 1
@@ -361,9 +367,10 @@ func _apply_intent(intent: InfiltrationIntent) -> void:
 		player.swing_tick = 0
 		player.swing_id += 1
 		player.swing_aim = player.aim
+		_begin_blade_technique()
 		_spend_vigor(config.swing_vigor)
 		_close_parry()
-		_emit(InfiltrationEvent.Type.SWING_STARTED, 0, -1, player.position)
+		_emit(InfiltrationEvent.Type.SWING_STARTED, 0, -1, player.position, 1.0 if state.spin_swing else 0.0)
 		InfiltrationPerception.noise(self, player.position, config.combat_noise, 0)
 	if state.power_ticks > 0:
 		state.power_ticks -= 1
@@ -425,15 +432,16 @@ func _resolve_swing() -> void:
 	super._resolve_swing()
 	if not swing_active():
 		return
+	var degrees: float = swing_degrees()
 	var progress: float = float(player.swing_tick - config.startup_ticks()) / config.active_ticks()
-	var first: float = lerpf(-config.swing_degrees * 0.5, config.swing_degrees * 0.5, progress)
-	var last: float = first + config.swing_degrees / config.active_ticks()
+	var first: float = lerpf(-degrees * 0.5, degrees * 0.5, progress)
+	var last: float = first + degrees / config.active_ticks()
 	for index in arena.covers.size():
 		var cover: BlasterOpsCover = arena.covers[index]
 		if cover.health <= 0.0 or cover.deployed or cover.data.door or cover.last_swing_id == player.swing_id:
 			continue
 		var point: Vector2 = (Vector2(cover.data.cell) + Vector2.ONE * 0.5) * map.tile_size
-		if not InfiltrationGeometry.in_sector(player.position, player.swing_aim, point, config.swing_reach, config.swing_degrees, map.tile_size * 0.5):
+		if not InfiltrationGeometry.in_sector(player.position, player.swing_aim, point, config.swing_reach, degrees, map.tile_size * 0.5):
 			continue
 		var angle: float = rad_to_deg(player.swing_aim.angle_to(point - player.position))
 		if angle < first - InfiltrationGeometry.EPSILON or angle > last + InfiltrationGeometry.EPSILON:
@@ -442,7 +450,10 @@ func _resolve_swing() -> void:
 		if InfiltrationGeometry.wall_fraction(map, player.position, near_edge) != INF:
 			continue
 		cover.last_swing_id = player.swing_id
-		_damage_cover(index, config.swing_damage, near_edge)
+		if cover.data.trigger:
+			reveal_secret(index)
+		else:
+			_damage_cover(index, config.swing_damage, near_edge)
 
 
 func _move_player(desired: Vector2, dash: bool = false) -> void:
@@ -598,6 +609,8 @@ func _step_bolts() -> void:
 					var damage: float = _armored_damage(victim - 1, bolt.damage, bolt.origin)
 					_emit(InfiltrationEvent.Type.BOLT_HIT, bolt.owner, victim, bolt.position, damage)
 					_damage_target(victim - 1, damage, false, bolt.origin)
+				elif cover >= 0 and arena.covers[cover].data.trigger and bolt.owner == 0:
+					reveal_secret(cover)
 				elif cover >= 0:
 					_damage_cover(cover, bolt.damage, bolt.position)
 			if not bolt.active:
@@ -694,7 +707,7 @@ func _actor_impact(bolt: BlasterOpsBolt, end: Vector2, actor: InfiltrationActor)
 
 func _damage_cover(index: int, damage: float, point: Vector2) -> void:
 	var cover: BlasterOpsCover = arena.covers[index]
-	if cover.data.door:
+	if cover.data.door or cover.data.trigger:
 		_emit(InfiltrationEvent.Type.COVER_HIT, 0, index, point, 0.0)
 		return
 	cover.health = maxf(cover.health - damage, 0.0)
@@ -734,6 +747,7 @@ func _resolve_player_bolt(candidate: InfiltrationBolt) -> void:
 			bolt.reflected = true
 			bolt.velocity = player.aim * bolt.data.speed * (bolt.data.perfect_reflect_speed if perfect else 1.0)
 			_emit(InfiltrationEvent.Type.BOLT_REFLECTED, 0, bolt.shooter + 1, bolt.position, 1.0 if perfect else 0.0)
+			_arm_riposte()
 		else:
 			_spend_vigor(bolt.data.guard_vigor)
 			bolt.active = false
@@ -961,6 +975,7 @@ func _resolve_enemy_melee(index: int, data: BlasterOpsEnemyData, actor: BlasterO
 		if player.parry_age >= 0:
 			actor.stun_ticks = Ticks.from_seconds(operations.melee_parry_stun)
 			_emit(InfiltrationEvent.Type.BOLT_REFLECTED, 0, index + 1, actor.position)
+			_arm_riposte()
 		else:
 			_spend_vigor(data.melee_guard_vigor)
 			_emit(InfiltrationEvent.Type.BOLT_BLOCKED, index + 1, 0, player.position)
@@ -975,7 +990,60 @@ func _step_melee(index: int, data: InfiltrationEnemyData, intent: InfiltrationIn
 
 
 func swing_damage() -> float:
-	return config.swing_damage * _dealt_scale()
+	var technique: float = 1.0
+	if state.spin_swing:
+		technique += operations.blade_spin_bonus
+	if state.riposte_swing:
+		technique += operations.blade_riposte_bonus
+	return config.swing_damage * _dealt_scale() * technique
+
+
+func swing_degrees() -> float:
+	return 360.0 if state.spin_swing else config.swing_degrees
+
+
+func _begin_blade_technique() -> void:
+	state.chain_count = state.chain_count + 1 if state.chain_ticks > 0 else 1
+	state.chain_ticks = config.swing_ticks() + Ticks.from_seconds(operations.blade_chain_seconds)
+	state.spin_swing = operations.blade_spin_bonus > 0.0 and operations.blade_spin_every > 0 and state.chain_count % operations.blade_spin_every == 0
+	state.riposte_swing = operations.blade_riposte_bonus > 0.0 and state.riposte_ticks > 0
+	if state.riposte_swing:
+		state.riposte_ticks = 0
+
+
+func _arm_riposte() -> void:
+	if operations.blade_riposte_bonus > 0.0:
+		state.riposte_ticks = Ticks.from_seconds(operations.blade_riposte_seconds)
+
+
+func _swing_hit(index: int, damage: float) -> float:
+	if damage <= 0.0:
+		return damage
+	var target: InfiltrationActor = targets[index]
+	var boss: int = (mission as BlasterOpsMissionState).definition.phase_target if mission is BlasterOpsMissionState else -1
+	if operations.blade_execute_ratio > 0.0 and index != boss and target.health - damage <= target_data[index].health * operations.blade_execute_ratio:
+		damage = maxf(damage, target.health)
+	if operations.blade_siphon > 0.0 and not aftermath:
+		player.health = minf(player.health + operations.blade_siphon, operations.health)
+	return damage
+
+
+func reveal_secret(index: int) -> void:
+	if state.secret_open:
+		return
+	state.secret_open = true
+	_emit(InfiltrationEvent.Type.SECRET_FOUND, 0, index, cover_center(index))
+	for door in arena.covers.size():
+		if arena.covers[door].data.door and arena.covers[door].data.secret:
+			open_door(door)
+
+
+func _claim_secret() -> void:
+	if not state.secret_open or state.secret_claimed or secret_cache_point == Vector2.INF:
+		return
+	if player.position.distance_to(secret_cache_point) <= operations.secret_claim_radius + player.radius:
+		state.secret_claimed = true
+		_emit(InfiltrationEvent.Type.SECRET_CLAIMED, 0, -1, secret_cache_point)
 
 
 func _dealt_scale() -> float:

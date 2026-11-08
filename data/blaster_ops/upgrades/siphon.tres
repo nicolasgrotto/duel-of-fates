@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/up_siphon.png" id="icon"]
+
+[resource]
+script = ExtResource("script")
+id = &"siphon"
+name_key = "ENDLESS_UP_SIPHON"
+icon = ExtResource("icon")
+description_key = "ENDLESS_UP_SIPHON_DESC"
+property = &"blade_siphon"
+amount = 1.5
+additive = true
+limit = 2

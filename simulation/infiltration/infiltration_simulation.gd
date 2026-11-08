@@ -207,24 +207,33 @@ func _resolve_swing() -> void:
 		var target: InfiltrationActor = targets[index]
 		if target.health <= 0.0 or target.last_swing_id == player.swing_id:
 			continue
-		if not InfiltrationGeometry.in_sector(player.position, player.swing_aim, target.position, config.swing_reach, config.swing_degrees, config.body_radius):
+		var degrees: float = swing_degrees()
+		if not InfiltrationGeometry.in_sector(player.position, player.swing_aim, target.position, config.swing_reach, degrees, config.body_radius):
 			continue
 		var progress: float = float(player.swing_tick - config.startup_ticks()) / config.active_ticks()
 		var angle: float = rad_to_deg(player.swing_aim.angle_to(target.position - player.position))
-		var first: float = lerpf(-config.swing_degrees * 0.5, config.swing_degrees * 0.5, progress)
-		var last: float = first + config.swing_degrees / config.active_ticks()
+		var first: float = lerpf(-degrees * 0.5, degrees * 0.5, progress)
+		var last: float = first + degrees / config.active_ticks()
 		if angle < first - InfiltrationGeometry.EPSILON or angle > last + InfiltrationGeometry.EPSILON:
 			continue
 		if InfiltrationGeometry.wall_fraction(map, player.position, target.position) != INF:
 			continue
 		target.last_swing_id = player.swing_id
-		var damage: float = _armored_damage(index, swing_damage(), player.position)
+		var damage: float = _swing_hit(index, _armored_damage(index, swing_damage(), player.position))
 		_emit(InfiltrationEvent.Type.SWING_HIT if damage > 0.0 else InfiltrationEvent.Type.BOLT_BLOCKED, 0, index + 1, target.position, damage)
 		_damage_target(index, damage)
 
 
 func swing_damage() -> float:
 	return config.swing_damage
+
+
+func swing_degrees() -> float:
+	return config.swing_degrees
+
+
+func _swing_hit(_index: int, damage: float) -> float:
+	return damage
 
 
 func _step_targets() -> void:

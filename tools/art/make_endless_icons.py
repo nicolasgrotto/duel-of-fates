@@ -13,6 +13,7 @@ TONES = {
     "room_combat": "accent", "room_elite": "eclipse", "room_rest": "aurora", "room_event": "accent", "room_boss": "eclipse",
     "up_blade": "accent", "up_cadence": "accent", "up_capacity": "accent", "up_cooling": "accent",
     "up_deflection": "accent", "up_dodge": "accent", "up_health": "accent", "up_power": "accent",
+    "up_spin": "accent", "up_riposte": "accent", "up_mercy": "accent", "up_siphon": "accent", "up_reach": "accent",
     "event_recruit": "aurora", "event_power": "aurora", "event_blood_pact": "eclipse", "event_depot": "aurora",
     "event_spring": "aurora", "event_training": "aurora",
     "mod_fragile": "eclipse", "mod_haste": "eclipse", "mod_heat": "eclipse",
@@ -84,6 +85,24 @@ def glyph(icon_id):
     elif icon_id == "up_power":
         ring((3, 3, 21, 21), 2)
         polygon([(13, 3), (7, 13), (12, 13), (10, 21), (17, 10), (12, 10)])
+    elif icon_id == "up_spin":
+        draw.arc((3, 3, 21, 21), 40, 330, fill=255, width=3)
+        polygon([(17, 1), (23, 7), (16, 9)])
+        line([(9, 15), (15, 9)], 2)
+    elif icon_id == "up_riposte":
+        line([(3, 5), (12, 2), (21, 5), (20, 14), (12, 21), (4, 14), (3, 5)], 2)
+        line([(7, 17), (17, 7)], 3)
+    elif icon_id == "up_mercy":
+        line([(12, 2), (12, 15)], 4)
+        line([(6, 17), (18, 17)], 3)
+        box((3, 20, 21, 22))
+    elif icon_id == "up_siphon":
+        polygon([(8, 4), (13, 12), (13, 15), (10, 18), (6, 18), (3, 15), (3, 12)])
+        line([(11, 21), (21, 3)], 3)
+    elif icon_id == "up_reach":
+        line([(3, 20), (15, 8)], 4)
+        line([(15, 3), (21, 3), (21, 9)], 2)
+        line([(16, 8), (21, 3)], 2)
     elif icon_id == "event_recruit":
         disc((4, 3, 10, 9))
         box((3, 10, 11, 20))

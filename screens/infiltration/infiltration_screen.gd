@@ -441,6 +441,11 @@ func _present_events() -> void:
 		_view.on_event(event)
 		if event.type == InfiltrationEvent.Type.STAGE_COMPLETED:
 			_card.flash(tr("OPS_HUD_STAGE_DONE"), Settings.reduced_effects)
+		elif event.type == InfiltrationEvent.Type.SECRET_FOUND:
+			_card.flash(tr("ENDLESS_SECRET_FOUND"), Settings.reduced_effects)
+		elif event.type == InfiltrationEvent.Type.SECRET_CLAIMED:
+			_card.flash(tr("ENDLESS_SECRET_CLAIMED"), Settings.reduced_effects)
+			AudioDirector.play_ui(&"ui_confirm")
 		if event.type in [InfiltrationEvent.Type.WAVE_STARTED, InfiltrationEvent.Type.PHASE_CHANGED, InfiltrationEvent.Type.BARRIER_PLACED, InfiltrationEvent.Type.EXTRACTION_OPENED, InfiltrationEvent.Type.STAGE_COMPLETED]:
 			AudioDirector.play_ui(&"ui_confirm")
 		if BlasterOpsAudio.SOUNDS.has(event.type) and not SOUNDS.has(event.type):
@@ -524,6 +529,8 @@ func _update_presentation(alpha: float) -> void:
 		]
 		_debug.text += "\nalarm %s  reinforcements %d  tick %d us avg / %d us max  active %d" % [sim.alarm_active(), sim.reinforcement_ticks, _tick_average, _tick_worst, _active_enemies()]
 		_debug.text += "\nheat %.1f  burst %d / %d  dodge %d / %d  power %d slot %d cooldowns %d %d %d  channel %d  absorb %d  heal %d  boost %d  area %d" % [sim.state.heat, sim.state.burst_left, sim.state.burst_ticks, sim.state.dodge_age, sim.state.dodge_cooldown, sim.state.power_ticks, sim.state.cast_slot, sim.state.power_cooldown, sim.state.power_cooldown_2, sim.state.power_cooldown_3, sim.state.channel_ticks, sim.state.absorb_ticks, sim.state.heal_ticks, sim.state.boost_ticks, sim.state.area_ticks]
+		_debug.text += "
+push %d  chain %d / %d  spin %s  riposte %d / %s  secret %s / %s" % [sim.state.push_ticks, sim.state.chain_count, sim.state.chain_ticks, sim.state.spin_swing, sim.state.riposte_ticks, sim.state.riposte_swing, sim.state.secret_open, sim.state.secret_claimed]
 		if sim.mission is BlasterOpsMissionState:
 			var progress: BlasterOpsMissionState = sim.mission as BlasterOpsMissionState
 			_debug.text += "\nwave %d prep %d phase %d damage %.1f hits %d/%d barriers %d" % [progress.wave_index, progress.intermission_ticks, progress.phase_index, progress.damage_taken, progress.hits, progress.attempts, progress.barriers_placed]

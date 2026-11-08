@@ -7,6 +7,7 @@ enum Shape { OPEN, PILLARS, CROSS, CORNER, RING }
 const CATALOG: EndlessOpsCatalog = preload("res://data/blaster_ops/roguelite/catalog.tres")
 const FORMAT_VERSION: int = 2
 const LAYOUT_SALT: int = 0x5EED
+const SECRET_SALT: int = 0x5EC7
 
 var seed_value: int
 var tutorial: bool
@@ -29,6 +30,7 @@ var boss: int = 0
 var event_offers: PackedInt32Array = []
 var allies: Array[StringName] = []
 var powers: Array[StringName] = []
+var secret_upgrade: int = -1
 
 
 func _init(run_seed: int = 1, guided: bool = false) -> void:
@@ -67,6 +69,14 @@ func _layout() -> void:
 	for node in nodes:
 		node["shape"] = Shape.OPEN if tutorial or not CATALOG.shapes else rng.randi_range(0, Shape.size() - 1)
 		node["wave_seed"] = rng.randi()
+	var secrets: RandomNumberGenerator = RandomNumberGenerator.new()
+	secrets.seed = seed_value ^ SECRET_SALT
+	for node in nodes:
+		var roll: float = secrets.randf()
+		var variant: int = secrets.randi_range(EndlessOpsBuilder.Secret.DOOR, EndlessOpsBuilder.Secret.FALSE_WALL)
+		node["secret_seed"] = secrets.randi()
+		var kind: EndlessOpsRoom.Kind = CATALOG.rooms[node.room].kind
+		node["secret"] = variant if not tutorial and kind in [EndlessOpsRoom.Kind.COMBAT, EndlessOpsRoom.Kind.ELITE] and roll < CATALOG.secret_chance else EndlessOpsBuilder.Secret.NONE
 
 
 func reachable(index: int) -> bool:
@@ -83,7 +93,12 @@ func enter(index: int) -> bool:
 		return false
 	current = index
 	phase = Phase.ROOM
+	secret_upgrade = -1
 	return true
+
+
+func has_secret(index: int) -> bool:
+	return index >= 0 and index < nodes.size() and int(nodes[index].get("secret", 0)) != EndlessOpsBuilder.Secret.NONE
 
 
 func room() -> EndlessOpsRoom:
@@ -182,6 +197,16 @@ func _grant_random(count: int) -> void:
 		_grant(pool[rng.randi_range(0, pool.size() - 1)])
 
 
+func _grant_secret() -> void:
+	var pool: PackedInt32Array = _eligible()
+	if pool.is_empty():
+		return
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = int(nodes[current].secret_seed)
+	secret_upgrade = pool[rng.randi_range(0, pool.size() - 1)]
+	_grant(secret_upgrade)
+
+
 func _offer_events() -> void:
 	event_offers.clear()
 	var pool: PackedInt32Array = []
@@ -225,6 +250,8 @@ func complete(sim: BlasterOpsSimulation) -> bool:
 	visited.append(current)
 	if room().kind == EndlessOpsRoom.Kind.ELITE:
 		elites += 1
+	if sim.state.secret_claimed:
+		_grant_secret()
 	health = minf(health + room().heal, maximum_health())
 	_keep_allies(sim)
 	if room().kind == EndlessOpsRoom.Kind.EVENT:
@@ -338,7 +365,7 @@ static func resume(value: Dictionary) -> EndlessOpsRun:
 	var run: EndlessOpsRun = EndlessOpsRun.new(value.seed)
 	var saved_levels: Variant = value.get("levels")
 	var path: Variant = value.get("visited")
-	if typeof(saved_levels) != TYPE_PACKED_INT32_ARRAY or saved_levels.size() != run.levels.size() or typeof(path) != TYPE_PACKED_INT32_ARRAY or path.size() >= CATALOG.steps:
+	if typeof(saved_levels) != TYPE_PACKED_INT32_ARRAY or saved_levels.size() > run.levels.size() or typeof(path) != TYPE_PACKED_INT32_ARRAY or path.size() >= CATALOG.steps:
 		return null
 	for index in saved_levels.size():
 		if saved_levels[index] < 0 or saved_levels[index] > CATALOG.upgrades[index].limit:
@@ -357,6 +384,7 @@ static func resume(value: Dictionary) -> EndlessOpsRun:
 	run.costume = int(value.get("costume", 0))
 	run.blade = int(value.get("blade", 0))
 	run.levels = saved_levels.duplicate()
+	run.levels.resize(CATALOG.upgrades.size())
 	run.phase = value.phase
 	run.current = int(value.get("current", -1))
 	if run.current != (-1 if path.is_empty() else path[-1]) or (run.phase == Phase.UPGRADE and path.is_empty()):

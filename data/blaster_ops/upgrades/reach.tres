@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/blaster_ops/roguelite/endless_ops_upgrade.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/endless/up_reach.png" id="icon"]
+
+[resource]
+script = ExtResource("script")
+id = &"reach"
+name_key = "ENDLESS_UP_REACH"
+icon = ExtResource("icon")
+description_key = "ENDLESS_UP_REACH_DESC"
+property = &"swing_reach"
+amount = 14.0
+additive = true
+limit = 2

@@ -132,7 +132,7 @@ func test_every_upgrade_stacks_from_base_and_stops_at_cap() -> void:
 	assert_almost(config.heat_capacity, 160.0)
 	assert_almost(config.health, 145.0)
 	assert_almost(config.dodge_cooldown, BlasterOpsTraining.CONFIG.dodge_cooldown * 0.7)
-	assert_almost(config.swing_damage, BlasterOpsTraining.CONFIG.swing_damage * 1.45)
+	assert_almost(config.swing_damage, BlasterOpsTraining.CONFIG.swing_damage * EndlessOpsRun.CATALOG.blade_damage_scale * 1.45)
 	assert_almost(config.cooling_rate, BlasterOpsTraining.CONFIG.cooling_rate * 1.6)
 	assert_almost(config.duel_config.parry_window, BlasterOpsTraining.CONFIG.duel_config.parry_window + 0.09)
 	assert_almost(BlasterOpsTraining.CONFIG.heat_capacity, 100.0)

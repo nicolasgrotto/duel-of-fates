@@ -39,6 +39,13 @@ var pulse_ticks: int = 0
 var push_offset: Vector2 = Vector2.ZERO
 var push_ticks: int = 0
 var push_total: int = 0
+var chain_count: int = 0
+var chain_ticks: int = 0
+var spin_swing: bool = false
+var riposte_ticks: int = 0
+var riposte_swing: bool = false
+var secret_open: bool = false
+var secret_claimed: bool = false
 
 
 func cooldown(slot: int) -> int:

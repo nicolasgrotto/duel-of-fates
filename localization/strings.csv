@@ -1602,3 +1602,16 @@ ENDLESS_CHUNK_POST,Posto,Post
 ENDLESS_CHUNK_GALLERY,Galeria,Gallery
 ENDLESS_CHUNK_HANGAR,Hangar,Hangar
 ENDLESS_CHUNK_LOCK,Eclusa,Lock
+ENDLESS_UP_SPIN,Giro,Spin
+ENDLESS_UP_SPIN_DESC,Cada terceiro corte seguido gira 360° com +40% de dano por nível.,Every third chained cut spins 360° for +40% damage per level.
+ENDLESS_UP_RIPOSTE,Resposta,Riposte
+ENDLESS_UP_RIPOSTE_DESC,"Depois de aparar ou devolver um disparo, o próximo corte em 2 s causa +75% de dano por nível.","After a parry or a returned bolt, the next cut within 2 s deals +75% damage per level."
+ENDLESS_UP_MERCY,Misericórdia,Mercy
+ENDLESS_UP_MERCY_DESC,"O corte termina inimigos abaixo de 12% da vida por nível, exceto o chefe.","Cuts finish enemies below 12% health per level, except the boss."
+ENDLESS_UP_SIPHON,Sifão,Siphon
+ENDLESS_UP_SIPHON_DESC,"Cada corte que acerta devolve 1,5 de vida por nível.",Each cut that lands restores 1.5 health per level.
+ENDLESS_UP_REACH,Lâmina longa,Long blade
+ENDLESS_UP_REACH_DESC,Alcance do corte +14 por nível.,Cut reach +14 per level.
+ENDLESS_SECRET_FOUND,Passagem secreta aberta,Secret passage open
+ENDLESS_SECRET_CLAIMED,Esconderijo: melhoria ao concluir a sala,Cache: upgrade when the room is cleared
+ENDLESS_SECRET_REWARD,Esconderijo: +1 nível de %s,Cache: +1 level of %s

@@ -3,9 +3,12 @@ extends RefCounted
 
 
 const ALLY_OFFSET: float = 0.6
+const SECRET_SWITCH_DISTANCE: int = 6
+
+enum Secret { NONE, DOOR, FALSE_WALL }
 
 
-static func map_for(chunk: EndlessOpsChunk, modifiers: PackedInt32Array, shape: int = EndlessOpsRun.Shape.OPEN) -> BlasterOpsArenaData:
+static func map_for(chunk: EndlessOpsChunk, modifiers: PackedInt32Array, shape: int = EndlessOpsRun.Shape.OPEN, secret: int = Secret.NONE, secret_seed: int = 0) -> BlasterOpsArenaData:
 	var source: BlasterOpsArenaData = chunk.source.map as BlasterOpsArenaData
 	var map: BlasterOpsArenaData = BlasterOpsArenaData.new()
 	map.id = chunk.id
@@ -35,7 +38,91 @@ static func map_for(chunk: EndlessOpsChunk, modifiers: PackedInt32Array, shape: 
 		cover.door = false
 		cover.health *= cover_scale
 		map.covers.append(cover)
+	_add_secret(map, chunk, secret, secret_seed)
 	return map
+
+
+static func _add_secret(map: BlasterOpsArenaData, chunk: EndlessOpsChunk, secret: int, secret_seed: int) -> void:
+	if secret == Secret.NONE:
+		return
+	var width: int = map.width()
+	var height: int = map.rows.size()
+	var protected: Dictionary = {}
+	for cell in _key_cells(chunk):
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				protected[cell + Vector2i(dx, dy)] = true
+	var doors: Array[Vector2i] = []
+	for y in range(2, height - 2):
+		if _open_cell(map, Vector2i(width - 2, y)) and not protected.has(Vector2i(width - 2, y)):
+			doors.append(Vector2i(width - 1, y))
+	for x in range(2, width - 2):
+		if _open_cell(map, Vector2i(x, height - 2)) and not protected.has(Vector2i(x, height - 2)):
+			doors.append(Vector2i(x, height - 1))
+	if doors.is_empty():
+		return
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = secret_seed
+	var door: Vector2i = doors[rng.randi_range(0, doors.size() - 1)]
+	var switches: Array[Vector2i] = []
+	for y in height:
+		for x in width:
+			var cell: Vector2i = Vector2i(x, y)
+			if map.rows[y].unicode_at(x) == 35 and absi(x - door.x) + absi(y - door.y) >= SECRET_SWITCH_DISTANCE and _touches_open(map, cell):
+				switches.append(cell)
+	if switches.is_empty():
+		return
+	var trigger: Vector2i = switches[rng.randi_range(0, switches.size() - 1)]
+	var right: bool = door.x == width - 1
+	var room: Rect2i = Rect2i(Vector2i(width, door.y - 1), Vector2i(3, 3)) if right else Rect2i(Vector2i(door.x - 1, height), Vector2i(3, 3))
+	if right:
+		for y in height:
+			map.rows[y] += "####"
+	else:
+		for row in 4:
+			map.rows.append("#".repeat(width))
+	for y in range(room.position.y, room.end.y):
+		for x in range(room.position.x, room.end.x):
+			_carve(map, Vector2i(x, y))
+	_carve(map, door)
+	map.covers.append(_secret_cover(door, true, secret == Secret.FALSE_WALL, false))
+	map.covers.append(_secret_cover(trigger, false, false, true))
+	map.secret_room = room
+	map.secret_cache = room.get_center()
+
+
+static func _secret_cover(cell: Vector2i, door: bool, hidden: bool, trigger: bool) -> BlasterOpsCoverData:
+	var cover: BlasterOpsCoverData = BlasterOpsCoverData.new()
+	cover.cell = cell
+	cover.health = 1.0
+	cover.door = door
+	cover.secret = door
+	cover.hidden = hidden
+	cover.trigger = trigger
+	return cover
+
+
+static func _carve(map: BlasterOpsArenaData, cell: Vector2i) -> void:
+	map.rows[cell.y] = map.rows[cell.y].substr(0, cell.x) + "." + map.rows[cell.y].substr(cell.x + 1)
+
+
+static func _open_cell(map: BlasterOpsArenaData, cell: Vector2i) -> bool:
+	if cell.y < 0 or cell.y >= map.rows.size() or cell.x < 0 or cell.x >= map.width():
+		return false
+	var tile: int = map.rows[cell.y].unicode_at(cell.x)
+	if tile == 35 or tile == 67:
+		return false
+	for cover in map.covers:
+		if cover.cell == cell:
+			return false
+	return true
+
+
+static func _touches_open(map: BlasterOpsArenaData, cell: Vector2i) -> bool:
+	for step in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		if _open_cell(map, cell + step):
+			return true
+	return false
 
 
 static func shape_walls(chunk: EndlessOpsChunk, shape: int) -> Array[Vector2i]:
@@ -165,7 +252,7 @@ static func mission_for(run: EndlessOpsRun) -> BlasterOpsMissionData:
 	mission.title_key = room.name_key
 	mission.briefing_key = "ENDLESS_INTRO"
 	mission.objective = InfiltrationMissionData.Objective.INCURSION
-	mission.map = map_for(chunk, run.modifiers, int(node.get("shape", EndlessOpsRun.Shape.OPEN)))
+	mission.map = map_for(chunk, run.modifiers, int(node.get("shape", EndlessOpsRun.Shape.OPEN)), int(node.get("secret", Secret.NONE)), int(node.get("secret_seed", 0)))
 	mission.tutorial = run.tutorial
 	mission.intermission_seconds = catalog.stage_prep_seconds
 	mission.enemy_damage_scale = catalog.tutorial_damage_scale if run.tutorial else catalog.damage_scale
@@ -288,6 +375,7 @@ static func configuration(run: EndlessOpsRun) -> BlasterOpsConfig:
 	var config: BlasterOpsConfig = BlasterOpsTraining.CONFIG.duplicate() as BlasterOpsConfig
 	config.duel_config = config.duel_config.duplicate() as CombatConfig
 	var armed: bool = run.has_blaster()
+	config.swing_damage *= EndlessOpsRun.CATALOG.blade_damage_scale
 	for index in run.levels.size():
 		var upgrade: EndlessOpsUpgrade = EndlessOpsRun.CATALOG.upgrades[index]
 		var alternative: bool = not armed and upgrade.blade_property != &""

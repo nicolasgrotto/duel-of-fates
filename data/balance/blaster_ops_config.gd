@@ -32,6 +32,18 @@ extends InfiltrationConfig
 @export var blast_flinch: float = 0.3
 @export var enemy_push_seconds: float = 0.22
 
+@export_group("Blade techniques")
+@export var blade_chain_seconds: float = 0.6
+@export var blade_spin_every: int = 3
+@export var blade_spin_bonus: float = 0.0
+@export var blade_riposte_bonus: float = 0.0
+@export var blade_riposte_seconds: float = 2.0
+@export var blade_execute_ratio: float = 0.0
+@export var blade_siphon: float = 0.0
+
+@export_group("Secrets")
+@export var secret_claim_radius: float = 40.0
+
 @export_group("Limits")
 @export var max_active_enemies: int = 24
 @export var max_allies: int = 6

@@ -180,7 +180,7 @@ func _draw_blade() -> void:
 	var player: InfiltrationActor = sim.player
 	var location: Vector2 = _snap(player.previous.lerp(player.position, alpha))
 	var facing: Vector2 = player.swing_aim if player.swing_tick >= 0 else player.aim
-	var half: float = sim.config.swing_degrees * 0.5
+	var half: float = sim.swing_degrees() * 0.5
 	var swing_blend: float = 0.0
 	var swing_angle: float = -half
 	if player.swing_tick >= 0:
