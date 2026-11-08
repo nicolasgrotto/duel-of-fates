@@ -28,3 +28,11 @@ Por código, ou só formas genéricas e sem prompt de rosto. Nunca citar franqui
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Manto quase preto até o chão, capuz fundo, gola alta e ombros estreitos adiantados, sem armadura. Rosto completamente na sombra, apenas olhos âmbar; formas genéricas, sem descrição de feições. Cabo metálico simples de pomo curto; lâmina carmesim adiantada e mão livre recuada conforme referência. Corpos sem braços/armas e quatro peças próprias, sem luz de borda. Traje alternativo fica na integração.
+
+## Resultado das fontes —08–09/11/2026
+
+20 geradas,17 selecionadas,3 descartadas. Idle,12 corpos e4 peças completos; frames sovereign: saída0,zero erros,IoU 0.897–1. Seleção/descartes por item em art/source/sovereign/prompts.md. Idle02 selecionado e copiado byte a byte para idle_01; primeiro idle preservado como idle_01_discard por barra parecida com glifos. Todos os mantos selecionados têm barra lisa sem os desenhos do manequim. guard02/dodge_202 usam manequim como referência única, mantendo capuz sem rosto e olho âmbar; comparar transição das dobras na integração. Revisão e HTML locais em art/source/sovereign/pilot_b/, fora do commit. Integração e aprovação humana pendentes.
