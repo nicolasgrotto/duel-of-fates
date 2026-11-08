@@ -119,3 +119,7 @@ frames shadow, bastion e wasp executados novamente: saída 0 e zero erros nos tr
 ## Fontes — Haste,08/11/2026
 
 45 geradas,17 selecionadas,28 descartadas. Contagem e motivo por item em art/source/lance/prompts.md. frames lance: saída0,zero erros,IoU 0.864–0.998. Os 12 primeiros corpos foram descartados por botas claras, mesmo quando a pose passou; o conjunto final usa botas escuras. A tentativa09 de guard usou o manequim como única referência geométrica e a paleta no texto; identidade comparada visualmente ao idle. Cabo em haste e alcance dos golpes preservados, sem alteração de dados. Revisão e HTML locais em art/source/lance/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Inventário individual das primeiras tentativas
+
+ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Bastião e Vespa que apareciam apenas em grupos ou faixas. Inclui cópias de preservação com _discard; essas cópias não são novas gerações e não alteram as contagens registradas. Nenhuma imagem foi criada ou retocada nesta conferência.
