@@ -24,3 +24,19 @@ Herda [_style-base.md](_style-base.md). Referência: `art/reference/holster/`. T
 - **Poses-chave, nesta ordem:** idle, ataque, hit; depois bloqueio, andar, habilidade, poderes.
 - **Retrato (task 46):** busto de 64×64.
 - **Prompt final e resultado:** registrar aqui, com o número de tentativas.
+
+## Direção das fontes — caminho B
+
+Fonte-base conforme manequim próprio e paleta atual: túnica e capa terrosas em camadas, botas escuras, cabelo castanho curto e rosto genérico. Cinto com coldre simples no quadril; arma original desenhada pelo jogo, sem gravar pistola ou rifle no corpo. Guarda compacta de lâmina ciano, mão auxiliar na posição da referência. Corpos sem braços/armas e quatro peças próprias, sem luz de borda. Roupas, rostos e cabelos configuráveis da História ficam na integração, sem prometer cobertura por uma única identidade.
+
+## Conferência do manequim próprio —08/11/2026
+
+Os 12 pares body/full estão presentes e mostram túnica curta terrosa, sem capa externa; a fonte-base seguirá essa silhueta, sem alongar tecido. As capas configuráveis ficam para integração. Falta poses/arms_x6.png nesta pasta. A referência própria dos quatro braços foi solicitada ao autor; não substituir pela de outro lutador. Idle e corpos podem avançar com os manequins disponíveis, mas o conjunto não será declarado completo sem as quatro peças próprias.
+
+## Referência dos braços disponível —09/11/2026
+
+O autor informou que Claude criou Coldre; poses/arms_x6.png e arms.png foram encontrados e inspecionados. A dependência anterior está resolvida e as quatro peças seguem essas medidas próprias.
+
+## Fontes candidatas —09/11/2026
+
+17 geradas,17 candidatas selecionadas visualmente,0 descartadas; idle,12 corpos e4 peças completos. Referência dos braços disponível. frames holster saiu1 por falta de assets/characters/holster/art.tres; zero erros/IoU/medidas finais ainda não verificados. O autor decidiu que Claude disponibilizará a base. Ver _holster-pipeline.md e art/source/holster/prompts.md. Revisão/HTML locais fora do commit. Não liberado para integração até passar pelo pipeline e pela aprovação humana.

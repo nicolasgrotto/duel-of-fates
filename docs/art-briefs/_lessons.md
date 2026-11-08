@@ -163,3 +163,7 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes — Sombra Desperta,09/11/2026
 
 23 geradas,17 selecionadas,6 descartadas. frames awakened_shadow: saída0,zero erros,IoU 0.855–0.996. attack_102/guard02/walk_302/walk_402/walk_203 usaram só os próprios manequins como referência geométrica, com identidade e paleta no prompt; comparação visual com idle. walk_1 está em0,855, próximo do mínimo, e exige conferir a capa em movimento. Lâmina ciano temporária alta atrás da cabeça no idle, com margem esquerda estreita, sem corte reconhecido; cor final e espessura ficam na integração. Contagens e motivos por item em art/source/awakened_shadow/prompts.md; revisão/HTML locais fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes candidatas — Coldre,09/11/2026
+
+17 geradas,17 candidatas selecionadas visualmente,0 descartadas; idle,12 corpos e4 peças. Referências próprias usadas; não alongar capa ausente no manequim-base. frames holster saiu1: base art.tres ausente, embora dados usem Guardião. Claude disponibilizará a base por decisão do autor; pipeline não foi alterado. Conversão/IoU/medidas finais pendentes; não liberar o conjunto. Detalhes em art/source/holster/prompts.md e docs/art-briefs/_holster-pipeline.md; revisão/HTML locais fora do commit.
