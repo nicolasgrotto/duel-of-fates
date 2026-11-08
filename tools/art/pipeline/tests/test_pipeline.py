@@ -284,15 +284,17 @@ class PipelineTest(unittest.TestCase):
 
     def test_palette_document_is_parsed_and_exported_to_gpl(self):
         guardian = palettes.load("guardian")
-        self.assertEqual(guardian.slots["cloak"][1], (0x6b, 0x5a, 0x48))
-        self.assertEqual(len(guardian.colors()), 16)
+        self.assertEqual(guardian.slots["cloak"][2], (0x6b, 0x5a, 0x48))
+        self.assertEqual(len(guardian.colors()), 21)
+        self.assertEqual(guardian.base_color("cloak"), (0x6b, 0x5a, 0x48), "a fourth, darker tone keeps the base")
+        self.assertEqual(guardian.base_color("leather"), (0x3a, 0x2c, 0x22))
         self.assertEqual(guardian.blade, (0x7f, 0xe4, 0xff))
         path = os.path.join(self.folder, "guardian.gpl")
         palettes.write_gpl(guardian, path)
         with open(path, encoding="utf-8") as handle:
             lines = handle.read().splitlines()
         self.assertEqual(lines[0], "GIMP Palette")
-        self.assertEqual(len([line for line in lines if "\t" in line]), 16)
+        self.assertEqual(len([line for line in lines if "\t" in line]), 21)
 
     def test_every_fighter_palette_loads(self):
         for identifier in palettes.TITLES:

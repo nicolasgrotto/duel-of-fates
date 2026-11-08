@@ -21,6 +21,10 @@ DENOISE_KEEP = 3
 DENOISE_TAKE = 3
 DENOISE_PASSES = 3
 STRICT_SLOTS = {"eyes": 80.0}
+REGION_PENALTY = 3000.0
+REGION_FREE = ("eyes", "metal")
+REGION_KIN = {}
+BACK_SHADE = (0.68, 0.68, 0.72)
 
 
 class Instance:
@@ -227,15 +231,7 @@ def global_offset(image, reference_mask, size):
 
 def nearest_tone(rgb, palette, slots):
     choices = [(slot, tone, color) for slot in slots if slot in palette.slots for tone, color in enumerate(palette.slots[slot])]
-    colors = np.array([choice[2] for choice in choices], float)
-    mean = (rgb[..., None, 0] + colors[None, :, 0]) * 0.5
-    delta = rgb[..., None, :] - colors[None, :, :]
-    distance = (2.0 + mean / 256.0) * delta[..., 0] ** 2 + 4.0 * delta[..., 1] ** 2 + (2.0 + (255.0 - mean) / 256.0) * delta[..., 2] ** 2
-    for index, choice in enumerate(choices):
-        if choice[0] in STRICT_SLOTS:
-            plain = np.sqrt((delta[..., index, :] ** 2).sum(axis=-1))
-            distance[..., index] = np.where(plain <= STRICT_SLOTS[choice[0]], distance[..., index], np.inf)
-    pick = distance.argmin(axis=-1)
+    pick = _tone_distances(rgb, choices).argmin(axis=-1)
     return pick, choices
 
 
@@ -440,6 +436,68 @@ def quantize_part(color, palette, slots):
     result[solid, :3] = np.array([choices[i][2] for i in pick], np.uint8)
     result[solid, 3] = 255
     return result
+
+
+def region_map(reference, palette, slots, size):
+    solid = reference[..., 3] > 0
+    labels = np.full(solid.shape, -1, int)
+    if solid.any():
+        rgb = reference[..., :3].astype(float)[solid]
+        table = palette.lookup()
+        shaded = np.array([tuple(int(c) for c in color) not in table for color in rgb])
+        rgb[shaded] = rgb[shaded] / np.array(BACK_SHADE)
+        pick, choices = nearest_tone(rgb, palette, slots)
+        labels[solid] = [palette_module.SLOT_INDEX[choices[i][0]] for i in pick]
+    height, width = size[1], size[0]
+    grown = np.full((height, width), -1, int)
+    rows = min(height, labels.shape[0])
+    columns = min(width, labels.shape[1])
+    grown[:rows, :columns] = labels[:rows, :columns]
+    while (grown < 0).any() and (grown >= 0).any():
+        before = grown.copy()
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            shifted = np.full_like(before, -1)
+            source = before[max(0, -dy):height - max(0, dy), max(0, -dx):width - max(0, dx)]
+            shifted[max(0, dy):max(0, dy) + source.shape[0], max(0, dx):max(0, dx) + source.shape[1]] = source
+            grown = np.where((grown < 0) & (shifted >= 0), shifted, grown)
+    return grown
+
+
+def quantize_by_region(color, palette, slots, regions, penalty=REGION_PENALTY):
+    solid = color[..., 3] > 0
+    result = np.zeros_like(color)
+    if not solid.any():
+        return result
+    choices = [(slot, tone, value) for slot in slots if slot in palette.slots for tone, value in enumerate(palette.slots[slot])]
+    distances = _tone_distances(color[..., :3].astype(float)[solid], choices)
+    names = {index: slot for slot, index in palette_module.SLOT_INDEX.items()}
+    region = regions[solid]
+    extra = np.zeros((len(region), len(choices)))
+    for index, choice in enumerate(choices):
+        if choice[0] in REGION_FREE:
+            continue
+        for label in np.unique(region):
+            if label < 0:
+                continue
+            owner = names[int(label)]
+            if choice[0] != owner:
+                extra[region == label, index] = REGION_KIN.get(owner, {}).get(choice[0], penalty)
+    chosen = (distances + extra).argmin(axis=-1)
+    result[solid, :3] = np.array([choices[i][2] for i in chosen], np.uint8)
+    result[solid, 3] = 255
+    return result
+
+
+def _tone_distances(rgb, choices):
+    colors = np.array([choice[2] for choice in choices], float)
+    mean = (rgb[..., None, 0] + colors[None, :, 0]) * 0.5
+    delta = rgb[..., None, :] - colors[None, :, :]
+    distance = (2.0 + mean / 256.0) * delta[..., 0] ** 2 + 4.0 * delta[..., 1] ** 2 + (2.0 + (255.0 - mean) / 256.0) * delta[..., 2] ** 2
+    for index, choice in enumerate(choices):
+        if choice[0] in STRICT_SLOTS:
+            plain = np.sqrt((delta[..., index, :] ** 2).sum(axis=-1))
+            distance[..., index] = np.where(plain <= STRICT_SLOTS[choice[0]], distance[..., index], np.inf)
+    return distance
 
 
 def crop(color, pivot):

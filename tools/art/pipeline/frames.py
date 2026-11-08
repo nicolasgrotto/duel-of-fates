@@ -12,17 +12,26 @@ KEY_BONES = ("torso", "head", "thigh_front", "shin_front", "thigh_back", "shin_b
 BODY_SLOTS = ("cloak", "body", "trim", "skin", "hair", "metal", "leather", "eyes")
 ARM_PARTS = {"upper_arm": ("cloak", "body", "trim", "leather"), "forearm": ("cloak", "body", "trim", "leather", "skin"), "hand": ("skin", "leather", "body"), "hand_open": ("skin", "leather", "body")}
 BODY_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
+FRAME_BEVEL_STRENGTH = 0.3
 
 
-def reduce(path, palette, slots, block=None):
+def reduce_raw(path, palette, block=None):
     source = steps.load_rgba(path)
     keyed, _ = steps.remove_chroma(source)
     period, offset_x, offset_y = steps.detect_block(keyed) if block is None else (block, 0.0, 0.0)
     reduced = steps.reduce_to_grid(keyed, period, offset_x, offset_y)
     body, _ = extract.body_only(reduced, palette)
-    color = extract.denoise(extract.quantize_part(body, palette, slots), palette)
-    cleaned, _ = steps.remove_orphans(color)
-    return cleaned, period
+    return body, period
+
+
+def clean(color, palette):
+    cleaned, _ = steps.remove_orphans(extract.denoise(color, palette))
+    return cleaned
+
+
+def reduce(path, palette, slots, block=None):
+    body, period = reduce_raw(path, palette, block)
+    return clean(extract.quantize_part(body, palette, slots), palette), period
 
 
 def align(color, mannequin):
@@ -32,8 +41,11 @@ def align(color, mannequin):
 
 
 def body_frame(path, mannequin, entry, palette, block=None):
-    color, period = reduce(path, palette, BODY_SLOTS, block)
-    placed, offset, score = align(color, mannequin)
+    raw, period = reduce_raw(path, palette, block)
+    aligned, offset, score = align(raw, mannequin)
+    size = (mannequin.shape[1], mannequin.shape[0])
+    regions = extract.region_map(mannequin, palette, BODY_SLOTS, size)
+    placed = clean(extract.quantize_by_region(aligned, palette, BODY_SLOTS, regions), palette)
     pelvis = entry["anchors"]["pelvis"]
     cropped, pivot = extract.crop(placed, (pelvis[0], pelvis[1]))
     return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period}
@@ -75,7 +87,7 @@ def build(identifier, reference, source, root, palette, report):
         report.stat(entry["name"], "size", f"{data['color'].shape[1]}x{data['color'].shape[0]}")
         steps.save_png(data["color"], os.path.join(processed, f"body_{entry['name']}_color.png"))
         steps.save_png(steps.material_map(data["color"], palette, palette_module.SLOT_INDEX), os.path.join(frames_folder, f"{entry['name']}.png"))
-        steps.save_png(steps.bevel_normal(data["color"][..., 3]), os.path.join(frames_folder, f"{entry['name']}_n.png"))
+        steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{entry['name']}_n.png"))
         frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"])})
     arms = {}
     for part in ARM_PARTS:

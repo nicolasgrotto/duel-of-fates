@@ -111,6 +111,29 @@ class ExtractTest(unittest.TestCase):
         back = extract.base_colors(packed, PALETTE)
         self.assertTrue((back == color).all())
 
+    def test_region_keeps_ambiguous_colors_in_the_reference_slot(self):
+        reference = np.zeros((6, 6, 4), np.uint8)
+        reference[:, :3] = (*SLOTS["cloak"][1], 255)
+        reference[:, 3:] = (*SLOTS["hair"][1], 255)
+        drawn = np.zeros((6, 6, 4), np.uint8)
+        drawn[:, :] = (70, 52, 38, 255)
+        drawn[0, 0] = (*SLOTS["metal"][1], 255)
+        regions = extract.region_map(reference, PALETTE, list(SLOTS), (6, 6))
+        result = extract.quantize_by_region(drawn, PALETTE, list(SLOTS), regions)
+        table = PALETTE.lookup()
+        self.assertEqual(table[tuple(result[3, 1, :3])][0], "cloak")
+        self.assertEqual(table[tuple(result[3, 4, :3])][0], "hair")
+        self.assertEqual(table[tuple(result[0, 0, :3])][0], "metal", "a clearly different detail still overrides the region")
+        drawn[2, 1] = (*SLOTS["skin"][1], 255)
+        result = extract.quantize_by_region(drawn, PALETTE, list(SLOTS), regions)
+        self.assertEqual(table[tuple(result[2, 1, :3])][0], "skin", "an unmistakable color still wins over the region")
+
+    def test_region_map_reaches_pixels_outside_the_reference(self):
+        reference = np.zeros((4, 4, 4), np.uint8)
+        reference[1, 1] = (*SLOTS["skin"][1], 255)
+        regions = extract.region_map(reference, PALETTE, list(SLOTS), (8, 6))
+        self.assertTrue((regions == palettes.SLOT_INDEX["skin"]).all())
+
     def test_denoise_changes_only_tones_of_the_same_slot(self):
         color = np.zeros((5, 5, 4), np.uint8)
         color[..., :3] = SLOTS["cloak"][1]

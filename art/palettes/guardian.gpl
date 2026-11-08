@@ -2,9 +2,10 @@ GIMP Palette
 Name: Duel of Fates - guardian
 Columns: 4
 #
- 73  59  49	cloak 0
-107  90  72	cloak 1
-139 120  94	cloak 2
+ 55  44  37	cloak 0
+ 73  59  49	cloak 1
+107  90  72	cloak 2
+139 120  94	cloak 3
  31  27  25	body 0
  46  41  37	body 1
  60  54  48	body 2
@@ -12,9 +13,13 @@ Columns: 4
  90  70  50	trim 1
 133  93  73	skin 0
 176 138 110	skin 1
+199 156 124	skin 2
  53  33  24	hair 0
  74  50  34	hair 1
+ 92  62  42	hair 2
 105 119 130	metal 0
 154 163 173	metal 1
- 58  44  34	leather 0
+ 42  32  25	leather 0
+ 58  44  34	leather 1
+ 88  65  47	leather 2
 255 178  46	eyes 0

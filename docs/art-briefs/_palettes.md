@@ -41,18 +41,20 @@ Critério: contraste de pelo menos 2,0 entre a lâmina padrão e manto, corpo e 
 
 ### Guardião
 
-Caminho: Aurora. Lâmina padrão: `#7fe4ff`. Menor contraste entre a lâmina e o tecido: 4.5. Cores: 16. Trajes que trocam a paleta: traveler, sentinel.
+Caminho: Aurora. Lâmina padrão: `#7fe4ff`. Menor contraste entre a lâmina e o tecido: 4.5. Cores: 21. Trajes que trocam a paleta: traveler, sentinel.
 
 | Slot | Tons (sombra → luz) |
 | --- | --- |
-| Manto | `#493b31` `#6b5a48` `#8b785e` |
+| Manto | `#372c25` `#493b31` `#6b5a48` `#8b785e` |
 | Corpo | `#1f1b19` `#2e2925` `#3c3630` |
 | Acabamento | `#413024` `#5a4632` |
-| Pele | `#855d49` `#b08a6e` |
-| Cabelo | `#352118` `#4a3222` |
+| Pele | `#855d49` `#b08a6e` `#c79c7c` |
+| Cabelo | `#352118` `#4a3222` `#5c3e2a` |
 | Metal | `#697782` `#9aa3ad` |
-| Couro | `#3a2c22` |
+| Couro | `#2a2019` `#3a2c22` `#58412f` |
 | Olhos | `#ffb22e` |
+
+Piloto do caminho B (08/11/2026): pele e cabelo ganharam um terceiro tom de luz, medido nos corpos desenhados (a fonte tem um degrau de luz no rosto e no cabelo que dois tons achatavam). O tom novo fica acima da base (o segundo tom continua sendo a base que os trajes recolorem), então as peças atuais e os trajes não mudam. O Couro ganhou um tom de sombra e um de luz em volta do tom único, que continua sendo a base (é o segundo de três), porque as botas desenhadas têm sombreado que um tom só achatava em Cabelo e Acabamento. O Manto ganhou um quarto tom, mais escuro que a sombra, para o contorno do capuz, das lapelas e das dobras fundas: sem ele, a quantização por região (que mantém o casaco no Manto) apagava essas linhas. Com quatro tons, a base de um slot é o penúltimo (aqui `#6b5a48`, a mesma de antes); com até três, continua sendo o segundo. Corpo já cobre os degraus da fonte.
 
 ### Sombra
 

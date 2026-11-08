@@ -33,7 +33,7 @@ class Palette:
 
     def base_color(self, slot):
         tones = self.slots[slot]
-        return tones[min(1, len(tones) - 1)]
+        return tones[min(1, len(tones) - 1) if len(tones) <= 3 else len(tones) - 2]
 
     def shade(self, color):
         slot, _ = self.lookup()[color]
