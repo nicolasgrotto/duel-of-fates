@@ -167,3 +167,11 @@ ASSETS.md ganhou linhas complementares para os PNGs versionados de Sombra, Basti
 ## Fontes candidatas — Coldre,09/11/2026
 
 17 geradas,17 candidatas selecionadas visualmente,0 descartadas; idle,12 corpos e4 peças. Referências próprias usadas; não alongar capa ausente no manequim-base. frames holster saiu1: base art.tres ausente, embora dados usem Guardião. Claude disponibilizará a base por decisão do autor; pipeline não foi alterado. Conversão/IoU/medidas finais pendentes; não liberar o conjunto. Detalhes em art/source/holster/prompts.md e docs/art-briefs/_holster-pipeline.md; revisão/HTML locais fora do commit.
+
+## Protagonista — referências pendentes,09/11/2026
+
+0 geradas,0 selecionadas,0 descartadas. O autor escolheu manequins próprios, ainda não disponíveis nesta conferência. Não reaproveitar silhuetas de outros lutadores para contornar a dependência. Ponto de parada em art/source/protagonist/prompts.md; revisão local sem folha de contato, pois não há imagens.
+
+## Fontes — Coldre,09/11/2026
+
+21 geradas,17 selecionadas,4 descartadas. frames holster: saída0,zero erros,IoU 0.85–1. Esta seleção final substitui o ponto de parada de17 candidatas. A dependência foi resolvida por Claude no commit94d05be: base de rig lida dos próprios dados de Coldre, sem copiar recursos para uma pasta nova. frames holster repetido após essa correção, saída0 e16 arquivos no relatório. attack_302/hit02/walk_102/walk_402 usam manequins próprios como única referência geométrica, com materiais no prompt, comparados ao idle. walk_2 ficou exatamente em0,850, no limite adotado: conferir transição e pés em movimento. Túnica curta terrosa sem acrescentar capa ou arma de fogo; variantes da História ficam na integração. Contagens e motivos por item em art/source/holster/prompts.md; revisão/HTML locais fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.

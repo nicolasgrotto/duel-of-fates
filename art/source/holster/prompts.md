@@ -198,3 +198,78 @@ Use case: game-asset. ONE isolated strict low-resolution pixel art rig piece. Im
 `python tools/art/pipeline/run.py frames holster` saiu1 com FileNotFoundError para assets/characters/holster/art.tres; não há report.json final. Os dados do próprio Coldre apontam para a base do Guardião, mas o pipeline procura uma pasta pelo id. Diagnóstico em docs/art-briefs/_holster-pipeline.md. Decisão do autor: Claude disponibilizará a base; nenhuma correção alternativa aplicada.
 
 Os manequins próprios dos corpos e braços foram usados; a folha dos braços foi encontrada após aviso do autor. Túnica curta terrosa conforme a silhueta própria, sem acrescentar capa. Armas de fogo ausentes nas fontes. Originais intactos, sem retoque, selecionadas inspecionadas sem símbolos/texto reconhecidos. Não verificados: zero erros, IoU, dimensões finais, paleta convertida, juntas/IK, trajes/rostos/cabelos, lâminas, movimento, desempenho ou sensação no jogo. Aprovação humana e integração pendentes. Sem limite do plano sinalizado.
+
+## body_attack_302
+
+09/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Fonte: art/source/holster/pilot_b/body_attack_302.png. Candidata para medição; imagem integral, sem edição. Original preservado sem edição; aprovação humana pendente.
+
+Referências: art/reference/holster/poses/attack_3_body_x6.png.
+
+```text
+Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geometry. Preserve image dimensions, pixel grid, EXACT silhouette, head size, neck length, shoulders, torso tilt, belt, tunic hem, knees and feet. Paint richer material ONLY INSIDE existing occupied silhouette. Do not enlarge head, lengthen clothing or change proportions. Same LOW logical pixel count and coarse square grid as input: every detail is one whole existing grid cell, no smaller cell or fine line. Original generic adult duelist, short layered earth-brown tunic, plain dark brown belt with small EMPTY holster, dark trousers and dark leather boots. Short brown hair, generic tan face. NO hood or cape, no embedded pistol or rifle. Exact own mannequin proportions and short tunic hem. Palette #493b31 #6b5a48 #8b785e #1f1b19 #2e2925 #3c3630 #413024 #5a4632 #855d49 #b08a6e #352118 #4a3222 #3a2c22. Exactly THREE broad folds, flat cel shading, tinted outline. Keep body armless, hands absent, shoulders closed flush, weaponless. No cloth or hair outside source silhouette. Replace background with exact flat solid #FF00FF. No ornaments, patterned hem, texture, microshading, gradients, antialiasing, blur, dithering, shadows, floor, rim or blade light, text, letters, numbers, symbols, emblems, insignia, logos or watermark. ONE full body with EXACT same silhouette and pose as supplied mannequin.
+```
+
+## body_hit02
+
+09/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Fonte: art/source/holster/pilot_b/body_hit02.png. Candidata para medição; imagem integral, sem edição. Original preservado sem edição; aprovação humana pendente.
+
+Referências: art/reference/holster/poses/hit_body_x6.png.
+
+```text
+Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geometry. Preserve image dimensions, pixel grid, EXACT silhouette, head size, neck length, shoulders, torso tilt, belt, tunic hem, knees and feet. Paint richer material ONLY INSIDE existing occupied silhouette. Do not enlarge head, lengthen clothing or change proportions. Same LOW logical pixel count and coarse square grid as input: every detail is one whole existing grid cell, no smaller cell or fine line. Original generic adult duelist, short layered earth-brown tunic, plain dark brown belt with small EMPTY holster, dark trousers and dark leather boots. Short brown hair, generic tan face. NO hood or cape, no embedded pistol or rifle. Exact own mannequin proportions and short tunic hem. Palette #493b31 #6b5a48 #8b785e #1f1b19 #2e2925 #3c3630 #413024 #5a4632 #855d49 #b08a6e #352118 #4a3222 #3a2c22. Exactly THREE broad folds, flat cel shading, tinted outline. Keep body armless, hands absent, shoulders closed flush, weaponless. No cloth or hair outside source silhouette. Replace background with exact flat solid #FF00FF. No ornaments, patterned hem, texture, microshading, gradients, antialiasing, blur, dithering, shadows, floor, rim or blade light, text, letters, numbers, symbols, emblems, insignia, logos or watermark. ONE full body with EXACT same silhouette and pose as supplied mannequin.
+```
+
+## body_walk_102
+
+09/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Fonte: art/source/holster/pilot_b/body_walk_102.png. Candidata para medição; imagem integral, sem edição. Original preservado sem edição; aprovação humana pendente.
+
+Referências: art/reference/holster/poses/walk_1_body_x6.png.
+
+```text
+Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geometry. Preserve image dimensions, pixel grid, EXACT silhouette, head size, neck length, shoulders, torso tilt, belt, tunic hem, knees and feet. Paint richer material ONLY INSIDE existing occupied silhouette. Do not enlarge head, lengthen clothing or change proportions. Same LOW logical pixel count and coarse square grid as input: every detail is one whole existing grid cell, no smaller cell or fine line. Original generic adult duelist, short layered earth-brown tunic, plain dark brown belt with small EMPTY holster, dark trousers and dark leather boots. Short brown hair, generic tan face. NO hood or cape, no embedded pistol or rifle. Exact own mannequin proportions and short tunic hem. Palette #493b31 #6b5a48 #8b785e #1f1b19 #2e2925 #3c3630 #413024 #5a4632 #855d49 #b08a6e #352118 #4a3222 #3a2c22. Exactly THREE broad folds, flat cel shading, tinted outline. Keep body armless, hands absent, shoulders closed flush, weaponless. No cloth or hair outside source silhouette. Replace background with exact flat solid #FF00FF. No ornaments, patterned hem, texture, microshading, gradients, antialiasing, blur, dithering, shadows, floor, rim or blade light, text, letters, numbers, symbols, emblems, insignia, logos or watermark. ONE full body with EXACT same silhouette and pose as supplied mannequin.
+```
+
+## body_walk_402
+
+09/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Fonte: art/source/holster/pilot_b/body_walk_402.png. Candidata para medição; imagem integral, sem edição. Original preservado sem edição; aprovação humana pendente.
+
+Referências: art/reference/holster/poses/walk_4_body_x6.png.
+
+```text
+Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geometry. Preserve image dimensions, pixel grid, EXACT silhouette, head size, neck length, shoulders, torso tilt, belt, tunic hem, knees and feet. Paint richer material ONLY INSIDE existing occupied silhouette. Do not enlarge head, lengthen clothing or change proportions. Same LOW logical pixel count and coarse square grid as input: every detail is one whole existing grid cell, no smaller cell or fine line. Original generic adult duelist, short layered earth-brown tunic, plain dark brown belt with small EMPTY holster, dark trousers and dark leather boots. Short brown hair, generic tan face. NO hood or cape, no embedded pistol or rifle. Exact own mannequin proportions and short tunic hem. Palette #493b31 #6b5a48 #8b785e #1f1b19 #2e2925 #3c3630 #413024 #5a4632 #855d49 #b08a6e #352118 #4a3222 #3a2c22. Exactly THREE broad folds, flat cel shading, tinted outline. Keep body armless, hands absent, shoulders closed flush, weaponless. No cloth or hair outside source silhouette. Replace background with exact flat solid #FF00FF. No ornaments, patterned hem, texture, microshading, gradients, antialiasing, blur, dithering, shadows, floor, rim or blade light, text, letters, numbers, symbols, emblems, insignia, logos or watermark. ONE full body with EXACT same silhouette and pose as supplied mannequin.
+```
+
+## Seleção final — fontes verificadas
+
+09/11/2026. 21 geradas, 17 selecionadas, 4 descartadas. Idle1/1/0; contagens de gerações sem contar cópias canônicas. Aprovação humana pendente.
+
+| Corpo | Geradas | Selecionada | IoU | Medida convertida |
+| --- | --- | --- | --- | --- |
+| guard | 1 | body_guard01.png | 0.931 | 32x89 |
+| attack_1 | 1 | body_attack_101.png | 0.924 | 33x87 |
+| attack_2 | 1 | body_attack_201.png | 0.931 | 40x84 |
+| attack_3 | 2 | body_attack_302.png | 1 | 36x88 |
+| defense | 1 | body_defense01.png | 0.887 | 36x85 |
+| hit | 2 | body_hit02.png | 0.999 | 52x82 |
+| walk_1 | 2 | body_walk_102.png | 0.998 | 27x91 |
+| walk_2 | 1 | body_walk_201.png | 0.85 | 34x88 |
+| walk_3 | 1 | body_walk_301.png | 0.911 | 40x91 |
+| walk_4 | 2 | body_walk_402.png | 0.99 | 35x90 |
+| dodge_1 | 1 | body_dodge_101.png | 0.958 | 41x80 |
+| dodge_2 | 1 | body_dodge_201.png | 0.96 | 42x79 |
+
+| Peça | Geradas | Selecionada | Medida convertida |
+| --- | --- | --- | --- |
+| upper_arm | 1 | arm_upper_arm01.png | 26x11 |
+| forearm | 1 | arm_forearm01.png | 24x10 |
+| hand | 1 | arm_hand01.png | 8x7 |
+| hand_open | 1 | arm_hand_open01.png | 10x9 |
+
+| Descartada preservada | Motivo |
+| --- | --- |
+| body_attack_301.png | IoU0,844 abaixo do limite de encaixe. |
+| body_hit01.png | IoU0,711 abaixo do limite de encaixe. |
+| body_walk_101.png | IoU0,806 abaixo do limite de encaixe. |
+| body_walk_401.png | IoU0,741 abaixo do limite de encaixe. |
+
+frames holster: saída0, **Erros:0**, 12 corpos e4 peças presentes, IoU 0.85–1. Esta seleção final substitui o ponto de parada de17 candidatas. A dependência foi resolvida por Claude no commit94d05be: base de rig lida dos próprios dados de Coldre, sem copiar recursos para uma pasta nova. frames holster repetido após essa correção, saída0 e16 arquivos no relatório. attack_302/hit02/walk_102/walk_402 usam manequins próprios como única referência geométrica, com materiais no prompt, comparados ao idle. walk_2 ficou exatamente em0,850, no limite adotado: conferir transição e pés em movimento. Túnica curta terrosa sem acrescentar capa ou arma de fogo; variantes da História ficam na integração. Fontes intactas, sem edição manual. Selecionadas inspecionadas sem texto ou marcas reconhecidas. Não verificados: juntas/IK, trajes e variantes de rosto/cabelo, lâminas, pés e trocas em movimento, desempenho e sensação no jogo. Pipeline com correção autorizada a892d98, sem mudança de tolerâncias/paletas. Nenhuma integração feita. Sem limite do plano sinalizado.
