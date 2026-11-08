@@ -1,0 +1,256 @@
+
+## idle_01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/idle_01.png. Candidata de identidade com duas lâminas e empunhadura invertida, sem alterar golpes; aguarda inspeção visual do agente. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/guard_full_x6.png, art/reference/ember/poses/guard_body_x6.png.
+
+```text
+Crisp pixel art full-body character, original dark science fiction cautious dual-blade duelist. Side view facing right, exact own low poised stance, slender forward-inclined build and hand positions from Image1, silhouette/body thickness from Image2. Burnt-red SHORT hooded tunic #3d1a14 #5a2c1e #753e27, hood raised, absolutely NO cape or long cloak. Dark brown undergarment #180c0a #24140f #2f1c13, plain waist sash with short loose ends, pale plain forearm wraps #b1956d #d8cdb6. Generic adult face under hood #65443a #8c6450, dark hair #130c0a #1a120e, dark leather boots #2a1a14, small amber eye #ffb22e. Rich large cloth folds and simple seams, no ornament. TWO energy blades on two separate dark plain grip hilts with small metal emitters #62686d #8a8f96. LONG ORANGE blade held in REVERSE GRIP points backward and DOWN from the lower hand; SHORT ORANGE blade in the OTHER hand high in front of chest. White narrow cores, orange edges #ff7a2a. Keep hand positions from Image1, no new attack or choreography. Feet visible. One uniform coarse square pixel grid, about89 occupied native body-height cells, three-tone flat cel shading and tinted outlines. Neutral overhead/front light, NO rim or blade color painted on body. Flat solid exact #FF00FF magenta background, no floor, shadow or background glow. No texture, gradients, antialiasing, blur, dithering, text, letters, numbers, logos, emblems, insignia, symbols, watermark or frame. ONE character only.
+```
+
+## body_attack_101
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_attack_101.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/attack_1_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/attack_1_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas49x99 SQUARE logical cells. Measured occupied bbox x6..42,y6..92, EXACT 37x87 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_attack_201
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_attack_201.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/attack_2_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/attack_2_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas56x92 SQUARE logical cells. Measured occupied bbox x6..49,y6..85, EXACT 44x80 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_attack_301
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_attack_301.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/attack_3_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/attack_3_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas59x96 SQUARE logical cells. Measured occupied bbox x6..46,y6..89, EXACT 41x84 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_defense01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_defense01.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/defense_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/defense_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas53x98 SQUARE logical cells. Measured occupied bbox x6..46,y6..91, EXACT 41x86 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_dodge_101
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_dodge_101.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/dodge_1_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/dodge_1_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas53x91 SQUARE logical cells. Measured occupied bbox x6..46,y6..84, EXACT 41x79 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_dodge_201
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_dodge_201.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/dodge_2_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/dodge_2_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas53x92 SQUARE logical cells. Measured occupied bbox x6..46,y6..85, EXACT 41x80 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_guard01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_guard01.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/guard_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/guard_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas49x101 SQUARE logical cells. Measured occupied bbox x6..42,y6..94, EXACT 37x89 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_hit01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_hit01.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/hit_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/hit_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas68x92 SQUARE logical cells. Measured occupied bbox x6..61,y6..85, EXACT 56x80 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_101
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_101.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_1_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/walk_1_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas43x101 SQUARE logical cells. Measured occupied bbox x6..34,y6..94, EXACT 29x89 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_201
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_201.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_2_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/walk_2_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas43x102 SQUARE logical cells. Measured occupied bbox x6..35,y6..95, EXACT 30x90 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_301
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_301.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_3_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/walk_3_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas57x100 SQUARE logical cells. Measured occupied bbox x6..50,y6..93, EXACT 45x88 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_401
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_401.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_4_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/walk_4_full_x6.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Native canvas42x100 SQUARE logical cells. Measured occupied bbox x6..34,y6..93, EXACT 29x88 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## arm_upper_arm01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/arm_upper_arm01.png. Peça isolada selecionada após revisão visual. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/arms_x6.png, art/source/ember/idle_01.png.
+
+```text
+Strict crisp LOW-RESOLUTION pixel art ONE isolated rig part, original dark science fiction hooded duelist. Image1 exact OWN narrow piece shape and thickness; Image2 materials only, never copy attached body. ONLY FIRST LEFTMOST horizontal upper-arm sleeve,20x5 occupied native cells, narrow dark-brown cloth segment with flat ends. Absolutely NO forearm, wrist, hand, fist, glove, cuff or connector. ONE uniform coarse square-cell grid, every outline/detail at least one WHOLE native cell. Simple three-tone flat shading, tinted one-cell outline. Dark sleeve #180c0a #24140f #2f1c13, plain pale wrap #b1956d #d8cdb6, skin #65443a #8c6450. Small centered horizontal piece with wide magenta margins. No body, head, weapon, hilt, blade or other piece. Neutral overhead/front light, no rim or painted blade light. Exact flat solid #FF00FF magenta background, no floor/shadow. No texture, gradients, blur, antialiasing, dithering, subpixels, text, letters, numbers, logos, emblems, insignia, symbols, watermark. One part ONLY.
+```
+
+## arm_forearm01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/arm_forearm01.png. Peça isolada selecionada após revisão visual. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/arms_x6.png, art/source/ember/idle_01.png.
+
+```text
+Strict crisp LOW-RESOLUTION pixel art ONE isolated rig part, original dark science fiction hooded duelist. Image1 exact OWN narrow piece shape and thickness; Image2 materials only, never copy attached body. ONLY SECOND horizontal forearm segment,18x5 occupied native cells, dark-brown cloth with plain pale wraps. Absolutely NO hand, wrist, upper arm or extra cuff. ONE uniform coarse square-cell grid, every outline/detail at least one WHOLE native cell. Simple three-tone flat shading, tinted one-cell outline. Dark sleeve #180c0a #24140f #2f1c13, plain pale wrap #b1956d #d8cdb6, skin #65443a #8c6450. Small centered horizontal piece with wide magenta margins. No body, head, weapon, hilt, blade or other piece. Neutral overhead/front light, no rim or painted blade light. Exact flat solid #FF00FF magenta background, no floor/shadow. No texture, gradients, blur, antialiasing, dithering, subpixels, text, letters, numbers, logos, emblems, insignia, symbols, watermark. One part ONLY.
+```
+
+## arm_hand01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/arm_hand01.png. Peça isolada selecionada após revisão visual. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/arms_x6.png, art/source/ember/idle_01.png.
+
+```text
+Strict crisp LOW-RESOLUTION pixel art ONE isolated rig part, original dark science fiction hooded duelist. Image1 exact OWN narrow piece shape and thickness; Image2 materials only, never copy attached body. ONLY THIRD small closed bare fist,5x6 occupied native cells, generic skin. Absolutely NO wrist, forearm, sleeve, glove or cuff. ONE uniform coarse square-cell grid, every outline/detail at least one WHOLE native cell. Simple three-tone flat shading, tinted one-cell outline. Dark sleeve #180c0a #24140f #2f1c13, plain pale wrap #b1956d #d8cdb6, skin #65443a #8c6450. Small centered horizontal piece with wide magenta margins. No body, head, weapon, hilt, blade or other piece. Neutral overhead/front light, no rim or painted blade light. Exact flat solid #FF00FF magenta background, no floor/shadow. No texture, gradients, blur, antialiasing, dithering, subpixels, text, letters, numbers, logos, emblems, insignia, symbols, watermark. One part ONLY.
+```
+
+## arm_hand_open01
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/arm_hand_open01.png. Peça isolada selecionada após revisão visual. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/arms_x6.png, art/source/ember/idle_01.png.
+
+```text
+Strict crisp LOW-RESOLUTION pixel art ONE isolated rig part, original dark science fiction hooded duelist. Image1 exact OWN narrow piece shape and thickness; Image2 materials only, never copy attached body. ONLY FOURTH rightmost small open bare hand,8x7 occupied native cells, fingers pointing right, thumb up, flat wrist edge. Absolutely NO forearm, sleeve, glove, cuff or hanging fabric. ONE uniform coarse square-cell grid, every outline/detail at least one WHOLE native cell. Simple three-tone flat shading, tinted one-cell outline. Dark sleeve #180c0a #24140f #2f1c13, plain pale wrap #b1956d #d8cdb6, skin #65443a #8c6450. Small centered horizontal piece with wide magenta margins. No body, head, weapon, hilt, blade or other piece. Neutral overhead/front light, no rim or painted blade light. Exact flat solid #FF00FF magenta background, no floor/shadow. No texture, gradients, blur, antialiasing, dithering, subpixels, text, letters, numbers, logos, emblems, insignia, symbols, watermark. One part ONLY.
+```
+
+## body_attack_102
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_attack_102.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/attack_1_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/attack_1_full_x6.png, art/source/ember/pilot_b/body_defense01.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Image4 is rich material and coarse grid finish ONLY, never its proportions or pose. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Face only TWO skin tones; solid amber eye one coarse cell. Same coarse chunky grid and restrained big folds as Image4. Native canvas49x99 SQUARE logical cells. Measured occupied bbox x6..42,y6..92, EXACT 37x87 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_202
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_202.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_2_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/walk_2_full_x6.png, art/source/ember/pilot_b/body_defense01.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Image4 is rich material and coarse grid finish ONLY, never its proportions or pose. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Face only TWO skin tones; solid amber eye one coarse cell. Same coarse chunky grid and restrained big folds as Image4. Native canvas43x102 SQUARE logical cells. Measured occupied bbox x6..35,y6..95, EXACT 30x90 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_402
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_402.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_4_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/walk_4_full_x6.png, art/source/ember/pilot_b/body_defense01.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Image4 is rich material and coarse grid finish ONLY, never its proportions or pose. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. Face only TWO skin tones; solid amber eye one coarse cell. Same coarse chunky grid and restrained big folds as Image4. Native canvas42x100 SQUARE logical cells. Measured occupied bbox x6..34,y6..93, EXACT 29x88 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_203
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_203.png. Candidata pendente de medição e revisão final; anteriores mantidas como descartes quando abaixo do mínimo ou inconsistentes com o brief. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_2_body_x6.png, art/source/ember/idle_01.png, art/reference/ember/poses/walk_2_full_x6.png, art/source/ember/pilot_b/body_walk_402.png.
+
+```text
+Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body, original dark science fiction. Image1 is the EXACT immutable target mannequin silhouette and pose; repaint its occupied cells without changing outline or anatomy. Image2 identity/material ONLY, never its pose, build or clothing contour. Image3 arms context ONLY; never copy arms. Image4 is rich material and coarse grid finish ONLY, never its proportions or pose. Low poised slender generic adult hooded duelist, burnt-red SHORT tunic with hood raised, short loose waist sash ends, very dark brown undergarment and dark leather boots. Absolutely NO cape or long cloak. Exact own narrow mannequin body and short tunic hem, not longer or wider. No metal armor. Generic face under hood, dark hair only where visible. EXACT native low-resolution sprite. Every face, fold and belt detail sits on the SAME coarse SQUARE block grid as outline. Only FOUR large cloth folds; single solid eye cell; no white glint. Avoid finer detail between cells. Native canvas43x102 SQUARE logical cells. Measured occupied bbox x6..35,y6..95, EXACT 30x90 occupied cells. Trace exact head size, neck length, shoulder width, torso tilt, belt, hem, knees and toe/sole endpoints of Image1. Rich large fabric folds, lapels and seams INSIDE existing contour only. Do not widen or lengthen clothing, head, neck or limbs. Render at this exact native resolution then enlarge uniformly, ONE coarse square-cell grid for face, hair, all clothing and outlines, every detail at least one full cell. Three-tone flat cel shading, tinted one-cell outlines. Palette #3d1a14 #5a2c1e #753e27 cloth; #180c0a #24140f #2f1c13 body; #b1956d #d8cdb6 trim; #65443a #8c6450 skin; #130c0a #1a120e hair; #2a1a14 leather; #ffb22e eye. Both arms/hands completely absent, closed flush shoulders, complete torso, no weapon or equipment. Neutral overhead/front light, no rim or painted blade light. Exact solid flat #FF00FF magenta background, no floor/shadow. No gradients, texture, blur, antialiasing, dithering, fine subpixels, text, letters, numbers, logos, emblems, insignia, symbols or watermark. One body ONLY, target exact native proportions from Image1.
+```
+
+## body_walk_204
+
+08/11/2026. OpenAI image_gen integrado, uma imagem neste pedido. Arquivo: art/source/ember/pilot_b/body_walk_204.png. Nova candidata: tentativas01–03 com grade detectada fracionada e IoU abaixo do mínimo. Original preservado sem edição. Seleção do agente não equivale à aprovação humana.
+
+Referências: art/reference/ember/poses/walk_2_body_x6.png, art/source/ember/pilot_b/body_walk_402.png.
+
+```text
+Game sprite, ONE armless full body. Repaint Image1 in EXACT coarse pixel finish and colors of Image2, same native pixel count as Image1. Keep EXACT silhouette, head, short hood, narrow shoulders, bent knees, feet, tunic hem. Burnt-red SHORT hooded tunic, dark belt with two short sash ends, dark brown undergarment and boots, tan face, one solid amber eye pixel. NO cape or weapons. Native occupied size 30 pixels wide by 90 pixels tall. Every edge, face detail and fold follows ONE COARSE square-cell grid, NO fine lines or half-size cells. Only THREE wide cloth folds. Flat 3-tone cel shading, tinted outlines. Colors #3d1a14 #5a2c1e #753e27 #180c0a #24140f #2f1c13 #b1956d #d8cdb6 #65443a #8c6450 #130c0a #1a120e #2a1a14 #ffb22e. Both arms and hands absent, closed flush shoulders. Flat solid #FF00FF background. No rim, floor, shadows, texture, gradients, blur, antialiasing, text, symbols, logos or watermark. One sprite only.
+```
+
+## Seleção final — fontes verificadas
+
+08/11/2026. 22 geradas, 17 selecionadas, 5 descartadas. Idle1/1/0. Contagem de gerações, sem contar cópias canônicas. Estas decisões prevalecem sobre avaliações provisórias. Aprovação humana pendente.
+
+| Corpo | Geradas | Selecionada | IoU | Medida convertida |
+| --- | --- | --- | --- | --- |
+| guard | 1 | body_guard01.png | 0.932 | 37x90 |
+| attack_1 | 2 | body_attack_102.png | 0.878 | 34x85 |
+| attack_2 | 1 | body_attack_201.png | 0.932 | 44x81 |
+| attack_3 | 1 | body_attack_301.png | 0.962 | 41x83 |
+| defense | 1 | body_defense01.png | 0.968 | 41x86 |
+| hit | 1 | body_hit01.png | 0.985 | 55x80 |
+| walk_1 | 1 | body_walk_101.png | 0.872 | 30x93 |
+| walk_2 | 4 | body_walk_204.png | 0.876 | 30x92 |
+| walk_3 | 1 | body_walk_301.png | 0.903 | 45x90 |
+| walk_4 | 2 | body_walk_402.png | 0.924 | 29x89 |
+| dodge_1 | 1 | body_dodge_101.png | 0.994 | 41x79 |
+| dodge_2 | 1 | body_dodge_201.png | 0.998 | 41x80 |
+
+| Peça | Geradas | Selecionada | Medida convertida |
+| --- | --- | --- | --- |
+| upper_arm | 1 | arm_upper_arm01.png | 26x11 |
+| forearm | 1 | arm_forearm01.png | 24x10 |
+| hand | 1 | arm_hand01.png | 8x7 |
+| hand_open | 1 | arm_hand_open01.png | 10x9 |
+
+| Descartada preservada | Motivo |
+| --- | --- |
+| body_attack_101.png | IoU 0,668, abaixo do mínimo; grade/proporção divergente. |
+| body_walk_201.png | IoU 0,405; detector estimou meia grade e recortou o corpo. |
+| body_walk_202.png | IoU 0,459; grade fracionada e corpo recortado. |
+| body_walk_203.png | IoU 0,427; grade fracionada e corpo recortado. |
+| body_walk_401.png | IoU 0,825, abaixo de 0,85. |
+
+frames ember: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. A identidade manteve a lâmina longa invertida e a curta à frente, sem mudar golpes. As três primeiras walk_2 falharam na detecção da grade; a quarta passou. Corpos sem capa ou equipamentos. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.

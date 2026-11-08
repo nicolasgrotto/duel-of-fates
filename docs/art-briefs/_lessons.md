@@ -111,3 +111,7 @@ frames shadow, bastion e wasp executados novamente: saída 0 e zero erros nos tr
 ## Fontes — Espelho,08/11/2026
 
 41 geradas,17 selecionadas,24 descartadas. Contagem e motivo por item em art/source/mirror/prompts.md. frames mirror: saída0,zero erros,IoU 0.851–0.921. A correção autorizada preservou os tecidos claros. attack_1, guard e dodge_2 ficaram próximos do mínimo: revisar altura e encaixe no jogo. Revisão e HTML locais em art/source/mirror/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
+
+## Fontes — Brasa,08/11/2026
+
+22 geradas,17 selecionadas,5 descartadas. Contagem e motivo por item em art/source/ember/prompts.md. frames ember: saída0,zero erros,IoU 0.872–0.998. A identidade manteve a lâmina longa invertida e a curta à frente, sem mudar golpes. As três primeiras walk_2 falharam na detecção da grade; a quarta passou. Corpos sem capa ou equipamentos. Revisão e HTML locais em art/source/ember/pilot_b/, fora do commit. Sem retoque manual ou integração. Sem limite do plano sinalizado.
