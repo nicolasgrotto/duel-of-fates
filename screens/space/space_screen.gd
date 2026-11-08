@@ -18,6 +18,8 @@ const HINTS_SECONDS: float = 12.0
 const HINTS_FADE_SECONDS: float = 2.0
 const FACING_AHEAD: float = 45.0
 const FACING_ASIDE: float = 135.0
+const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/space.tres")
+const TOUCH_CHIP_LIFT: float = 440.0
 
 var sim: SpaceSimulation
 var controller: SpacePlayerController
@@ -36,6 +38,8 @@ var _hull: HudBar
 var _shield: HudBar
 var _card: ObjectiveCard
 var _boost_chip: HudChip
+var _weapon_chips: VBoxContainer
+var _hints_box: CenterContainer
 var _missile_chip: HudChip
 var _hints_panel: PanelContainer
 var _hints_left: float = HINTS_SECONDS + HINTS_FADE_SECONDS
@@ -105,14 +109,19 @@ func _build_hud() -> void:
 	hud.add_child(top)
 	_card = ObjectiveCard.new()
 	top.add_child(_card)
-	hud.add_child(_build_weapon_chips())
-	hud.add_child(_build_hints())
+	_weapon_chips = _build_weapon_chips()
+	hud.add_child(_weapon_chips)
+	_hints_box = _build_hints()
+	hud.add_child(_hints_box)
 	_debug = _label("", &"DebugLabel")
 	_debug.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	_debug.offset_left = HUD_MARGIN
 	_debug.offset_top = 200.0
 	_debug.visible = false
 	hud.add_child(_debug)
+	TouchLayer.show_layout(TOUCH_LAYOUT)
+	InputDevice.touch_active_changed.connect(_on_touch_active_changed)
+	_on_touch_active_changed(InputDevice.is_touch_active())
 
 
 func _build_vitals() -> VBoxContainer:
@@ -139,6 +148,13 @@ func _bar_row(caption: String, bar: Control) -> HBoxContainer:
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(bar)
 	return row
+
+
+func _on_touch_active_changed(active: bool) -> void:
+	var lift: float = TOUCH_CHIP_LIFT if active else 0.0
+	_weapon_chips.offset_top = -CHIP_BOTTOM - lift
+	_weapon_chips.offset_bottom = -CHIP_BOTTOM - lift
+	_hints_box.visible = not active
 
 
 func _build_weapon_chips() -> VBoxContainer:
@@ -224,6 +240,7 @@ func _build_pause() -> void:
 func _process(delta: float) -> void:
 	if sim == null or SceneRouter._busy:
 		return
+	TouchLayer.set_suppressed(paused or finished)
 	if not paused and not finished:
 		_refusal_left = maxf(_refusal_left - delta, 0.0)
 		_accumulator += delta
@@ -458,6 +475,7 @@ func _label(text: String, variation: StringName) -> Label:
 
 
 func _exit_tree() -> void:
+	TouchLayer.clear()
 	if sim != null:
 		SpaceBindings.uninstall()
 

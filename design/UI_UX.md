@@ -375,7 +375,7 @@ Vale também para Arcade, Sobrevivência, Treino, Tutorial, Desafios, lutas da H
 ### Combate de naves
 
 - **Stick esquerdo:** os lados giram a nave, para cima acelera e para baixo dá ré, tudo analógico.
-- **Botões à direita:** Disparo (segurar mantém o fogo), Secundária e Impulso.
+- **Botões à direita:** Disparo (segurar mantém o fogo), Secundária e Impulso. Pausa no canto superior direito, porque o cartão de objetivo ocupa o alto ao centro (o mesmo vale para as Operações).
 
 ### Menus e telas
 

@@ -189,3 +189,29 @@ func test_hints_and_lessons_follow_the_touch_device() -> void:
 	assert_eq(DuelObjective.format_keys("{block} + {light_attack}"), "%s + %s" % [TranslationServer.translate("TOUCH_BLOCK"), TranslationServer.translate("TOUCH_LIGHT")])
 	assert_eq(ControlHints.key_names(&"p1_pause"), PackedStringArray())
 	Settings.touch_mode = previous_mode
+
+
+func test_space_layout_uses_space_actions_and_fits() -> void:
+	var layout: TouchLayoutData = load("res://data/touch/space.tres")
+	SpaceBindings.install()
+	for button in layout.buttons:
+		for action in button.actions:
+			assert_true(InputMap.has_action(action), action)
+	var stick: TouchStickData = layout.sticks[0]
+	assert_true(stick.analog)
+	for action in [stick.left_action, stick.right_action, stick.up_action, stick.down_action]:
+		assert_true(InputMap.has_action(action), action)
+	var thrust: Dictionary = TouchStickMath.strengths(stick, Vector2(0.3, -0.8))
+	assert_almost(thrust[stick.up_action], 0.8)
+	assert_almost(thrust[stick.right_action], 0.3)
+	SpaceBindings.uninstall()
+	for viewport in VIEWPORTS:
+		for scale in SCALES:
+			var circles: Array[Vector3] = []
+			for button in layout.buttons:
+				var center: Vector2 = viewport * button.anchor + button.offset * scale
+				var radius: float = button.diameter * scale * 0.5
+				assert_true(Rect2(Vector2.ONE * EDGE_MARGIN, viewport - Vector2.ONE * EDGE_MARGIN * 2.0).grow(-radius).has_point(center), "%s at %s x%s" % [button.id, viewport, scale])
+				for other in circles:
+					assert_gt(center.distance_to(Vector2(other.x, other.y)), radius + other.z)
+				circles.append(Vector3(center.x, center.y, radius))

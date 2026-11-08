@@ -31,8 +31,8 @@ script = ExtResource("1_gd7fg")
 id = &"pause"
 glyph = 1
 actions = Array[StringName]([&"p1_pause"])
-anchor = Vector2(0.5, 0)
-offset = Vector2(0, 112)
+anchor = Vector2(1, 0)
+offset = Vector2(-90, 90)
 diameter = 72.0
 
 [sub_resource type="Resource" id="Resource_slq4t"]
