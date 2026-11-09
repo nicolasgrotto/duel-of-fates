@@ -28,7 +28,7 @@ Todos os personagens são originais. A referência é sempre um **arquétipo** (
 | Guardião / Guardian | Aurora | técnico, fundamentos | 2 | 5 · 4 · 4 · 6 · 4 · 5 |
 | Sombra / Shadow | Eclipse | agressiva, pressão | 3 | 3 · 4 · 5 · 3 · 4 · 5 |
 | Bastião / Bastion | Aurora | tanque, peso | 2 | 6 · 6 · 6 · 7 · 2 · 2 |
-| Vespa / Wasp | Aurora | velocidade, duas lâminas | 5 | 3 · 6 · 3 · 3 · 7 · 3 |
+| Vespa / Wasp | Aurora | velocidade, duas lâminas | 4 | 3 · 6 · 3 · 3 · 7 · 3 |
 | Espelho / Mirror | Aurora | defensivo, parry | 2 | 3 · 5 · 4 · 7 · 3 · 6 |
 | Haste / Lance | Eclipse | alcance, lâmina em haste | 2 | 7 · 4 · 4 · 4 · 3 · 4 |
 | Brasa / Ember | Eclipse | resposta, leitura | 3 | 3 · 5 · 5 · 4 · 4 · 5 |
@@ -79,7 +79,7 @@ Na seleção de Duelar, 2 Jogadores e Treino, o jogador pode trocar para um conj
 | Guardião | Ciano-gelo `#7fe4ff` | Azul-profundo `#5f8bff` | Verde-água `#3fffc8` | vencer com 3 parries perfeitos |
 | Sombra | Magenta `#ff3f9e` | Violeta-escuro `#c23cff` | Rubi `#ff2a3a` | vencer causando 200 de dano |
 | Bastião | Verde-ácido `#9dff3f` | Ouro-pálido `#ffe08a` | Azul-céu `#3fd0ff` | vencer com 12 defesas |
-| Vespa | Amarelo-âmbar `#ffd23f` | Lima `#7cff6b` | Rosa `#ff6bd5` | vencer acertando a sequência completa de 5 |
+| Vespa | Amarelo-âmbar `#ffd23f` | Lima `#7cff6b` | Rosa `#ff6bd5` | vencer acertando a sequência completa de 4 |
 | Espelho | Branco-prata `#e8eeff` | Prata-azulada `#9fd8ff` | Marfim `#ffe2b0` | vencer com 4 parries perfeitos |
 | Haste | Violeta `#a46bff` | Anil `#6b7cff` | Fúcsia `#ff6bff` | vencer com 15 golpes acertados |
 | Brasa | Laranja-brasa `#ff7a2a` | Ouro `#ffcf3f` | Carmim `#ff3f5a` | vencer com 3 golpes de resposta da postura |
@@ -148,12 +148,12 @@ O desafio vale em qualquer duelo vencido contra a IA (Duelar ou Arcade, qualquer
 
 **O enxame.** Duas lâminas curtas, a sequência mais longa do jogo e um avanço que troca de lado.
 
-- **Traço**: sequência de 5 rápidos; cada rápido bloqueado drena Vigor extra de quem defende. Pulo duplo mais forte (90%) e dash aéreo mais barato.
+- **Traço**: sequência de 4 rápidos; cada rápido bloqueado drena Vigor extra de quem defende. Pulo duplo mais forte (90%) e dash aéreo mais barato.
 - **Habilidade — Zumbido**: avanço invulnerável que atravessa o oponente e troca de lado.
-- **Sequência**: 5 rápidos (de cima com a lâmina da frente; reverso subindo com a de trás; estocada; horizontal com a de trás; o 5º fecha as duas em tesoura e empurra mais). **Forte em sequência**: o forte desce com as duas lâminas; forte de novo sobe com as duas, mais rápido e com menos dano.
+- **Sequência**: 4 rápidos (de cima com a lâmina da frente; reverso subindo com a de trás; estocada; o 4º fecha as duas em tesoura e empurra mais). Eram 5 até 11/11/2026: a pedido do autor saiu o horizontal com a lâmina de trás, e a tesoura passou a fechar a sequência sem mudar. **Forte em sequência**: o forte desce com as duas lâminas; forte de novo sobe com as duas, mais rápido e com menos dano.
 - **IA**: pressiona com sequências e usa o Zumbido para atravessar fortes.
 - **Visual**: túnica curta cor de areia (`#5c4a33`), corpo `#2a2219`; sem capuz; rabo de cavalo castanho-claro; faixas nos antebraços. Muito inclinada para a frente, baixa. **Duas lâminas curtas e finas**: uma à frente, outra invertida para trás. Cabos com empunhadura.
-- **Família — Vespa**: base leve e inquieta, cortes que avançam o tronco, cada golpe com a sua lâmina, follow-through solto e giro curto depois do 5º rápido. Na guarda, a lâmina de trás para os golpes baixos, as lâminas se alternam nos rápidos seguidos e cruzam em X contra fortes. Passos longos. Disputa com tronco à frente e tremor maior; vitória larga com giro completo da lâmina.
+- **Família — Vespa**: base leve e inquieta, cortes que avançam o tronco, cada golpe com a sua lâmina, follow-through solto e giro curto depois do último rápido (a tesoura). Na guarda, a lâmina de trás para os golpes baixos, as lâminas se alternam nos rápidos seguidos e cruzam em X contra fortes. Passos longos. Disputa com tronco à frente e tremor maior; vitória larga com giro completo da lâmina.
 
 ## Espelho / Mirror
 

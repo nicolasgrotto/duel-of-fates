@@ -32,10 +32,11 @@ func _spread(first: float, second: float) -> float:
 
 func test_wasp_chain_names_a_hand_for_every_step() -> void:
 	var chain: Array[MoveData] = _character(&"wasp").light_chain
-	var hands: Array[MoveData.BladeHand] = [MoveData.BladeHand.MAIN, MoveData.BladeHand.OFF, MoveData.BladeHand.MAIN, MoveData.BladeHand.OFF, MoveData.BladeHand.CROSS]
+	var hands: Array[MoveData.BladeHand] = [MoveData.BladeHand.MAIN, MoveData.BladeHand.OFF, MoveData.BladeHand.MAIN, MoveData.BladeHand.CROSS]
 	for index in chain.size():
 		assert_eq(chain[index].blade_hand, hands[index], String(chain[index].id))
-	assert_eq(chain[4].cut, MoveData.Cut.SCISSOR)
+	assert_eq(chain.size(), hands.size())
+	assert_eq(chain[chain.size() - 1].cut, MoveData.Cut.SCISSOR)
 
 
 func test_off_strike_moves_the_off_blade_and_rests_the_main() -> void:
@@ -58,7 +59,7 @@ func test_wasp_heavy_swings_both_blades_together() -> void:
 
 func test_scissor_closes_the_blades_from_opposite_sides() -> void:
 	var data: CharacterData = _character(&"wasp")
-	var move: MoveData = data.light_chain[4]
+	var move: MoveData = data.light_chain[data.light_chain.size() - 1]
 	var opened: RigPose = _pose(data, _fighter(data, move, FighterState.Phase.ACTIVE, 0))
 	var closed: RigPose = _pose(data, _fighter(data, move, FighterState.Phase.ACTIVE, move.active_ticks() - 1))
 	assert_gt(_spread(opened.blade_angle, opened.off_blade_angle), _spread(closed.blade_angle, closed.off_blade_angle), "the blades close")

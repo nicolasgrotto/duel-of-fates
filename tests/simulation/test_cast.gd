@@ -26,7 +26,7 @@ func test_every_character_is_complete() -> void:
 
 
 func test_chain_lengths_follow_the_cast_sheet() -> void:
-	var expected: Dictionary = {&"guardian": 2, &"shadow": 3, &"bastion": 2, &"wasp": 5, &"mirror": 2, &"lance": 2,
+	var expected: Dictionary = {&"guardian": 2, &"shadow": 3, &"bastion": 2, &"wasp": 4, &"mirror": 2, &"lance": 2,
 		&"ember": 3, &"forge": 2, &"heron": 3, &"reaper": 3, &"echo": 2, &"sovereign": 2, &"elder": 3, &"foretold": 2}
 	for id in expected:
 		assert_eq(DuelFixture.character(id).light_chain.size(), expected[id], String(id))
