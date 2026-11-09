@@ -758,3 +758,13 @@ Folha de revisão: `build/v12_batch/folha_lote1.png` (local). Para desfazer um l
 | 34.3 | Terminar uma luta com forte e com rápido, como vencedor e como perdedor | Execuções e peças cortadas funcionam; quem é cortado volta às peças do rig sem buraco |
 | 34.4 | Vespa: sequência de rápidos, forte, forte em sequência e defesa | Coreografia igual à de antes (nenhum golpe mudou); as duas lâminas nas mãos |
 | 34.5 | Olhar os três lado a lado com o Guardião | Cada um se reconhece pela silhueta: capuz e manto longo da Sombra, massa e ombreira do Bastião, Vespa compacta e baixa |
+
+## 35. Vespa com 4 rápidos, Telecinese em Massa espaçada e abate furtivo animado (11/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 35.1 | Vespa: apertar rápido várias vezes | 4 golpes: de cima, reverso subindo, estocada e a tesoura com as duas lâminas fechando a sequência |
+| 35.2 | Predestinado (Aurora) com Fluxo 7+ e depois 10: soltar a Telecinese em Massa | Depois da cinemática, as pedras caem ao longo de uns 3 s, às vezes 2 ou 3 próximas e depois uma pausa; cada marca aparece onde o alvo está |
+| 35.3 | Mesmo poder, olhando o tamanho | No tier III e IV as pedras ficam do tamanho do tronco do lutador, sempre dentro da marca no chão |
+| 35.4 | Galeria de poderes › Telecinese em Massa | A demonstração espera a chuva inteira antes de reiniciar |
+| 35.5 | Operações (Infiltração), abater um guarda pelas costas com `F` | A lâmina estoca o guarda, um corte em brasa aparece, o guarda tomba e some em uns 0,6 s; com efeitos reduzidos, sem as brasas soltas |
