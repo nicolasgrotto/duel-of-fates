@@ -804,3 +804,10 @@ Folha de revisão: `build/v12_batch4/folha_lote4.png` (local).
 | 38.3 | Corsária: disparos, troca de mão e execuções com o blaster | Blaster na mão e corpo desenhado juntos, sem emenda |
 | 38.4 | Lince: disparo pelo emissor do cabo | Emissor no cabo funcionando como antes |
 | 38.5 | Terminar lutas como vencedor e perdedor com os três | Execuções e peças cortadas funcionando |
+
+## 39. Garça sem troca de modelo (11/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 39.1 | Seleção de lutador, parar na Garça por 10 s | O desenho fica parado na guarda, sem trocar de modelo |
+| 39.2 | Lutar com a Garça e com o Guardião | Troca de quadro só quando muda a ação (andar, golpear, defender); sem ponto âmbar piscando no rosto |

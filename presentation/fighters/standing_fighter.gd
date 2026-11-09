@@ -42,6 +42,7 @@ func _process(delta: float) -> void:
 		return
 	_solver.advance(delta)
 	_solver.solve(_fighter, _fighter, _pose)
+	_rig.body_category = BodyFrameSet.category_for(_fighter)
 	_rig.apply(_pose, _facing, delta)
 	_geometry.compute(_character.weapon, _pose)
 	var to_global: Transform2D = _rig.get_global_transform()

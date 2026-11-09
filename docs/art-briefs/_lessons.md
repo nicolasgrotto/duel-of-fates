@@ -219,3 +219,9 @@ Inspeção individual e página no Chrome com exibição CSS64×64: traços prin
 - O Eco mostra capuz e máscara por padrão: `baked_parts` registra os dois, e o segundo traje volta ao rig até chegarem os corpos da task 56.
 - **Listras diagonais no casaco do Lince:** vêm das fontes do Codex (um brilho de tecido em faixas), não do pipeline; o mapa de material só preserva o que está desenhado. Nos trajes recoloridos elas ficam mais fortes que no traje base. Se não agradar, o caminho é regenerar as fontes pedindo sombreamento por dobras, sem faixas, ou retocar no Pixelorama.
 - Corsária e Lince (família Versáteis): blaster na mão e emissor no cabo continuam no rig, sem mudança.
+
+## Garça alternando entre dois modelos (pedido do autor, 11/11/2026)
+
+- **Causa 1, quadro errado no lugar:** a escolha só pela distância dos ângulos deixava a pose de respiração da Garça parada no meio do caminho entre a guarda e `walk_3`, e o desenho trocava a cada ~1,7 s na seleção e em luta. Agora o estado escolhe a categoria (guarda, caminhada, ataque, defesa, hit, esquiva) e a distância só desempata dentro dela.
+- **Causa 2, olho que pisca:** seis lutadores sem olho brilhante na arte original (Guardião, Bastião, Vespa, Haste, Forja, Garça) tinham de 0 a 4 pixels no slot Olhos, variando por quadro. O slot é emissivo, então cada troca de quadro acendia ou apagava um ponto âmbar. O pipeline agora limpa esses pixels quando a cabeça original não tem olho; Sombra, Brasa, Ceifador e Soberano, que têm olho brilhante, mantêm.
+- **Para o Codex:** pedir o olho igual ao da arte original (ou nenhum) em todos os quadros.

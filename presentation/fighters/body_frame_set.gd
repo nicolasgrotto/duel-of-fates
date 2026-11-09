@@ -34,15 +34,42 @@ static func distance(a: PackedFloat32Array, b: PackedFloat32Array) -> float:
 	return total
 
 
-func nearest(key: PackedFloat32Array, current: int = -1) -> int:
+static func category_for(fighter: FighterState) -> StringName:
+	match fighter.state:
+		FighterState.State.IDLE:
+			return &"guard"
+		FighterState.State.WALKING:
+			return &"walk"
+		FighterState.State.ATTACKING, FighterState.State.HEAVY_ATTACK:
+			return &"attack"
+		FighterState.State.BLOCKING:
+			return &"defense"
+		FighterState.State.HIT, FighterState.State.STAGGERED, FighterState.State.STUNNED:
+			return &"hit"
+		FighterState.State.DODGING:
+			return &"dodge"
+	return &""
+
+
+func nearest(key: PackedFloat32Array, current: int = -1, category: StringName = &"") -> int:
+	if category != &"":
+		var within: int = _nearest_in(key, current, String(category))
+		if within >= 0:
+			return within
+	return _nearest_in(key, current, "")
+
+
+func _nearest_in(key: PackedFloat32Array, current: int, prefix: String) -> int:
 	var best: int = -1
 	var best_distance: float = INF
 	for index in frames.size():
+		if not String(frames[index].id).begins_with(prefix):
+			continue
 		var candidate: float = distance(key, frames[index].key)
 		if candidate < best_distance:
 			best = index
 			best_distance = candidate
-	if current >= 0 and current < frames.size() and distance(key, frames[current].key) <= best_distance + hysteresis:
+	if current >= 0 and current < frames.size() and String(frames[current].id).begins_with(prefix) and distance(key, frames[current].key) <= best_distance + hysteresis:
 		best = current
 		best_distance = distance(key, frames[current].key)
 	return best if best_distance <= match_limit else -1

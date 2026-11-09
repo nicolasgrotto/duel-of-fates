@@ -1,5 +1,6 @@
 import json
 import os
+from collections import Counter
 
 import numpy as np
 from PIL import Image
@@ -53,6 +54,29 @@ def body_frame(path, mannequin, entry, palette, block=None):
     pelvis = entry["anchors"]["pelvis"]
     cropped, pivot = extract.crop(placed, (pelvis[0], pelvis[1]))
     return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period}
+
+
+def base_has_eyes(base_art):
+    head = os.path.join(os.path.dirname(base_art), "head.png")
+    if not os.path.exists(head):
+        return True
+    material = steps.load_rgba(head)
+    return bool(((material[..., 3] > 0) & (material[..., 1] >= 250)).any())
+
+
+def without_eyes(color, palette):
+    eyes = palette.slots.get("eyes", [])
+    alpha = color[..., 3] > 0
+    mask = np.zeros(alpha.shape, dtype=bool)
+    for tone in eyes:
+        mask |= alpha & np.all(color[..., :3] == np.array(tone[:3], dtype=color.dtype), axis=-1)
+    result = color.copy()
+    height, width = alpha.shape
+    for y, x in zip(*np.nonzero(mask)):
+        around = [tuple(color[y + dy, x + dx]) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dy or dx) and 0 <= y + dy < height and 0 <= x + dx < width and alpha[y + dy, x + dx] and not mask[y + dy, x + dx]]
+        if around:
+            result[y, x] = Counter(around).most_common(1)[0][0]
+    return result
 
 
 def arm_part(path, palette, part, block=None, fit=None):
@@ -114,6 +138,8 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     os.makedirs(frames_folder, exist_ok=True)
     os.makedirs(processed, exist_ok=True)
     frames = []
+    base_art = variant.base_art_path(root, identifier)
+    eyes = base_has_eyes(base_art)
     for entry in manifest["frames"]:
         path = os.path.join(source, f"body_{entry['name']}.png")
         if not os.path.exists(path):
@@ -121,6 +147,8 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
             continue
         mannequin = steps.load_rgba(os.path.join(reference, f"{entry['name']}_body.png"))
         data = body_frame(path, mannequin, entry, palette)
+        if not eyes:
+            data["color"] = without_eyes(data["color"], palette)
         for code, message, x, y in extract.check_part(data["color"], palette):
             report.error(entry["name"], code, message, x, y)
         report.stat(entry["name"], "iou", data["iou"])
@@ -131,7 +159,6 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
         steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{entry['name']}_n.png"))
         frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry)})
     arms = {}
-    base_art = variant.base_art_path(root, identifier)
     fits = arm_fits(os.path.dirname(base_art), base_art) if os.path.exists(base_art) else {}
     for part in ARM_PARTS:
         path = os.path.join(source, f"arm_{part}.png")

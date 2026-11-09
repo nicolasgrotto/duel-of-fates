@@ -54,6 +54,7 @@ var _back_arm_in_front: bool = false
 var _intro_hood: Sprite2D
 var _intro_cloak: ClothStrip
 var _drawn: DrawnBody
+var body_category: StringName = &""
 
 var chest: Vector2 = Vector2.ZERO
 var head_base: Vector2 = Vector2.ZERO
@@ -288,7 +289,7 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 		_carried_blaster.update_pose(pose)
 	_simulate_cloths(pose, pelvis, facing, delta)
 	if _drawn != null:
-		_drawn.update_pose(_bones, delta)
+		_drawn.update_pose(_bones, delta, body_category)
 	_update_marks(delta)
 
 

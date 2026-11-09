@@ -184,3 +184,21 @@ func test_costume_without_a_baked_head_cover_keeps_the_rig() -> void:
 	bare.build(data, data.costumes[1])
 	assert_true(bare._drawn == null, "the costume without hood falls back to the rig")
 	bare.free()
+
+
+func test_frames_of_the_state_category_win_over_a_closer_frame() -> void:
+	var frames: BodyFrameSet = BodyFrameSet.new()
+	frames.frames.append(_frame(&"guard", PackedFloat32Array([0, 0, 0, 0, 0, 0])))
+	frames.frames.append(_frame(&"walk_3", PackedFloat32Array([0.3, 0, 0, 0, 0, 0])))
+	var key: PackedFloat32Array = PackedFloat32Array([0.25, 0, 0, 0, 0, 0])
+	assert_eq(frames.nearest(key), 1, "without a category the closest frame wins")
+	assert_eq(frames.nearest(key, -1, &"guard"), 0, "standing keeps the guard frame")
+	assert_eq(frames.nearest(key, 0, &"walk"), 1, "walking leaves the guard frame")
+	assert_eq(frames.nearest(key, -1, &"dodge"), 1, "a category without frames falls back to every frame")
+	var fighter: FighterState = FighterState.new()
+	fighter.state = FighterState.State.IDLE
+	assert_eq(BodyFrameSet.category_for(fighter), &"guard")
+	fighter.state = FighterState.State.HEAVY_ATTACK
+	assert_eq(BodyFrameSet.category_for(fighter), &"attack")
+	fighter.state = FighterState.State.JUMPING
+	assert_eq(BodyFrameSet.category_for(fighter), &"")

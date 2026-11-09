@@ -110,6 +110,16 @@ class FramesTest(unittest.TestCase):
         self.assertEqual(frames.baked_parts(base), [])
         self.assertEqual(frames.baked_parts(os.path.join(self.root, "missing.tres")), [])
 
+    def test_eye_pixels_take_the_neighbor_color_when_the_base_has_no_eyes(self):
+        palette = palettes.Palette("eyes", dict(SLOTS, eyes=[(255, 170, 60)]), (127, 228, 255))
+        color = np.zeros((3, 3, 4), dtype=np.uint8)
+        color[..., :3] = SLOTS["skin"][0]
+        color[..., 3] = 255
+        color[1, 1, :3] = (255, 170, 60)
+        cleaned = frames.without_eyes(color, palette)
+        self.assertEqual(tuple(cleaned[1, 1, :3]), SLOTS["skin"][0])
+        self.assertEqual(tuple(cleaned[0, 0, :3]), SLOTS["skin"][0])
+
     def test_armless_frame_preserves_pale_cloth_near_the_blade_color(self):
         slots = dict(SLOTS)
         slots["cloak"] = [(117, 125, 144), (185, 188, 199), (249, 249, 250)]

@@ -19,9 +19,9 @@ func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, par
 	visible = false
 
 
-func update_pose(bones: Dictionary, delta: float = 0.0) -> void:
+func update_pose(bones: Dictionary, delta: float = 0.0, category: StringName = &"") -> void:
 	_held += delta
-	var pick: int = -1 if blocked else frame_set.nearest(BodyFrameSet.key_from(bones), current)
+	var pick: int = -1 if blocked else frame_set.nearest(BodyFrameSet.key_from(bones), current, category)
 	if pick >= 0 and current >= 0 and pick != current and _held < frame_set.min_hold_seconds:
 		pick = current
 	if pick != current:
