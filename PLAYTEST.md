@@ -768,3 +768,15 @@ Folha de revisão: `build/v12_batch/folha_lote1.png` (local). Para desfazer um l
 | 35.3 | Mesmo poder, olhando o tamanho | No tier III e IV as pedras ficam do tamanho do tronco do lutador, sempre dentro da marca no chão |
 | 35.4 | Galeria de poderes › Telecinese em Massa | A demonstração espera a chuva inteira antes de reiniciar |
 | 35.5 | Operações (Infiltração), abater um guarda pelas costas com `F` | A lâmina estoca o guarda, um corte em brasa aparece, o guarda tomba e some em uns 0,6 s; com efeitos reduzidos, sem as brasas soltas |
+
+## 36. Corpo desenhado: Espelho, Haste e Brasa (task 37, 11/11/2026)
+
+Folha de revisão: `build/v12_batch2/folha_lote2.png` (local).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 36.1 | Espelho, Haste e Brasa nos três trajes e nas três cores | Corpo desenhado nos trajes 1 e 3, cores certas; o Espelho branco continua legível contra o fundo |
+| 36.2 | Segundo traje (sem capuz) de Sombra, Espelho e Brasa | Cabeça descoberta, como antes: esse traje usa as peças originais |
+| 36.3 | Haste: guarda, golpes e defesa com a lâmina em haste | As duas mãos na haste, sem emenda no ombro |
+| 36.4 | Brasa: lâmina curta na outra mão em guarda, rápidos e defesa contra forte | A curta continua na mão de trás e cruza contra fortes |
+| 36.5 | Terminar lutas como vencedor e perdedor com os três | Execuções e peças cortadas funcionando |

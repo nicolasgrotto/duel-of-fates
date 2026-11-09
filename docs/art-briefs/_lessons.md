@@ -195,3 +195,11 @@ Inspeção individual e página no Chrome com exibição CSS64×64: traços prin
 - **Execuções na captura:** com `MatchRules.endless` não existe K.O. decisivo, e nenhuma execução dispara. A captura de execução precisa de `rounds_to_win = 1` sem `endless`.
 - **Peças maiores que o manequim:** o ombro desenhado do Bastião (ombreira escura) fica por cima da peça `pad` do rig sem emenda visível nos três trajes; a guarda convertida 44×97 contra 42×92 do manequim não apareceu como salto em jogo.
 - O que só o autor confere: sensação jogando, leitura do capuz da Sombra em movimento rápido e a jaqueta curta da Vespa nas trocas de quadro.
+
+## Task 37 — integração de Espelho, Haste e Brasa (Claude Code), 11/11/2026
+
+`run.py frames mirror|lance|ember`: saída 0, zero erros (IoU 0,851–0,921, 0,864–0,998, 0,872–0,998). Tempo automático 38,9 s, 35,2 s e 34,1 s; manual zero. IA × IA 12 s: desenho em 97,1% / 97,1% / 100% dos quadros; trocas de até 2 quadros 1 / 1 / 0.
+
+- **Capuz pintado × traje sem capuz.** Seis lutadores mostram capuz por padrão (Sombra, Espelho, Brasa, Eco, Soberano, Sombra Desperta), e o segundo traje de todos esconde capuz e máscara. As fontes do Codex seguem o manequim do traje padrão, então o capuz vem pintado no corpo: no traje sem capuz ele aparecia mesmo assim (passou despercebido no lote 1, na Sombra). Correção: `baked_parts` no conjunto de quadros e volta ao rig no traje que esconde a peça. Para ter o corpo desenhado também nesse traje, seriam precisos corpos sem capuz, gerados à parte.
+- **Comparar original × novo traje por traje** pega diferenças de peça que a folha só do novo esconde; olhar sempre as duas linhas.
+- A Haste com a lâmina em haste e a Brasa com a lâmina curta na outra mão não precisaram de nada: as armas e mãos continuam no rig.
