@@ -16,9 +16,11 @@ const ARROW_WIDTH: float = 56.0
 
 var selected: int = 0
 var centered: bool = false
+var blade_cursor: bool = false
+var reduced: bool = false
 var _ids: Array[StringName] = []
 var _labels: Array[Label] = []
-var _dashes: Array[ColorRect] = []
+var _dashes: Array[Control] = []
 var _tinted: Array[bool] = []
 var _arrows: Array[Control] = []
 
@@ -73,9 +75,7 @@ func add_item(id: StringName, text: String) -> void:
 	row.add_theme_constant_override(&"separation", DASH_GAP)
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	var dash_box: CenterContainer = CenterContainer.new()
-	var dash: ColorRect = ColorRect.new()
-	dash.color = PALETTE.accent
-	dash.custom_minimum_size = DASH_SIZE
+	var dash: Control = _cursor()
 	dash_box.add_child(dash)
 	row.add_child(dash_box)
 	var label: Label = Label.new()
@@ -84,7 +84,7 @@ func add_item(id: StringName, text: String) -> void:
 	if centered:
 		row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		var balance: Control = Control.new()
-		balance.custom_minimum_size = DASH_SIZE
+		balance.custom_minimum_size = dash.custom_minimum_size
 		row.add_child(balance)
 	var index: int = _ids.size()
 	row.gui_input.connect(_on_row_input.bind(index))
@@ -96,12 +96,23 @@ func add_item(id: StringName, text: String) -> void:
 	_refresh()
 
 
+func _cursor() -> Control:
+	if blade_cursor:
+		var blade: BladeCursor = BladeCursor.new()
+		blade.reduced = reduced
+		return blade
+	var dash: ColorRect = ColorRect.new()
+	dash.color = PALETTE.accent
+	dash.custom_minimum_size = DASH_SIZE
+	return dash
+
+
 func set_item_color(id: StringName, color: Color) -> void:
 	var index: int = _ids.find(id)
 	if index < 0:
 		return
 	_labels[index].add_theme_color_override(&"font_color", color)
-	_dashes[index].color = color
+	_dashes[index].set(&"color", color)
 	_tinted[index] = true
 	_refresh()
 
@@ -175,5 +186,8 @@ func _refresh() -> void:
 	for i in _ids.size():
 		var active: bool = i == selected
 		_labels[i].theme_type_variation = &"MenuItemSelectedLabel" if active else &"MenuItemLabel"
-		_dashes[i].modulate.a = 1.0 if active else 0.0
+		if _dashes[i] is BladeCursor:
+			(_dashes[i] as BladeCursor).ignite(active)
+		else:
+			_dashes[i].modulate.a = 1.0 if active else 0.0
 		_labels[i].modulate.a = TINTED_IDLE_ALPHA if _tinted[i] and not active else 1.0

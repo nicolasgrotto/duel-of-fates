@@ -11,6 +11,7 @@ const EMBLEM_LIFT: float = 178.0
 const GROUP_GAP: float = 18.0
 const COLUMN_TOP: float = 215.0
 const ROOT: StringName = &"root"
+const GROUP_FADE: float = 0.18
 const LESSON_PATH: String = "res://data/lessons/%s.tres"
 const CHALLENGE_PATH: String = "res://data/challenges/%s.tres"
 const GROUPS: Dictionary = {
@@ -34,10 +35,15 @@ var _emblem: MenuEmblem
 var _emblem_space: Control
 var _group_label: Label
 var _group: StringName = ROOT
+var _fade: Tween
 
 
 func _ready() -> void:
+	var backdrop: MenuBackdrop = MenuBackdrop.new()
+	backdrop.reduced = Settings.reduced_effects
+	add_child(backdrop)
 	_emblem = MenuEmblem.new()
+	_emblem.reduced = Settings.reduced_effects
 	add_child(_emblem)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -55,6 +61,8 @@ func _ready() -> void:
 	column.add_child(_spacer(GROUP_GAP))
 	_list = MenuList.new()
 	_list.centered = true
+	_list.blade_cursor = true
+	_list.reduced = Settings.reduced_effects
 	column.add_child(_list)
 	_list.chosen.connect(_on_chosen)
 	_list.highlighted.connect(_on_highlighted)
@@ -105,6 +113,18 @@ func _show_group(group: StringName) -> void:
 		_list.add_item(&"back", tr("MENU_BACK"))
 	if _last_focus.has(_group):
 		_list.select_id(_last_focus[_group])
+	_fade_in()
+
+
+func _fade_in() -> void:
+	if _fade != null:
+		_fade.kill()
+	var seconds: float = GROUP_FADE * (0.5 if Settings.reduced_effects else 1.0)
+	_list.modulate.a = 0.0
+	_group_label.modulate.a = 0.0
+	_fade = create_tween().set_parallel(true)
+	_fade.tween_property(_list, "modulate:a", 1.0, seconds)
+	_fade.tween_property(_group_label, "modulate:a", 1.0, seconds)
 
 
 func _unhandled_input(event: InputEvent) -> void:

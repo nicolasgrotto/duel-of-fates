@@ -14,8 +14,14 @@ const SPARK_INTERVAL: float = 0.22
 const SPARK_GRAVITY: float = 60.0
 const MOTES: int = 18
 const HORIZON_RATIOS: PackedFloat32Array = [0.86, 0.885]
+const PULSE_PERIOD: float = 2.6
+const PULSE_TIME: float = 0.9
+const PULSE_RADIUS: Vector2 = Vector2(4.0, 30.0)
+const PULSE_STEPS: int = 3
+const PULSE_ALPHA: float = 0.35
 
 var cross_point: Vector2 = Vector2.ZERO
+var reduced: bool = false
 
 var _viewport: SubViewport
 var _canvas: Node2D
@@ -33,16 +39,12 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_viewport = SubViewport.new()
-	_viewport.transparent_bg = false
+	_viewport.transparent_bg = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_viewport.snap_2d_transforms_to_pixel = true
 	_viewport.snap_2d_vertices_to_pixel = true
 	_viewport.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	add_child(_viewport)
-	var backdrop: ColorRect = ColorRect.new()
-	backdrop.color = PALETTE.background
-	backdrop.size = Vector2(4096.0, 4096.0)
-	_viewport.add_child(backdrop)
 	_canvas = Node2D.new()
 	_canvas.draw.connect(_draw_scene)
 	_viewport.add_child(_canvas)
@@ -151,7 +153,19 @@ func _draw_glow() -> void:
 	_glow.draw_rect(Rect2(center - Vector2.ONE, Vector2(3.0, 3.0)), Color.WHITE)
 	if flash > 0.0:
 		_glow.draw_circle(center, 6.0 + 30.0 * (1.0 - flash), Color(PALETTE.spark_hot, 0.3 * flash))
+	_draw_pulse(center, since)
 	for i in SPARK_POOL:
 		if _spark_ages[i] < 1.2:
 			var tint: Color = PALETTE.spark_hot if i % 2 == 0 else PALETTE.spark_warm
 			_glow.draw_rect(Rect2(_sparks[i].round(), Vector2.ONE), Color(tint, 1.0 - _spark_ages[i] / 1.2))
+
+
+func _draw_pulse(center: Vector2, since: float) -> void:
+	if reduced or since < CONTACT_FLASH:
+		return
+	var progress: float = fposmod(since, PULSE_PERIOD) / PULSE_TIME
+	if progress >= 1.0:
+		return
+	var fade: float = ceilf((1.0 - progress) * PULSE_STEPS) / PULSE_STEPS
+	var radius: float = round(lerpf(PULSE_RADIUS.x, PULSE_RADIUS.y, progress))
+	_glow.draw_arc(center, radius, 0.0, TAU, 24, Color(PALETTE.menu_blade_a.lerp(PALETTE.menu_blade_b, 0.5), PULSE_ALPHA * fade), 1.0)
