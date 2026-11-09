@@ -8,7 +8,6 @@ const APEX_TIER: int = 3
 const FISSURE_REACH: float = 120.0
 const FISSURE_DELAY: float = 0.2
 const RAIN_SPREAD: Array[float] = [0.0, -90.0, 90.0, -45.0, 45.0, -150.0, 150.0]
-const RAIN_SPACING: float = 0.22
 const RAIN_MARK: float = 0.5
 const RAIN_RADIUS: float = 42.0
 const STORM_MARK: float = 0.5
@@ -205,15 +204,33 @@ static func _heal(sim: MatchSimulation, caster: FighterState, power: PowerData) 
 
 
 static func _mass_telekinesis(sim: MatchSimulation, caster: FighterState, target: FighterState, power: PowerData) -> void:
-	var impacts: int = int(power.tier_value(caster.flow_tier))
-	var group: int = sim.next_hazard_group()
-	for i in impacts:
-		var offset: float = RAIN_SPREAD[i % RAIN_SPREAD.size()] + sim.rng.randf_range(-power.reach * 0.1, power.reach * 0.1)
-		var delay: float = RAIN_MARK + i * RAIN_SPACING
-		sim.spawn_hazard(Hazard.Kind.ROCK_DROP, caster, target.x + offset, RAIN_RADIUS, delay, group + i, power.damage, power)
-	sim.skip_hazard_groups(impacts)
-	caster.rain_ticks = Ticks.from_seconds(RAIN_MARK + impacts * RAIN_SPACING)
+	var impacts: int = mini(int(power.tier_value(caster.flow_tier)), power.rain_schedule.size())
+	caster.rain_power = power
+	caster.rain_count = impacts
+	caster.rain_spawned = 0
+	caster.rain_elapsed = 0
+	caster.rain_ticks = Ticks.from_seconds(power.rain_schedule[impacts - 1] + RAIN_MARK) if impacts > 0 else 0
+	_drop_due_rain(sim, caster, target)
 	sim.cinematic_ticks = Ticks.from_seconds(power.cinematic_freeze)
+
+
+static func rain_step(sim: MatchSimulation, caster: FighterState) -> void:
+	if caster.rain_power == null:
+		return
+	caster.rain_elapsed += 1
+	_drop_due_rain(sim, caster, sim.opponent_of(caster))
+
+
+static func _drop_due_rain(sim: MatchSimulation, caster: FighterState, target: FighterState) -> void:
+	var power: PowerData = caster.rain_power
+	while caster.rain_spawned < caster.rain_count and Ticks.from_seconds(power.rain_schedule[caster.rain_spawned]) <= caster.rain_elapsed:
+		var i: int = caster.rain_spawned
+		var offset: float = RAIN_SPREAD[i % RAIN_SPREAD.size()] + sim.rng.randf_range(-power.reach * 0.1, power.reach * 0.1)
+		var x: float = clampf(target.x + offset, -sim.config.half_width(), sim.config.half_width())
+		sim.spawn_hazard(Hazard.Kind.ROCK_DROP, caster, x, RAIN_RADIUS, RAIN_MARK, sim.next_hazard_group(), power.damage, power)
+		caster.rain_spawned += 1
+	if caster.rain_spawned >= caster.rain_count:
+		caster.rain_power = null
 
 
 static func _throw_step(sim: MatchSimulation, caster: FighterState, power: PowerData) -> void:

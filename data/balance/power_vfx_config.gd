@@ -2,6 +2,7 @@ class_name PowerVfxConfig
 extends Resource
 
 const DEFAULT_REPULSE_BAND_ALPHA: PackedFloat32Array = [0.34, 0.2, 0.1]
+const DEFAULT_RAIN_ROCK_SIZES: PackedFloat32Array = [12.0, 12.0, 24.0, 30.0]
 const DEFAULT_STORM_SHELL_ALPHA: PackedFloat32Array = [0.5, 0.26, 0.12]
 
 @export_group("Debris")
@@ -75,6 +76,9 @@ const DEFAULT_STORM_SHELL_ALPHA: PackedFloat32Array = [0.5, 0.26, 0.12]
 @export var meteor_pull: float = 260.0
 @export var meteor_crack: float = 0.95
 @export var rain_chunks: int = 7
+@export var rain_rock_sizes: PackedFloat32Array = DEFAULT_RAIN_ROCK_SIZES
+@export var rain_chunk_ratio: float = 0.6
+@export var rain_track: float = 0.7
 @export var rain_dust: int = 4
 
 @export_group("Storm shield")

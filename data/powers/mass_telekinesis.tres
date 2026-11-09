@@ -20,6 +20,7 @@ min_level = 7
 startup = 0.8
 recovery = 0.4
 cinematic_freeze = 1.05
+rain_schedule = PackedFloat32Array(0.0, 0.35, 0.95, 1.1, 1.7, 2.3, 2.45)
 tier_values = PackedFloat32Array(5.0, 5.0, 6.0, 7.0)
 damage = 7.0
 strength = 500.0

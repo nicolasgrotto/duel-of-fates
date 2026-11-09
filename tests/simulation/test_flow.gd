@@ -292,13 +292,52 @@ func test_mass_telekinesis_rains_impacts() -> void:
 	duel.give_power(0, &"mass_telekinesis")
 	duel.set_level(0, 7)
 	duel.cast(0)
-	duel.step(200)
+	duel.step(360)
 	var impacts: int = 0
 	for entry in duel.events_log:
 		if entry["type"] == CombatEvent.Type.HAZARD_TRIGGERED:
 			impacts += 1
-	assert_eq(impacts, 5)
+	assert_eq(impacts, int(duel.fighter(0).powers[0].tier_value(duel.fighter(0).flow_tier)))
 	assert_gt(duel.count_events(CombatEvent.Type.POWER_HIT), 0.0)
+
+
+func test_mass_telekinesis_rain_lasts_and_comes_in_groups() -> void:
+	var duel: DuelFixture = _duel()
+	duel.place(200.0)
+	duel.give_power(0, &"mass_telekinesis")
+	duel.set_level(0, 10)
+	duel.cast(0)
+	duel.step(420)
+	var ticks: Array[int] = []
+	for entry in duel.events_log:
+		if entry["type"] == CombatEvent.Type.HAZARD_TRIGGERED:
+			ticks.append(entry["tick"])
+	assert_eq(ticks.size(), 7)
+	assert_gt(ticks[ticks.size() - 1] - ticks[0], Ticks.from_seconds(2.0), "the rain lasts")
+	var grouped: bool = false
+	for i in range(1, ticks.size()):
+		grouped = grouped or ticks[i] - ticks[i - 1] <= Ticks.from_seconds(0.2)
+	assert_true(grouped, "some rocks fall close together")
+
+
+func test_mass_telekinesis_marks_follow_the_target() -> void:
+	var duel: DuelFixture = _duel()
+	duel.place(200.0)
+	duel.give_power(0, &"mass_telekinesis")
+	duel.set_level(0, 10)
+	duel.cast(0)
+	duel.step_until(func() -> bool: return duel.fighter(0).rain_spawned > 0, 240)
+	var old_x: float = duel.fighter(1).x
+	var moved_to: float = old_x - 180.0
+	duel.fighter(1).x = moved_to
+	var before: int = duel.fighter(0).rain_spawned
+	duel.step_until(func() -> bool: return duel.fighter(0).rain_spawned > before, 240)
+	var newest: Hazard = null
+	for hazard in duel.sim.hazards:
+		if hazard.active and hazard.kind == Hazard.Kind.ROCK_DROP and (newest == null or hazard.group > newest.group):
+			newest = hazard
+	assert_true(newest != null)
+	assert_lt(absf(newest.x - moved_to), absf(newest.x - old_x), "the new mark aims where the target is now")
 
 
 func test_lightning_pulses_while_held() -> void:

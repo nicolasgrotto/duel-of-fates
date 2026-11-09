@@ -20,6 +20,7 @@ static func step(sim: MatchSimulation, fighter: FighterState) -> void:
 	fighter.instinct_evade_ticks = maxi(fighter.instinct_evade_ticks - 1, 0)
 	fighter.focus_ticks = maxi(fighter.focus_ticks - 1, 0)
 	fighter.twisted_ticks = maxi(fighter.twisted_ticks - 1, 0)
+	PowerEffects.rain_step(sim, fighter)
 	fighter.rain_ticks = maxi(fighter.rain_ticks - 1, 0)
 	if fighter.wrath_ticks > 0:
 		fighter.wrath_ticks -= 1

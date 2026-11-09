@@ -292,10 +292,6 @@ func next_hazard_group() -> int:
 	return hazard_group_counter
 
 
-func skip_hazard_groups(count: int) -> void:
-	hazard_group_counter += count
-
-
 func hazard_group_hit(group: int, fighter_index: int) -> bool:
 	return hazard_groups_hit[fighter_index].has(group)
 

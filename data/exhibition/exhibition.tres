@@ -295,7 +295,7 @@ command = 128
 
 [sub_resource type="Resource" id="flow_cue_12"]
 script = ExtResource("r3")
-at = 520
+at = 580
 command = 128
 move = 1
 

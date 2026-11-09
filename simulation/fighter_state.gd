@@ -162,6 +162,10 @@ var held_by_choke: bool = false
 var arsenal_count: int = 0
 var arsenal_ticks: int = 0
 var rain_ticks: int = 0
+var rain_power: PowerData
+var rain_count: int = 0
+var rain_spawned: int = 0
+var rain_elapsed: int = 0
 var blade_out: bool = false
 
 var finisher_limb: MoveData.Limb = MoveData.Limb.NONE
@@ -385,6 +389,10 @@ func reset_for_round(start_x: float, start_facing: int) -> void:
 	arsenal_count = 0
 	arsenal_ticks = 0
 	rain_ticks = 0
+	rain_power = null
+	rain_count = 0
+	rain_spawned = 0
+	rain_elapsed = 0
 	blade_out = false
 
 

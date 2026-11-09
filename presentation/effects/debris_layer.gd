@@ -97,7 +97,7 @@ func on_event(event: CombatEvent) -> void:
 					chunks(Vector2(at.x, floor_y), config.fracture_chunks, 520.0, 5.0)
 					dust(Vector2(at.x, floor_y), config.fracture_dust, 16.0, 50.0)
 				Hazard.Kind.ROCK_DROP:
-					chunks(Vector2(at.x, floor_y - 4.0), config.rain_chunks, 480.0, 7.0)
+					chunks(Vector2(at.x, floor_y - 4.0), config.rain_chunks, 480.0, rain_rock_size(event.source) * config.rain_chunk_ratio)
 					dust(Vector2(at.x, floor_y), config.rain_dust, 24.0, 90.0)
 				Hazard.Kind.BOLT:
 					dust(Vector2(at.x, floor_y), 2, 10.0, 50.0)
@@ -208,7 +208,13 @@ func rain_position(hazard: Hazard) -> Vector2:
 	if meteor_times[hazard.owner] >= 0.0 and meteor_times[hazard.owner] < config.meteor_crack:
 		return meteor + spread
 	var fall: float = clampf(elapsed / maxf(total, 0.01), 0.0, 1.0)
-	return (meteor + spread).lerp(Vector2(hazard.x, floor_y), fall * fall)
+	var start: Vector2 = Vector2(lerpf(meteor.x, hazard.x, config.rain_track) + spread.x, meteor.y + spread.y)
+	return start.lerp(Vector2(hazard.x, floor_y), fall * fall)
+
+
+func rain_rock_size(owner: int) -> float:
+	var tier: int = clampi(sim.fighters[owner].flow_tier if sim != null else 0, 0, config.rain_rock_sizes.size() - 1)
+	return config.rain_rock_sizes[tier]
 
 
 func tinted_dust(at: Vector2, count: int, spread: float, speed: float, tint: Color) -> void:
@@ -256,7 +262,7 @@ func _process(delta: float) -> void:
 			meteor_times[i] += delta
 			if before < config.meteor_crack and meteor_times[i] >= config.meteor_crack:
 				chunks(meteors[i], 5, 260.0, 6.0)
-			if meteor_times[i] > config.meteor_crack + 2.0:
+			if meteor_times[i] > config.meteor_crack + 2.0 and (sim == null or sim.fighters[i].rain_ticks == 0):
 				meteor_times[i] = -1.0
 	for i in POOL:
 		if _lives[i] <= 0.0:
@@ -352,7 +358,7 @@ func _draw_powers() -> void:
 			draw_rock(self, Vector2(projectile.x, -projectile.y), projectile.size, _time * 6.0, projectile.owner * 3 + int(projectile.travelled) % 3)
 	for hazard in sim.hazards:
 		if hazard.active and hazard.kind == Hazard.Kind.ROCK_DROP and meteor_times[hazard.owner] >= config.meteor_crack:
-			draw_rock(self, rain_position(hazard), 12.0, _time * 5.0 + hazard.group, hazard.group)
+			draw_rock(self, rain_position(hazard), rain_rock_size(hazard.owner), _time * 5.0 + hazard.group, hazard.group)
 
 
 func _draw_hover_rocks(fighter: FighterState) -> void:

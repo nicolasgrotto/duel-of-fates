@@ -33,6 +33,7 @@ enum Kind {
 @export var pulse_interval: float = 0.1
 @export var apex_repeat_delay: float = 0.0
 @export var cinematic_freeze: float = 0.0
+@export var rain_schedule: PackedFloat32Array
 @export var counter_window: float = 0.0
 @export var evade_duration: float = 0.0
 
