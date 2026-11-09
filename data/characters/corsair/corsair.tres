@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/techniques/retreat_shot.tres" id="t_retreat"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_dash.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/corsair.png" id="portrait"]
 
 [sub_resource type="Resource" id="corsair_light_1"]
 script = ExtResource("2_move")
@@ -230,6 +231,7 @@ ability_key = "ABILITY_CORSAIR"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("corsair_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("corsair_costume_0"), SubResource("corsair_costume_1"), SubResource("corsair_costume_2")])

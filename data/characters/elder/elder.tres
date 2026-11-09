@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/intros/elder.tres" id="intro_res"]
 [ext_resource type="Resource" path="res://data/finisher_styles/elder.tres" id="finisher_style_res"]
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_leap.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/elder.png" id="portrait"]
 
 [sub_resource type="Resource" id="elder_light_1"]
 script = ExtResource("2_move")
@@ -277,6 +278,7 @@ ability_key = "ABILITY_ELDER"
 secret = true
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("elder_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("elder_costume_0"), SubResource("elder_costume_1")])

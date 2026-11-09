@@ -179,6 +179,14 @@ No duelo, faixa superior com nome da caçada e fase atual; progresso especial e 
 
 ### Seleção de personagem
 
+**Painel, retrato e ícones (task 50, 11/11/2026), conforme o briefing aprovado em `docs/art-briefs/_design-mockups.md`:**
+
+- **Painel do Caminho** atrás da coluna central (`PathPanel`): fundo `tactical_panel` translúcido, filete `tactical_line` e cantos em L de 2 px na cor do Caminho (`aurora` ou `eclipse`, só detalhe de interface, mesmo peso nos dois); `accent` no Aleatório e no passo da arena. No editor de poderes, o painel alarga para caber as linhas do editor.
+- **Retrato** acima do lutador vivo (`PortraitFrame`): 64×64 pixels a 3 px por pixel (192 px na base de 1080p), moldura com os mesmos cantos na cor do Caminho. Animação discreta: sobe 1 pixel na metade de cada ciclo de 2,4 s (respiração) e uma faixa de luz fraca atravessa o retrato a cada 4,5 s. Some no Aleatório, no passo da arena e no editor. Efeitos reduzidos: parado, sem faixa. Os retratos saem de `tools/art/make_ui_art.py` (fontes da task 46), com o rosto do lutador original; a variante Eclipse do Predestinado tem o seu.
+- **Ícones de poder de 16×16** (`PowerData.small_icon`, também de `make_ui_art.py`, fontes da task 47) à esquerda de cada linha de poder, a 2 px por pixel, com contorno escuro de 1 pixel; nunca substituem o nome. Os de 24×24 (`PowerData.icon`) continuam na HUD, nas Operações (`AbilityBar`) e nas árvores da História.
+- **Barras de atributo** com brilho: cada segmento cheio ganha halo de 2 px a 20% e um filete claro no topo; potencial dos secretos continua em `potential`.
+- As linhas Visual, Lâmina, Variante e Libera ficam fora do painel, sob o lutador vivo.
+
 > Implementada na fase 4 (`screens/select/`): lista com Aleatório e os secretos no fim, coluna central com estilo, caminho na cor do lado, traço, habilidade e as seis barras (potencial em dourado `#d9b45a`), lutador animado à direita com Visual, Lâmina e Variante. ← → trocam a cor da lâmina, `C` troca o visual, `V` a variante. Na fase 5 entraram as linhas de **Poderes** e técnicas, `Conjunto: Base/Personalizado` e o editor de poderes (`P`): três linhas `‹ Poder ›`, Voltar ao conjunto base e Pronto; Voltar ou `P` fecham. A Galeria de poderes segue a descrição abaixo, com o painel no topo e a barra de Fluxo só de quem lança. Bloqueio real (fase 6): os secretos só entram na lista depois de liberados; ← → e `C` percorrem só cores e visuais liberados; a linha "Libera:" mostra o próximo requisito pendente (traje ou cor). Avisos de desbloqueio aparecem no resultado em dourado. Ainda falta a miniatura da arena.
 
 Três colunas:

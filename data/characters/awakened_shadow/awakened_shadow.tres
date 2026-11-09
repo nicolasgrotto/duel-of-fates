@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://data/intros/awakened_shadow.tres" id="intro_res"]
 [ext_resource type="Resource" path="res://data/finisher_styles/awakened_shadow.tres" id="finisher_style_res"]
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_strike.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/awakened_shadow.png" id="portrait"]
 
 [sub_resource type="Resource" id="awakened_shadow_light_1"]
 script = ExtResource("2_move")
@@ -245,6 +246,7 @@ ability_key = "ABILITY_AWAKENED_SHADOW"
 secret = false
 selectable = false
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("awakened_shadow_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("awakened_shadow_costume_0")])

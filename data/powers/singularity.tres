@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/powers/power_data.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/powers/singularity.png" id="power_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/powers16/singularity.png" id="power_small_icon"]
 
 [resource]
 script = ExtResource("1_script")
@@ -9,6 +10,7 @@ id = &"singularity"
 name_key = "POWER_SINGULARITY"
 description_key = "POWER_SINGULARITY_TEXT"
 icon = ExtResource("power_icon")
+small_icon = ExtResource("power_small_icon")
 path = 2
 kind = 21
 cost = 80.0

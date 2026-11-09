@@ -14,6 +14,7 @@ enum Kind {
 @export var name_key: String
 @export var description_key: String
 @export var icon: Texture2D
+@export var small_icon: Texture2D
 @export var path: Path = Path.COMMON
 @export var kind: Kind = Kind.REPULSE
 

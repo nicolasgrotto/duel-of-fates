@@ -21,6 +21,7 @@
 [ext_resource type="Resource" path="res://data/intros/mirror.tres" id="intro_res"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_stance.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/mirror.png" id="portrait"]
 
 [sub_resource type="Resource" id="mirror_light_1"]
 script = ExtResource("2_move")
@@ -208,6 +209,7 @@ ability_key = "ABILITY_MIRROR"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("mirror_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("mirror_costume_0"), SubResource("mirror_costume_1"), SubResource("mirror_costume_2")])

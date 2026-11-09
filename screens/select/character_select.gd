@@ -27,6 +27,12 @@ const THUMBNAIL_CENTER: float = 520.0
 const INFO_WIDTH: float = 640.0
 const FOOTER_MARGIN: float = 36.0
 const TOUCH_BAR_GAP: float = 16.0
+const PANEL_MARGIN: Vector2 = Vector2(28.0, 26.0)
+const PANEL_BOTTOM: float = 950.0
+const DETAIL_LEFT: float = 1310.0
+const PORTRAIT_TOP: float = 160.0
+const ICON_SIZE: Vector2 = Vector2(32.0, 32.0)
+const ICON_GAP: int = 12
 
 var mode: DuelMode
 var _characters: Dictionary = {}
@@ -49,6 +55,9 @@ var _trait: Label
 var _ability: Label
 var _powers_title: Label
 var _power_lines: Array[Label] = []
+var _power_icons: Array[TextureRect] = []
+var _panel: PathPanel
+var _portrait: PortraitFrame
 var _technique_lines: Array[Label] = []
 var _set_label: Label
 var _editor: MenuList
@@ -90,6 +99,10 @@ func _build() -> void:
 	_list.chosen.connect(_on_chosen)
 	_list.adjusted.connect(_on_adjusted)
 	_list.highlighted.connect(_on_highlighted)
+	_panel = PathPanel.new()
+	_panel.position = Vector2(CENTER, TOP - 20.0) - PANEL_MARGIN
+	_panel.size = Vector2(INFO_WIDTH + PANEL_MARGIN.x * 2.0, PANEL_BOTTOM - _panel.position.y)
+	add_child(_panel)
 	_name = _label(&"FighterNameLabel", Vector2(CENTER, TOP - 20.0))
 	_info = VBoxContainer.new()
 	_info.position = Vector2(CENTER, TOP + 70.0)
@@ -105,7 +118,7 @@ func _build() -> void:
 	_powers_title = _info_line()
 	_powers_title.theme_type_variation = &"CaptionLabel"
 	for i in POWER_LINE_KEYS.size():
-		_power_lines.append(_info_line())
+		_power_lines.append(_power_line())
 	for i in TECHNIQUE_LINE_KEYS.size():
 		_technique_lines.append(_info_line())
 	_set_label = _info_line()
@@ -121,6 +134,11 @@ func _build() -> void:
 	add_child(_editor)
 	_editor.adjusted.connect(_on_power_adjusted)
 	_editor.chosen.connect(_on_power_chosen)
+	_portrait = PortraitFrame.new()
+	_portrait.reduced = Settings.reduced_effects
+	_portrait.position = Vector2(RIGHT - _portrait.size.x * 0.5, PORTRAIT_TOP)
+	_portrait.visible = false
+	add_child(_portrait)
 	_preview = FighterPreview.new()
 	_preview.position = Vector2(RIGHT, PREVIEW_FLOOR)
 	_preview.scale = Vector2.ONE * PREVIEW_SCALE
@@ -128,10 +146,10 @@ func _build() -> void:
 	_thumbnail = ArenaThumbnail.new()
 	_thumbnail.position = Vector2(RIGHT, THUMBNAIL_CENTER)
 	add_child(_thumbnail)
-	_look = _label(&"InfoLabel", Vector2(RIGHT - 200.0, PREVIEW_FLOOR + 40.0))
-	_blade = _label(&"InfoLabel", Vector2(RIGHT - 200.0, PREVIEW_FLOOR + 76.0))
-	_variant = _label(&"InfoLabel", Vector2(RIGHT - 200.0, PREVIEW_FLOOR + 112.0))
-	_requirement = _label(&"CaptionLabel", Vector2(RIGHT - 200.0, PREVIEW_FLOOR + 152.0))
+	_look = _label(&"InfoLabel", Vector2(DETAIL_LEFT, PREVIEW_FLOOR + 40.0))
+	_blade = _label(&"InfoLabel", Vector2(DETAIL_LEFT, PREVIEW_FLOOR + 76.0))
+	_variant = _label(&"InfoLabel", Vector2(DETAIL_LEFT, PREVIEW_FLOOR + 112.0))
+	_requirement = _label(&"CaptionLabel", Vector2(DETAIL_LEFT, PREVIEW_FLOOR + 152.0))
 	_footer = _label(&"HintLabel", Vector2.ZERO)
 	_footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -157,6 +175,34 @@ func _info_line() -> Label:
 	label.custom_minimum_size = Vector2(INFO_WIDTH, 0.0)
 	_info.add_child(label)
 	return label
+
+
+func _power_line() -> Label:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", ICON_GAP)
+	_info.add_child(row)
+	var icon: TextureRect = TextureRect.new()
+	icon.custom_minimum_size = ICON_SIZE
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	row.add_child(icon)
+	_power_icons.append(icon)
+	var label: Label = Label.new()
+	label.theme_type_variation = &"InfoLabel"
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(INFO_WIDTH - ICON_SIZE.x - ICON_GAP, 0.0)
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(label)
+	return label
+
+
+func _fit_panel(content_width: float) -> void:
+	_panel.size.x = maxf(content_width, INFO_WIDTH) + PANEL_MARGIN.x * 2.0
+
+
+func _path_color(data: CharacterData) -> Color:
+	return PALETTE.eclipse if data.path == CharacterData.Path.ECLIPSE else PALETTE.aurora
 
 
 func _step() -> StringName:
@@ -201,6 +247,8 @@ func _show_arena_step() -> void:
 		_list.add_item(arena.id, tr(arena.name_key))
 	_list.select_id(DuelMode.ARENAS[0].id)
 	_preview.show_fighter(null, null, Color.WHITE)
+	_portrait.show_portrait(null, PALETTE.accent)
+	_panel.accent = PALETTE.accent
 	for label in [_look, _blade, _variant, _requirement]:
 		label.text = ""
 	_bars.visible = false
@@ -248,6 +296,8 @@ func _refresh_character() -> void:
 			label.text = ""
 		_clear_power_lines()
 		_preview.show_fighter(null, null, Color.WHITE)
+		_portrait.show_portrait(null, PALETTE.accent)
+		_panel.accent = PALETTE.accent
 		return
 	var base: CharacterData = _characters[_list.current_id()]
 	var costumes: Array[CostumeData] = base.costumes if not base.costumes.is_empty() else data.costumes
@@ -258,7 +308,9 @@ func _refresh_character() -> void:
 	_style.text = "%s · %s" % [tr("SELECT_STYLE"), tr(data.style_key)]
 	var path_key: String = "PATH_ECLIPSE" if data.path == CharacterData.Path.ECLIPSE else "PATH_AURORA"
 	_path.text = "%s · %s" % [tr("SELECT_PATH"), tr(path_key)]
-	_path.add_theme_color_override(&"font_color", PALETTE.eclipse if data.path == CharacterData.Path.ECLIPSE else PALETTE.aurora)
+	_path.add_theme_color_override(&"font_color", _path_color(data))
+	_panel.accent = _path_color(data)
+	_portrait.show_portrait(data.portrait if data.portrait != null else base.portrait, _path_color(data))
 	_trait.text = "%s · %s" % [tr("SELECT_TRAIT"), tr(data.trait_key)]
 	_ability.text = "%s · %s" % [tr("SELECT_ABILITY"), tr(data.ability_key)]
 	_show_powers(data)
@@ -281,6 +333,8 @@ func _clear_power_lines() -> void:
 	_set_label.text = ""
 	for label in _power_lines + _technique_lines:
 		label.text = ""
+	for icon in _power_icons:
+		icon.get_parent().visible = false
 
 
 func _show_powers(data: CharacterData) -> void:
@@ -290,6 +344,8 @@ func _show_powers(data: CharacterData) -> void:
 	for slot in _power_lines.size():
 		var power: PowerData = equipped[slot]
 		_power_lines[slot].text = tr(POWER_LINE_KEYS[slot]).format({"name": tr(power.name_key)}) if power != null else ""
+		_power_icons[slot].texture = power.small_icon if power != null else null
+		_power_icons[slot].get_parent().visible = power != null
 	var techniques: Array[MoveData] = _techniques
 	if techniques.is_empty():
 		techniques = [data.technique_forward, data.technique_back, data.technique_air]
@@ -319,6 +375,8 @@ func _open_editor() -> void:
 	_editor.add_item(EDIT_RESET, tr("SELECT_EDIT_RESET"))
 	_editor.add_item(EDIT_DONE, tr("SELECT_EDIT_DONE"))
 	_refresh_editor()
+	_portrait.visible = false
+	_fit_panel(_editor.get_combined_minimum_size().x)
 	_footer.text = ControlHints.line(PackedStringArray([
 		"↑ ↓  " + tr("HINT_CHANGE"), "← →  " + tr("HINT_EDIT_POWER"), ControlHints.hint(&"ui_cancel", "HINT_BACK"),
 	]))
@@ -329,6 +387,7 @@ func _close_editor() -> void:
 	_editing = false
 	_info.visible = true
 	_editor.visible = false
+	_fit_panel(INFO_WIDTH)
 	_list.set_process_unhandled_input(true)
 	if _custom == CATALOG.base_set(_current_character()):
 		_custom.clear()

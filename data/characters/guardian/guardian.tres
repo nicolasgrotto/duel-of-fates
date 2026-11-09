@@ -21,6 +21,7 @@
 [ext_resource type="Resource" path="res://data/intros/guardian.tres" id="intro_res"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_stance.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/guardian.png" id="portrait"]
 
 [sub_resource type="Resource" id="guardian_light_1"]
 script = ExtResource("2_move")
@@ -206,6 +207,7 @@ ability_key = "ABILITY_GUARDIAN"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("guardian_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("guardian_costume_0"), SubResource("guardian_costume_1"), SubResource("guardian_costume_2")])

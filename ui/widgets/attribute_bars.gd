@@ -11,6 +11,9 @@ const ROW_HEIGHT: float = 30.0
 const SEGMENT_SIZE: Vector2 = Vector2(26.0, 8.0)
 const SEGMENT_GAP: float = 5.0
 const LABEL_WIDTH: float = 150.0
+const GLOW: float = 2.0
+const GLOW_ALPHA: float = 0.2
+const SHINE: float = 0.35
 
 var values: Array[int] = [4, 4, 4, 4, 4, 4]
 var _labels: Array[Label] = []
@@ -39,6 +42,9 @@ func _draw() -> void:
 			var x: float = LABEL_WIDTH + segment * (SEGMENT_SIZE.x + SEGMENT_GAP)
 			var rect: Rect2 = Rect2(Vector2(x, y), SEGMENT_SIZE)
 			if segment < values[row]:
-				draw_rect(rect, PALETTE.potential if segment >= COMMON_MAXIMUM else PALETTE.accent)
+				var tint: Color = PALETTE.potential if segment >= COMMON_MAXIMUM else PALETTE.accent
+				draw_rect(rect.grow(GLOW), Color(tint, GLOW_ALPHA))
+				draw_rect(rect, tint)
+				draw_rect(Rect2(rect.position, Vector2(rect.size.x, 2.0)), tint.lightened(SHINE))
 			elif segment < COMMON_MAXIMUM:
 				draw_rect(rect, PALETTE.bar_back)

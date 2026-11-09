@@ -22,6 +22,7 @@
 [ext_resource type="Resource" path="res://data/intros/reaper.tres" id="intro_res"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_strike.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/reaper.png" id="portrait"]
 
 [sub_resource type="Resource" id="reaper_light_1"]
 script = ExtResource("2_move")
@@ -258,6 +259,7 @@ ability_key = "ABILITY_REAPER"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("reaper_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("reaper_costume_0"), SubResource("reaper_costume_1"), SubResource("reaper_costume_2")])

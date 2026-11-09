@@ -22,6 +22,7 @@
 [ext_resource type="Resource" path="res://data/techniques/rising_cut.tres" id="t_rising"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_stance.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/lynx.png" id="portrait"]
 
 [sub_resource type="Resource" id="lynx_light_1"]
 script = ExtResource("2_move")
@@ -250,6 +251,7 @@ ability_key = "ABILITY_LYNX"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("lynx_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("lynx_costume_0"), SubResource("lynx_costume_1"), SubResource("lynx_costume_2")])

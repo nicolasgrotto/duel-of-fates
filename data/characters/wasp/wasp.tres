@@ -21,6 +21,7 @@
 [ext_resource type="Resource" path="res://data/intros/wasp.tres" id="intro_res"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_dash.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/wasp.png" id="portrait"]
 
 [sub_resource type="Resource" id="wasp_light_1"]
 script = ExtResource("2_move")
@@ -296,6 +297,7 @@ ability_key = "ABILITY_WASP"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("wasp_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("wasp_costume_0"), SubResource("wasp_costume_1"), SubResource("wasp_costume_2")])

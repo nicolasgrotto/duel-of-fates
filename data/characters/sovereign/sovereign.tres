@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/intros/sovereign.tres" id="intro_res"]
 [ext_resource type="Resource" path="res://data/finisher_styles/sovereign.tres" id="finisher_style_res"]
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_strike.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/sovereign.png" id="portrait"]
 
 [sub_resource type="Resource" id="sovereign_light_1"]
 script = ExtResource("2_move")
@@ -224,6 +225,7 @@ ability_key = "ABILITY_SOVEREIGN"
 secret = true
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("sovereign_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("sovereign_costume_0"), SubResource("sovereign_costume_1")])

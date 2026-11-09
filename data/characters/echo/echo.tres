@@ -21,6 +21,7 @@
 [ext_resource type="Resource" path="res://data/intros/echo.tres" id="intro_res"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_dash.png" id="blade_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/echo.png" id="portrait"]
 
 [sub_resource type="Resource" id="echo_light_1"]
 script = ExtResource("2_move")
@@ -207,6 +208,7 @@ ability_key = "ABILITY_ECHO"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 weapon = SubResource("echo_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("echo_costume_0"), SubResource("echo_costume_1"), SubResource("echo_costume_2")])
