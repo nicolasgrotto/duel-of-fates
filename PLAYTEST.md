@@ -842,3 +842,13 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 42.2 | Navegar com setas, mouse e controle | Cursor de lâmina acende na opção focada sem mexer o texto; mesmos grupos e opções de antes |
 | 42.3 | Entrar e sair de grupos (Jogar › Duelar, Voltar) | A lista entra com um fade curto; Esc volta ao grupo anterior com a opção certa focada |
 | 42.4 | Opções › Efeitos reduzidos e voltar ao menu | Fundo parado, sem anel e sem piscar; cursor aceso sem animação |
+
+## 43. Seleção de lutador (task 50, 11/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 43.1 | Percorrer o elenco | Retrato de cada lutador acima do lutador vivo, moldura e cantos na cor do Caminho (Aurora azul, Eclipse vermelho) |
+| 43.2 | Linhas de poder | Ícone pequeno e legível ao lado de cada poder, com o nome sempre escrito |
+| 43.3 | `P` (editor), `V` (variante do Predestinado), `C`, `←`/`→` | Tudo como antes; no editor o painel alarga e o retrato some |
+| 43.4 | Aleatório e passo da arena | Sem retrato; na arena, sem painel, com a miniatura |
+| 43.5 | Inglês em 720p | "Holster Duelist" e "Devastating Singularity" sem corte |

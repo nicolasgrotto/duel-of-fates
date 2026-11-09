@@ -216,6 +216,7 @@ func _slot() -> int:
 func _show_step() -> void:
 	_title.text = tr(STEP_TITLES[_step()])
 	_list.clear_items()
+	_panel.visible = true
 	if _step() == &"arena":
 		_show_arena_step()
 		return
@@ -248,7 +249,7 @@ func _show_arena_step() -> void:
 	_list.select_id(DuelMode.ARENAS[0].id)
 	_preview.show_fighter(null, null, Color.WHITE)
 	_portrait.show_portrait(null, PALETTE.accent)
-	_panel.accent = PALETTE.accent
+	_panel.visible = false
 	for label in [_look, _blade, _variant, _requirement]:
 		label.text = ""
 	_bars.visible = false
