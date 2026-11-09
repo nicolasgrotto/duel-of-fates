@@ -128,6 +128,7 @@ func _draw() -> void:
 				draw_arc(point, actor.radius + 6.0, 0.0, TAU, 8, PALETTE.flow_tiers[0], sim.config.units_per_pixel)
 			if actor.health < data.health:
 				draw_line(point + Vector2(-18, 34), point + Vector2(-18 + 36.0 * actor.health / data.health, 34), PALETTE.secondary, sim.config.units_per_pixel)
+	_draw_takedowns()
 	if sim.player.health > 0.0:
 		_draw_dodge()
 		_draw_actor(sim.player, SPRITE_PLAYER)

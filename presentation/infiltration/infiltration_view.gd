@@ -24,6 +24,13 @@ var _cone_points: PackedVector2Array = []
 var _look: InfiltrationLook
 var _blade: InfiltrationBlade = InfiltrationBlade.new()
 var _guard_blend: float = 0.0
+var _fallen_positions: PackedVector2Array = []
+var _fallen_aims: PackedVector2Array = []
+var _fallen_from: PackedVector2Array = []
+var _fallen_targets: PackedInt32Array = []
+var _fallen_ages: PackedFloat32Array = []
+var _next_fallen: int = 0
+var _last_fallen: int = -1
 
 
 func setup(simulation: InfiltrationSimulation, look: InfiltrationLook) -> void:
@@ -35,9 +42,18 @@ func setup(simulation: InfiltrationSimulation, look: InfiltrationLook) -> void:
 	_spark_left.resize(sim.config.spark_capacity)
 	_spark_left.fill(0.0)
 	_spark_kinds.resize(sim.config.spark_capacity)
+	var fallen: int = sim.config.takedown_capacity
+	_fallen_positions.resize(fallen)
+	_fallen_aims.resize(fallen)
+	_fallen_from.resize(fallen)
+	_fallen_targets.resize(fallen)
+	_fallen_ages.resize(fallen)
+	_fallen_ages.fill(INF)
 
 
 func on_event(event: InfiltrationEvent) -> void:
+	if event.type == InfiltrationEvent.Type.TAKEDOWN_LANDED and event.target > 0:
+		_record_takedown(event.target - 1)
 	if event.type != InfiltrationEvent.Type.BOLT_BLOCKED and event.type != InfiltrationEvent.Type.BOLT_REFLECTED and event.type != InfiltrationEvent.Type.SWING_HIT and event.type != InfiltrationEvent.Type.BOLT_HIT and event.type != InfiltrationEvent.Type.TAKEDOWN_LANDED:
 		return
 	_spark_positions[_next_spark] = event.position
@@ -56,6 +72,8 @@ func _process(delta: float) -> void:
 		_guard_blend = move_toward(_guard_blend, 1.0 if sim.player.guard else 0.0, delta / sim.config.guard_blend_seconds)
 		for index in _spark_left.size():
 			_spark_left[index] = maxf(_spark_left[index] - delta, 0.0)
+		for index in _fallen_ages.size():
+			_fallen_ages[index] += delta
 	queue_redraw()
 
 
@@ -76,6 +94,7 @@ func _draw() -> void:
 			var enemy_data: InfiltrationEnemyData = sim.target_data[index] as InfiltrationEnemyData
 			_draw_actor(actor, enemy_data.sprite, true, enemy_data.texture)
 			_draw_awareness(actor)
+	_draw_takedowns()
 	if sim.player.health > 0.0:
 		_draw_actor(sim.player, SPRITE_PLAYER)
 		_draw_blade()
@@ -183,7 +202,13 @@ func _draw_blade() -> void:
 	var half: float = sim.swing_degrees() * 0.5
 	var swing_blend: float = 0.0
 	var swing_angle: float = -half
-	if player.swing_tick >= 0:
+	var thrust: float = takedown_thrust()
+	if thrust > 0.0:
+		facing = _fallen_aims[_last_fallen]
+		swing_blend = 1.0
+		swing_angle = 0.0
+		location = _snap(location + facing * sim.config.takedown_lunge * sin(thrust * PI))
+	elif player.swing_tick >= 0:
 		var startup: int = sim.config.startup_ticks()
 		var active: int = sim.config.active_ticks()
 		var recovery: int = maxi(sim.config.swing_ticks() - startup - active, 1)
@@ -199,6 +224,84 @@ func _draw_blade() -> void:
 	_blade.draw(self, location, _look, sim.config)
 	if sim.swing_active():
 		draw_arc(location, sim.config.swing_reach, facing.angle() - deg_to_rad(half), facing.angle() + deg_to_rad(swing_angle), 12, Color(_look.blade_color, 0.3), sim.config.units_per_pixel)
+
+
+func _record_takedown(index: int) -> void:
+	if index < 0 or index >= sim.targets.size():
+		return
+	var actor: InfiltrationActor = sim.targets[index]
+	var slot: int = _next_fallen
+	_fallen_positions[slot] = actor.position
+	_fallen_targets[slot] = index
+	_fallen_from[slot] = sim.player.position
+	var toward: Vector2 = actor.position - sim.player.position
+	_fallen_aims[slot] = toward.normalized() if toward.length_squared() > 0.01 else sim.player.aim
+	_fallen_ages[slot] = 0.0
+	_last_fallen = slot
+	_next_fallen = (_next_fallen + 1) % _fallen_ages.size()
+
+
+func takedown_thrust() -> float:
+	if _last_fallen < 0 or _fallen_ages[_last_fallen] >= sim.config.takedown_thrust_seconds:
+		return 0.0
+	return clampf(_fallen_ages[_last_fallen] / sim.config.takedown_thrust_seconds, 0.001, 1.0)
+
+
+func takedown_progress(slot: int) -> float:
+	return clampf(_fallen_ages[slot] / sim.config.takedown_fall_seconds, 0.0, 1.0)
+
+
+func _draw_takedowns() -> void:
+	for slot in _fallen_ages.size():
+		if _fallen_ages[slot] >= sim.config.takedown_fall_seconds:
+			continue
+		var index: int = _fallen_targets[slot]
+		if index < 0 or index >= sim.targets.size() or sim.targets[index].health > 0.0:
+			continue
+		var progress: float = takedown_progress(slot)
+		var steps: float = float(sim.config.takedown_fade_steps)
+		var fade: float = ceilf((1.0 - progress) * steps) / steps
+		var aim: Vector2 = sim.targets[index].aim
+		var slide: Vector2 = _fallen_aims[slot] * sim.config.takedown_slide * progress
+		var tilt: float = deg_to_rad(sim.config.takedown_tilt_degrees) * progress
+		var shrink: float = lerpf(1.0, sim.config.takedown_shrink, progress)
+		var shade: float = lerpf(1.0, sim.config.takedown_shade, progress)
+		var tint: Color = Color(shade, shade, shade, fade)
+		draw_set_transform(_snap(_fallen_positions[slot] + slide), aim.angle() + PI * 0.5 + tilt, Vector2.ONE * shrink)
+		_draw_fallen_body(index, tint)
+		draw_set_transform(Vector2.ZERO)
+		_draw_takedown_cut(slot)
+
+
+func _draw_fallen_body(index: int, tint: Color) -> void:
+	var size: Vector2 = Vector2(sim.config.sprite_pixels) * sim.config.units_per_pixel
+	if index < sim.map.targets.size():
+		var kind: int = SPRITE_DUMMY if sim.target_data[index].kind == InfiltrationTargetData.Kind.DUMMY else SPRITE_EMITTER
+		draw_texture_rect_region(sim.map.sprites, Rect2(-size * 0.5, size), Rect2(Vector2(kind * sim.config.sprite_pixels.x, 0), Vector2(sim.config.sprite_pixels)), tint)
+		return
+	var data: InfiltrationEnemyData = sim.target_data[index] as InfiltrationEnemyData
+	if data.texture != null:
+		var large: Vector2 = data.texture.get_size() * sim.config.units_per_pixel
+		draw_texture_rect(data.texture, Rect2(-large * 0.5, large), false, tint)
+	else:
+		draw_texture_rect_region(sim.map.enemy_sprites, Rect2(-size * 0.5, size), Rect2(Vector2(data.sprite * sim.config.sprite_pixels.x, 0), Vector2(sim.config.sprite_pixels)), tint)
+
+
+func _draw_takedown_cut(slot: int) -> void:
+	var age: float = _fallen_ages[slot]
+	if age >= sim.config.takedown_ember_seconds:
+		return
+	var center: Vector2 = _fallen_positions[slot]
+	var across: Vector2 = _fallen_aims[slot].orthogonal() * sim.config.takedown_ember_length * 0.5
+	var heat: float = ceilf((1.0 - age / sim.config.takedown_ember_seconds) * sim.config.takedown_fade_steps) / sim.config.takedown_fade_steps
+	draw_line(_snap(center - across), _snap(center + across), Color(PALETTE.ember, heat), sim.config.units_per_pixel * 2.0)
+	draw_line(_snap(center - across * 0.6), _snap(center + across * 0.6), Color(PALETTE.ember_hot, heat), sim.config.units_per_pixel)
+	if reduced:
+		return
+	var rise: float = age * 60.0
+	for side in [-1.0, 1.0]:
+		var ember: Vector2 = center + across * side * 0.8 + _fallen_aims[slot] * rise - Vector2(0.0, rise * 0.5)
+		draw_rect(Rect2(_snap(ember), Vector2.ONE * sim.config.units_per_pixel), Color(PALETTE.ember, heat))
 
 
 func _draw_sparks() -> void:
