@@ -852,3 +852,13 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 43.3 | `P` (editor), `V` (variante do Predestinado), `C`, `←`/`→` | Tudo como antes; no editor o painel alarga e o retrato some |
 | 43.4 | Aleatório e passo da arena | Sem retrato; na arena, sem painel, com a miniatura |
 | 43.5 | Inglês em 720p | "Holster Duelist" e "Devastating Singularity" sem corte |
+
+## 44. Arena-piloto do Refino e moldura da HUD (task 51, 11/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 44.1 | Duelar na Plataforma de Refino, andar de um lado a outro e pular | Pilares, passarelas e estruturas industriais ao fundo, em camadas que se movem em velocidades diferentes; sem emenda feia na repetição |
+| 44.2 | Ler os lutadores e as lâminas | Fundo sempre mais escuro que os lutadores; nenhuma luz de cena mais forte que as lâminas |
+| 44.3 | Névoa baixa atrás da plataforma | Faixas suaves em degraus, sem cobrir os lutadores; paradas com efeitos reduzidos |
+| 44.4 | HUD | Cantos discretos em volta das barras, mesma altura de antes, legível em 720p |
+| 44.5 | Aprovar ou pedir ajuste do piloto | Só depois disso as outras onze arenas mudam |
