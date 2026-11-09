@@ -225,3 +225,20 @@ Inspeção individual e página no Chrome com exibição CSS64×64: traços prin
 - **Causa 1, quadro errado no lugar:** a escolha só pela distância dos ângulos deixava a pose de respiração da Garça parada no meio do caminho entre a guarda e `walk_3`, e o desenho trocava a cada ~1,7 s na seleção e em luta. Agora o estado escolhe a categoria (guarda, caminhada, ataque, defesa, hit, esquiva) e a distância só desempata dentro dela.
 - **Causa 2, olho que pisca:** seis lutadores sem olho brilhante na arte original (Guardião, Bastião, Vespa, Haste, Forja, Garça) tinham de 0 a 4 pixels no slot Olhos, variando por quadro. O slot é emissivo, então cada troca de quadro acendia ou apagava um ponto âmbar. O pipeline agora limpa esses pixels quando a cabeça original não tem olho; Sombra, Brasa, Ceifador e Soberano, que têm olho brilhante, mantêm.
 - **Para o Codex:** pedir o olho igual ao da arte original (ou nenhum) em todos os quadros.
+
+## Task 43 — integração de Soberano, Ancião e Predestinado (Claude Code), 11/11/2026
+
+`run.py frames sovereign|elder|foretold`: saída 0, zero erros (IoU 0,897–1,0, 0,878–0,991, 0,912–0,993). Tempo automático 39,1 s, 33,5 s e 32,6 s; manual zero. IA × IA 12 s: desenho em 100% / 95,2% / 100%, sem trocas curtas.
+
+- Soberano: capuz pintado (`baked_parts`); o segundo traje, sem capuz, com máscara e capa, volta ao rig até a task 56/57.
+- Predestinado: os cinco trajes funcionam sobre o corpo desenhado; capuz, máscara, ombreira, gola e capa dos trajes 2 a 5 entram pelo rig por cima. A **variante Eclipse** (`foretold_eclipse`) tem arte própria (olho brilhante e manga diferente) e continua na arte original: não houve fontes dela.
+- O manto do Ancião tem as mesmas faixas diagonais do casaco do Lince, vindas das fontes; incluído como opcional no pedido 58.
+- Em preto, o Predestinado é o mais próximo do Guardião, como já era na arte original.
+
+## Task 45 — Sombra Desperta, Coldre e protagonista (Claude Code), 11/11/2026
+
+`run.py frames awakened_shadow|holster`: saída 0, zero erros (IoU 0,855–0,996 e 0,85–1,0). Tempo automático 42,0 s e 35,7 s; manual zero. IA × IA 12 s: desenho em 98,3% / 97,2%.
+
+- **Coldre** usa o rig do Guardião: os dados agora apontam para `holster_drawn/art.tres`, cuja arte-base é a do Guardião. Em preto, Coldre e Guardião continuam parecidos (mesmo rig, decisão do autor); o que separa os dois é o coldre e a pistola no quadril.
+- **Protagonista:** o corpo desenhado do estilo trazia o rosto, o cabelo e o capuz do lutador original. Agora ele é cortado no pescoço, e cabeça, cabelo, barba, capuz e máscara saem do rig, pelo traje e pela escolha do jogador. Conferidas as 240 combinações de cabelo (12) × barba (5) sobre os quatro corpos de estilo e os 11 trajes da História (`build/v12_batch6/protagonista.png`).
+- O corte no pescoço não pega a gola alta de alguns trajes: a gola do rig entra por cima, e na escala do jogo a emenda não aparece.

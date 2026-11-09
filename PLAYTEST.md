@@ -811,3 +811,25 @@ Folha de revisão: `build/v12_batch4/folha_lote4.png` (local).
 | --- | --- | --- |
 | 39.1 | Seleção de lutador, parar na Garça por 10 s | O desenho fica parado na guarda, sem trocar de modelo |
 | 39.2 | Lutar com a Garça e com o Guardião | Troca de quadro só quando muda a ação (andar, golpear, defender); sem ponto âmbar piscando no rosto |
+
+## 40. Corpo desenhado: Soberano, Ancião e Predestinado (task 43, 11/11/2026)
+
+Folha de revisão: `build/v12_batch5/folha_lote5.png` (local).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 40.1 | Soberano e Ancião nos dois trajes; Predestinado nos cinco | Corpo desenhado; o segundo traje do Soberano (sem capuz) usa a arte original |
+| 40.2 | Predestinado Eclipse (`V` na seleção) | Continua com a arte original, com o olho brilhante |
+| 40.3 | Ancião em luta | Dizer se as faixas diagonais do manto incomodam (pedido 58, opcional) |
+| 40.4 | Disputa do Soberano e execuções dos três | Funcionando como antes, com peças cortadas |
+
+## 41. Sombra Desperta, Coldre e protagonista no corpo desenhado (task 45, 11/11/2026)
+
+Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png` (local).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 41.1 | Sombra Desperta (chefe e Caçada) e Coldre nos três trajes | Corpo desenhado, coldre e pistola no quadril do Coldre |
+| 41.2 | História: criar a protagonista com cabelos e barbas diferentes em cada estilo | Cabelo e barba escolhidos aparecem sobre o corpo desenhado, sem o rosto do lutador original por baixo |
+| 41.3 | História: trocar de traje (com e sem capuz, com capa) | O traje do jogador aparece; o corpo desenhado continua por baixo |
+| 41.4 | Ver o pescoço de perto na seleção e no duelo | Sem buraco nem degrau entre a cabeça e o corpo |
