@@ -460,6 +460,8 @@ func protagonist() -> CharacterData:
 	if blaster_equipped():
 		_apply_blaster_skills(data)
 	data.id = &"protagonist"
+	data.art = base.art.duplicate() as FighterArt
+	data.art.drawn_head = false
 	data.name_key = name
 	data.path = CharacterData.Path.AURORA if path == 0 else CharacterData.Path.ECLIPSE
 	for attribute in ATTRIBUTES:

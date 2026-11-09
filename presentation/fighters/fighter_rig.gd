@@ -54,6 +54,7 @@ var _back_arm_in_front: bool = false
 var _intro_hood: Sprite2D
 var _intro_cloak: ClothStrip
 var _drawn: DrawnBody
+var _drawn_material: ShaderMaterial
 var body_category: StringName = &""
 
 var chest: Vector2 = Vector2.ZERO
@@ -141,19 +142,31 @@ func build(data: CharacterData, look: CostumeData) -> void:
 
 
 func _add_drawn_body() -> void:
-	if art.body_frames == null or not art.drawn_body or art.body_frames.frames.is_empty() or not art.body_frames.fits(visible_parts):
+	if art.body_frames == null or not art.drawn_body or art.body_frames.frames.is_empty():
+		return
+	if art.drawn_head and not art.body_frames.fits(visible_parts):
 		return
 	var replaced: Array[CanvasItem] = []
 	for key in _sprites:
 		var part: String = String(key).get_slice(":", 1)
+		if not art.drawn_head and _is_head_part(part):
+			continue
 		if part in art.body_frames.parts or art.body_frames.baked_parts.has(part):
 			replaced.append(_sprites[key])
 	for cloth in _cloths:
 		if cloth.texture != null and _cloth_part(cloth) in art.body_frames.parts:
 			replaced.append(cloth)
 	_drawn = DrawnBody.new()
-	_drawn.setup(art.body_frames, 1.0 / art.pixels_per_unit, shader_material, replaced)
+	_drawn_material = shader_material
+	if not art.drawn_head:
+		_drawn_material = shader_material.duplicate() as ShaderMaterial
+	_drawn.setup(art.body_frames, 1.0 / art.pixels_per_unit, _drawn_material, replaced)
+	_drawn.neck_cut = not art.drawn_head
 	add_child(_drawn)
+
+
+func _is_head_part(part: String) -> bool:
+	return part in HEAD_PARTS or part.begins_with(HAIR_PREFIX) or part.begins_with(BEARD_PREFIX)
 
 
 func _cloth_part(cloth: ClothStrip) -> String:
@@ -471,6 +484,8 @@ func skeleton_lines() -> PackedVector2Array:
 func _set_parameter(parameter: StringName, value: Variant) -> void:
 	shader_material.set_shader_parameter(parameter, value)
 	prosthetic_material.set_shader_parameter(parameter, value)
+	if _drawn_material != null and _drawn_material != shader_material and not String(parameter).begins_with("clip2"):
+		_drawn_material.set_shader_parameter(parameter, value)
 
 
 func set_wound(wound: FighterState.Wound) -> void:

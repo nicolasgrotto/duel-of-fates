@@ -3,6 +3,7 @@ extends Sprite2D
 
 var frame_set: BodyFrameSet
 var blocked: bool = false
+var neck_cut: bool = false
 var current: int = -1
 var _parts: Array[CanvasItem] = []
 var _texel: float = 1.0
@@ -36,6 +37,17 @@ func update_pose(bones: Dictionary, delta: float = 0.0, category: StringName = &
 	position = pelvis + Vector2(0.0, _foot_shift(bones, pelvis) * _texel)
 	for part in _parts:
 		part.visible = pick < 0 and not part.has_meta(&"severed")
+	if neck_cut and visible:
+		_cut_at_neck(bones)
+
+
+func _cut_at_neck(bones: Dictionary) -> void:
+	var neck: Vector2 = (bones["head"] as Node2D).global_position
+	var down: Vector2 = ((bones["pelvis"] as Node2D).global_position - neck).normalized()
+	var shader: ShaderMaterial = material as ShaderMaterial
+	shader.set_shader_parameter(&"clip2_enabled", true)
+	shader.set_shader_parameter(&"clip2_point", neck)
+	shader.set_shader_parameter(&"clip2_normal", down)
 
 
 func _foot_shift(bones: Dictionary, pelvis: Vector2) -> float:

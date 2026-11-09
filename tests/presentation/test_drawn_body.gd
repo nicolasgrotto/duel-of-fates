@@ -202,3 +202,25 @@ func test_frames_of_the_state_category_win_over_a_closer_frame() -> void:
 	assert_eq(BodyFrameSet.category_for(fighter), &"attack")
 	fighter.state = FighterState.State.JUMPING
 	assert_eq(BodyFrameSet.category_for(fighter), &"")
+
+
+func test_protagonist_keeps_the_rig_head_over_a_body_cut_at_the_neck() -> void:
+	var campaign: StoryCampaign = StoryCampaign.create("Teste", 0, 1, 0, 0, 1)
+	campaign.hair = 4
+	campaign.beard = 2
+	var data: CharacterData = campaign.protagonist()
+	assert_false(data.art.drawn_head)
+	var rig: FighterRig = FighterRig.new()
+	rig.build(data, campaign.appearance())
+	assert_true(rig._drawn != null, "the style body is drawn even when the outfit has no hood")
+	assert_true(rig._drawn.neck_cut)
+	assert_false(rig._drawn._parts.has(rig._sprites["head:head"]), "the rig head is never hidden by the drawn body")
+	assert_false(rig._drawn._parts.has(rig._sprites["head:hair_long"]), "the chosen hair comes from the rig")
+	assert_true(rig._drawn._parts.has(rig._sprites["torso:torso"]), "the torso comes from the drawn body")
+	rig._drawn._cut_at_neck(rig._bones)
+	assert_eq((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"clip2_enabled"), true, "the drawn body is cut at the neck")
+	assert_eq(rig.shader_material.get_shader_parameter(&"clip2_enabled"), null, "the rig parts are not cut")
+	assert_ne(rig._drawn.material, rig.shader_material)
+	rig.free()
+	var fighter: CharacterData = load(CharacterRoster.path(&"shadow")) as CharacterData
+	assert_true(fighter.art.drawn_head, "the roster fighter keeps its painted head")
