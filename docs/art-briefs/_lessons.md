@@ -211,3 +211,11 @@ Inspeção individual e página no Chrome com exibição CSS64×64: traços prin
 - Nenhum dos três usa capuz por padrão, então nenhum traje volta ao rig. O segundo traje do Ceifador **mostra** capuz e capa: as peças do rig entram por cima do corpo desenhado e ficaram coerentes.
 - Em preto, o Ceifador é o mais próximo do Guardião (os dois de túnica curta); separam-se pelo corpo mais fino, pela cabeça menor e pelo bastão de duas lâminas.
 - **Traje sem capuz (task 56):** `run.py poses <id> --costume 1` exporta os manequins de outro traje sempre com a arte original (`FighterArt.identity()`), mesmo com o lutador já ligado ao corpo desenhado; `run.py frames <id> --costume 1` grava num `<id>_drawn_c1/` separado, sem tocar no conjunto aprovado.
+
+## Task 41 — integração de Eco, Corsária e Lince (Claude Code), 11/11/2026
+
+`run.py frames echo|corsair|lynx`: saída 0, zero erros (IoU 0,956–0,996, 0,941–0,996, 0,888–0,998). Tempo automático 40,5 s, 41,7 s e 42,4 s; manual zero. IA × IA 12 s: desenho em 94,2% / 97,2% / 97,1%; trocas de até 2 quadros 2 / 2 / 1.
+
+- O Eco mostra capuz e máscara por padrão: `baked_parts` registra os dois, e o segundo traje volta ao rig até chegarem os corpos da task 56.
+- **Listras diagonais no casaco do Lince:** vêm das fontes do Codex (um brilho de tecido em faixas), não do pipeline; o mapa de material só preserva o que está desenhado. Nos trajes recoloridos elas ficam mais fortes que no traje base. Se não agradar, o caminho é regenerar as fontes pedindo sombreamento por dobras, sem faixas, ou retocar no Pixelorama.
+- Corsária e Lince (família Versáteis): blaster na mão e emissor no cabo continuam no rig, sem mudança.

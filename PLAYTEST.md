@@ -792,3 +792,15 @@ Folha de revisão: `build/v12_batch3/folha_lote3.png` (local).
 | 37.3 | Garça: pulos, esquiva com giro e cachecol | Cachecol continua no rig e acompanha; corpo volta ao rig nas acrobacias sem piscar |
 | 37.4 | Ceifador: bastão de duas lâminas em guarda e golpes | Mãos no bastão, sem emenda no ombro |
 | 37.5 | Terminar lutas como vencedor e perdedor com os três | Execuções e peças cortadas funcionando |
+
+## 38. Corpo desenhado: Eco, Corsária e Lince (task 41, 11/11/2026)
+
+Folha de revisão: `build/v12_batch4/folha_lote4.png` (local).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 38.1 | Eco, Corsária e Lince nos três trajes e nas três cores | Corpo desenhado nos trajes, cores certas; o segundo traje do Eco (sem capuz e máscara) usa a arte original |
+| 38.2 | Lince: casaco longo nos três trajes | Dizer se as faixas diagonais do tecido agradam ou se devem ser refeitas |
+| 38.3 | Corsária: disparos, troca de mão e execuções com o blaster | Blaster na mão e corpo desenhado juntos, sem emenda |
+| 38.4 | Lince: disparo pelo emissor do cabo | Emissor no cabo funcionando como antes |
+| 38.5 | Terminar lutas como vencedor e perdedor com os três | Execuções e peças cortadas funcionando |
