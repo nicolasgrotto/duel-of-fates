@@ -746,3 +746,15 @@ Abrir o link da build Web no celular (Chrome no Android; Safari no iPhone), em p
 | 33.15 | Desempenho | Duelo pesado e Incursão fluidos; se travar, anotar o aparelho e o FPS do `F3` (quatro dedos) | `EffectsConfig.mobile_*` |
 | 33.16 | Vibração (Android) | Golpe forte, choque e K.O. vibram; desligar em Opções para | `DuelRumble` |
 | 33.17 | Teclado ou controle no celular/tablet | Os controles de toque somem ao usar tecla ou controle e voltam ao tocar | `InputDevice` |
+
+## 34. Corpo desenhado: Sombra, Bastião e Vespa (task 35, 11/11/2026)
+
+Folha de revisão: `build/v12_batch/folha_lote1.png` (local). Para desfazer um lutador, troque `<id>_drawn/art.tres` por `<id>/art.tres` em `data/characters/<id>/<id>.tres`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 34.1 | Duelar › 1 Jogador com Sombra, Bastião e Vespa, um de cada vez, nos três trajes (`C` na seleção) e nas três cores (`←`/`→`) | Corpo desenhado em todos os trajes, cores do traje certas no manto, cabelo e botas; a luz da lâmina pega no corpo |
+| 34.2 | Lutar alguns rounds com cada um | Sem piscadas na troca de pose; pés no chão; braços presos aos ombros sem emenda aparente |
+| 34.3 | Terminar uma luta com forte e com rápido, como vencedor e como perdedor | Execuções e peças cortadas funcionam; quem é cortado volta às peças do rig sem buraco |
+| 34.4 | Vespa: sequência de rápidos, forte, forte em sequência e defesa | Coreografia igual à de antes (nenhum golpe mudou); as duas lâminas nas mãos |
+| 34.5 | Olhar os três lado a lado com o Guardião | Cada um se reconhece pela silhueta: capuz e manto longo da Sombra, massa e ombreira do Bastião, Vespa compacta e baixa |
