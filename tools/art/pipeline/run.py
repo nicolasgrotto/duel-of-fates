@@ -146,12 +146,13 @@ def run_repack(args):
 
 def run_poses(args):
     godot = args.godot or os.environ.get("GODOT", DEFAULT_GODOT)
-    raw = os.path.join(ROOT, "art", "processed", args.id, "poses_raw")
+    suffix = f"_c{args.costume}" if args.costume else ""
+    raw = os.path.join(ROOT, "art", "processed", args.id, "poses_raw" + suffix)
     os.makedirs(raw, exist_ok=True)
-    code = subprocess.call([godot, "--path", ROOT, "--resolution", "1280x720", "res://tools/art/pipeline/pose_export.tscn", "--", args.id, os.path.abspath(raw)])
+    code = subprocess.call([godot, "--path", ROOT, "--resolution", "1280x720", "res://tools/art/pipeline/pose_export.tscn", "--", args.id, os.path.abspath(raw), str(args.costume)])
     if code != 0:
         raise SystemExit(code)
-    output = os.path.join(ROOT, "art", "reference", args.id, "poses")
+    output = os.path.join(ROOT, "art", "reference", args.id, "poses" + suffix)
     palette = palettes.load(args.palette or args.id)
     mannequin.export(raw, ROOT, palette, output)
     mannequin.arm_reference(os.path.dirname(variant.base_art_path(ROOT, args.id)), palette, output)
@@ -160,11 +161,12 @@ def run_poses(args):
 
 def run_frames(args):
     palette = palettes.load(args.palette or args.id)
-    reference = args.reference or os.path.join(ROOT, "art", "reference", args.id, "poses")
-    source = args.source or os.path.join(ROOT, "art", "source", args.id, "pilot_b")
+    suffix = f"_c{args.costume}" if args.costume else ""
+    reference = args.reference or os.path.join(ROOT, "art", "reference", args.id, "poses" + suffix)
+    source = args.source or os.path.join(ROOT, "art", "source", args.id, "pilot_b" + suffix)
     report = Report()
-    frames.build(args.id, reference, source, ROOT, palette, report)
-    return report, os.path.join(ROOT, "art", "processed", args.id, "drawn")
+    frames.build(args.id, reference, source, ROOT, palette, report, suffix)
+    return report, os.path.join(ROOT, "art", "processed", args.id, "drawn" + suffix)
 
 
 def build_parser():
@@ -227,12 +229,14 @@ def build_parser():
     poses.add_argument("id")
     poses.add_argument("--palette")
     poses.add_argument("--godot")
+    poses.add_argument("--costume", type=int, default=0)
     poses.set_defaults(handler=run_poses)
     frames_command = commands.add_parser("frames")
     frames_command.add_argument("id")
     frames_command.add_argument("--palette")
     frames_command.add_argument("--reference")
     frames_command.add_argument("--source")
+    frames_command.add_argument("--costume", type=int, default=0)
     frames_command.set_defaults(handler=run_frames)
     for sub in (image, rig, parts, repack, frames_command):
         sub.add_argument("--manual-minutes", type=float)

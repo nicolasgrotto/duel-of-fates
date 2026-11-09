@@ -23,10 +23,12 @@ class ScriptedController extends FighterController:
 class PoseMode extends DuelMode:
 	var hero: CharacterData
 	var rival: CharacterData
+	var costume: int = 0
 
 	func build_setup() -> DuelSetup:
 		var result: DuelSetup = DuelSetup.new()
 		result.characters = [hero, rival]
+		result.costumes = [hero.costumes[costume], rival.costumes[0]]
 		result.controllers = [DuelSetup.ControllerKind.DUMMY, DuelSetup.ControllerKind.DUMMY]
 		result.rules = MatchRules.new()
 		result.rules.round_intro = false
@@ -40,6 +42,7 @@ var screen: Node
 var hero_controller: ScriptedController
 var rival_controller: ScriptedController
 var hero_id: StringName
+var costume: int = 0
 var folder: String
 var index_lines: PackedStringArray = []
 
@@ -55,6 +58,8 @@ func _ready() -> void:
 		return
 	hero_id = StringName(args[0])
 	folder = args[1]
+	if args.size() > 2:
+		costume = int(args[2])
 	DirAccess.make_dir_recursive_absolute(folder)
 	get_tree().current_scene = null
 	_run.call_deferred()
@@ -79,7 +84,10 @@ func _run() -> void:
 
 func _open(distance: float) -> void:
 	var mode: PoseMode = PoseMode.new()
-	mode.hero = load(CharacterRoster.path(hero_id)) as CharacterData
+	var data: CharacterData = (load(CharacterRoster.path(hero_id)) as CharacterData).duplicate()
+	data.art = data.art.identity()
+	mode.hero = data
+	mode.costume = costume
 	mode.rival = load(CharacterRoster.path(RIVAL)) as CharacterData
 	screen = SCREEN.instantiate()
 	get_tree().root.add_child(screen)

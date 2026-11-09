@@ -105,11 +105,11 @@ def frame_key(reference, name):
     return [round(bones[name]["angle"], 5) for name in KEY_BONES]
 
 
-def build(identifier, reference, source, root, palette, report):
+def build(identifier, reference, source, root, palette, report, suffix=""):
     with open(os.path.join(reference, "poses.json"), encoding="utf-8") as handle:
         manifest = json.load(handle)
-    target = os.path.join(root, "assets", "characters", f"{identifier}_drawn")
-    processed = os.path.join(root, "art", "processed", identifier, "drawn")
+    target = os.path.join(root, "assets", "characters", f"{identifier}_drawn{suffix}")
+    processed = os.path.join(root, "art", "processed", identifier, "drawn" + suffix)
     frames_folder = os.path.join(target, "frames")
     os.makedirs(frames_folder, exist_ok=True)
     os.makedirs(processed, exist_ok=True)
