@@ -203,3 +203,11 @@ Inspeção individual e página no Chrome com exibição CSS64×64: traços prin
 - **Capuz pintado × traje sem capuz.** Seis lutadores mostram capuz por padrão (Sombra, Espelho, Brasa, Eco, Soberano, Sombra Desperta), e o segundo traje de todos esconde capuz e máscara. As fontes do Codex seguem o manequim do traje padrão, então o capuz vem pintado no corpo: no traje sem capuz ele aparecia mesmo assim (passou despercebido no lote 1, na Sombra). Correção: `baked_parts` no conjunto de quadros e volta ao rig no traje que esconde a peça. Para ter o corpo desenhado também nesse traje, seriam precisos corpos sem capuz, gerados à parte.
 - **Comparar original × novo traje por traje** pega diferenças de peça que a folha só do novo esconde; olhar sempre as duas linhas.
 - A Haste com a lâmina em haste e a Brasa com a lâmina curta na outra mão não precisaram de nada: as armas e mãos continuam no rig.
+
+## Task 39 — integração de Forja, Garça e Ceifador (Claude Code), 11/11/2026
+
+`run.py frames forge|heron|reaper`: saída 0, zero erros (IoU 0,882–0,996, 0,851–0,975, 0,889–1,0). Tempo automático 50,1 s, 34,7 s e 43,6 s; manual zero. IA × IA 12 s: desenho em 97,2% / 99,2% / 100%; trocas de até 2 quadros 1 / 0 / 0.
+
+- Nenhum dos três usa capuz por padrão, então nenhum traje volta ao rig. O segundo traje do Ceifador **mostra** capuz e capa: as peças do rig entram por cima do corpo desenhado e ficaram coerentes.
+- Em preto, o Ceifador é o mais próximo do Guardião (os dois de túnica curta); separam-se pelo corpo mais fino, pela cabeça menor e pelo bastão de duas lâminas.
+- **Traje sem capuz (task 56):** `run.py poses <id> --costume 1` exporta os manequins de outro traje sempre com a arte original (`FighterArt.identity()`), mesmo com o lutador já ligado ao corpo desenhado; `run.py frames <id> --costume 1` grava num `<id>_drawn_c1/` separado, sem tocar no conjunto aprovado.

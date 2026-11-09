@@ -780,3 +780,15 @@ Folha de revisão: `build/v12_batch2/folha_lote2.png` (local).
 | 36.3 | Haste: guarda, golpes e defesa com a lâmina em haste | As duas mãos na haste, sem emenda no ombro |
 | 36.4 | Brasa: lâmina curta na outra mão em guarda, rápidos e defesa contra forte | A curta continua na mão de trás e cruza contra fortes |
 | 36.5 | Terminar lutas como vencedor e perdedor com os três | Execuções e peças cortadas funcionando |
+
+## 37. Corpo desenhado: Forja, Garça e Ceifador (task 39, 11/11/2026)
+
+Folha de revisão: `build/v12_batch3/folha_lote3.png` (local).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 37.1 | Forja, Garça e Ceifador nos três trajes e nas três cores | Corpo desenhado em todos, cores do traje certas (avental e barba da Forja, coque da Garça) |
+| 37.2 | Segundo traje do Ceifador | Capuz e capa do traje por cima do corpo desenhado, sem buraco |
+| 37.3 | Garça: pulos, esquiva com giro e cachecol | Cachecol continua no rig e acompanha; corpo volta ao rig nas acrobacias sem piscar |
+| 37.4 | Ceifador: bastão de duas lâminas em guarda e golpes | Mãos no bastão, sem emenda no ombro |
+| 37.5 | Terminar lutas como vencedor e perdedor com os três | Execuções e peças cortadas funcionando |
