@@ -833,3 +833,12 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 41.2 | História: criar a protagonista com cabelos e barbas diferentes em cada estilo | Cabelo e barba escolhidos aparecem sobre o corpo desenhado, sem o rosto do lutador original por baixo |
 | 41.3 | História: trocar de traje (com e sem capuz, com capa) | O traje do jogador aparece; o corpo desenhado continua por baixo |
 | 41.4 | Ver o pescoço de perto na seleção e no duelo | Sem buraco nem degrau entre a cabeça e o corpo |
+
+## 42. Menu principal vivo (task 49, 11/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 42.1 | Abrir o jogo e ficar no menu 30 s | Nebulosa e estrelas derivando devagar atrás do emblema, estrelas piscando, anel saindo do cruzamento; nada chama mais atenção que as lâminas e o título |
+| 42.2 | Navegar com setas, mouse e controle | Cursor de lâmina acende na opção focada sem mexer o texto; mesmos grupos e opções de antes |
+| 42.3 | Entrar e sair de grupos (Jogar › Duelar, Voltar) | A lista entra com um fade curto; Esc volta ao grupo anterior com a opção certa focada |
+| 42.4 | Opções › Efeitos reduzidos e voltar ao menu | Fundo parado, sem anel e sem piscar; cursor aceso sem animação |
