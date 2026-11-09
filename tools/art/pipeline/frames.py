@@ -14,6 +14,7 @@ BODY_SLOTS = ("cloak", "body", "trim", "skin", "hair", "metal", "leather", "eyes
 ARM_PARTS = {"upper_arm": ("cloak", "body", "trim", "leather"), "forearm": ("cloak", "body", "trim", "leather", "skin"), "hand": ("skin", "leather", "body"), "hand_open": ("skin", "leather", "body")}
 BODY_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 FRAME_BEVEL_STRENGTH = 0.3
+HEAD_COVERS = ("hood", "mask")
 ARM_COVERAGE = 0.5
 
 
@@ -138,12 +139,22 @@ def build(identifier, reference, source, root, palette, report):
             arms[part] = arm_part(path, palette, part, fit=fits.get(part))
             report.stat(part, "size", f"{arms[part]['color'].shape[1]}x{arms[part]['color'].shape[0]}")
     variant.write_variant(base_art, target, arms, palette, processed, root=root)
-    _write_frame_set(target, frames, root)
+    _write_frame_set(target, frames, root, baked_parts(base_art))
     _link_frames(os.path.join(target, "art.tres"), target, root)
     return frames
 
 
-def _write_frame_set(target, frames, root):
+def baked_parts(base_art):
+    if not os.path.exists(base_art):
+        return []
+    with open(base_art, encoding="utf-8") as handle:
+        for line in handle:
+            if line.startswith("default_parts = "):
+                return [part for part in HEAD_COVERS if f'"{part}"' in line]
+    return []
+
+
+def _write_frame_set(target, frames, root, baked=()):
     folder = "res://" + os.path.relpath(target, root).replace(os.sep, "/")
     lines = ['[gd_resource type="Resource" script_class="BodyFrameSet" format=3]', "", '[ext_resource type="Script" path="res://presentation/fighters/body_frame_set.gd" id="set_script"]', '[ext_resource type="Script" path="res://presentation/fighters/body_frame.gd" id="frame_script"]']
     for frame in frames:
@@ -154,6 +165,9 @@ def _write_frame_set(target, frames, root):
         lines += ["", f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})", f'foot_drop = {frame.get("foot_drop", 0.0)}']
     items = ", ".join(f'SubResource("f_{frame["name"]}")' for frame in frames)
     lines += ["", "[resource]", 'script = ExtResource("set_script")', f'frames = Array[ExtResource("frame_script")]([{items}])']
+    if baked:
+        listed = ", ".join(f'"{part}"' for part in baked)
+        lines.append(f"baked_parts = PackedStringArray({listed})")
     with open(os.path.join(target, "body_frames.tres"), "w", encoding="utf-8", newline="\n") as handle:
         handle.write("\n".join(lines) + "\n")
 

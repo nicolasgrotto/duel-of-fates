@@ -140,11 +140,12 @@ func build(data: CharacterData, look: CostumeData) -> void:
 
 
 func _add_drawn_body() -> void:
-	if art.body_frames == null or not art.drawn_body or art.body_frames.frames.is_empty():
+	if art.body_frames == null or not art.drawn_body or art.body_frames.frames.is_empty() or not art.body_frames.fits(visible_parts):
 		return
 	var replaced: Array[CanvasItem] = []
 	for key in _sprites:
-		if String(key).get_slice(":", 1) in art.body_frames.parts:
+		var part: String = String(key).get_slice(":", 1)
+		if part in art.body_frames.parts or art.body_frames.baked_parts.has(part):
 			replaced.append(_sprites[key])
 	for cloth in _cloths:
 		if cloth.texture != null and _cloth_part(cloth) in art.body_frames.parts:

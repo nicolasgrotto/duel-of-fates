@@ -10,6 +10,14 @@ const KEY_WEIGHTS: PackedFloat32Array = [1.5, 0.5, 1.0, 1.0, 1.0, 1.0]
 @export var hysteresis: float = 0.08
 @export var min_hold_seconds: float = 0.05
 @export var foot_follow_limit: float = 2.0
+@export var baked_parts: PackedStringArray
+
+
+func fits(visible_parts: PackedStringArray) -> bool:
+	for part in baked_parts:
+		if not visible_parts.has(part):
+			return false
+	return true
 
 
 static func key_from(bones: Dictionary) -> PackedFloat32Array:

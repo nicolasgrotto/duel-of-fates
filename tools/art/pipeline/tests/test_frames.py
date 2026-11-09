@@ -100,6 +100,16 @@ class FramesTest(unittest.TestCase):
         self.assertIn("pivot = Vector2(4.00, 13.00)", frame_set)
         self.assertIn("key = PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5)", frame_set)
 
+    def test_head_covers_of_the_base_art_are_recorded_as_baked(self):
+        base = os.path.join(self.root, "base_art.tres")
+        with open(base, "w", encoding="utf-8") as handle:
+            handle.write('default_parts = PackedStringArray("hood", "hair", "skirt", "cape")' + os.linesep)
+        self.assertEqual(frames.baked_parts(base), ["hood"])
+        with open(base, "w", encoding="utf-8") as handle:
+            handle.write('default_parts = PackedStringArray("hair", "skirt")' + os.linesep)
+        self.assertEqual(frames.baked_parts(base), [])
+        self.assertEqual(frames.baked_parts(os.path.join(self.root, "missing.tres")), [])
+
     def test_armless_frame_preserves_pale_cloth_near_the_blade_color(self):
         slots = dict(SLOTS)
         slots["cloak"] = [(117, 125, 144), (185, 188, 199), (249, 249, 250)]

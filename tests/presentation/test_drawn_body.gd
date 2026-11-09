@@ -165,3 +165,22 @@ func test_the_frame_follows_the_live_feet_within_a_limit() -> void:
 	_free(close)
 	_free(far)
 	drawn.free()
+
+
+func test_costume_without_a_baked_head_cover_keeps_the_rig() -> void:
+	var frames: BodyFrameSet = _frames_with([PackedFloat32Array([0, 0, 0, 0, 0, 0])])
+	frames.baked_parts = PackedStringArray(["hood"])
+	assert_true(frames.fits(PackedStringArray(["hood", "hair"])))
+	assert_false(frames.fits(PackedStringArray(["hair"])), "the costume hides the hood painted on the body")
+	var data: CharacterData = (load(CharacterRoster.path(&"shadow")) as CharacterData).duplicate()
+	var art: FighterArt = (load("res://assets/characters/shadow/art.tres") as FighterArt).duplicate()
+	art.body_frames = frames
+	data.art = art
+	var hooded: FighterRig = FighterRig.new()
+	hooded.build(data, data.costumes[0])
+	assert_true(hooded._drawn != null, "the hooded costume uses the drawn body")
+	hooded.free()
+	var bare: FighterRig = FighterRig.new()
+	bare.build(data, data.costumes[1])
+	assert_true(bare._drawn == null, "the costume without hood falls back to the rig")
+	bare.free()
