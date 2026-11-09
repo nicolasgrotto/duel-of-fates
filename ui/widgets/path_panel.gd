@@ -10,6 +10,9 @@ var accent: Color = PALETTE.accent:
 	set(value):
 		accent = value
 		queue_redraw()
+var fill_alpha: float = FILL_ALPHA
+var outline: bool = true
+var corner: float = CORNER
 
 
 func _init() -> void:
@@ -18,15 +21,14 @@ func _init() -> void:
 
 func _draw() -> void:
 	var outer: Rect2 = Rect2(Vector2.ZERO, size)
-	draw_rect(outer, Color(PALETTE.tactical_panel, FILL_ALPHA))
-	draw_rect(outer, PALETTE.tactical_line, false, 1.0)
-	var corners: Array[Vector2] = [outer.position, Vector2(outer.end.x, outer.position.y), outer.end, Vector2(outer.position.x, outer.end.y)]
-	for corner in corners:
-		var right: bool = corner.x > outer.position.x
-		var bottom: bool = corner.y > outer.position.y
-		var x: float = corner.x - CORNER if right else corner.x
-		var y: float = corner.y - BORDER if bottom else corner.y
-		draw_rect(Rect2(x, y, CORNER, BORDER), accent)
-		x = corner.x - BORDER if right else corner.x
-		y = corner.y - CORNER if bottom else corner.y
-		draw_rect(Rect2(x, y, BORDER, CORNER), accent)
+	if fill_alpha > 0.0:
+		draw_rect(outer, Color(PALETTE.tactical_panel, fill_alpha))
+	if outline:
+		draw_rect(outer, PALETTE.tactical_line, false, 1.0)
+	var points: Array[Vector2] = [outer.position, Vector2(outer.end.x, outer.position.y), outer.end, Vector2(outer.position.x, outer.end.y)]
+	var arm: float = minf(corner, size.y * 0.5)
+	for point in points:
+		var right: bool = point.x > outer.position.x
+		var bottom: bool = point.y > outer.position.y
+		draw_rect(Rect2(point.x - corner if right else point.x, point.y - BORDER if bottom else point.y, corner, BORDER), accent)
+		draw_rect(Rect2(point.x - BORDER if right else point.x, point.y - arm if bottom else point.y, BORDER, arm), accent)

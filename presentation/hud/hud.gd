@@ -18,6 +18,9 @@ const GHOST_SPEED: float = 0.6
 const REJECT_FLASH: float = 0.3
 const MESSAGE_KO_SECONDS: float = 1.5
 const FOOTER_MARGIN: float = 24.0
+const FRAME_PAD: float = 6.0
+const FRAME_CORNER: float = 22.0
+const FRAME_ALPHA: float = 0.7
 
 var sim: MatchSimulation
 var show_rounds: bool = true
@@ -31,6 +34,7 @@ var _vigor: Array[HudBar] = []
 var _flow: Array[FlowBar] = []
 var _flow_reject_left: Array[float] = [0.0, 0.0]
 var _marks: Array[RoundMarks] = []
+var _frames: Array[PathPanel] = []
 var _ghost: Array[float] = [1.0, 1.0]
 var _ghost_delay: Array[float] = [0.0, 0.0]
 var _reject_left: Array[float] = [0.0, 0.0]
@@ -86,7 +90,7 @@ func refresh_flow_marks(index: int) -> void:
 func show_flow_only(index: int) -> void:
 	marks_every_power = true
 	for i in 2:
-		for control in [_names[i], _wounds[i], _health[i], _vigor[i], _marks[i]]:
+		for control in [_names[i], _wounds[i], _health[i], _vigor[i], _marks[i], _frames[i]]:
 			control.visible = false
 		_flow[i].visible = i == index
 
@@ -269,6 +273,15 @@ func _build_side(right: bool) -> void:
 	_place(wound, anchor, right, TOP_MARGIN, NAME_HEIGHT)
 	_wounds.append(wound)
 	var top: float = TOP_MARGIN + NAME_HEIGHT
+	var frame: PathPanel = PathPanel.new()
+	frame.fill_alpha = 0.0
+	frame.outline = false
+	frame.corner = FRAME_CORNER
+	frame.accent = Color(PALETTE.tactical_line_strong, FRAME_ALPHA)
+	_place(frame, anchor, right, top - FRAME_PAD, HEALTH_HEIGHT + VIGOR_HEIGHT + FLOW_HEIGHT + BAR_GAP * 2.0 + FRAME_PAD * 2.0)
+	frame.offset_left -= FRAME_PAD
+	frame.offset_right += FRAME_PAD
+	_frames.append(frame)
 	var health: HudBar = HudBar.new()
 	health.anchored_right = right
 	health.back_color = PALETTE.bar_back

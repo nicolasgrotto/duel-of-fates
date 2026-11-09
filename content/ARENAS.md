@@ -23,6 +23,7 @@ As cores entre parênteses são a paleta-base de referência; a arte final pode 
 - **Fundo**: pilares industriais distantes, passarelas e feixes de luz verticais; fosso escuro sem fundo abaixo.
 - **Chão**: plataforma metálica com segmentos e suportes, que **reflete as lâminas** como mancha de luz.
 - **Ambiente**: vapor subindo devagar.
+- **Arena-piloto da task 51 (11/11/2026, aguarda o autor):** o fundo passou a ser as três camadas desenhadas da task 48, convertidas para a grade do duelo por `tools/art/make_backdrops.py`: fosso (parallax 0,08), pilares e passarelas distantes (0,25) e estruturas intermediárias nas bordas (0,55), repetidas na horizontal e fora da luz das lâminas. Os feixes verticais, o vapor e a plataforma continuam por código, e uma névoa baixa em quatro degraus (`FogBand`, até 10% de opacidade) separa o fosso dos lutadores. Chão, paredes e colisão não mudam. As outras onze arenas só seguem depois da aprovação deste piloto.
 - **Clima**: escala enorme, metal frio, ecos.
 
 ## Santuário Alagado / Flooded Sanctuary

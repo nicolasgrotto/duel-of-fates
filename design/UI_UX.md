@@ -161,7 +161,7 @@ Fundo preto; uma lâmina horizontal acende do centro para as pontas (ciano-gelo)
 
 **Menu vivo (task 49, 11/11/2026), conforme o briefing aprovado em `docs/art-briefs/_design-mockups.md`:**
 
-- **Fundo em parallax** atrás do emblema, em três camadas de blocos de cor (céu, nebulosa nos cantos, estrelas próximas), convertidas das fontes da task 48 por `tools/art/make_menu_backdrop.py` para a grade de 360 pixels de altura (3 px por pixel em 1080p, 2 px em 720p) com 6, 3 e 2 tons, sem degradê. As camadas derivam devagar em direções diferentes (3, 10 e 22 pixels de amplitude, um ciclo a cada ~2 min), e cerca de 26 estrelas piscam em três degraus. O fundo fica sempre mais escuro que o texto e as lâminas; o centro, onde estão emblema, título e lista, é o espaço vazio da nebulosa.
+- **Fundo em parallax** atrás do emblema, em três camadas de blocos de cor (céu, nebulosa nos cantos, estrelas próximas), convertidas das fontes da task 48 por `tools/art/make_backdrops.py` para a grade de 360 pixels de altura (3 px por pixel em 1080p, 2 px em 720p) com 6, 3 e 2 tons, sem degradê. As camadas derivam devagar em direções diferentes (3, 10 e 22 pixels de amplitude, um ciclo a cada ~2 min), e cerca de 26 estrelas piscam em três degraus. O fundo fica sempre mais escuro que o texto e as lâminas; o centro, onde estão emblema, título e lista, é o espaço vazio da nebulosa.
 - **Pulso no cruzamento:** além da estrela de faíscas, um anel fino na cor média das duas lâminas abre do cruzamento a cada 2,6 s e some em três degraus (0,9 s).
 - **Cursor de lâmina:** no menu principal, o traço curto vira uma lâmina pequena (cabo cinza e lâmina ciano-gelo com halo) que acende do cabo à ponta em 0,12 s ao focar a opção. Ocupa o mesmo lugar do traço, com o mesmo espaço à direita, e não empurra o texto centralizado. As outras listas continuam com o traço.
 - **Troca de grupo:** a lista e o nome do grupo entram com fade de 0,18 s; o cursor reacende na opção focada.
@@ -203,6 +203,8 @@ Três colunas:
 > 2 Jogadores implementado na fase 6: Jogar › 2 Jogadores, seleção em três passos (J1, J2, arena) navegada pelos controles de menu, HUD `J1 · Nome` e `J2 · Nome`, resultado **JOGADOR N VENCE**.
 
 ### HUD do duelo
+
+**Moldura (task 51, 11/11/2026):** cada lado ganha os cantos em L da moldura dos menus (`PathPanel` sem fundo e sem filete), em `tactical_line_strong` a 70%, envolvendo vida, Vigor e Fluxo com 6 px de folga. Nada cresce em altura, os cantos ficam mais escuros que qualquer lâmina e somem junto com as barras na Galeria.
 
 ```
 NOME ESQUERDA                                          NOME DIREITA

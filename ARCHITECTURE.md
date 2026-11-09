@@ -404,6 +404,8 @@ Pular é entrada determinística: `Intent.skip_intro` ocupa o bit 18 no empacota
 
 ### Arenas (fase 6)
 
+- **Camadas desenhadas e névoa (task 51, piloto do Refino):** uma arena pode trocar camadas do `SceneryLayer` por `Sprite2D` com textura da grade (escala 1,5 = `units_per_pixel`) dentro de `Parallax2D` com `repeat_size`/`repeat_times` e `light_mask = 0`. `FogBand` (`arenas/common/fog_band.gd`) desenha névoa em degraus de opacidade, com parâmetros exportados na cena (cor, faixa vertical, degraus, opacidade máxima, ondulação), parada com efeitos reduzidos. Nada disso entra na simulação.
+
 - `SceneryLayer` (`arenas/common/scenery_layer.gd`): pintor de cenário genérico por tipo de camada, desenhado uma vez em `_draw` (as nuvens redesenham com `drift`); medidas em múltiplos de 2 u. `lit_by_blades = false` tira as camadas distantes da luz das lâminas.
 - Cenas e `ArenaData` gerados por `tools/art/make_arenas.py` (paletas do content/ARENAS.md). Cada cena tem o nó `SkyAnchor` logo depois do céu, para o céu da Tempestade.
 - `DuelMode.ARENAS` lista as dez arenas na ordem do rodízio mais a Plataforma de Treino; Arcade e Sobrevivência usam as `ROTATION_SIZE` primeiras.
