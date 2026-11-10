@@ -43,6 +43,7 @@ var screen: Node
 var screen_size: String = ""
 var record_layers: bool = false
 var record_leftovers: bool = false
+var record_blade: bool = false
 var hero: Controller
 var rival: Controller
 
@@ -157,6 +158,23 @@ func subject_points() -> Dictionary:
 	for bone: String in OVERLAY_BONES:
 		points[bone] = _native_point((rig._bones[bone] as Bone2D).global_position)
 	return points
+
+
+func native_to_global() -> Transform2D:
+	var canvas: Transform2D = (screen._stage as PixelStage).viewport.get_canvas_transform()
+	return canvas.affine_inverse() * Transform2D(0.0, Vector2(_native_corner()))
+
+
+func native_to_screen() -> Transform2D:
+	var stage: PixelStage = screen._stage
+	var final: float = stage.get_viewport().get_final_transform().x.x
+	var scale: float = stage.pixel_scale * final
+	var origin: Vector2 = (stage.display_position() * final) + Vector2(_native_corner()) * scale
+	return Transform2D(0.0, Vector2(scale, scale), 0.0, origin)
+
+
+func native_point(point: Vector2) -> Array:
+	return _native_point(point)
 
 
 func _native_corner() -> Vector2i:

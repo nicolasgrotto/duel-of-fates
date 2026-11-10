@@ -3,6 +3,7 @@ extends RefCounted
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const Layers := preload("res://tools/inspect/capture/layers.gd")
 const Leftovers := preload("res://tools/inspect/capture/leftovers.gd")
+const Blade := preload("res://tools/inspect/capture/blade.gd")
 const SEQUENCE_TICKS: int = 90
 const GUARD_DISTANCE: float = 90.0
 const POSES: PackedStringArray = ["guard", "attack_1", "attack_2", "attack_3", "defense", "hit", "walk_1", "walk_2", "walk_3", "walk_4", "dodge_1", "dodge_2"]
@@ -217,4 +218,6 @@ func _save(stage: Stage, pose: String, folder: String, relative: String) -> Dict
 		entry["outside"] = Layers.outside(entry["layers"])
 	if stage.record_leftovers:
 		entry["leftovers"] = await Leftovers.new().capture(stage, folder, relative, pose)
+	if stage.record_blade and pose == Blade.POSE:
+		entry["blade"] = await Blade.new().capture(stage, folder, relative)
 	return entry

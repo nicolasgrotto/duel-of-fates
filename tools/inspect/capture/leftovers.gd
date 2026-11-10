@@ -21,7 +21,7 @@ func capture(stage: Stage, folder: String, relative: String, pose: String) -> Di
 	var rig: FighterRig = view.rig
 	var viewport: SubViewport = (stage.screen._stage as PixelStage).viewport
 	var hidden: Array[Node] = []
-	_isolate(viewport, rig, hidden)
+	isolate(viewport, rig, hidden)
 	view.set_process(false)
 	var transparent: bool = viewport.transparent_bg
 	viewport.transparent_bg = true
@@ -31,6 +31,7 @@ func capture(stage: Stage, folder: String, relative: String, pose: String) -> Di
 	await _render_rig(rig, items)
 	if rig.drawn_body_shown():
 		result.merge(_texture_size(rig._drawn))
+		result.merge(_texture_mapping(stage, rig))
 		await _render_frame(rig, items)
 		result["pieces"] = await _render_leftovers(items)
 	_restore(items)
@@ -42,12 +43,12 @@ func capture(stage: Stage, folder: String, relative: String, pose: String) -> Di
 	return result
 
 
-func _isolate(node: Node, keep: Node, hidden: Array[Node]) -> void:
+static func isolate(node: Node, keep: Node, hidden: Array[Node]) -> void:
 	for child in node.get_children():
 		if child == keep:
 			continue
 		if child.is_ancestor_of(keep):
-			_isolate(child, keep, hidden)
+			isolate(child, keep, hidden)
 			continue
 		if (child is CanvasItem or child is CanvasLayer) and child.visible:
 			child.visible = false
@@ -108,3 +109,14 @@ func _texture_size(drawn: DrawnBody) -> Dictionary:
 	var image: Image = (drawn.texture as CanvasTexture).diffuse_texture.get_image()
 	var used: Rect2i = image.get_used_rect()
 	return {"texture_size": [used.size.x, used.size.y], "drawn_scale": absf(drawn.scale.y)}
+
+
+func _texture_mapping(stage: Stage, rig: FighterRig) -> Dictionary:
+	var drawn: DrawnBody = rig._drawn
+	var to_texel: Transform2D = Transform2D(0.0, -drawn.offset) * drawn.get_global_transform().affine_inverse()
+	var from_native: Transform2D = to_texel * stage.native_to_global()
+	return {
+		"texture": drawn.frame_set.frames[drawn.current].texture.resource_path,
+		"native_to_texel": [from_native.x.x, from_native.x.y, from_native.y.x, from_native.y.y, from_native.origin.x, from_native.origin.y],
+		"offset": [drawn.offset.x, drawn.offset.y],
+	}
