@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Protagonista com o corpo preto nas telas da História (relato do autor, 12/11/2026): corrigido.** O material próprio do corpo desenhado (corte no pescoço) era uma cópia (`duplicate`) do material do corpo, e a cópia perdia a paleta do traje (array de cores), deixando o corpo desenhado preto onde não havia luz de lâmina (central da História, nova campanha, diálogos). Agora ele é criado pela mesma função do material do corpo (`FighterRig._body_material`), com a paleta do traje; teste novo confere a paleta. Capturas da central nos quatro estilos em `build/v12_story/` (local).
+
 - [ ] **Task 51 — Arenas e HUD, primeira etapa (11/11/2026): arena-piloto e moldura da HUD prontas, aguardam o autor (PLAYTEST 44).** Não renomear com `DONE_`: a task só fecha com as outras onze arenas, que esperam a aprovação do piloto, como a própria task manda.
   - **Piloto: Plataforma de Refino.** As três camadas da task 48 (fosso, pilares e passarelas distantes, estruturas nas bordas) entram como sprites na grade do duelo, com parallax 0,08, 0,25 e 0,55, repetição horizontal e fora da luz das lâminas; névoa baixa em quatro degraus (`FogBand`); feixes, vapor e plataforma continuam. Chão, paredes e colisão iguais (a simulação não lê a cena da arena). `tools/art/make_menu_backdrop.py` virou `tools/art/make_backdrops.py` e converte também as camadas da arena.
   - **HUD:** cantos da moldura dos menus em volta das barras de cada lado, em `tactical_line_strong` a 70%, sem crescer a altura.

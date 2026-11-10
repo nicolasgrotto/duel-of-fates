@@ -221,6 +221,7 @@ func test_protagonist_keeps_the_rig_head_over_a_body_cut_at_the_neck() -> void:
 	assert_eq((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"clip2_enabled"), true, "the drawn body is cut at the neck")
 	assert_eq(rig.shader_material.get_shader_parameter(&"clip2_enabled"), null, "the rig parts are not cut")
 	assert_ne(rig._drawn.material, rig.shader_material)
+	assert_eq((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"palette"), rig.shader_material.get_shader_parameter(&"palette"), "the drawn body keeps the outfit colors")
 	rig.free()
 	var fighter: CharacterData = load(CharacterRoster.path(&"shadow")) as CharacterData
 	assert_true(fighter.art.drawn_head, "the roster fighter keeps its painted head")
