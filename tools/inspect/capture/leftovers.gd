@@ -44,11 +44,15 @@ func capture(stage: Stage, folder: String, relative: String, pose: String) -> Di
 
 
 static func isolate(node: Node, keep: Node, hidden: Array[Node]) -> void:
+	isolate_all(node, [keep], hidden)
+
+
+static func isolate_all(node: Node, keeps: Array[Node], hidden: Array[Node]) -> void:
 	for child in node.get_children():
-		if child == keep:
+		if keeps.has(child):
 			continue
-		if child.is_ancestor_of(keep):
-			isolate(child, keep, hidden)
+		if keeps.any(func(keep: Node) -> bool: return child.is_ancestor_of(keep)):
+			isolate_all(child, keeps, hidden)
 			continue
 		if (child is CanvasItem or child is CanvasLayer) and child.visible:
 			child.visible = false

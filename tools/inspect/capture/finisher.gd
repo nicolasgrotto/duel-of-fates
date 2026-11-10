@@ -2,7 +2,7 @@ extends RefCounted
 
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const EV := preload("res://tools/inspect/capture/ev.gd")
-const Layers := preload("res://tools/inspect/capture/layers.gd")
+const Probe := preload("res://tools/inspect/capture/body_probe.gd")
 const ROLES: Dictionary = {"finisher_victim": "victim", "finisher_executor": "executor"}
 const SAMPLE_EVERY: int = 6
 const SAMPLE_TICKS: int = 150
@@ -70,7 +70,7 @@ func _play(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: Stri
 		if age % SAMPLE_EVERY == 0:
 			var file: String = "%03d.png" % age
 			stage.native_image().save_png(folder.path_join(file))
-			samples.append({"age": age, "file": relative.path_join(file), "rigs": _rigs(stage)})
+			samples.append({"age": age, "file": relative.path_join(file), "rigs": Probe.rigs(stage)})
 		if age >= SAMPLE_TICKS:
 			break
 	await stage.close()
@@ -82,32 +82,3 @@ func _victim(stage: Stage) -> int:
 		if fighter.finisher_kind != Finisher.Kind.NONE:
 			return fighter.index
 	return -1
-
-
-func _rigs(stage: Stage) -> Array[Dictionary]:
-	var known: Dictionary = {}
-	for view: FighterView in stage.screen._views:
-		known[view.rig] = "f%d" % view.fighter.index
-		var player: FinisherPlayer = view._finisher
-		if player == null:
-			continue
-		if player.half != null:
-			known[player.half] = "f%d:half" % view.fighter.index
-		for index in player.sides.size():
-			known[player.sides[index]] = "f%d:side%d" % [view.fighter.index, index]
-	var rigs: Array[Dictionary] = []
-	_collect(stage.screen, known, rigs)
-	return rigs
-
-
-func _collect(node: Node, known: Dictionary, rigs: Array[Dictionary]) -> void:
-	for child in node.get_children():
-		if child is FighterRig:
-			var rig: FighterRig = child
-			if rig.is_visible_in_tree():
-				var pieces: PackedStringArray = []
-				for item: Dictionary in Layers.rig_items(rig):
-					pieces.append(item["name"])
-				rigs.append({"role": known.get(rig, "unknown"), "frame": rig.drawn_body_shown(), "category": String(rig.body_category), "pieces": pieces})
-			continue
-		_collect(child, known, rigs)

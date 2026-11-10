@@ -7,12 +7,13 @@ const Q12 := preload("res://tools/inspect/capture/q12.gd")
 const EV := preload("res://tools/inspect/capture/ev.gd")
 const IA20 := preload("res://tools/inspect/capture/ia20.gd")
 const Finishers := preload("res://tools/inspect/capture/finisher.gd")
+const Ghost := preload("res://tools/inspect/capture/ghost.gd")
 const OUTPUT_ROOT: String = "res://build/inspect"
 const MANIFEST: String = "manifest.json"
 const SAVE_PATH: String = "user://inspect_progress.cfg"
 const DEFAULT_SEED: int = 7
 const DEFAULT_LIGHTS: PackedStringArray = [Lights.NEUTRAL, Lights.REFINERY]
-const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen", "layers", "leftovers", "blade", "live", "finisher"]
+const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen", "layers", "leftovers", "blade", "live", "finisher", "ghost"]
 const Q12_SETS: PackedStringArray = ["q12", "screen", "layers", "leftovers", "blade"]
 const RESOLUTIONS: Dictionary = {"720p": Vector2i(1280, 720), "1080p": Vector2i(1920, 1080)}
 const DEFAULT_RESOLUTIONS: PackedStringArray = ["720p", "1080p"]
@@ -43,7 +44,7 @@ func _isolate() -> void:
 func _run() -> void:
 	var options: Dictionary = _parse(OS.get_cmdline_user_args())
 	if options.is_empty():
-		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers,leftovers,blade,live,finisher] [res=720p,1080p]")
+		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers,leftovers,blade,live,finisher,ghost] [res=720p,1080p] [synthetic=1]")
 		get_tree().quit(EXIT_USAGE)
 		return
 	for frame in WARMUP_FRAMES:
@@ -59,6 +60,7 @@ func _run() -> void:
 	var duels: Dictionary = {}
 	var lives: Dictionary = {}
 	var finishers: Dictionary = {}
+	var ghosts: Dictionary = {}
 	var missing: int = 0
 	for light: String in options["lights"]:
 		var stage: Stage = Stage.new(get_tree(), light, options["seed"])
@@ -69,6 +71,7 @@ func _run() -> void:
 		duels[light] = {}
 		lives[light] = {}
 		finishers[light] = {}
+		ghosts[light] = {}
 		for id: String in options["ids"]:
 			var relative: String = light.path_join(id)
 			var folder: String = root.path_join(relative)
@@ -97,7 +100,11 @@ func _run() -> void:
 				var finisher: Dictionary = await Finishers.new().capture(stage, StringName(id), folder.path_join("finisher"), relative.path_join("finisher"))
 				finishers[light][id] = finisher
 				print("%s %s finisher %s: victim %s, executor %s" % [light, id, finisher["weapon"], finisher.get("victim", {}).get("kind", "-"), finisher.get("executor", {}).get("kind", "-")])
-	_write_manifest(root, options, images, {"ev": live, "ia20": duels, "live": lives, "finisher": finishers})
+			if sets.has("ghost"):
+				var ghost: Dictionary = await Ghost.new(options["synthetic"]).capture(stage, StringName(id), folder.path_join("ghost"), relative.path_join("ghost"))
+				ghosts[light][id] = ghost
+				print("%s %s ghost: %d scenarios" % [light, id, ghost["scenarios"].size()])
+	_write_manifest(root, options, images, {"ev": live, "ia20": duels, "live": lives, "finisher": finishers, "ghost": ghosts})
 	print("inspect capture done: %d images, %d missing, in %s" % [images.size() - missing, missing, root])
 	get_tree().quit(EXIT_MISSING if missing > 0 else OK)
 
@@ -162,7 +169,7 @@ func _parse(args: PackedStringArray) -> Dictionary:
 		for size in resolutions:
 			if not RESOLUTIONS.has(size):
 				return {}
-	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions}
+	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1"}
 
 
 func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary], extras: Dictionary) -> void:
@@ -180,6 +187,7 @@ func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary
 		"seed": options["seed"],
 		"grid": grid,
 		"resolutions": Array(options["resolutions"]),
+		"synthetic": options["synthetic"],
 		"images": images,
 	}
 	for name: String in extras:
