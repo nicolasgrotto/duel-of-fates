@@ -1,6 +1,6 @@
 """Ferramenta de inspeção visual (plano 03, seção 5.3).
 
-  python tools/inspect/run.py capture ids=guardian out=t01 [light=neutral,refinery] [seed=7] [set=q12]
+  python tools/inspect/run.py capture ids=guardian out=t01 [light=neutral,refinery] [seed=7] [set=q12,ev,ia20]
 
 A captura roda a Godot com janela, passo fixo de 60 Hz e APPDATA numa pasta
 temporária, e confere que os saves do autor saem iguais. Saída em build/inspect/<out>/.
@@ -103,7 +103,7 @@ def build_parser():
     commands = parser.add_subparsers(dest="command", required=True)
     capture = commands.add_parser("capture", help="captura em execução (Godot com janela)")
     capture.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
-    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=")
+    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20")
     capture.set_defaults(handler=run_capture)
     return parser
 

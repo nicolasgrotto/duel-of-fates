@@ -4,12 +4,14 @@ const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const Lights := preload("res://tools/inspect/capture/lights.gd")
 const Sets := preload("res://tools/inspect/capture/sets.gd")
 const Q12 := preload("res://tools/inspect/capture/q12.gd")
+const EV := preload("res://tools/inspect/capture/ev.gd")
+const IA20 := preload("res://tools/inspect/capture/ia20.gd")
 const OUTPUT_ROOT: String = "res://build/inspect"
 const MANIFEST: String = "manifest.json"
 const SAVE_PATH: String = "user://inspect_progress.cfg"
 const DEFAULT_SEED: int = 7
 const DEFAULT_LIGHTS: PackedStringArray = [Lights.NEUTRAL, Lights.REFINERY]
-const SETS: PackedStringArray = ["q12"]
+const SETS: PackedStringArray = ["q12", "ev", "ia20"]
 const FIXED_DELTA: float = 1.0 / 60.0
 const WARMUP_FRAMES: int = 3
 const EXIT_USAGE: int = 2
@@ -36,7 +38,7 @@ func _isolate() -> void:
 func _run() -> void:
 	var options: Dictionary = _parse(OS.get_cmdline_user_args())
 	if options.is_empty():
-		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12]")
+		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20]")
 		get_tree().quit(EXIT_USAGE)
 		return
 	for frame in WARMUP_FRAMES:
@@ -48,9 +50,13 @@ func _run() -> void:
 	var root: String = ProjectSettings.globalize_path(OUTPUT_ROOT.path_join(options["out"]))
 	var sets: PackedStringArray = options["sets"]
 	var images: Array[Dictionary] = []
+	var live: Dictionary = {}
+	var duels: Dictionary = {}
 	var missing: int = 0
 	for light: String in options["lights"]:
 		var stage: Stage = Stage.new(get_tree(), light, options["seed"])
+		live[light] = {}
+		duels[light] = {}
 		for id: String in options["ids"]:
 			var relative: String = light.path_join(id)
 			var folder: String = root.path_join(relative)
@@ -63,7 +69,15 @@ func _run() -> void:
 					missing += int(entry.has("missing"))
 					print("%s %s %s frame=%s" % [light, id, entry["pose"], entry.get("frame", "-")])
 				images.append_array(entries)
-	_write_manifest(root, options, images)
+			if sets.has("ev"):
+				var result: Dictionary = await EV.new().capture(stage, StringName(id), folder.path_join("ev"), relative.path_join("ev"))
+				live[light][id] = result
+				print("%s %s ev: %d reached, %d unreachable %s" % [light, id, result["reached"].size(), result["unreachable"].size(), str(result["unreachable"])])
+			if sets.has("ia20"):
+				var summary: Dictionary = await IA20.new().capture(stage, StringName(id), folder, relative)
+				duels[light][id] = summary
+				print("%s %s ia20: %d ticks sha256 %s" % [light, id, summary["ticks"], summary["sha256"]])
+	_write_manifest(root, options, images, live, duels)
 	print("inspect capture done: %d images, %d missing, in %s" % [images.size() - missing, missing, root])
 	get_tree().quit(EXIT_MISSING if missing > 0 else OK)
 
@@ -92,7 +106,7 @@ func _parse(args: PackedStringArray) -> Dictionary:
 	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets}
 
 
-func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary]) -> void:
+func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary], live: Dictionary, duels: Dictionary) -> void:
 	var grid: Array = []
 	for image in images:
 		if image.has("size"):
@@ -108,6 +122,10 @@ func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary
 		"grid": grid,
 		"images": images,
 	}
+	if options["sets"].has("ev"):
+		manifest["ev"] = live
+	if options["sets"].has("ia20"):
+		manifest["ia20"] = duels
 	var file: FileAccess = FileAccess.open(root.path_join(MANIFEST), FileAccess.WRITE)
 	file.store_string(JSON.stringify(manifest, "\t", false) + "\n")
 	file.close()

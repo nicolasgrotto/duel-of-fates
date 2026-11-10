@@ -1,0 +1,238 @@
+extends RefCounted
+
+const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
+const HERO: int = 0
+const RIVAL: int = 1
+const LEAD_IN: int = 20
+const PHASES: PackedStringArray = ["startup", "active", "recovery"]
+const LIGHT_PRESS_EVERY: int = 6
+const LIGHT_PRESSES: int = 8
+const HEAVY_CHAIN_PRESSES: int = 12
+const HEAVY_CHAIN_EVERY: int = 4
+const PERFECT_LEAD: int = 2
+const PARRY_LEAD: int = 8
+const EVADE_LEAD: int = 1
+const DOUBLE_JUMP_AT: int = 16
+const AIR_ACTION_AT: int = 12
+const LONG_HOLD: int = 150
+const LOCK_PRESS_START: int = 4
+const LOCK_PRESS_EVERY: int = 5
+const LOCK_PRESSES: int = 20
+const STATES: PackedStringArray = [
+	"guard_idle", "walk_forward", "walk_back", "heavy", "heavy_forward", "heavy_chain", "dash_slash",
+	"aerial_light", "aerial_heavy", "plunge", "jump", "double_jump", "block_light", "block_heavy",
+	"parry", "perfect_parry", "hit_light", "hit_heavy", "staggered", "stunned", "dodge_ground", "dodge_air",
+	"dodge_spin", "evade", "evade_hold", "blade_lock", "cast_power", "acrobatic_recovery",
+	"finisher_victim", "finisher_executor",
+]
+
+
+func capture(stage: Stage, hero_id: StringName, folder: String, relative: String) -> Dictionary:
+	var hero: CharacterData = CharacterRoster.character(hero_id)
+	var rival: CharacterData = CharacterRoster.character(Stage.RIVAL)
+	var reached: Dictionary = {}
+	var unreachable: Dictionary = {}
+	var logs: Dictionary = {}
+	DirAccess.make_dir_recursive_absolute(folder)
+	for scenario in scenarios(hero, rival):
+		if scenario.has("unavailable"):
+			for state: String in scenario["states"]:
+				unreachable[state] = scenario["unavailable"]
+			continue
+		logs[scenario["id"]] = await _play(stage, hero_id, scenario, folder, relative, reached)
+		for state: String in scenario["states"]:
+			if not reached.has(state):
+				unreachable[state] = "not reached in scenario %s" % scenario["id"]
+	return {"order": state_order(hero), "reached": reached, "unreachable": unreachable, "ticks": logs}
+
+
+func state_order(hero: CharacterData) -> PackedStringArray:
+	var order: PackedStringArray = ["guard_idle", "walk_forward", "walk_back"]
+	order.append_array(_light_states(hero))
+	order.append_array(STATES.slice(3))
+	return order
+
+
+func scenarios(hero: CharacterData, rival: CharacterData) -> Array[Dictionary]:
+	var rival_heavy: int = Ticks.from_seconds(rival.heavy.startup)
+	var rival_light: int = Ticks.from_seconds(rival.light_chain[0].startup)
+	var hero_heavy: int = Ticks.from_seconds(hero.heavy.startup)
+	var contact: int = LEAD_IN + rival_heavy
+	var list: Array[Dictionary] = [
+		_scenario("idle", 90.0, 40, [], {"guard_idle": _state("IDLE")}),
+		_scenario("walk_forward", 380.0, 60, [_cue(HERO, 0, 0, 1, 60)], {"walk_forward": func(row: Dictionary) -> bool: return row["state"] == "WALKING" and row["direction"] > 0}),
+		_scenario("walk_back", 200.0, 60, [_cue(HERO, 0, 0, -1, 60)], {"walk_back": func(row: Dictionary) -> bool: return row["state"] == "WALKING" and row["direction"] < 0}),
+		_light_chain(hero),
+		_scenario("heavy", 70.0, 70, [_cue(HERO, 0, Intent.Command.HEAVY)], {"heavy": _move(hero.heavy)}),
+		_optional("heavy_forward", hero.forward_heavy, "no forward heavy (CharacterData.forward_heavy)", 120.0, 80, [_cue(HERO, 0, Intent.Command.HEAVY, 1, 2)]),
+		_heavy_chain(hero),
+		_technique("dash_slash", hero, MoveData.TechniqueStyle.DASH),
+		_scenario("aerial_light", 200.0, 50, [_cue(HERO, 0, Intent.Command.JUMP), _cue(HERO, AIR_ACTION_AT, Intent.Command.LIGHT)], {"aerial_light": _move(hero.aerial_light)}),
+		_scenario("aerial_heavy", 200.0, 60, [_cue(HERO, 0, Intent.Command.JUMP), _cue(HERO, AIR_ACTION_AT, Intent.Command.HEAVY)], {"aerial_heavy": _move(hero.aerial_heavy)}),
+		_technique("plunge", hero, MoveData.TechniqueStyle.PLUNGE),
+		_scenario("jumps", 200.0, 90, [_cue(HERO, 0, Intent.Command.JUMP), _cue(HERO, DOUBLE_JUMP_AT, Intent.Command.JUMP)], {"jump": _state("JUMPING"), "double_jump": func(row: Dictionary) -> bool: return row["jumps"] >= 2}),
+		_scenario("block_light", 70.0, 60, [_cue(HERO, 0, Intent.Command.BLOCK, 0, 60), _cue(RIVAL, LEAD_IN, Intent.Command.LIGHT)], {"block_light": _event("BLOCK")}),
+		_scenario("block_heavy", 70.0, 80, [_cue(HERO, 0, Intent.Command.BLOCK, 0, 80), _cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], {"block_heavy": _event("BLOCK")}),
+		_scenario("parry", 60.0, 80, [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY), _cue(HERO, contact - PARRY_LEAD, Intent.Command.BLOCK)], {"parry": _event("PARRY")}),
+		_scenario("perfect_parry", 60.0, 80, [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY), _cue(HERO, contact - PERFECT_LEAD, Intent.Command.BLOCK)], {"perfect_parry": _event("PERFECT_PARRY")}),
+		_scenario("hit_light", 70.0, 60, [_cue(RIVAL, LEAD_IN, Intent.Command.LIGHT)], {"hit_light": _state("HIT")}),
+		_scenario("hit_heavy", 60.0, 80, [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], {"hit_heavy": _state("HIT")}),
+		_scenario("staggered", 30.0, 70, [_cue(RIVAL, LEAD_IN, Intent.Command.BLOCK | Intent.Command.LIGHT)], {"staggered": _state("STAGGERED")}),
+		_scenario("stunned", 60.0, 120, [_cue(HERO, 0, Intent.Command.BLOCK, 0, 120), _cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], {"stunned": _state("STUNNED")}, func(sim: MatchSimulation) -> void: sim.fighters[HERO].vigor = 0.0),
+		_scenario("dodge_ground", 120.0, 40, [_cue(HERO, 0, Intent.Command.DODGE)], {"dodge_ground": _dodge("GROUND")}),
+		_scenario("dodge_air", 200.0, 50, [_cue(HERO, 0, Intent.Command.JUMP), _cue(HERO, AIR_ACTION_AT, Intent.Command.DODGE)], {"dodge_air": _dodge("AIR")}),
+		_scenario("dodge_spin", 40.0, 50, [_cue(HERO, 0, Intent.Command.DODGE, 1, 2)], {"dodge_spin": _dodge("SPIN")}),
+		_scenario("evade", 70.0, 70, [_cue(RIVAL, LEAD_IN, Intent.Command.LIGHT), _cue(HERO, LEAD_IN + rival_light - EVADE_LEAD, Intent.Command.EVADE)], {"evade": _dodge("EVADE"), "evade_hold": func(row: Dictionary) -> bool: return row["evade_hold"]}),
+		_scenario("blade_lock", 30.0, 240, _blade_lock_cues(rival_heavy, hero_heavy), {"blade_lock": _state("BLADE_LOCK"), "acrobatic_recovery": func(row: Dictionary) -> bool: return row["tumble"]}),
+		_scenario("cast_power", 150.0, 90, [_cue(HERO, 0, Intent.Command.POWER)], {"cast_power": func(row: Dictionary) -> bool: return row["state"] == "CASTING" or row["state"] == "CHANNELING"}, func(sim: MatchSimulation) -> void: sim.fighters[HERO].flow = 100.0),
+		_finisher("finisher_executor", [_cue(HERO, LEAD_IN, Intent.Command.HEAVY)], RIVAL, func(row: Dictionary) -> bool: return row["rival"] == "DEAD" and row["rival_finisher"] != "NONE"),
+		_finisher("finisher_victim", [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], HERO, func(row: Dictionary) -> bool: return row["state"] == "DEAD" and row["finisher"] != "NONE"),
+	]
+	return list
+
+
+func _scenario(id: String, distance: float, ticks: int, cues: Array[ExhibitionCue], states: Dictionary, setup: Callable = Callable(), finishing: bool = false) -> Dictionary:
+	return {"id": id, "distance": distance, "ticks": ticks, "cues": cues, "states": states, "setup": setup, "finishing": finishing}
+
+
+func _unavailable(id: String, states: PackedStringArray, reason: String) -> Dictionary:
+	return {"id": id, "states": states, "unavailable": reason}
+
+
+func _optional(state: String, move: MoveData, reason: String, distance: float, ticks: int, cues: Array[ExhibitionCue]) -> Dictionary:
+	if move == null:
+		return _unavailable(state, [state], reason)
+	return _scenario(state, distance, ticks, cues, {state: _move(move)})
+
+
+func _light_states(hero: CharacterData) -> PackedStringArray:
+	var states: PackedStringArray = []
+	for step in hero.light_chain.size():
+		for phase in PHASES:
+			states.append("light_%d_%s" % [step + 1, phase])
+	return states
+
+
+func _light_chain(hero: CharacterData) -> Dictionary:
+	var cues: Array[ExhibitionCue] = [_cue(RIVAL, 0, Intent.Command.BLOCK, 0, LONG_HOLD)]
+	for press in LIGHT_PRESSES:
+		cues.append(_cue(HERO, LEAD_IN + press * LIGHT_PRESS_EVERY, Intent.Command.LIGHT))
+	var states: Dictionary = {}
+	for step in hero.light_chain.size():
+		for phase in PHASES:
+			states["light_%d_%s" % [step + 1, phase]] = _step(hero.light_chain[step], phase.to_upper())
+	return _scenario("light_chain", 70.0, LONG_HOLD, cues, states)
+
+
+func _blade_lock_cues(rival_heavy: int, hero_heavy: int) -> Array[ExhibitionCue]:
+	var cues: Array[ExhibitionCue] = [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY), _cue(HERO, LEAD_IN + rival_heavy - hero_heavy, Intent.Command.HEAVY)]
+	for press in LOCK_PRESSES:
+		cues.append(_cue(RIVAL, LEAD_IN + rival_heavy + LOCK_PRESS_START + press * LOCK_PRESS_EVERY, Intent.Command.LIGHT))
+	return cues
+
+
+func _heavy_chain(hero: CharacterData) -> Dictionary:
+	if hero.heavy.heavy_chain == null:
+		return _unavailable("heavy_chain", ["heavy_chain"], "no heavy chain (MoveData.heavy_chain)")
+	var cues: Array[ExhibitionCue] = [_cue(RIVAL, 0, Intent.Command.BLOCK, 0, LONG_HOLD), _cue(HERO, LEAD_IN, Intent.Command.HEAVY)]
+	for press in HEAVY_CHAIN_PRESSES:
+		cues.append(_cue(HERO, 2 * LEAD_IN + press * HEAVY_CHAIN_EVERY, Intent.Command.HEAVY))
+	return _scenario("heavy_chain", 70.0, LONG_HOLD, cues, {"heavy_chain": _move(hero.heavy.heavy_chain)})
+
+
+func _technique(state: String, hero: CharacterData, style: MoveData.TechniqueStyle) -> Dictionary:
+	var reason: String = "no %s technique" % MoveData.TechniqueStyle.keys()[style]
+	if hero.technique_air != null and hero.technique_air.technique_style == style:
+		return _scenario(state, 200.0, 90, [_cue(HERO, 0, Intent.Command.JUMP), _cue(HERO, AIR_ACTION_AT, Intent.Command.SPECIAL)], {state: _move(hero.technique_air)})
+	for direction in [1, -1]:
+		var move: MoveData = hero.technique_forward if direction > 0 else hero.technique_back
+		if move != null and move.technique_style == style:
+			return _scenario(state, 200.0, 90, [_cue(HERO, 0, Intent.Command.SPECIAL, direction, 2)], {state: _move(move)})
+	return _unavailable(state, [state], reason)
+
+
+func _finisher(state: String, cues: Array[ExhibitionCue], victim: int, reached: Callable) -> Dictionary:
+	return _scenario(state, 60.0, 260, cues, {state: reached}, func(sim: MatchSimulation) -> void: sim.fighters[victim].health = 1.0, true)
+
+
+func _cue(fighter: int, at: int, command: int, move: int = 0, hold: int = 1) -> ExhibitionCue:
+	var cue: ExhibitionCue = ExhibitionCue.new()
+	cue.fighter = fighter
+	cue.at = at
+	cue.command = command
+	cue.move = move
+	cue.hold = hold
+	return cue
+
+
+func _state(name: String) -> Callable:
+	return func(row: Dictionary) -> bool: return row["state"] == name
+
+
+func _dodge(kind: String) -> Callable:
+	return func(row: Dictionary) -> bool: return row["state"] == "DODGING" and row["dodge"] == kind
+
+
+func _move(move: MoveData) -> Callable:
+	var id: String = String(move.id)
+	return func(row: Dictionary) -> bool: return row["move"] == id
+
+
+func _step(move: MoveData, phase: String) -> Callable:
+	var id: String = String(move.id)
+	return func(row: Dictionary) -> bool: return row["move"] == id and row["phase"] == phase
+
+
+func _event(name: String) -> Callable:
+	return func(row: Dictionary) -> bool: return (row["events"] as PackedStringArray).has(name)
+
+
+func _play(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: String, relative: String, reached: Dictionary) -> Array:
+	await stage.open(hero_id, scenario["distance"], false, scenario["finishing"])
+	var setup: Callable = scenario["setup"]
+	if setup.is_valid():
+		setup.call(stage.screen.sim)
+	var bout: ExhibitionBout = ExhibitionBout.new()
+	bout.cues = scenario["cues"]
+	var controllers: Array[FighterController] = [ChoreographyController.new(bout, HERO), ChoreographyController.new(bout, RIVAL)]
+	stage.use_controllers(controllers)
+	var ticks_log: Array = []
+	var states: Dictionary = scenario["states"]
+	for tick in scenario["ticks"]:
+		await stage.tick()
+		var row: Dictionary = _row(stage, tick)
+		ticks_log.append([tick, row["state"], row["phase"], row["move"], row["dodge"], ",".join(row["events"])])
+		for state: String in states:
+			if not reached.has(state) and (states[state] as Callable).call(row):
+				var file: String = state + ".png"
+				stage.native_image().save_png(folder.path_join(file))
+				reached[state] = {"scenario": scenario["id"], "tick": tick, "sim_tick": stage.screen.sim.tick, "state": row["state"], "phase": row["phase"], "move": row["move"], "frame": stage.frame_name(), "file": relative.path_join(file)}
+	await stage.close()
+	return ticks_log
+
+
+func _row(stage: Stage, tick: int) -> Dictionary:
+	var sim: MatchSimulation = stage.screen.sim
+	var fighter: FighterState = sim.fighters[HERO]
+	var rival: FighterState = sim.fighters[RIVAL]
+	var solver: PoseSolver = stage.subject_view()._solver
+	var events: PackedStringArray = []
+	for i in sim.event_count:
+		var event: CombatEvent = sim.events[i]
+		if event.source == HERO or event.target == HERO:
+			events.append(CombatEvent.Type.keys()[event.type])
+	return {
+		"tick": tick,
+		"state": FighterState.State.keys()[fighter.state],
+		"phase": FighterState.Phase.keys()[fighter.move_phase],
+		"move": String(fighter.move.id) if fighter.move != null else "",
+		"dodge": FighterState.DodgeKind.keys()[fighter.dodge_kind],
+		"direction": signf(fighter.vx) * fighter.facing,
+		"jumps": fighter.jumps_used,
+		"events": events,
+		"rival": FighterState.State.keys()[rival.state],
+		"finisher": Finisher.Kind.keys()[fighter.finisher_kind],
+		"rival_finisher": Finisher.Kind.keys()[rival.finisher_kind],
+		"tumble": solver.tumble_left > 0.0,
+		"evade_hold": solver.evade_hold_left > 0.0,
+	}

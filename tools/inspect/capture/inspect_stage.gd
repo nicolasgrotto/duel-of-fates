@@ -13,17 +13,22 @@ class StageMode extends DuelMode:
 	var rival: CharacterData
 	var stage_arena: ArenaData
 	var seed_value: int = 0
+	var ai: bool = false
+	var finishing: bool = false
 
 	func build_setup() -> DuelSetup:
 		var result: DuelSetup = DuelSetup.new()
 		result.characters = [hero, rival]
 		result.costumes = [hero.costumes[0], rival.costumes[0]]
 		result.blade_colors = [hero.blade_colors[0], rival.blade_colors[0]]
-		result.controllers = [DuelSetup.ControllerKind.DUMMY, DuelSetup.ControllerKind.DUMMY]
+		var kind: DuelSetup.ControllerKind = DuelSetup.ControllerKind.AI if ai else DuelSetup.ControllerKind.DUMMY
+		result.controllers = [kind, kind]
 		result.rules = MatchRules.new()
 		result.rules.round_intro = false
 		result.rules.fighter_intros = false
-		result.rules.endless = true
+		result.rules.endless = not finishing
+		if finishing:
+			result.rules.rounds_to_win = 1
 		result.arena = stage_arena
 		result.difficulty = Settings.difficulty_data()
 		result.match_seed = seed_value
@@ -44,9 +49,11 @@ func _init(scene_tree: SceneTree, light_name: String, seed_number: int) -> void:
 	seed_value = seed_number
 
 
-func open(hero_id: StringName, distance: float) -> void:
+func open(hero_id: StringName, distance: float, ai: bool = false, finishing: bool = false) -> void:
 	seed(seed_value)
 	var mode: StageMode = StageMode.new()
+	mode.ai = ai
+	mode.finishing = finishing
 	mode.hero = CharacterRoster.character(hero_id)
 	mode.rival = CharacterRoster.character(RIVAL)
 	mode.stage_arena = Lights.arena(light)
@@ -58,8 +65,9 @@ func open(hero_id: StringName, distance: float) -> void:
 	screen._runner.set_process(false)
 	hero = Controller.new()
 	rival = Controller.new()
-	var controllers: Array[FighterController] = [hero, rival]
-	screen._runner.controllers = controllers
+	if not ai:
+		var scripted: Array[FighterController] = [hero, rival]
+		use_controllers(scripted)
 	screen.sim.restage()
 	while screen.sim.phase != MatchSimulation.Phase.FIGHT:
 		screen._runner.step_once()
@@ -76,6 +84,10 @@ func open(hero_id: StringName, distance: float) -> void:
 	_follow()
 	for i in SETTLE_TICKS:
 		await tick()
+
+
+func use_controllers(controllers: Array[FighterController]) -> void:
+	screen._runner.controllers = controllers
 
 
 func close() -> void:
