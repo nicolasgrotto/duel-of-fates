@@ -6,12 +6,13 @@ const Sets := preload("res://tools/inspect/capture/sets.gd")
 const Q12 := preload("res://tools/inspect/capture/q12.gd")
 const EV := preload("res://tools/inspect/capture/ev.gd")
 const IA20 := preload("res://tools/inspect/capture/ia20.gd")
+const Finishers := preload("res://tools/inspect/capture/finisher.gd")
 const OUTPUT_ROOT: String = "res://build/inspect"
 const MANIFEST: String = "manifest.json"
 const SAVE_PATH: String = "user://inspect_progress.cfg"
 const DEFAULT_SEED: int = 7
 const DEFAULT_LIGHTS: PackedStringArray = [Lights.NEUTRAL, Lights.REFINERY]
-const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen", "layers", "leftovers", "blade"]
+const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen", "layers", "leftovers", "blade", "live", "finisher"]
 const Q12_SETS: PackedStringArray = ["q12", "screen", "layers", "leftovers", "blade"]
 const RESOLUTIONS: Dictionary = {"720p": Vector2i(1280, 720), "1080p": Vector2i(1920, 1080)}
 const DEFAULT_RESOLUTIONS: PackedStringArray = ["720p", "1080p"]
@@ -42,7 +43,7 @@ func _isolate() -> void:
 func _run() -> void:
 	var options: Dictionary = _parse(OS.get_cmdline_user_args())
 	if options.is_empty():
-		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers,leftovers,blade] [res=720p,1080p]")
+		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers,leftovers,blade,live,finisher] [res=720p,1080p]")
 		get_tree().quit(EXIT_USAGE)
 		return
 	for frame in WARMUP_FRAMES:
@@ -56,6 +57,8 @@ func _run() -> void:
 	var images: Array[Dictionary] = []
 	var live: Dictionary = {}
 	var duels: Dictionary = {}
+	var lives: Dictionary = {}
+	var finishers: Dictionary = {}
 	var missing: int = 0
 	for light: String in options["lights"]:
 		var stage: Stage = Stage.new(get_tree(), light, options["seed"])
@@ -64,6 +67,8 @@ func _run() -> void:
 		stage.record_blade = sets.has("blade")
 		live[light] = {}
 		duels[light] = {}
+		lives[light] = {}
+		finishers[light] = {}
 		for id: String in options["ids"]:
 			var relative: String = light.path_join(id)
 			var folder: String = root.path_join(relative)
@@ -84,7 +89,15 @@ func _run() -> void:
 				var summary: Dictionary = await IA20.new().capture(stage, StringName(id), folder, relative)
 				duels[light][id] = summary
 				print("%s %s ia20: %d ticks sha256 %s" % [light, id, summary["ticks"], summary["sha256"]])
-	_write_manifest(root, options, images, live, duels)
+			if sets.has("live"):
+				var live_summary: Dictionary = await IA20.new(true).capture(stage, StringName(id), folder, relative)
+				lives[light][id] = live_summary
+				print("%s %s live: %d ticks sha256 %s" % [light, id, live_summary["ticks"], live_summary["sha256"]])
+			if sets.has("finisher"):
+				var finisher: Dictionary = await Finishers.new().capture(stage, StringName(id), folder.path_join("finisher"), relative.path_join("finisher"))
+				finishers[light][id] = finisher
+				print("%s %s finisher %s: victim %s, executor %s" % [light, id, finisher["weapon"], finisher.get("victim", {}).get("kind", "-"), finisher.get("executor", {}).get("kind", "-")])
+	_write_manifest(root, options, images, {"ev": live, "ia20": duels, "live": lives, "finisher": finishers})
 	print("inspect capture done: %d images, %d missing, in %s" % [images.size() - missing, missing, root])
 	get_tree().quit(EXIT_MISSING if missing > 0 else OK)
 
@@ -152,7 +165,7 @@ func _parse(args: PackedStringArray) -> Dictionary:
 	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions}
 
 
-func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary], live: Dictionary, duels: Dictionary) -> void:
+func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary], extras: Dictionary) -> void:
 	var grid: Array = []
 	for image in images:
 		if image.has("size"):
@@ -169,10 +182,9 @@ func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary
 		"resolutions": Array(options["resolutions"]),
 		"images": images,
 	}
-	if options["sets"].has("ev"):
-		manifest["ev"] = live
-	if options["sets"].has("ia20"):
-		manifest["ia20"] = duels
+	for name: String in extras:
+		if options["sets"].has(name):
+			manifest[name] = extras[name]
 	var file: FileAccess = FileAccess.open(root.path_join(MANIFEST), FileAccess.WRITE)
 	file.store_string(JSON.stringify(manifest, "\t", false) + "\n")
 	file.close()
