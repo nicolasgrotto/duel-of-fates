@@ -11,8 +11,8 @@ const MANIFEST: String = "manifest.json"
 const SAVE_PATH: String = "user://inspect_progress.cfg"
 const DEFAULT_SEED: int = 7
 const DEFAULT_LIGHTS: PackedStringArray = [Lights.NEUTRAL, Lights.REFINERY]
-const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen", "layers"]
-const Q12_SETS: PackedStringArray = ["q12", "screen", "layers"]
+const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen", "layers", "leftovers"]
+const Q12_SETS: PackedStringArray = ["q12", "screen", "layers", "leftovers"]
 const RESOLUTIONS: Dictionary = {"720p": Vector2i(1280, 720), "1080p": Vector2i(1920, 1080)}
 const DEFAULT_RESOLUTIONS: PackedStringArray = ["720p", "1080p"]
 const RESIZE_FRAMES: int = 4
@@ -42,7 +42,7 @@ func _isolate() -> void:
 func _run() -> void:
 	var options: Dictionary = _parse(OS.get_cmdline_user_args())
 	if options.is_empty():
-		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers] [res=720p,1080p]")
+		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers,leftovers] [res=720p,1080p]")
 		get_tree().quit(EXIT_USAGE)
 		return
 	for frame in WARMUP_FRAMES:
@@ -60,6 +60,7 @@ func _run() -> void:
 	for light: String in options["lights"]:
 		var stage: Stage = Stage.new(get_tree(), light, options["seed"])
 		stage.record_layers = sets.has("layers")
+		stage.record_leftovers = sets.has("leftovers")
 		live[light] = {}
 		duels[light] = {}
 		for id: String in options["ids"]:

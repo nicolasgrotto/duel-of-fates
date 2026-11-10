@@ -2,6 +2,7 @@ extends RefCounted
 
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const Layers := preload("res://tools/inspect/capture/layers.gd")
+const Leftovers := preload("res://tools/inspect/capture/leftovers.gd")
 const SEQUENCE_TICKS: int = 90
 const GUARD_DISTANCE: float = 90.0
 const POSES: PackedStringArray = ["guard", "attack_1", "attack_2", "attack_3", "defense", "hit", "walk_1", "walk_2", "walk_3", "walk_4", "dodge_1", "dodge_2"]
@@ -18,7 +19,7 @@ const SPREAD_COUNT: Dictionary = {"defense": 1, "dodge": 2}
 func capture(stage: Stage, hero_id: StringName, folder: String, relative: String) -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
 	await stage.open(hero_id, GUARD_DISTANCE)
-	entries.append(_save(stage, "guard", folder, relative))
+	entries.append(await _save(stage, "guard", folder, relative))
 	await stage.close()
 	for sequence in SEQUENCES:
 		var rows: Array[Dictionary] = await _play(stage, hero_id, sequence, {}, folder, relative, entries)
@@ -49,7 +50,7 @@ func _play(stage: Stage, hero_id: StringName, sequence: Dictionary, picks: Dicti
 		await stage.tick()
 		if picks.has(tick):
 			for name: String in picks[tick]:
-				entries.append(_save(stage, name, folder, relative))
+				entries.append(await _save(stage, name, folder, relative))
 		elif picks.is_empty() and _matches(stage.subject(), category):
 			rows.append(_row(stage, tick))
 	await stage.close()
@@ -214,4 +215,6 @@ func _save(stage: Stage, pose: String, folder: String, relative: String) -> Dict
 	if stage.record_layers:
 		entry["layers"] = Layers.pieces(stage.subject_view())
 		entry["outside"] = Layers.outside(entry["layers"])
+	if stage.record_leftovers:
+		entry["leftovers"] = await Leftovers.new().capture(stage, folder, relative, pose)
 	return entry

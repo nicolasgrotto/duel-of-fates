@@ -42,6 +42,7 @@ var seed_value: int
 var screen: Node
 var screen_size: String = ""
 var record_layers: bool = false
+var record_leftovers: bool = false
 var hero: Controller
 var rival: Controller
 

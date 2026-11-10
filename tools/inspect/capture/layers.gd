@@ -6,13 +6,10 @@ const ALLOWED_GROUPS: PackedStringArray = ["frame", "arm", "hand", "hilt", "side
 
 
 static func pieces(view: FighterView) -> Array[Dictionary]:
-	var rig: FighterRig = view.rig
-	var names: Dictionary = {}
-	for key: String in rig._sprites:
-		names[rig._sprites[key]] = key
-	var frame_shown: bool = rig.drawn_body_shown()
+	var frame_shown: bool = view.rig.drawn_body_shown()
 	var result: Array[Dictionary] = []
-	_collect(rig, view, names, frame_shown, result)
+	for item: Dictionary in rig_items(view.rig):
+		result.append(_entry(item["item"], view, item["name"], item["group"], frame_shown))
 	for effect: CanvasItem in [view.blade, view.afterimages, view.evade_glow]:
 		if effect != null and effect.is_visible_in_tree():
 			result.append(_entry(effect, view, effect.get_class() if effect.get_script() == null else effect.get_script().get_global_name(), "effect", frame_shown))
@@ -28,15 +25,24 @@ static func outside(entries: Array[Dictionary]) -> PackedStringArray:
 	return names
 
 
-static func _collect(node: Node, view: FighterView, names: Dictionary, frame_shown: bool, result: Array[Dictionary]) -> void:
+static func rig_items(rig: FighterRig) -> Array[Dictionary]:
+	var names: Dictionary = {}
+	for key: String in rig._sprites:
+		names[rig._sprites[key]] = key
+	var result: Array[Dictionary] = []
+	_collect(rig, rig, names, result)
+	return result
+
+
+static func _collect(node: Node, rig: FighterRig, names: Dictionary, result: Array[Dictionary]) -> void:
 	for child in node.get_children():
 		if child is Skeleton2D or child is Bone2D:
-			_collect(child, view, names, frame_shown, result)
+			_collect(child, rig, names, result)
 			continue
 		if not child is CanvasItem or not (child as CanvasItem).is_visible_in_tree():
 			continue
-		var name: String = _name(child, view.rig, names)
-		result.append(_entry(child, view, name, _group(child, name), frame_shown))
+		var name: String = _name(child, rig, names)
+		result.append({"item": child, "name": name, "group": _group(child, name)})
 
 
 static func _name(item: Node, rig: FighterRig, names: Dictionary) -> String:

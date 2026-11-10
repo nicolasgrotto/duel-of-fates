@@ -5,6 +5,8 @@
   python tools/inspect/run.py face out=t01 [ids=P6] [scale=8]
   python tools/inspect/run.py overlay out=t01 [ids=P6] [poses=guard,attack_1] [scale=4]
   python tools/inspect/run.py layers out=t01 [ids=P18]
+  python tools/inspect/run.py leftovers out=t01 [ids=P18] [poses=guard] [scale=2]
+  python tools/inspect/run.py compare before=t01 after=t02
 
 A captura roda a Godot com janela, passo fixo de 60 Hz e APPDATA numa pasta
 temporária, e confere que os saves do autor saem iguais. Saída em build/inspect/<out>/.
@@ -23,6 +25,10 @@ import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "report"))
 import sheets  # noqa: E402
 import structure  # noqa: E402
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "compare"))
+import compare  # noqa: E402
+import leftovers  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUTPUT = os.path.join(ROOT, "build", "inspect")
@@ -173,12 +179,32 @@ def run_layers(args):
     return report(structure.write_layers(folder, expand(option(args.options, "ids"))))
 
 
+def run_leftovers(args):
+    folder = run_folder(args)
+    if folder is None:
+        return 2
+    ids = expand(option(args.options, "ids"))
+    poses = tuple((option(args.options, "poses") or "guard").split(","))
+    scale = int(option(args.options, "scale") or leftovers.SHEET_SCALE)
+    return report(leftovers.write_report(folder, ids) + leftovers.write_sheets(folder, ids, poses, scale))
+
+
+def run_compare(args):
+    before = option(args.options, "before")
+    after = option(args.options, "after")
+    folders = [os.path.join(OUTPUT, name or "") for name in (before, after)]
+    if not before or not after or not all(os.path.exists(os.path.join(folder, "manifest.json")) for folder in folders):
+        print("missing capture: give before=<run> after=<run> of existing captures", file=sys.stderr)
+        return 2
+    return report(compare.write_diff(folders[0], folders[1], os.path.join(folders[1], "compare", "diff_" + before)))
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     capture = commands.add_parser("capture", help="captura em execução (Godot com janela)")
     capture.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
-    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20|screen|layers, res=720p|1080p")
+    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20|screen|layers|leftovers, res=720p|1080p")
     capture.set_defaults(handler=run_capture)
     sheet = commands.add_parser("sheet", help="folhas lado a lado (Q12 e EV) em x1, x4 e x8")
     sheet.add_argument("options", nargs="*", help="out=, ids=")
@@ -192,6 +218,12 @@ def build_parser():
     layers = commands.add_parser("layers", help="camadas visíveis com z e peças fora da lista do C3 (captura com set=layers)")
     layers.add_argument("options", nargs="*", help="out=, ids=")
     layers.set_defaults(handler=run_layers)
+    remains = commands.add_parser("leftovers", help="sobras, origem por peça, escala do quadro (K3) e folha fonte | manequim | quadro (captura com set=leftovers)")
+    remains.add_argument("options", nargs="*", help="out=, ids=, poses=, scale=")
+    remains.set_defaults(handler=run_leftovers)
+    diff = commands.add_parser("compare", help="antes/depois pixel a pixel entre duas execuções")
+    diff.add_argument("options", nargs="*", help="before=, after=")
+    diff.set_defaults(handler=run_compare)
     return parser
 
 
