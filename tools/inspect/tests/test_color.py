@@ -51,6 +51,17 @@ class ColorTest(unittest.TestCase):
         self.assertEqual(color.head_box(np.array([10.0, 20.0]), np.array([14.0, 8.0])), (4, 2, 20, 20))
         self.assertEqual(color.head_box(np.array([2.0, 5.0]), np.array([3.0, 1.0]))[:2], (0, 0))
 
+    def test_painted_eye_is_the_centre_of_the_eye_slot_pixels(self):
+        eye = round(color.EYES / 7 * 255)
+        texel = np.array([[0, eye, 0], [0, eye, 0], [0, 0, 0]])
+        painted = color.painted_eye(texel, np.array([10, 12, 40]), np.array([20, 20, 50]))
+        self.assertEqual(painted.tolist(), [11.5, 20.5])
+        self.assertIsNone(color.painted_eye(texel[2:], np.array([40]), np.array([50])))
+
+    def test_eye_offset_is_the_distance_to_the_rig_eye(self):
+        self.assertEqual(color.eye_offset(np.array([11.5, 20.5]), [14.5, 24.5]), 5.0)
+        self.assertIsNone(color.eye_offset(None, [1.0, 1.0]))
+
 
 if __name__ == "__main__":
     unittest.main()

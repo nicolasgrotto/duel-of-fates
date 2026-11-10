@@ -202,6 +202,19 @@ def face_counts(character):
     return frames
 
 
+def painted_eye(texel, xs, ys):
+    eyes = slot_of(texel) == EYES
+    if not eyes.any():
+        return None
+    return np.array([xs[eyes].mean() + 0.5, ys[eyes].mean() + 0.5])
+
+
+def eye_offset(painted, rig_eye):
+    if painted is None or rig_eye is None:
+        return None
+    return round(float(np.linalg.norm(painted - np.asarray(rig_eye, float))), 2)
+
+
 def measure(folder, entry):
     data = entry.get("leftovers")
     if not data or "native_to_texel" not in data:
@@ -213,4 +226,5 @@ def measure(folder, entry):
         "mapping": mapping,
         "delta_e": region_delta_e(rendered, texel, palettes.load(entry["id"])),
         "lines": line_counts(ys, ty, xs, tx, source),
+        "eye_offset": eye_offset(painted_eye(texel, xs, ys), entry.get("eye")),
     }

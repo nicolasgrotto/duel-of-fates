@@ -31,6 +31,7 @@ def colour_section(folder, cells):
         "mapping_min": min(value["mapping"]["consistency"] for value in poses.values()),
         "excluded": excluded,
         "rows": {"doubled": sum(row["doubled"] for row in rows), "dropped": sum(row["dropped"] for row in rows), "poses": len(rows)},
+        "eye_offset": {pose: value["eye_offset"] for pose, value in poses.items() if value.get("eye_offset") is not None},
     }
 
 
@@ -89,6 +90,14 @@ def markdown(light, characters, glow=None):
     for character, value in characters.items():
         face = value["face"]
         lines.append(f"| {character} | {face['metal_frames']}/{face['total']} | {face['emissive']} |")
+    eyes = {character: value["color"]["eye_offset"] for character, value in characters.items() if value["color"] and value["color"]["eye_offset"]}
+    if eyes:
+        lines += ["", "## Olho pintado × ponto do círculo dos olhos (A6, distância em pixels da grade)", "",
+                  "| Personagem | Guarda | Máximo (pose) | Por pose |", "| --- | --- | --- | --- |"]
+        for character, offsets in eyes.items():
+            worst = max(offsets, key=offsets.get)
+            listed = ", ".join(f"{pose} {value}" for pose, value in offsets.items())
+            lines.append(f"| {character} | {offsets.get('guard', '—')} | {offsets[worst]} ({worst}) | {listed} |")
     blades = {character: value["blade"] for character, value in characters.items() if value["blade"]}
     if blades:
         lines += ["", "## Lâmina em guarda (largura em pixels da grade: área ÷ comprimento)", "",

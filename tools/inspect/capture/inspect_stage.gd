@@ -6,6 +6,7 @@ const Lights := preload("res://tools/inspect/capture/lights.gd")
 const RIVAL: StringName = &"shadow"
 const SETTLE_TICKS: int = 40
 const RIG_FRAME: String = "rig"
+const EFFECT_SEED_STRIDE: int = 1000
 const OVERLAY_BONES: PackedStringArray = ["shoulder_front", "shoulder_back", "hand_front", "hand_back"]
 
 
@@ -46,6 +47,7 @@ var record_leftovers: bool = false
 var record_blade: bool = false
 var hero: Controller
 var rival: Controller
+var _seeded_effects: int = 0
 
 
 func _init(scene_tree: SceneTree, light_name: String, seed_number: int) -> void:
@@ -56,6 +58,9 @@ func _init(scene_tree: SceneTree, light_name: String, seed_number: int) -> void:
 
 func open(hero_id: StringName, distance: float, ai: bool = false, finishing: bool = false) -> void:
 	seed(seed_value)
+	_seeded_effects = 0
+	if not tree.node_added.is_connected(_seed_effect):
+		tree.node_added.connect(_seed_effect)
 	var mode: StageMode = StageMode.new()
 	mode.ai = ai
 	mode.finishing = finishing
@@ -96,9 +101,18 @@ func use_controllers(controllers: Array[FighterController]) -> void:
 
 
 func close() -> void:
+	if tree.node_added.is_connected(_seed_effect):
+		tree.node_added.disconnect(_seed_effect)
 	screen.queue_free()
 	screen = null
 	await tree.process_frame
+
+
+func _seed_effect(node: Node) -> void:
+	if not (node is DebrisLayer or node is CutMarks or node is FinisherPlayer):
+		return
+	_seeded_effects += 1
+	(node.get("_rng") as RandomNumberGenerator).seed = seed_value * EFFECT_SEED_STRIDE + _seeded_effects
 
 
 func tick() -> void:
