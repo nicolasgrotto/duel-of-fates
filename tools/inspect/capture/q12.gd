@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
+const Layers := preload("res://tools/inspect/capture/layers.gd")
 const SEQUENCE_TICKS: int = 90
 const GUARD_DISTANCE: float = 90.0
 const POSES: PackedStringArray = ["guard", "attack_1", "attack_2", "attack_3", "defense", "hit", "walk_1", "walk_2", "walk_3", "walk_4", "dodge_1", "dodge_2"]
@@ -195,7 +196,7 @@ func _save(stage: Stage, pose: String, folder: String, relative: String) -> Dict
 		screens[stage.screen_size] = {"file": relative.path_join(screen_folder).path_join(file), "size": [shot.get_width(), shot.get_height()], "scale": stage.screen_scale()}
 	var fighter: FighterState = stage.subject()
 	var points: Dictionary = stage.subject_points()
-	return {
+	var entry: Dictionary = {
 		"pose": pose,
 		"file": relative.path_join(file),
 		"size": [image.get_width(), image.get_height()],
@@ -207,5 +208,10 @@ func _save(stage: Stage, pose: String, folder: String, relative: String) -> Dict
 		"category": String(stage.subject_view().rig.body_category),
 		"feet": points["feet"],
 		"eye": points["eye"],
+		"points": points,
 		"screens": screens,
 	}
+	if stage.record_layers:
+		entry["layers"] = Layers.pieces(stage.subject_view())
+		entry["outside"] = Layers.outside(entry["layers"])
+	return entry

@@ -11,7 +11,8 @@ const MANIFEST: String = "manifest.json"
 const SAVE_PATH: String = "user://inspect_progress.cfg"
 const DEFAULT_SEED: int = 7
 const DEFAULT_LIGHTS: PackedStringArray = [Lights.NEUTRAL, Lights.REFINERY]
-const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen"]
+const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen", "layers"]
+const Q12_SETS: PackedStringArray = ["q12", "screen", "layers"]
 const RESOLUTIONS: Dictionary = {"720p": Vector2i(1280, 720), "1080p": Vector2i(1920, 1080)}
 const DEFAULT_RESOLUTIONS: PackedStringArray = ["720p", "1080p"]
 const RESIZE_FRAMES: int = 4
@@ -41,7 +42,7 @@ func _isolate() -> void:
 func _run() -> void:
 	var options: Dictionary = _parse(OS.get_cmdline_user_args())
 	if options.is_empty():
-		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen] [res=720p,1080p]")
+		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers] [res=720p,1080p]")
 		get_tree().quit(EXIT_USAGE)
 		return
 	for frame in WARMUP_FRAMES:
@@ -58,13 +59,14 @@ func _run() -> void:
 	var missing: int = 0
 	for light: String in options["lights"]:
 		var stage: Stage = Stage.new(get_tree(), light, options["seed"])
+		stage.record_layers = sets.has("layers")
 		live[light] = {}
 		duels[light] = {}
 		for id: String in options["ids"]:
 			var relative: String = light.path_join(id)
 			var folder: String = root.path_join(relative)
 			DirAccess.make_dir_recursive_absolute(folder)
-			if sets.has("q12") or sets.has("screen"):
+			if _wants_q12(sets):
 				var entries: Array[Dictionary] = await _capture_q12(stage, StringName(id), folder, relative, options["resolutions"])
 				for entry in entries:
 					entry["light"] = light
@@ -83,6 +85,13 @@ func _run() -> void:
 	_write_manifest(root, options, images, live, duels)
 	print("inspect capture done: %d images, %d missing, in %s" % [images.size() - missing, missing, root])
 	get_tree().quit(EXIT_MISSING if missing > 0 else OK)
+
+
+func _wants_q12(sets: PackedStringArray) -> bool:
+	for name in Q12_SETS:
+		if sets.has(name):
+			return true
+	return false
 
 
 func _capture_q12(stage: Stage, id: StringName, folder: String, relative: String, resolutions: PackedStringArray) -> Array[Dictionary]:

@@ -6,6 +6,7 @@ const Lights := preload("res://tools/inspect/capture/lights.gd")
 const RIVAL: StringName = &"shadow"
 const SETTLE_TICKS: int = 40
 const RIG_FRAME: String = "rig"
+const OVERLAY_BONES: PackedStringArray = ["shoulder_front", "shoulder_back", "hand_front", "hand_back"]
 
 
 class StageMode extends DuelMode:
@@ -40,6 +41,7 @@ var light: String
 var seed_value: int
 var screen: Node
 var screen_size: String = ""
+var record_layers: bool = false
 var hero: Controller
 var rival: Controller
 
@@ -140,7 +142,20 @@ func screen_scale() -> float:
 
 func subject_points() -> Dictionary:
 	var rig: FighterRig = subject_view().rig
-	return {"feet": _native_point(rig.global_position), "eye": _native_point(rig.to_global(rig.eye_position()))}
+	var hilt: PackedVector2Array = rig.hilt_segment()
+	var points: Dictionary = {
+		"feet": _native_point(rig.global_position),
+		"eye": _native_point(rig.to_global(rig.eye_position())),
+		"hilt_from": _native_point(hilt[0]),
+		"hilt_to": _native_point(hilt[1]),
+		"grip_front": _native_point(rig.to_global(rig.front_hand)),
+		"grip_back": _native_point(rig.to_global(rig.back_hand)),
+		"elbow_front": _native_point(rig.to_global(rig.front_elbow)),
+		"elbow_back": _native_point(rig.to_global(rig.back_elbow)),
+	}
+	for bone: String in OVERLAY_BONES:
+		points[bone] = _native_point((rig._bones[bone] as Bone2D).global_position)
+	return points
 
 
 func _native_corner() -> Vector2i:

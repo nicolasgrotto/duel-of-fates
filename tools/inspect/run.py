@@ -3,6 +3,8 @@
   python tools/inspect/run.py capture ids=guardian out=t01 [light=neutral,refinery] [seed=7] [set=q12,ev,ia20,screen] [res=720p,1080p]
   python tools/inspect/run.py sheet out=t01 [ids=P6]
   python tools/inspect/run.py face out=t01 [ids=P6] [scale=8]
+  python tools/inspect/run.py overlay out=t01 [ids=P6] [poses=guard,attack_1] [scale=4]
+  python tools/inspect/run.py layers out=t01 [ids=P18]
 
 A captura roda a Godot com janela, passo fixo de 60 Hz e APPDATA numa pasta
 temporária, e confere que os saves do autor saem iguais. Saída em build/inspect/<out>/.
@@ -20,6 +22,7 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "report"))
 import sheets  # noqa: E402
+import structure  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUTPUT = os.path.join(ROOT, "build", "inspect")
@@ -153,12 +156,29 @@ def run_face(args):
     return report(sheets.write_faces(folder, expand(option(args.options, "ids")), scale))
 
 
+def run_overlay(args):
+    folder = run_folder(args)
+    if folder is None:
+        return 2
+    poses = option(args.options, "poses")
+    poses = tuple(poses.split(",")) if poses else structure.OVERLAY_POSES
+    scale = int(option(args.options, "scale") or structure.OVERLAY_SCALE)
+    return report(structure.write_overlay(folder, expand(option(args.options, "ids")), poses, scale))
+
+
+def run_layers(args):
+    folder = run_folder(args)
+    if folder is None:
+        return 2
+    return report(structure.write_layers(folder, expand(option(args.options, "ids"))))
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     capture = commands.add_parser("capture", help="captura em execução (Godot com janela)")
     capture.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
-    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20|screen, res=720p|1080p")
+    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20|screen|layers, res=720p|1080p")
     capture.set_defaults(handler=run_capture)
     sheet = commands.add_parser("sheet", help="folhas lado a lado (Q12 e EV) em x1, x4 e x8")
     sheet.add_argument("options", nargs="*", help="out=, ids=")
@@ -166,6 +186,12 @@ def build_parser():
     face = commands.add_parser("face", help="rostos ampliados (Q12), recortados pelo olho do rig")
     face.add_argument("options", nargs="*", help="out=, ids=, scale=")
     face.set_defaults(handler=run_face)
+    overlay = commands.add_parser("overlay", help="pontos do rig (ombros, cotovelos, mãos, empunhadura, cabo, olho) sobre o quadro")
+    overlay.add_argument("options", nargs="*", help="out=, ids=, poses=, scale=")
+    overlay.set_defaults(handler=run_overlay)
+    layers = commands.add_parser("layers", help="camadas visíveis com z e peças fora da lista do C3 (captura com set=layers)")
+    layers.add_argument("options", nargs="*", help="out=, ids=")
+    layers.set_defaults(handler=run_layers)
     return parser
 
 
