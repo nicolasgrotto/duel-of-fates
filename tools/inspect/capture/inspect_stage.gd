@@ -39,6 +39,7 @@ var tree: SceneTree
 var light: String
 var seed_value: int
 var screen: Node
+var screen_size: String = ""
 var hero: Controller
 var rival: Controller
 
@@ -126,9 +127,30 @@ func native_size() -> Vector2i:
 
 func native_image() -> Image:
 	var image: Image = (screen._stage as PixelStage).viewport.get_texture().get_image()
-	var size: Vector2i = native_size()
-	var corner: Vector2i = (Vector2i(image.get_width(), image.get_height()) - size) / 2
-	return image.get_region(Rect2i(corner, size))
+	return image.get_region(Rect2i(_native_corner(), native_size()))
+
+
+func screen_image() -> Image:
+	return tree.root.get_texture().get_image()
+
+
+func screen_scale() -> float:
+	return (screen._stage as PixelStage).screen_pixels_per_grid_pixel()
+
+
+func subject_points() -> Dictionary:
+	var rig: FighterRig = subject_view().rig
+	return {"feet": _native_point(rig.global_position), "eye": _native_point(rig.to_global(rig.eye_position()))}
+
+
+func _native_corner() -> Vector2i:
+	return ((screen._stage as PixelStage).viewport.size - native_size()) / 2
+
+
+func _native_point(point: Vector2) -> Array:
+	var canvas: Transform2D = (screen._stage as PixelStage).viewport.get_canvas_transform()
+	var local: Vector2 = canvas * point - Vector2(_native_corner())
+	return [snappedf(local.x, 0.01), snappedf(local.y, 0.01)]
 
 
 func _follow() -> void:

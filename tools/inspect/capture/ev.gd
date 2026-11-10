@@ -206,7 +206,8 @@ func _play(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: Stri
 			if not reached.has(state) and (states[state] as Callable).call(row):
 				var file: String = state + ".png"
 				stage.native_image().save_png(folder.path_join(file))
-				reached[state] = {"scenario": scenario["id"], "tick": tick, "sim_tick": stage.screen.sim.tick, "state": row["state"], "phase": row["phase"], "move": row["move"], "frame": stage.frame_name(), "file": relative.path_join(file)}
+				var points: Dictionary = stage.subject_points()
+				reached[state] = {"scenario": scenario["id"], "tick": tick, "sim_tick": stage.screen.sim.tick, "state": row["state"], "phase": row["phase"], "move": row["move"], "frame": stage.frame_name(), "file": relative.path_join(file), "feet": points["feet"], "eye": points["eye"]}
 	await stage.close()
 	return ticks_log
 

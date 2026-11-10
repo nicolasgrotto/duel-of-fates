@@ -11,7 +11,10 @@ const MANIFEST: String = "manifest.json"
 const SAVE_PATH: String = "user://inspect_progress.cfg"
 const DEFAULT_SEED: int = 7
 const DEFAULT_LIGHTS: PackedStringArray = [Lights.NEUTRAL, Lights.REFINERY]
-const SETS: PackedStringArray = ["q12", "ev", "ia20"]
+const SETS: PackedStringArray = ["q12", "ev", "ia20", "screen"]
+const RESOLUTIONS: Dictionary = {"720p": Vector2i(1280, 720), "1080p": Vector2i(1920, 1080)}
+const DEFAULT_RESOLUTIONS: PackedStringArray = ["720p", "1080p"]
+const RESIZE_FRAMES: int = 4
 const FIXED_DELTA: float = 1.0 / 60.0
 const WARMUP_FRAMES: int = 3
 const EXIT_USAGE: int = 2
@@ -38,7 +41,7 @@ func _isolate() -> void:
 func _run() -> void:
 	var options: Dictionary = _parse(OS.get_cmdline_user_args())
 	if options.is_empty():
-		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20]")
+		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen] [res=720p,1080p]")
 		get_tree().quit(EXIT_USAGE)
 		return
 	for frame in WARMUP_FRAMES:
@@ -61,8 +64,8 @@ func _run() -> void:
 			var relative: String = light.path_join(id)
 			var folder: String = root.path_join(relative)
 			DirAccess.make_dir_recursive_absolute(folder)
-			if sets.has("q12"):
-				var entries: Array[Dictionary] = await Q12.new().capture(stage, StringName(id), folder, relative)
+			if sets.has("q12") or sets.has("screen"):
+				var entries: Array[Dictionary] = await _capture_q12(stage, StringName(id), folder, relative, options["resolutions"])
 				for entry in entries:
 					entry["light"] = light
 					entry["id"] = id
@@ -82,8 +85,34 @@ func _run() -> void:
 	get_tree().quit(EXIT_MISSING if missing > 0 else OK)
 
 
+func _capture_q12(stage: Stage, id: StringName, folder: String, relative: String, resolutions: PackedStringArray) -> Array[Dictionary]:
+	if resolutions.is_empty():
+		stage.screen_size = ""
+		return await Q12.new().capture(stage, id, folder, relative)
+	var merged: Array[Dictionary] = []
+	for size in resolutions:
+		await _resize_window(RESOLUTIONS[size])
+		stage.screen_size = size
+		var entries: Array[Dictionary] = await Q12.new().capture(stage, id, folder, relative)
+		if merged.is_empty():
+			merged = entries
+			continue
+		for index in entries.size():
+			if merged[index].has("screens") and entries[index].has("screens"):
+				merged[index]["screens"].merge(entries[index]["screens"])
+	return merged
+
+
+func _resize_window(size: Vector2i) -> void:
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+	DisplayServer.window_set_size(size)
+	DisplayServer.window_set_position(Vector2i.ZERO)
+	for frame in RESIZE_FRAMES:
+		await get_tree().process_frame
+
+
 func _parse(args: PackedStringArray) -> Dictionary:
-	var values: Dictionary = {"light": ",".join(DEFAULT_LIGHTS), "seed": str(DEFAULT_SEED), "set": SETS[0]}
+	var values: Dictionary = {"light": ",".join(DEFAULT_LIGHTS), "seed": str(DEFAULT_SEED), "set": SETS[0], "res": ",".join(DEFAULT_RESOLUTIONS)}
 	for arg in args:
 		var pair: PackedStringArray = arg.split("=", true, 1)
 		if pair.size() == 2:
@@ -103,7 +132,13 @@ func _parse(args: PackedStringArray) -> Dictionary:
 		if not ResourceLoader.exists(CharacterRoster.path(StringName(id))):
 			printerr("unknown character: " + id)
 			return {}
-	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets}
+	var resolutions: PackedStringArray = []
+	if sets.has("screen"):
+		resolutions = String(values["res"]).split(",", false)
+		for size in resolutions:
+			if not RESOLUTIONS.has(size):
+				return {}
+	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions}
 
 
 func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary], live: Dictionary, duels: Dictionary) -> void:
@@ -120,6 +155,7 @@ func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary
 		"characters": Array(options["ids"]),
 		"seed": options["seed"],
 		"grid": grid,
+		"resolutions": Array(options["resolutions"]),
 		"images": images,
 	}
 	if options["sets"].has("ev"):

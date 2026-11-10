@@ -1,6 +1,8 @@
 """Ferramenta de inspeção visual (plano 03, seção 5.3).
 
-  python tools/inspect/run.py capture ids=guardian out=t01 [light=neutral,refinery] [seed=7] [set=q12,ev,ia20]
+  python tools/inspect/run.py capture ids=guardian out=t01 [light=neutral,refinery] [seed=7] [set=q12,ev,ia20,screen] [res=720p,1080p]
+  python tools/inspect/run.py sheet out=t01 [ids=P6]
+  python tools/inspect/run.py face out=t01 [ids=P6] [scale=8]
 
 A captura roda a Godot com janela, passo fixo de 60 Hz e APPDATA numa pasta
 temporária, e confere que os saves do autor saem iguais. Saída em build/inspect/<out>/.
@@ -10,15 +12,20 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "report"))
+import sheets  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUTPUT = os.path.join(ROOT, "build", "inspect")
 DEFAULT_GODOT = "C:/Users/nickg/Downloads/Godot_v4.7.2-stable_win64_console.exe"
 CAPTURE_SCENE = "res://tools/inspect/capture/capture.tscn"
+SETS_SCRIPT = os.path.join(ROOT, "tools", "inspect", "capture", "sets.gd")
 WINDOW = "1280x720"
 FIXED_FPS = "60"
 APP_NAME = "Duel of Fates"
@@ -98,13 +105,67 @@ def record_run(out, command, before, after):
         handle.write("\n")
 
 
+def groups():
+    with open(SETS_SCRIPT, encoding="utf-8") as handle:
+        text = handle.read()
+    return {name: re.findall(r'"(\w+)"', items) for name, items in re.findall(r'"(\w+)": \[([^\]]*)\]', text)}
+
+
+def expand(ids):
+    if not ids:
+        return None
+    known = groups()
+    result = []
+    for item in ids.split(","):
+        for name in known.get(item, [item]):
+            if name not in result:
+                result.append(name)
+    return result
+
+
+def run_folder(args):
+    out = option(args.options, "out")
+    folder = os.path.join(OUTPUT, out or "")
+    if not out or not os.path.exists(os.path.join(folder, "manifest.json")):
+        print("missing capture: give out=<run> of an existing capture", file=sys.stderr)
+        return None
+    return folder
+
+
+def report(paths):
+    for path in paths:
+        print(os.path.relpath(path, ROOT).replace(os.sep, "/"))
+    return 0 if paths else 1
+
+
+def run_sheet(args):
+    folder = run_folder(args)
+    if folder is None:
+        return 2
+    return report(sheets.write_sheets(folder, expand(option(args.options, "ids"))))
+
+
+def run_face(args):
+    folder = run_folder(args)
+    if folder is None:
+        return 2
+    scale = int(option(args.options, "scale") or sheets.SCALES[-1])
+    return report(sheets.write_faces(folder, expand(option(args.options, "ids")), scale))
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     capture = commands.add_parser("capture", help="captura em execução (Godot com janela)")
     capture.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
-    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20")
+    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20|screen, res=720p|1080p")
     capture.set_defaults(handler=run_capture)
+    sheet = commands.add_parser("sheet", help="folhas lado a lado (Q12 e EV) em x1, x4 e x8")
+    sheet.add_argument("options", nargs="*", help="out=, ids=")
+    sheet.set_defaults(handler=run_sheet)
+    face = commands.add_parser("face", help="rostos ampliados (Q12), recortados pelo olho do rig")
+    face.add_argument("options", nargs="*", help="out=, ids=, scale=")
+    face.set_defaults(handler=run_face)
     return parser
 
 

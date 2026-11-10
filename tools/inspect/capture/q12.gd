@@ -186,7 +186,15 @@ func _save(stage: Stage, pose: String, folder: String, relative: String) -> Dict
 	var file: String = pose + ".png"
 	var image: Image = stage.native_image()
 	image.save_png(folder.path_join(file))
+	var screens: Dictionary = {}
+	if stage.screen_size != "":
+		var screen_folder: String = "screen_" + stage.screen_size
+		DirAccess.make_dir_recursive_absolute(folder.path_join(screen_folder))
+		var shot: Image = stage.screen_image()
+		shot.save_png(folder.path_join(screen_folder).path_join(file))
+		screens[stage.screen_size] = {"file": relative.path_join(screen_folder).path_join(file), "size": [shot.get_width(), shot.get_height()], "scale": stage.screen_scale()}
 	var fighter: FighterState = stage.subject()
+	var points: Dictionary = stage.subject_points()
 	return {
 		"pose": pose,
 		"file": relative.path_join(file),
@@ -197,4 +205,7 @@ func _save(stage: Stage, pose: String, folder: String, relative: String) -> Dict
 		"phase": FighterState.Phase.keys()[fighter.move_phase],
 		"frame": stage.frame_name(),
 		"category": String(stage.subject_view().rig.body_category),
+		"feet": points["feet"],
+		"eye": points["eye"],
+		"screens": screens,
 	}
