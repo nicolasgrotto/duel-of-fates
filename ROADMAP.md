@@ -4,6 +4,9 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Aprovações do autor (12/11/2026):** tasks 43, 45, 49 e 50 aprovadas e renomeadas com `DONE_` (retratos e menus aprovados). A task 51 continua aberta (só o piloto do Refino e a moldura da HUD estão feitos).
+- [ ] **Pedidos ao Codex prontos (12/11/2026), prompt único em `build/agent_tasks/CODEX_PROMPT_56_60.md`:** 60 (Predestinado Eclipse, manequins exportados com `run.py poses foretold_eclipse`; a paleta "Predestinado Eclipse" entrou na tabela de nomes do pipeline), 56 (trajes sem capuz), 58 (casaco do Lince e manto do Ancião sem as faixas) e 59 (camadas das outras onze arenas, com as lições do piloto). **Próximo do Claude Code, quando as imagens chegarem:** task 57, `frames foretold_eclipse` e ligação dos dados da variante, `frames lynx` e `frames elder` com os corpos novos, e a segunda etapa da task 51.
+
 - [x] **Protagonista com o corpo preto nas telas da História (relato do autor, 12/11/2026): corrigido.** O material próprio do corpo desenhado (corte no pescoço) era uma cópia (`duplicate`) do material do corpo, e a cópia perdia a paleta do traje (array de cores), deixando o corpo desenhado preto onde não havia luz de lâmina (central da História, nova campanha, diálogos). Agora ele é criado pela mesma função do material do corpo (`FighterRig._body_material`), com a paleta do traje; teste novo confere a paleta. Capturas da central nos quatro estilos em `build/v12_story/` (local).
 
 - [ ] **Task 51 — Arenas e HUD, primeira etapa (11/11/2026): arena-piloto e moldura da HUD prontas, aguardam o autor (PLAYTEST 44).** Não renomear com `DONE_`: a task só fecha com as outras onze arenas, que esperam a aprovação do piloto, como a própria task manda.

@@ -100,7 +100,7 @@ def write_gpl(palette, path):
         handle.write("\n".join(lines) + "\n")
 
 
-TITLES = {"guardian": "Guardião", "shadow": "Sombra", "bastion": "Bastião", "wasp": "Vespa", "mirror": "Espelho", "lance": "Haste", "ember": "Brasa", "forge": "Forja", "heron": "Garça", "reaper": "Ceifador", "echo": "Eco", "corsair": "Corsária", "lynx": "Lince", "sovereign": "Soberano", "elder": "Ancião", "foretold": "Predestinado", "awakened_shadow": "Sombra Desperta", "holster": "Coldre"}
+TITLES = {"guardian": "Guardião", "shadow": "Sombra", "bastion": "Bastião", "wasp": "Vespa", "mirror": "Espelho", "lance": "Haste", "ember": "Brasa", "forge": "Forja", "heron": "Garça", "reaper": "Ceifador", "echo": "Eco", "corsair": "Corsária", "lynx": "Lince", "sovereign": "Soberano", "elder": "Ancião", "foretold": "Predestinado", "foretold_eclipse": "Predestinado Eclipse", "awakened_shadow": "Sombra Desperta", "holster": "Coldre"}
 
 
 def _title_for(name):
