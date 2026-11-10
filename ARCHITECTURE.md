@@ -571,6 +571,22 @@ godot --headless --path . --script res://tools/simulate.gd -- --duels 100 --diff
 - Matriz de equilíbrio: `godot --headless --path . --script res://tools/simulate.gd -- --matrix all --duels 10 --difficulty hard` imprime a taxa de vitória de cada personagem contra cada outro (lados alternados) e o total.
 - `tools/headless_duel.gd` (`HeadlessDuel`) roda um duelo IA × IA sem tela; serve ao simulador e aos testes de IA.
 
+## Ferramenta de inspeção
+
+`tools/inspect/` (plano 03, seção 5.3; fila de emergência, tasks 01–10) captura o jogo em execução para conferir composição, quadros e rostos, sem alterar nenhum arquivo do jogo. Saída só em `build/inspect/<execução>/`, fora do git. Outras tasks só acrescentam modos, com aviso no ROADMAP.
+
+```
+python tools/inspect/run.py capture ids=<id|P18|P6|PA|PS,...> out=<execução> [light=neutral,refinery,citadel] [seed=7] [set=q12]
+```
+
+- **Lançador** (`run.py`): recusa rodar com menos de 1 GB livre no disco; apaga só `build/inspect/<execução>/`; roda a Godot com janela (`--resolution 1280x720`), passo fixo (`--fixed-fps 60`) e `APPDATA` numa pasta temporária, apagada no fim (logs, cache de shader e o registro do addon MCP também ficam lá); confere o sha256 de `progress.cfg` e `settings.cfg` do autor antes e depois (código 5 se mudarem) e acrescenta ao manifesto o comando, os arquivos rastreados modificados e os hashes. `GODOT` ou `--godot` troca o executável.
+- **Cena** (`capture/capture.tscn`, também chamável direto com `godot --path . --fixed-fps 60 res://tools/inspect/capture/capture.tscn -- ids=... out=...`): desvia `SaveService.path` para `user://inspect_progress.cfg`, mexe em `Settings` só na memória (sem `save_settings`), silencia o áudio e recusa rodar sem passo fixo (código 3). Siglas dos conjuntos do PC.2 em `capture/sets.gd`.
+- **Palco** (`capture/inspect_stage.gd`): monta a `DuelScreen` real com dois controladores roteirizados próprios (`scripted_controller.gd`; o `ScriptedController` de `pose_export.gd` é interno e não é usado), a Sombra como rival, semente fixa na partida e no RNG global (efeitos), `TickRunner` parado e um tick por quadro. A câmera fica no zoom neutro, seguindo o lutador capturado, e a imagem é o centro do `SubViewport` do `PixelStage` na grade nativa (640×360).
+- **Luzes** (`capture/lights.gd`): `neutral` (Refino com `CanvasModulate` e `PowerView.base_ambient` brancos, glow de tela desligado, luzes das lâminas desligadas), `refinery` e `citadel` (as arenas como no jogo).
+- **Q12** (`capture/q12.gd`): os 12 quadros com os mesmos roteiros e a mesma escolha de `tools/art/pipeline/mannequin.select` (meio da preparação, primeiro tick ativo e meio da recuperação do rápido; caminhada pela abertura das coxas; atingido pelo maior recuo; defesa e esquiva espaçadas). Cada roteiro roda duas vezes: a primeira registra os ticks, a segunda captura os escolhidos.
+- **Manifesto** (`manifest.json`): SHA, conjuntos, luzes, personagens, semente, grade e, por imagem, pose, tick da simulação, estado, fase, quadro desenhado exibido (`rig` quando é o manequim) e categoria do corpo.
+- **Repetível:** o mesmo comando gera as mesmas imagens byte a byte nesta máquina.
+
 ## Exportação Web (GitHub Pages)
 
 - **Publicação**: `web.yml` publica no Pages a cada push na `main`; `release.yml` cria a release ao receber uma tag `v*`, com o build Web em zip e as notas de `RELEASE_NOTES.md`. Os dois rodam os testes antes de exportar.

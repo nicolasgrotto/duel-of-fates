@@ -4,6 +4,9 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [ ] **Fila de emergência dos planos 01–03 (`build/emergency_tasks/`, 97 tasks).** Planos versionados em `3c442e5` (bloco comum `7cc1f425f7ff1fca…` igual nos três; D1, D3, D4 e D5 respondidas em 13/11/2026). **Próximo:** task 02 (estados vivos roteirizados e IA × IA).
+  - [x] **Task 01 — Ferramenta de inspeção: núcleo de captura (03-F0a, parte 1).** `tools/inspect/run.py capture` e `tools/inspect/capture/` (ARCHITECTURE, "Ferramenta de inspeção"): duelo real roteirizado, luzes neutra, Refino e Cidadela, Q12 na grade nativa 640×360, manifesto por execução. `python tools/inspect/run.py capture ids=guardian out=01` gera as 24 imagens (Q12 × neutra e Refino); duas execuções iguais byte a byte (`build/inspect/01` × `01_check`). Saves do autor iguais antes e depois: `progress.cfg` `475a34e7ca02725c…`, `settings.cfg` `327d4f5324eb0d96…`. Nenhum arquivo do jogo alterado.
+
 - [x] **Aprovações do autor (12/11/2026):** tasks 43, 45, 49 e 50 aprovadas e renomeadas com `DONE_` (retratos e menus aprovados). A task 51 continua aberta (só o piloto do Refino e a moldura da HUD estão feitos).
 - [ ] **Pedidos ao Codex prontos (12/11/2026), prompt único em `build/agent_tasks/CODEX_PROMPT_56_60.md`:** 60 (Predestinado Eclipse, manequins exportados com `run.py poses foretold_eclipse`; a paleta "Predestinado Eclipse" entrou na tabela de nomes do pipeline), 56 (trajes sem capuz), 58 (casaco do Lince e manto do Ancião sem as faixas) e 59 (camadas das outras onze arenas, com as lições do piloto). **Próximo do Claude Code, quando as imagens chegarem:** task 57, `frames foretold_eclipse` e ligação dos dados da variante, `frames lynx` e `frames elder` com os corpos novos, e a segunda etapa da task 51.
 
