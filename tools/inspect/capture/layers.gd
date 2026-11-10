@@ -39,10 +39,21 @@ static func _collect(node: Node, rig: FighterRig, names: Dictionary, result: Arr
 		if child is Skeleton2D or child is Bone2D:
 			_collect(child, rig, names, result)
 			continue
-		if not child is CanvasItem or not (child as CanvasItem).is_visible_in_tree():
+		if not child is CanvasItem or not shown(child):
 			continue
 		var name: String = _name(child, rig, names)
 		result.append({"item": child, "name": name, "group": _group(child, name)})
+
+
+static func shown(item: CanvasItem) -> bool:
+	if item.is_inside_tree():
+		return item.is_visible_in_tree()
+	var node: Node = item
+	while node != null:
+		if node is CanvasItem and not (node as CanvasItem).visible:
+			return false
+		node = node.get_parent()
+	return true
 
 
 static func _name(item: Node, rig: FighterRig, names: Dictionary) -> String:
