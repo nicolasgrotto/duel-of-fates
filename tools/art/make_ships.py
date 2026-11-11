@@ -31,16 +31,13 @@ def player(colors):
     draw.line((18, 12, 19, 12, 20, 16), fill=colors["menu_blade_a"])
     draw.rectangle((6, 20, 33, 24), fill=dark)
     draw.rectangle((7, 20, 32, 22), fill=edge)
-    draw.rectangle((3, 18, 9, 34), fill=dark)
-    draw.rectangle((4, 19, 8, 32), fill=shade(metal, .65))
-    draw.line((4, 19, 8, 19), fill=edge)
-    draw.rectangle((30, 14, 36, 30), fill=dark)
-    draw.rectangle((31, 15, 35, 28), fill=shade(metal, .8))
-    draw.line((31, 15, 34, 15), fill=edge)
-    for x, y in ((5, 24), (32, 21), (16, 27), (23, 28)):
+    for left, light in ((3, .65), (30, .8)):
+        draw.rectangle((left, 16, left + 6, 32), fill=dark)
+        draw.rectangle((left + 1, 17, left + 5, 30), fill=shade(metal, light))
+        draw.line((left + 1, 17, left + 5, 17), fill=edge)
+        draw.line((left + 2, 31, left + 4, 31), fill=colors["menu_blade_b"])
+    for x, y in ((5, 23), (34, 23), (16, 27), (23, 28)):
         draw.point((x, y), fill=shade(metal, 1.18))
-    draw.line((5, 33, 7, 33), fill=colors["menu_blade_b"])
-    draw.line((32, 29, 34, 29), fill=colors["menu_blade_b"])
     draw.rectangle((18, 31, 22, 35), fill=dark)
     draw.line((19, 35, 21, 35), fill=colors["menu_blade_b"])
     return image
