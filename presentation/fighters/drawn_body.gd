@@ -7,16 +7,18 @@ var neck_cut: bool = false
 var current: int = -1
 var _parts: Array[CanvasItem] = []
 var _texel: float = 1.0
+var _body_scale: float = 1.0
 var _held: float = 0.0
 
 
-func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, parts: Array[CanvasItem]) -> void:
+func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, parts: Array[CanvasItem], body_scale: float = 1.0) -> void:
 	frame_set = frames
 	_texel = texel_size
+	_body_scale = body_scale
 	_parts = parts
 	material = body_material
 	centered = false
-	scale = Vector2.ONE * texel_size
+	scale = Vector2.ONE * frame_texel()
 	visible = false
 
 
@@ -34,7 +36,7 @@ func update_pose(bones: Dictionary, delta: float = 0.0, category: StringName = &
 			offset = -frame.pivot
 	visible = pick >= 0
 	var pelvis: Vector2 = (bones["pelvis"] as Bone2D).position
-	position = pelvis + Vector2(0.0, _foot_shift(bones, pelvis) * _texel)
+	position = pelvis + Vector2(0.0, _foot_shift(bones, pelvis) * frame_texel())
 	for part in _parts:
 		part.visible = pick < 0 and not part.has_meta(&"severed")
 	if neck_cut and visible:
@@ -54,8 +56,12 @@ func _foot_shift(bones: Dictionary, pelvis: Vector2) -> float:
 	if current < 0:
 		return 0.0
 	var ankle: float = maxf((bones["boot_front"] as Node2D).position.y, (bones["boot_back"] as Node2D).position.y)
-	var live: float = (ankle - pelvis.y) / _texel
+	var live: float = (ankle - pelvis.y) / frame_texel()
 	return clampf(live - frame_set.frames[current].foot_drop, -frame_set.foot_follow_limit, frame_set.foot_follow_limit)
+
+
+func frame_texel() -> float:
+	return _texel / _body_scale
 
 
 func showing() -> bool:

@@ -160,7 +160,7 @@ func _add_drawn_body() -> void:
 	_drawn_material = shader_material
 	if not art.drawn_head:
 		_drawn_material = _body_material(false)
-	_drawn.setup(art.body_frames, 1.0 / art.pixels_per_unit, _drawn_material, replaced)
+	_drawn.setup(art.body_frames, 1.0 / art.pixels_per_unit, _drawn_material, replaced, art.dim("scale"))
 	_drawn.neck_cut = not art.drawn_head
 	add_child(_drawn)
 

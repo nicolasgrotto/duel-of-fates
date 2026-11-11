@@ -59,14 +59,7 @@ const KNOWN_OUTSIDE: Dictionary = {
 	"lynx/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
 	"lynx/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
 }
-const KNOWN_NET_SCALE: Dictionary = {
-	"awakened_shadow": {"origin": "K3", "scale": 1.050},
-	"bastion": {"origin": "K3", "scale": 1.060},
-	"forge": {"origin": "K3", "scale": 1.040},
-	"heron": {"origin": "K3", "scale": 0.980},
-	"wasp": {"origin": "K3", "scale": 0.970},
-	"lynx": {"origin": "K3", "scale": 0.990},
-}
+const KNOWN_NET_SCALE: Dictionary = {}
 const KNOWN_METAL_BY_SKIN: Dictionary = {
 	"elder": {"origin": "A4", "frames": ["attack_1", "attack_2", "attack_3", "defense", "dodge_1", "dodge_2", "guard", "hit", "walk_1", "walk_2", "walk_3", "walk_4"]},
 	"foretold": {"origin": "A4", "frames": ["attack_1", "attack_2", "defense", "dodge_1", "guard", "walk_2", "walk_3"]},

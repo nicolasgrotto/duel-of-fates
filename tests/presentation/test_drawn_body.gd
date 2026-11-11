@@ -1,6 +1,10 @@
 extends TestCase
 
 const BASE_ART: String = "res://assets/characters/guardian/art.tres"
+const EFFECTS: EffectsConfig = preload("res://data/balance/effects_config.tres")
+const SCALED_CAST: Array[StringName] = [&"wasp", &"heron", &"lynx", &"forge", &"awakened_shadow", &"bastion"]
+const HERON_STYLE: int = 2
+const GUARD_SETTLE_TICKS: int = 4
 
 
 func _texture() -> ImageTexture:
@@ -225,3 +229,76 @@ func test_protagonist_keeps_the_rig_head_over_a_body_cut_at_the_neck() -> void:
 	rig.free()
 	var fighter: CharacterData = load(CharacterRoster.path(&"shadow")) as CharacterData
 	assert_true(fighter.art.drawn_head, "the roster fighter keeps its painted head")
+
+
+func test_the_frame_texel_ignores_the_character_scale() -> void:
+	var drawn: DrawnBody = DrawnBody.new()
+	drawn.setup(_frames_with([PackedFloat32Array([0, 0, 0, 0, 0, 0])]), 1.5, null, [], 1.06)
+	assert_almost(drawn.scale.x * 1.06, 1.5, 0.0001, "the rig scale is undone")
+	assert_almost(drawn.scale.y, drawn.scale.x, 0.0001)
+	drawn.free()
+
+
+func test_scaled_feet_are_measured_in_frame_texels() -> void:
+	var key: PackedFloat32Array = PackedFloat32Array([0, 0, 0, 0, 0, 0])
+	var frames: BodyFrameSet = _frames_with([key])
+	frames.frames[0].foot_drop = 10.0
+	var drawn: DrawnBody = DrawnBody.new()
+	drawn.setup(frames, 1.5, null, [], 1.06)
+	var close: Dictionary = _bones(Array(key), 11.0 * drawn.frame_texel())
+	drawn.update_pose(close, 1.0)
+	assert_almost(drawn.position.y * 1.06, 1.5, 0.001, "one grid pixel lower once the rig scale applies")
+	_free(close)
+	drawn.free()
+
+
+func _guard_rig(data: CharacterData, costume: CostumeData) -> FighterRig:
+	var fighter: FighterState = FighterState.new()
+	fighter.setup(0, data, DuelFixture.CONFIG)
+	var rival: FighterState = FighterState.new()
+	rival.setup(1, DuelFixture.SHADOW, DuelFixture.CONFIG)
+	var solver: PoseSolver = PoseSolver.new()
+	solver.setup(data, data.art)
+	var pose: RigPose = RigPose.new()
+	solver.solve(fighter, rival, pose)
+	var rig: FighterRig = FighterRig.new()
+	rig.build(data, costume)
+	rig.body_category = &"guard"
+	for tick in GUARD_SETTLE_TICKS:
+		rig.apply(pose, 1, 1.0 / 60.0)
+	return rig
+
+
+func _assert_one_texel_per_pixel_on_the_ankles(rig: FighterRig, label: String) -> void:
+	var drawn: DrawnBody = rig._drawn
+	assert_true(drawn != null and drawn.showing(), "%s shows a frame in guard" % label)
+	if drawn == null or not drawn.showing():
+		return
+	var net: Vector2 = (rig.get_transform() * drawn.get_transform()).get_scale() / EFFECTS.units_per_pixel
+	assert_almost(net.x, 1.0, 0.0001, "%s frame width is one texel per pixel" % label)
+	assert_almost(net.y, 1.0, 0.0001, "%s frame height is one texel per pixel" % label)
+	var frame: BodyFrame = drawn.frame_set.frames[drawn.current]
+	var to_screen: Transform2D = rig.get_transform() * drawn.get_transform() * Transform2D(0.0, drawn.offset)
+	var frame_foot: Vector2 = to_screen * (frame.pivot + Vector2(0.0, frame.foot_drop))
+	var ankle: float = maxf((rig._bones["boot_front"] as Node2D).position.y, (rig._bones["boot_back"] as Node2D).position.y)
+	var live_ankle: Vector2 = rig.get_transform() * Vector2(0.0, ankle)
+	var gap: float = absf(frame_foot.y - live_ankle.y) / EFFECTS.units_per_pixel
+	assert_true(gap <= 1.0, "%s painted feet %.2f px from the live ankles" % [label, gap])
+
+
+func test_scaled_characters_show_one_texel_per_pixel_on_the_live_ankles() -> void:
+	for id in SCALED_CAST:
+		var data: CharacterData = CharacterRoster.character(id)
+		assert_ne(data.art.dim("scale"), 1.0, "%s has its own scale" % id)
+		var rig: FighterRig = _guard_rig(data, data.costumes[0])
+		_assert_one_texel_per_pixel_on_the_ankles(rig, id)
+		rig.free()
+
+
+func test_protagonist_on_the_heron_body_keeps_one_texel_per_pixel() -> void:
+	var campaign: StoryCampaign = StoryCampaign.create("Teste", 0, HERON_STYLE, 0, 0, 1)
+	var data: CharacterData = campaign.protagonist()
+	assert_almost(data.art.dim("scale"), 0.98, 0.0001)
+	var rig: FighterRig = _guard_rig(data, campaign.appearance())
+	_assert_one_texel_per_pixel_on_the_ankles(rig, "protagonist on the heron body")
+	rig.free()
