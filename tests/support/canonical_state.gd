@@ -5,10 +5,16 @@ const FLOAT_FORMAT: String = "%.9f"
 const SEPARATOR: String = " = "
 const DIFF_LIMIT: int = 20
 const ID_RESOURCES: Array[String] = ["CharacterData", "MoveData"]
+const TYPE_KEY: String = "@type"
+const MAX_DEPTH: int = 6
 
 
 static func of_match(sim: MatchSimulation) -> String:
 	return serialize(sim.capture())
+
+
+static func of_resource(resource: Resource) -> String:
+	return serialize(_inline(resource, MAX_DEPTH))
 
 
 static func serialize(value: Variant) -> String:
@@ -52,11 +58,31 @@ static func resource_id(resource: Resource) -> String:
 	return "%s:<unsaved>" % type_name
 
 
+static func _inline(resource: Resource, depth: int) -> Dictionary:
+	var tree: Dictionary = {TYPE_KEY: _type_name(resource)}
+	for property in resource.get_property_list():
+		if property["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE and property["usage"] & PROPERTY_USAGE_STORAGE:
+			tree[property["name"]] = _expand(resource.get(property["name"]), depth - 1)
+	return tree
+
+
+static func _expand(value: Variant, depth: int) -> Variant:
+	if value is Resource and depth > 0 and _owns_no_file(value):
+		return _inline(value, depth)
+	if value is Array:
+		return value.map(func(item: Variant) -> Variant: return _expand(item, depth))
+	return value
+
+
+static func _owns_no_file(resource: Resource) -> bool:
+	return resource.get_script() != null and (resource.resource_path.is_empty() or resource.resource_path.contains("::"))
+
+
 static func _write(path: String, value: Variant, lines: PackedStringArray) -> void:
 	match typeof(value):
 		TYPE_DICTIONARY:
 			_write_dictionary(path, value, lines)
-		TYPE_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT64_ARRAY, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_STRING_ARRAY, TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_BYTE_ARRAY:
+		TYPE_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT64_ARRAY, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_STRING_ARRAY, TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_BYTE_ARRAY, TYPE_PACKED_COLOR_ARRAY:
 			_write_array(path, value, lines)
 		_:
 			lines.append(path + SEPARATOR + _leaf(value))
@@ -98,6 +124,8 @@ static func _leaf(value: Variant) -> String:
 			return "\"%s\"" % str(value).c_escape()
 		TYPE_VECTOR2:
 			return "(%s, %s)" % [_number(value.x), _number(value.y)]
+		TYPE_COLOR:
+			return "rgba(%s, %s, %s, %s)" % [_number(value.r), _number(value.g), _number(value.b), _number(value.a)]
 		TYPE_OBJECT:
 			return _object(value)
 	return var_to_str(value)
