@@ -36,3 +36,7 @@ Sobretudo verde-ardósia comprido e fechado com gola alta, mangas justas, botas 
 ## Retrato — task46,09/11/2026
 
 Fonte: `art/source/portraits/lynx.png`; tentativa `art/source/portraits/lynx_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabelo curto e gola alta fechada verde-ardósia preservados; rim lima #e0ff3f. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.
+
+## Revisão de sombreado — task 58, 15/11/2026
+
+14 geradas / 12 selecionadas / 2 descartadas. Pedido do autor: retirar faixas diagonais, preservar roupa, paleta e pose. Fontes _v2 com áreas chapadas e dobras verticais, sem faixas atravessando tecido. Canônicos atuais preservados; sem frames. Revisão docs/art-briefs/_coat-folds-review.md; folha local art/source/lynx/pilot_b/contact_sheet_v2.html. Aprovação humana e integração pendentes.

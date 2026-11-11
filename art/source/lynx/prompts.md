@@ -221,3 +221,170 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_walk_401.png | Detecção de meia grade e conversão ampliada, IoU0,437. |
 
 frames lynx: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. attack_202 e walk_402 usam o próprio manequim como referência única e materiais descritos; casaco longo verde-ardósia, gola clara e cabelo comparados ao idle. attack_1 vira à esquerda conforme seu manequim próprio. A lente lateral do punho não se resolveu claramente no idle; conferir emissor e arma desenhados pelo jogo na integração. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+## Task 58 — body_guard_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_guard_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/guard_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_guard.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose guard.
+```
+
+
+## Task 58 — body_attack_1_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_attack_1_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/attack_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_attack_1.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose attack_1.
+```
+
+
+## Task 58 — body_attack_2_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_attack_2_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/attack_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_attack_2.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose attack_2.
+```
+
+
+## Task 58 — body_attack_3_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_attack_3_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/attack_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_attack_3.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose attack_3.
+```
+
+
+## Task 58 — body_defense_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_defense_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/defense_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_defense.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose defense.
+```
+
+
+## Task 58 — body_hit_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_hit_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/hit_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_hit.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose hit.
+```
+
+
+## Task 58 — body_walk_1_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_1_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/walk_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_walk_1.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose walk_1.
+```
+
+
+## Task 58 — body_walk_2_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_2_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose walk_2.
+```
+
+
+## Task 58 — body_walk_3_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_3_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/walk_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_walk_3.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose walk_3.
+```
+
+
+## Task 58 — body_walk_4_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_4_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/walk_4_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_walk_4.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose walk_4.
+```
+
+
+## Task 58 — body_dodge_1_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_dodge_1_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/dodge_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_dodge_1.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose dodge_1.
+```
+
+
+## Task 58 — body_dodge_2_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_dodge_2_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/dodge_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_dodge_2.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Target pose dodge_2.
+```
+
+Resultado task 58 body_attack_2_v2_01 e body_walk_4_v2_01: descartadas, preservadas. Removeram as faixas, mas acrescentaram acabamento claro horizontal na barra ausente nas respectivas fontes atuais; pedido limita a mudança ao sombreado. Demais candidatas aguardam fechamento após inspeção da folha.
+
+## Task 58 — body_attack_2_v2_02
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_attack_2_v2_02.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/attack_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_attack_2.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Additional strict constraint: keep pale trim EXACTLY where it exists in Image2. This pose has NO pale horizontal band on the bottom hem: leave bottom hem DARK green exactly like Image2. Do not invent, add, complete or extend any trim. ONLY cloth shadow shapes may change. Target pose attack_2.
+```
+
+
+## Task 58 — body_walk_4_v2_02
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_4_v2_02.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/lynx/poses/walk_4_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/pilot_b/body_walk_4.png; C:/dev/gd-sw-duel-of-fates/art/source/lynx/idle_01.png.
+
+```text
+Generate ONE armless body pixel-art source. Image1 mannequin controls exact outline, pose, head/neck and leg coordinates, proportions, pixel lattice. Image2 is existing source: preserve its clothing, high pale collar, pale belt and front/hem trim, dark short side-shaved hair, generic face, skin and dark boots. Image3 is identity only. CHANGE ONLY COAT SHADING: remove ALL broad diagonal bright bands crossing the fabric. Long closed slate-green coat with flat three-tone fabric areas; narrow vertical folds follow coat length, deep shadow at rear and behind rear leg, dim highlight only at front-facing edge. NO diagonal stripes, NO diagonal highlight bands, NO repeated slanted patches across torso or skirt. Coat slate #293532 #3e4f4a #52675f, inner clothing dark green grey #151d1d #1f2a2a #293737, pale trim #899582 #b7c4b0, natural brown skin and dark brown boots copied from Image2. Maintain exactly the existing garment design and smooth hem. Side view, face orientation EXACTLY Image1 even if left-facing. Uniform coarse square pixels, crisp cel shading, no smoothing, texture, blur, dithering or gradients. Exact #FF00FF flat magenta background, empty margin, no floor, cast shadow, rim light, arms or weapons. No text, letters, numbers, logos, insignia, emblems or symbols. Stay inside first reference silhouette. Additional strict constraint: keep pale trim EXACTLY where it exists in Image2. This pose has NO pale horizontal band on the bottom hem: leave bottom hem DARK green exactly like Image2. Do not invent, add, complete or extend any trim. ONLY cloth shadow shapes may change. Target pose walk_4.
+```
+
+
+Resultado body_guard_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_attack_1_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_attack_2_v2_02.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_attack_3_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_defense_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_hit_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_walk_1_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_walk_2_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_walk_3_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_walk_4_v2_02.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_dodge_1_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+Resultado body_dodge_2_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados. Roupa, pose e acabamento comparados à fonte atual; cópia _v2 byte a byte. Sem frames. Aprovação do autor pendente.
+
+
+## Fechamento task 58
+
+14 geradas / 12 selecionadas / 2 descartadas. Fontes _v2 sem faixas diagonais, sem texto ou símbolos identificados. Cópias _v2 byte a byte verificadas; canônicos atuais preservados. Folha local pilot_b/contact_sheet_v2.html. Nenhum frames executado; integração pelo Claude Code. Aprovação do autor pendente.

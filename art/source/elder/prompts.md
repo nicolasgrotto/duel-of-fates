@@ -210,3 +210,170 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_guard01.png | IoU0,831 abaixo do limite de encaixe; substituída pela guarda02 (0,991). |
 
 frames elder: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. guard02 usa só o manequim como referência geométrica, com barba branca e materiais descritos, comparados ao idle. Última execução completa de frames saiu0; a execução anterior interrompida foi repetida sem alteração no pipeline. Conferir continuidade da barba longa e da barra do manto nas transições; variante Eremita não verificada. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+## Task 58 — body_guard_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_guard_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/guard_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_guard.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose guard.
+```
+
+
+## Task 58 — body_attack_1_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_attack_1_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/attack_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_attack_1.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose attack_1.
+```
+
+
+## Task 58 — body_attack_2_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_attack_2_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/attack_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_attack_2.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose attack_2.
+```
+
+
+## Task 58 — body_attack_3_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_attack_3_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/attack_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_attack_3.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose attack_3.
+```
+
+
+## Task 58 — body_defense_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_defense_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/defense_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_defense.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose defense.
+```
+
+
+## Task 58 — body_hit_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_hit_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/hit_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_hit.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose hit.
+```
+
+
+## Task 58 — body_walk_1_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_1_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/walk_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_walk_1.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose walk_1.
+```
+
+
+## Task 58 — body_walk_2_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_2_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose walk_2.
+```
+
+
+## Task 58 — body_walk_3_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_3_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/walk_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_walk_3.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose walk_3.
+```
+
+
+## Task 58 — body_walk_4_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_4_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/walk_4_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_walk_4.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose walk_4.
+```
+
+
+## Task 58 — body_dodge_1_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_dodge_1_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/dodge_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_dodge_1.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose dodge_1.
+```
+
+
+## Task 58 — body_dodge_2_v2_01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_dodge_2_v2_01.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/dodge_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_dodge_2.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+ONE armless full-body pixel-art source, original dark science fiction elderly duelist. Image1 exact pose and limb placement, proportions and coarse pixel grid. Image2 current approved body: preserve its generic face, long WHITE HAIR AND LONG WHITE BEARD (even though mannequin omits beard), neck, robe coverage, belt, trim and dark boots EXACTLY. Image3 identity materials only. CHANGE ONLY ROBE SHADING: remove every broad diagonal stripe or diagonal highlight band crossing the parchment robe. Plain parchment fabric in flat three-tone areas; narrow mostly vertical folds along robe length, deep rear shadow, subtle front edge light only. No repeating diagonal bands or slanted bright patches across chest or skirt. Keep the dark olive inner clothing. Same muted parchment, olive, sand trim, natural skin and offwhite hair colors as Image2. No hood. Do not add, extend, restore or remove trim: belt, neckline and hem edges exactly from Image2, not from idle. Same size, same silhouette as approved source, same foot positions as mannequin. Side view facing Image1 direction. Uniform coarse square pixels, hard edges, three tone cel shading. Exact flat MAGENTA #FF00FF background with empty margin. No arms, weapon, floor, shadow, rim lighting, gradients, blur, antialiasing, texture, dithering or floating pixels. No text, letters, numbers, symbols, logos, emblems, insignia. Target pose dodge_2.
+```
+
+Resultado task 58: body_guard_v2_01 descartada por copiar braços e arma do idle; body_walk_2_v2_01 descartada por acrescentar faixa clara na barra ausente na fonte atual. Originais preservados sem retoque.
+
+## Task 58 — body_guard_v2_02
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_guard_v2_02.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/guard_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_guard.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+Edit the SECOND reference image only, keeping every outer pixel shape, head, long white beard and hair, leg pose, boots and collar/belt/front trim exactly in place. Output ONE full body WITHOUT ANY ARMS, HANDS OR WEAPON. First mannequin is exact pose; third idle only identifies colors, NEVER copy its arms or blade. CHANGE ONLY FABRIC SHADOWS INSIDE SECOND IMAGE: remove all diagonal dark or bright stripes crossing the robe. Parchment robe becomes broad flat areas with a few narrow vertical folds; no repetitive diagonal bands. Deep shadow at rear, dim light at forward edge. Existing dark olive trousers and dark brown boots unchanged. Same generic elderly face and long offwhite beard/hair from SECOND image. Keep hem DARK parchment with NO pale horizontal border; this particular source does not have a horizontal bright hem trim. Never complete trim from idle. Flat pure MAGENTA #FF00FF background, hard coarse pixel art with a single square lattice. No anti-aliasing, gradients, dithering, blur, rim light, floor or shadow. No text, letters, numbers, symbols, logos, emblems or insignia. Remove every arm, hand and weapon; ONLY armless body as second image. Same framing as second image. Target pose guard.
+```
+
+
+## Task 58 — body_walk_2_v2_02
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção. Fonte original sem retoque: pilot_b/body_walk_2_v2_02.png. Referências nesta ordem: C:/dev/gd-sw-duel-of-fates/art/reference/elder/poses/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/elder/idle_01.png.
+
+```text
+Edit the SECOND reference image only, keeping every outer pixel shape, head, long white beard and hair, leg pose, boots and collar/belt/front trim exactly in place. Output ONE full body WITHOUT ANY ARMS, HANDS OR WEAPON. First mannequin is exact pose; third idle only identifies colors, NEVER copy its arms or blade. CHANGE ONLY FABRIC SHADOWS INSIDE SECOND IMAGE: remove all diagonal dark or bright stripes crossing the robe. Parchment robe becomes broad flat areas with a few narrow vertical folds; no repetitive diagonal bands. Deep shadow at rear, dim light at forward edge. Existing dark olive trousers and dark brown boots unchanged. Same generic elderly face and long offwhite beard/hair from SECOND image. Keep hem DARK parchment with NO pale horizontal border; this particular source does not have a horizontal bright hem trim. Never complete trim from idle. Flat pure MAGENTA #FF00FF background, hard coarse pixel art with a single square lattice. No anti-aliasing, gradients, dithering, blur, rim light, floor or shadow. No text, letters, numbers, symbols, logos, emblems or insignia. Remove every arm, hand and weapon; ONLY armless body as second image. Same framing as second image. Target pose walk_2.
+```
+
+
+Resultado body_guard_v2_02.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_attack_1_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_attack_2_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_attack_3_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_defense_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_hit_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_walk_1_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_walk_2_v2_02.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_walk_3_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_walk_4_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_dodge_1_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+Resultado body_dodge_2_v2_01.png: selecionada após inspeção individual e comparação. Sem faixas diagonais, texto ou símbolos identificados; corpo sem braços/arma, barba branca preservada. Roupa, pose e acabamento comparados à fonte atual. Cópia _v2 byte a byte, sem frames; aprovação do autor pendente.
+
+
+## Fechamento task 58
+
+14 geradas / 12 selecionadas / 2 descartadas. Fontes _v2 sem faixas diagonais, sem texto ou símbolos identificados. Cópias _v2 byte a byte verificadas; canônicos atuais preservados. Folha local pilot_b/contact_sheet_v2.html. Nenhum frames executado; integração pelo Claude Code. Aprovação do autor pendente.

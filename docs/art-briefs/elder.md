@@ -36,3 +36,7 @@ Manto longo de pergaminho, túnica interna oliva escura, acabamento areia, sem c
 ## Retrato — task46,09/11/2026
 
 Fonte: `art/source/portraits/elder.png`; tentativa `art/source/portraits/elder_01.png`. Busto em três quartos, cabeça inteira, fundo magenta, luz de borda na cor padrão da lâmina. Cabelo e barba longos brancos, sem capuz, e manto pergaminho preservados; rim jade #3fd07a. Sem símbolos identificados. Prompt completo e referências em `art/source/portraits/prompts.md`. Original preservado sem redução, limpeza ou quantização; destino64×64 na integração. Seleção técnica, aprovação humana pendente.
+
+## Revisão de sombreado — task 58, 15/11/2026
+
+14 geradas / 12 selecionadas / 2 descartadas. Pedido do autor: retirar faixas diagonais, preservar roupa, paleta e pose. Fontes _v2 com áreas chapadas e dobras verticais, sem faixas atravessando tecido. Canônicos atuais preservados; sem frames. Revisão docs/art-briefs/_coat-folds-review.md; folha local art/source/elder/pilot_b/contact_sheet_v2.html. Aprovação humana e integração pendentes.

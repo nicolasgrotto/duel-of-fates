@@ -254,3 +254,9 @@ Referência única de geometria resolveu ataque 3 e caminhadas 3/4; o tecido fic
 80 geradas / 60 selecionadas / 20 descartadas. Detalhes por personagem e 60 IoU em docs/art-briefs/_hoodless-review.md. Uma imagem por chamada, fontes sem retoque e cópias byte a byte. Verificação individual body_frame/check_part sem frames nem escrita em assets; integração task 57 pelo Claude Code. Aprovação humana pendente.
 
 A referência de roupa não pode substituir a geometria poses_c1. Fundo branco não é removido pelo chroma magenta: quatro fontes de Eco descartadas, prompt corrigido. IoU sozinho não basta: no Espelho, roupa simplificada demais levou ao descarte de duas fontes que passavam. Conferir continuidade de gola, tecido e cabeça lado a lado. Sem limite de imagens sinalizado.
+
+## Task 58 — Lince e Ancião, 15/11/2026
+
+28 geradas / 24 selecionadas / 4 descartadas. Originais sem retoque; 24 cópias _v2 byte a byte, 24 canônicos atuais inalterados por hash. Uma imagem por pedido. Sem frames. Folhas locais contact_sheet_v2.html em art/source/lynx/pilot_b/ e art/source/elder/pilot_b/; revisão docs/art-briefs/_coat-folds-review.md.
+
+Pedir somente dobras verticais, áreas chapadas e sombra traseira removeu as faixas diagonais. Não pedir acabamento genérico de barra: isso pode acrescentar uma borda inexistente em certas poses; duas fontes do Lince refeitas com proibição explícita de completar acabamento. Conferir barba e recoloridos na integração pelo Claude Code. Aprovação humana pendente; sem limite do plano sinalizado.
