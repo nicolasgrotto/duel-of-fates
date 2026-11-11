@@ -515,6 +515,35 @@ Detalhe, recomendação e impacto em PC.8. Afetam este plano:
 | 01 | C1 (03-F3), C5 (03-F1), C3 (03-F2), ferramenta (03-F0), diagnóstico das cópias (03-F11a) | medidas de braço e trajetórias (01-F0); braços no tamanho renderizado (01-F2b); portão 01-F6 |
 | 02 | C3 nas cópias de finalização (03-F2d) para a 02-F3; composição estável e regra de seleção de quadro (03-F11b, 03-F2) para 02-F2b, 02-F6 e 02-F7; ferramenta para as capturas da 02-F6a | nada de dados visuais; o plano 02 não altera pipeline, quadros nem shader |
 
+
+## 15. Resultados da 03-F11a
+
+Diagnóstico das tasks 11 e 12 (11/11/2026), aprovado pelo autor. Código de jogo do SHA `7d81e47`, semente 7. Tabelas em `build/inspect/03-F11a/` (`README.md`, `ghost_by_state.csv`, `ghost_by_scenario.csv`, `causes_by_state.csv`, `summary.json`), geradas por `make_tables.py` e `make_causes.py`.
+
+**Cobertura:** `ghost` em P18 × EV (27 roteiros, 2350 a 2530 ticks por personagem) nas luzes neutra e Refino, com contagens idênticas nos 465 pares personagem × roteiro; Ceifador também na Cidadela, a única das três com reflexo (`fighter_reflection` 0,2); IA20 dos 18.
+
+**Quatro respostas, por luz:** (1) corpo neutro **3923** ticks; (2) duas instâncias **0**; (3) quadro e manequim juntos **0**; (4) ordem ou camada **0**.
+
+| Causa | Ticks (P18 × EV) | Estados | Nó responsável | Natureza |
+|---|---|---|---|---|
+| **B1** quadro fora da pose | 3923 | ver as três linhas abaixo | `DrawnBody` (`BodyFrameSet.nearest`) | acidental: **causa do relato do autor** |
+| B1a estado sem categoria (busca nos 12) | 3407 | DEAD 3059, CASTING 265, JUMPING 82, CHANNELING 1 | idem | |
+| B1b categoria `hit` sem nenhum quadro | 460 | HIT 287, STAGGERED 173 | idem | |
+| B1c nenhum quadro da categoria dentro de `match_limit` | 56 | ATTACKING 12, HEAVY_ATTACK 28, DODGING 14, BLOCKING 2 | idem | |
+| **B2** acessório vivo sobre o quadro | 22323 | todos | `cloth`, `shoulder_*`, `head`, `shin_*` | acidental (K1), corrige na 03-F2 |
+| **B5** cópia de finalização | 2758 | DEAD (vítima) | `f0:half` | corrige na 03-F2 |
+| **B4** imagens residuais | 1874 | esquivas, avanço com corte e os 0,22 s seguintes | `Afterimages` | intencional |
+| **B7** reflexo | 2530 (Ceifador, Cidadela) | todos; nenhuma resposta muda | `FighterReflection` | intencional |
+| **N1** brilho da evasão (nova) | 324 | evasão | `EvadeGlow` | intencional (efeito, não corpo) |
+| B3 alternância quadro ↔ manequim | 308 trocas | nenhum tick com os dois desenhados | `DrawnBody` | não produz a figura extra |
+| B6 outra instância / B8 ordem ou camada | 0 / 0 | — | — | não ocorrem |
+
+- **Evidência de B1:** renders separados do `ghost` nos ticks marcados (só o `DrawnBody`, o rig sem ele, efeitos), folhas `renders_<luz>_<personagem>_x2.png` em `build/inspect/baseline/7d81e47/ghost/ghost/` e `build/inspect/11_ghost_refinery/ghost/`: corpo pintado em guarda com braços e lâmina na pose viva (no golpe recebido, os braços saem do quadro).
+- **Linha de base para a 03-F11b (IA20, 1200 ticks):** trocas de quadro de 3,7 a 8,45 por segundo; quadro fora da categoria do estado de 37 a 162 ticks; quadro de guarda fora de IDLE/BLOCKING de 38 a 239 ticks.
+- **Repetição:** Ceifador três vezes no mesmo código; as quatro respostas iguais. Só a classe "acessório duplicado" do `blade_lock` variou na execução sob carga (229 contra 225), sem tocar as respostas.
+- **Limite do método:** os nós foram separados pelos renders em três partes e pelo nó registrado por tick; acessórios não foram desligados um a um (B2 já tem folhas próprias nas tasks 04 e 05).
+- O autor não apontou caso fora desta tabela; o `ghost` não precisou ser ampliado.
+
 ---
 
 ## Programa comum (bloco idêntico nos três planos)
