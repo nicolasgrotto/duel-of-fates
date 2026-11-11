@@ -2,12 +2,14 @@ extends RefCounted
 
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const Probe := preload("res://tools/inspect/capture/body_probe.gd")
+const ArmProbe := preload("res://tools/inspect/capture/arm_probe.gd")
 const SECONDS: float = 20.0
 const DISTANCE: float = 200.0
 const LOG_FILE: String = "ia20.jsonl"
 const LIVE_FILE: String = "live.jsonl"
 
 var live: bool = false
+var _arms: ArmProbe = ArmProbe.new()
 
 
 func _init(with_live: bool = false) -> void:
@@ -28,6 +30,7 @@ func capture(stage: Stage, hero_id: StringName, folder: String, relative: String
 		var row: Dictionary = _row(stage, tick)
 		if live:
 			row["live"] = Probe.body(stage)
+			row["arms"] = _arms.measure(stage, hero_id)
 		var line: String = JSON.stringify(row) + "\n"
 		file.store_string(line)
 		digest.update(line.to_utf8_buffer())

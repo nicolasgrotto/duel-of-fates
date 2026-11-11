@@ -10,6 +10,7 @@
   python tools/inspect/run.py measure out=t01 [ids=P18] [glow=<execução com glow>]
   python tools/inspect/run.py live out=t01 [ids=P6]
   python tools/inspect/run.py ghost out=t01 [ids=P18]
+  python tools/inspect/run.py arms out=t01 [ids=P18] [live=<execução com set=live>]
 
 A captura roda a Godot com janela, passo fixo de 60 Hz e APPDATA numa pasta
 temporária, e confere que os saves do autor saem iguais. Saída em build/inspect/<out>/.
@@ -31,6 +32,7 @@ import structure  # noqa: E402
 import measures  # noqa: E402
 import live  # noqa: E402
 import ghost  # noqa: E402
+import arms  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "compare"))
 import compare  # noqa: E402
@@ -231,12 +233,21 @@ def run_ghost(args):
     return report(ghost.write(folder, expand(option(args.options, "ids"))))
 
 
+def run_arms(args):
+    folder = run_folder(args)
+    if folder is None:
+        return 2
+    live_name = option(args.options, "live")
+    live_folder = os.path.join(OUTPUT, live_name) if live_name else None
+    return report(arms.write(folder, expand(option(args.options, "ids")), live_folder))
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     capture = commands.add_parser("capture", help="captura em execução (Godot com janela)")
     capture.add_argument("--godot", default=os.environ.get("GODOT", DEFAULT_GODOT))
-    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20|screen|layers|leftovers|blade|live|finisher|ghost, res=720p|1080p, synthetic=1")
+    capture.add_argument("options", nargs="*", help="ids=, out=, light=, seed=, set=q12|ev|ia20|screen|layers|leftovers|blade|live|finisher|ghost|arms, res=720p|1080p, synthetic=1")
     capture.set_defaults(handler=run_capture)
     sheet = commands.add_parser("sheet", help="folhas lado a lado (Q12 e EV) em x1, x4 e x8")
     sheet.add_argument("options", nargs="*", help="out=, ids=")
@@ -265,6 +276,9 @@ def build_parser():
     double = commands.add_parser("ghost", help="duplicação corporal por tick: tabela CSV, resumo e folha dos renders separados (captura com set=ghost)")
     double.add_argument("options", nargs="*", help="out=, ids=")
     double.set_defaults(handler=run_ghost)
+    limbs = commands.add_parser("arms", help="Rodada 1: braços, juntas, empunhaduras e tronco por personagem, JSON e resumo (captura com set=arms; live= acrescenta o IA20)")
+    limbs.add_argument("options", nargs="*", help="out=, ids=, live=")
+    limbs.set_defaults(handler=run_arms)
     return parser
 
 

@@ -191,6 +191,10 @@ func native_point(point: Vector2) -> Array:
 	return _native_point(point)
 
 
+func native_vector(point: Vector2) -> Vector2:
+	return (screen._stage as PixelStage).viewport.get_canvas_transform() * point - Vector2(_native_corner())
+
+
 func _native_corner() -> Vector2i:
 	return ((screen._stage as PixelStage).viewport.size - native_size()) / 2
 
