@@ -45,9 +45,12 @@ func test_intent_packing_round_trips() -> void:
 func test_every_roster_pair_is_deterministic_on_both_sides() -> void:
 	var packed: PackedInt32Array = DuelFixture.random_intents(23, PAIR_TICKS)
 	var diverged: PackedStringArray = []
+	var loaded: Dictionary = {}
+	for id in CharacterRoster.IDS:
+		loaded[id] = CharacterRoster.character(id)
 	for first in CharacterRoster.IDS:
 		for second in CharacterRoster.IDS:
-			var report: String = _pair_divergence(first, second, packed)
+			var report: String = _pair_divergence([loaded[first], loaded[second]], packed)
 			if report != "":
 				diverged.append("%s x %s: %s" % [first, second, report])
 	assert_true(diverged.is_empty(), "\n".join(diverged.slice(0, 3)))
@@ -96,8 +99,7 @@ func test_snapshot_mid_singularity_replays_identically() -> void:
 	_assert_replays(duel, DuelFixture.create(null, null, 1, cast), "singularity")
 
 
-func _pair_divergence(first: StringName, second: StringName, packed: PackedInt32Array) -> String:
-	var cast: Array[CharacterData] = [CharacterRoster.character(first), CharacterRoster.character(second)]
+func _pair_divergence(cast: Array[CharacterData], packed: PackedInt32Array) -> String:
 	var runs: Array[String] = []
 	for run in 2:
 		var duel: DuelFixture = DuelFixture.create(null, null, 1234, cast)
