@@ -126,3 +126,27 @@ func last_event(type: CombatEvent.Type) -> Dictionary:
 
 func clear_log() -> void:
 	events_log.clear()
+
+
+static func random_intents(script_seed: int, ticks: int) -> PackedInt32Array:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = script_seed
+	var packed: PackedInt32Array = []
+	var intent: Intent = Intent.new()
+	for i in ticks * 2:
+		intent.clear()
+		intent.move_x = rng.randi_range(-1, 1)
+		for button in [Intent.Command.LIGHT, Intent.Command.HEAVY, Intent.Command.BLOCK, Intent.Command.JUMP, Intent.Command.DODGE, Intent.Command.EVADE, Intent.Command.POWER, Intent.Command.SPECIAL]:
+			if rng.randf() < 0.06:
+				intent.press(button)
+			elif rng.randf() < 0.2:
+				intent.hold(button)
+		packed.append(intent.pack())
+	return packed
+
+
+func play(packed: PackedInt32Array, from_tick: int, to_tick: int) -> void:
+	for i in range(from_tick, to_tick):
+		intents[0].unpack(packed[i * 2])
+		intents[1].unpack(packed[i * 2 + 1])
+		sim.step(intents[0], intents[1])

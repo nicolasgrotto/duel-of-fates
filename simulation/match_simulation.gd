@@ -466,6 +466,10 @@ func restore(snapshot: Dictionary) -> void:
 	event_count = 0
 
 
+func state_hash() -> int:
+	return hash(capture())
+
+
 func _start_round() -> void:
 	round_number += 1
 	round_tick = 0
