@@ -585,7 +585,7 @@ Diagnóstico das tasks 11 e 12 (11/11/2026), aprovado pelo autor. Código de jog
 | estilo da História | `StoryStyleData` (novo, plano 02): pacote de experiência da protagonista |
 | reprocessar | rodar o pipeline sobre as imagens-fonte existentes (`python tools/art/pipeline/run.py frames <id>`) |
 | regenerar | pedir imagens-fonte novas ao gerador; só com aprovação, personagem por personagem |
-| matriz | `godot --headless --path . --script res://tools/simulate.gd -- --matrix all --duels 10 --difficulty hard`; base atual: hit 50784, clash 2452, lock 114, press 2. É uma **impressão digital de regressão**, não uma medida de equilíbrio (PC.4) |
+| matriz | `godot --headless --path . --script res://tools/simulate.gd -- --matrix all --duels 12 --difficulty hard`; base atual: hit 50784, clash 2452, lock 114, press 2. É uma **impressão digital de regressão**, não uma medida de equilíbrio (PC.4) |
 | ouro | arquivo de referência gerado pela 02-F0 (serialização canônica), comparado por texto |
 | ferramenta de inspeção | `tools/inspect/` (03-F0) |
 
@@ -689,7 +689,7 @@ O plano 03 é dono da especificação. A coluna "dono" diz quem implementa cada 
 | trocas por segundo | trocas de quadro e trocas quadro ↔ manequim, em IA20 | não pode piorar em relação à linha de base |
 | duplicação | ticks com mais de uma representação corporal (C3) | zero |
 | sobras | peças fora da lista permitida com o quadro visível (C3) | zero, depois da 03-F2 |
-| matriz | impressão digital de regressão (10 duelos por par). Intervalo de 95% numa taxa de 50% com 10 duelos: ±30 pontos | idêntica até a 02-F8; não serve para julgar equilíbrio |
+| matriz | impressão digital de regressão (12 duelos por par). Intervalo de 95% numa taxa de 50% com 12 duelos: ±28 pontos | idêntica até a 02-F8; não serve para julgar equilíbrio |
 | equilíbrio | método da D5 (plano 02, seção 10.4) | só na 02-F9 |
 
 ### PC.5 Sequência de execução

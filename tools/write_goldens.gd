@@ -10,6 +10,8 @@ func _initialize() -> void:
 	var out: String = options["out"]
 	if options["only"] in ["all", "finishers"]:
 		_write(tables, out.path_join("finishers.txt"), tables.finishers())
+	if options["only"] in ["all", "mini_matrix"]:
+		_write(tables, out.path_join("mini_matrix.txt"), tables.mini_matrix())
 	if options["only"] in ["all", "characters"]:
 		var texts: Dictionary = tables.characters()
 		for name in texts:

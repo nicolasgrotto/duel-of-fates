@@ -20,8 +20,8 @@ func _init(config: CombatConfig, characters: Array[CharacterData], difficulties:
 	sim.start_match()
 
 
-func run() -> int:
-	var max_ticks: int = Ticks.from_seconds(MAX_SECONDS)
+func run(max_seconds: float = MAX_SECONDS) -> int:
+	var max_ticks: int = Ticks.from_seconds(max_seconds)
 	while sim.phase != MatchSimulation.Phase.OVER and sim.tick < max_ticks:
 		for i in controllers.size():
 			controllers[i].produce(sim, i, intents[i])

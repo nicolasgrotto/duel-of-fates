@@ -2,6 +2,11 @@ class_name GoldenTables
 extends RefCounted
 
 const FINISHERS_PATH: String = "res://tests/golden/finishers.txt"
+const MINI_MATRIX_PATH: String = "res://tests/golden/mini_matrix.txt"
+const MINI_MATRIX_SEED: int = 7
+const MINI_MATRIX_SECONDS: float = 20.0
+const MINI_MATRIX_DIFFICULTY: AiDifficultyData = preload("res://data/balance/ai/difficulty_hard.tres")
+const MINI_MATRIX_EVENTS: Array[CombatEvent.Type] = [CombatEvent.Type.HIT, CombatEvent.Type.BLOCK, CombatEvent.Type.PARRY, CombatEvent.Type.CLASH, CombatEvent.Type.BLADE_LOCK_STARTED, CombatEvent.Type.BLADE_PRESS_STARTED, CombatEvent.Type.DEATH]
 const CHARACTERS_DIR: String = "res://tests/golden/characters"
 const SEEDS: Array[int] = [7, 101, 2027]
 const STRIKES: Array[StringName] = [&"light", &"heavy", &"forward_heavy", &"technique"]
@@ -22,6 +27,33 @@ static func finishers() -> String:
 			for match_seed in SEEDS:
 				_finisher_rows(cast, match_seed, lines)
 	return "\n".join(lines) + "\n"
+
+
+static func mini_matrix() -> String:
+	var lines: PackedStringArray = []
+	var loaded: Dictionary = {}
+	for id in CharacterRoster.DUEL_CAST:
+		loaded[id] = CharacterRoster.character(id)
+	var config: CombatConfig = DuelFixture.CONFIG
+	var difficulties: Array[AiDifficultyData] = [MINI_MATRIX_DIFFICULTY, MINI_MATRIX_DIFFICULTY]
+	for first in CharacterRoster.DUEL_CAST:
+		for second in CharacterRoster.DUEL_CAST:
+			if first == second:
+				continue
+			var cast: Array[CharacterData] = [loaded[first], loaded[second]]
+			var duel: HeadlessDuel = HeadlessDuel.new(config, cast, difficulties, MINI_MATRIX_SEED)
+			var winner: int = duel.run(MINI_MATRIX_SECONDS)
+			lines.append("%s.%s = %s" % [first, second, _mini_matrix_row(duel, winner)])
+	return "
+".join(lines) + "
+"
+
+
+static func _mini_matrix_row(duel: HeadlessDuel, winner: int) -> String:
+	var counts: PackedStringArray = []
+	for type in MINI_MATRIX_EVENTS:
+		counts.append("%s=%d" % [CombatEvent.Type.keys()[type].to_lower(), duel.count(type)])
+	return "winner=%d ticks=%d %s health=%.3f/%.3f" % [winner, duel.sim.tick, " ".join(counts), duel.sim.fighters[0].health, duel.sim.fighters[1].health]
 
 
 static func characters() -> Dictionary:
