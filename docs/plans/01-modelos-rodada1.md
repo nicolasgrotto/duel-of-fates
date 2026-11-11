@@ -370,6 +370,32 @@ Detalhe em PC.8. Afetam este plano: **D8** (escolhas artísticas que nenhuma fas
 | 03 | medidas de braço e trajetórias (01-F0); braços no tamanho renderizado (01-F2b); portão 01-F6 para a 03-F10 | ferramenta (03-F0); escala (03-F1); representação única e diagnóstico das cópias (03-F11); partes pintadas (03-F2); âncoras (03-F3) |
 | 02 | C2 e `WeaponPoseProfile` (01-F1b, 01-F3) para 02-F4 e 02-F6; modelo de braço aprovado (01-F6) para 02-F6, 02-F7 e 02-F8c | `WeaponData.hands` (02-F1a); suavização de pose estável (02-F2b) antes da 01-F4 |
 
+## 15. Resultados da Rodada 1
+
+Auditoria 01-F0 (tasks 13 e 14), **aprovada pelo autor em 14/11/2026**. Código de jogo do SHA `7d81e47`, luz neutra, semente 7, escala dupla dos PS ativa. Cada número vem de um comando registrado em `build/inspect/round1/README.md`; JSON por personagem em `build/inspect/round1/arms/<id>.json`, resumo em `round1/arms/arms_neutral.md`, IA20 do P6 em `round1_live/`. Validação: Espelho e Guardião medidos duas vezes, iguais byte a byte; colunas do IA20 iguais à linha de base nos 6.
+
+| # | Status | Evidência |
+|---|---|---|
+| R1-1 | **[O]** | espessura renderizada: braço 11 px e antebraço 7–10 px nos 12 de escala 1; Bastião 13,78/9,54 e Forja 13,52/10,4 (PS) |
+| R1-2 | **[O]** | ponto mais alto do braço 3,5–7,6 px acima do ombro pintado (p50, os 18); braço 5,0–6,8 px além do cotovelo, antebraço ~5 px além do punho (Eco 1,5) |
+| R1-3 | **[O]** | \|Δtronco\| p95 9,3–16,9° (máx. 35,4°); ombro vivo × ombro pintado p95 4,7–8,6 px (máx. 18) |
+| R1-4 | **[O]** | B2 da 03-F11a: 22 323 ticks em P18 × EV |
+| R1-5 | **[O], intencional** | B4 (1874 ticks) e B7 (Cidadela) separados na 03-F11a; preservar (C3) |
+| R1-6 | **[O] nos PS** | ombro × pintado em guarda p50 1,9–3,8 px nos PS contra 0,4–1,0 px nos de escala 1; espessura fracionária nos 6 PS. `_turn_factor` não medido: segue para a 03-F1 |
+| R1-7 | **parcial** | cor e linhas observadas na task 06 (ΔE por região, linhas dobradas); braço sem contorno não medido, permanece [C]+[M] na 01-F2b sem mudança |
+| R1-8 | **[O]** | perfil da lâmina jogo × fonte reduzida diverge (núcleo do Guardião 1,79 × 3,89 px; Forja 3,19 × 6,11); `06_p18/measures` |
+| R1-9 | **[O]** | núcleo medido ≈ 2 px (par) em boa parte do elenco (Ancião 2,25, Predestinado 2,23, Garça 2,08, Ceifador 2,01); Bastião 2,95, Forja 3,19 |
+
+**Corpo duplicado nos estados da Rodada 1 (P6), cruzado com a 03-F11a:** (2), (3) e (4) zero; (1) é B1, de 53 (Vespa) a 292 (Forja) ticks em EV.
+
+**Limiares aprovados para a 01-F4** (calibrados nesta linha de base):
+- eventos discretos, meta zero: viradas do cotovelo (hoje 16–53 por minuto em EV na frente, 45–183 em IA20) e saltos angulares acima de 45° num tick (hoje 40–188 por personagem em EV);
+- contínuos, meta ≤ linha de base do personagem: p95 do salto angular (braço e antebraço), \|Δtronco\| p95 e ombro × pintado p95.
+
+**Plano de correção:** 01-F1 a 01-F5 confirmados; nenhum achado não reproduzido, nenhuma task retirada. Ajustes: na 01-F3, a distância mão-cabo pelo osso dá ~0 por construção (a mão da frente é posta no ponto de empunhadura), então o critério das empunhaduras passa a ser em pixels (mão pintada sobre o cabo); `_turn_factor` fica com a 03-F1. Nenhuma arquitetura alternativa aprovada aqui.
+
+**Limites:** a mão de trás é medida contra o cabo principal (sem sentido em duas lâminas, blaster e mão livre); glow de tela não aparece em captura; cruzamentos de braços não medidos; o Predestinado Eclipse não entra.
+
 ---
 
 ## Programa comum (bloco idêntico nos três planos)
