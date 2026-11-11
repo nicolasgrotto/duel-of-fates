@@ -1171,3 +1171,101 @@ Todo o conteúdo abaixo foi composto ou sintetizado pelo projeto em 07/11/2026, 
 | `art/source/elder/pilot_b/body_walk_3_v2_01.png` | OpenAI image_gen integrado, 15/11/2026; referências próprias e prompt em art/source/elder/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; sem conteúdo externo novo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
 | `art/source/elder/pilot_b/body_walk_4_v2.png` | OpenAI image_gen integrado, 15/11/2026; referências próprias e prompt em art/source/elder/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; sem conteúdo externo novo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
 | `art/source/elder/pilot_b/body_walk_4_v2_01.png` | OpenAI image_gen integrado, 15/11/2026; referências próprias e prompt em art/source/elder/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; sem conteúdo externo novo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — flooded_sanctuary, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/flooded_sanctuary/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/flooded_sanctuary/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/flooded_sanctuary/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/flooded_sanctuary/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/flooded_sanctuary/mid_01_discard.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/flooded_sanctuary/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/flooded_sanctuary/mid_02.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/flooded_sanctuary/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/flooded_sanctuary/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/flooded_sanctuary/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — crystal_mine, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/crystal_mine/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/crystal_mine/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/crystal_mine/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/crystal_mine/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/crystal_mine/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/crystal_mine/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — neon_rooftop, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/neon_rooftop/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/far_01_discard.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/far_02.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/mid_01_discard.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/mid_02.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/near_01_discard.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/neon_rooftop/near_02.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/neon_rooftop/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — orbital_ring, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/orbital_ring/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/orbital_ring/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/orbital_ring/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/orbital_ring/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/orbital_ring/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/orbital_ring/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — luminous_forest, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/luminous_forest/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/luminous_forest/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/luminous_forest/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/luminous_forest/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/luminous_forest/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/luminous_forest/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — glass_salt_flats, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/glass_salt_flats/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/glass_salt_flats/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/glass_salt_flats/far_01_discard.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/glass_salt_flats/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/glass_salt_flats/far_02.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/glass_salt_flats/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/glass_salt_flats/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/glass_salt_flats/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/glass_salt_flats/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/glass_salt_flats/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — skyborne_deck, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/skyborne_deck/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/skyborne_deck/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/skyborne_deck/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/skyborne_deck/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/skyborne_deck/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/skyborne_deck/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — snowbound_peak, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/snowbound_peak/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/snowbound_peak/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/snowbound_peak/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/snowbound_peak/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/snowbound_peak/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/snowbound_peak/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — eclipse_citadel, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/eclipse_citadel/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/eclipse_citadel/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/eclipse_citadel/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/eclipse_citadel/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/eclipse_citadel/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/eclipse_citadel/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — magma_forge, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/magma_forge/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/magma_forge/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/magma_forge/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/magma_forge/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/magma_forge/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/magma_forge/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+## Task 59 — training_platform, 15/11/2026
+
+| Arquivo | Origem e ferramenta | Licença e estado |
+| --- | --- | --- |
+| `art/source/backgrounds/arenas/training_platform/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/training_platform/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/training_platform/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/training_platform/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+| `art/source/backgrounds/arenas/training_platform/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/training_platform/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |

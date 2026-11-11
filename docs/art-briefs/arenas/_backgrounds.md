@@ -8,3 +8,14 @@ Arena-piloto: Plataforma de Refino, id refinery. Três fontes independentes: fos
 
 Prompts, seleção e limitações em art/source/backgrounds/menu/prompts.md e art/source/backgrounds/arenas/refinery/prompts.md. Fontes sem redução ou limpeza; integração, parallax e validação em tela nas tasks de outro agente. A redução de efeitos desliga parallax e partículas na integração.
 
+
+## Direção das onze arenas — task 59, 15/11/2026
+
+Pedido do autor e lições do Refino: far opaca, mid/near transparentes; fontes panorâmicas 16:9, pelo menos 1672×941, grade lógica 640×360. Estruturas somente na metade superior, centro calmo e terço inferior vazio (escuro na far, transparente nas outras). Nada de chão ou água pintada; piso, reflexos, clima e respostas às lâminas continuam na apresentação existente, fora desta task.
+
+Adaptação de enquadramento: lua do Santuário e sol das Salinas altos o suficiente para não ocupar a faixa do duelo; planeta e curva orbital restritos à metade superior, embora a composição original descreva planeta baixo. Lava distante somente numa faixa alta do horizonte, sem piso de lava. Janela/eclipses e arquitetura também terminam acima da faixa livre. Estes ajustes atendem à task 59, não alteram regras ou iluminação do jogo.
+
+Contraste: conservar famílias cromáticas de content/ARENAS.md, reduzindo valor dos elementos luminosos. Lua em azul-cinza escuro, neon sem letreiros/glifos, atmosfera planetária azul discreta, sol vermelho apagado, coroa ocre escura e lava vinho/laranja muito escuro. Glifos inventados descritos no conteúdo ficam fora das fontes por exigência explícita de nenhum símbolo nesta task. Lâminas continuam como luz dominante; fungos/cristais nas fontes sem emissão pintada, reação dinâmica não duplicada.
+
+Repetição: evitar moldura lateral fechada. Bordas esquerda/direita com o mesmo campo vazio ou perfil contínuo, estruturas próximas suspensas pelo alto nas regiões laterais; conferir duas cópias lado a lado por camada e composição. Sem retoque para corrigir emenda: regenerar ou registrar a falha. Contato e medições são derivados locais de revisão, sem alteração nas fontes.
+
