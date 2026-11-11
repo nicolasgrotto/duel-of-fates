@@ -3,7 +3,6 @@ extends SceneTree
 const CONFIG_PATH: String = "res://data/balance/combat_config.tres"
 const CHARACTER_PATH: String = "res://data/characters/%s/%s.tres"
 const DIFFICULTY_PATH: String = "res://data/balance/ai/difficulty_%s.tres"
-const MATRIX_CAST: Array[String] = ["guardian", "shadow", "bastion", "wasp", "mirror", "lance", "ember", "forge", "heron", "reaper", "echo", "corsair", "lynx"]
 
 
 func _initialize() -> void:
@@ -82,9 +81,11 @@ func _matrix(config: CombatConfig, options: Dictionary) -> void:
 	var difficulty: AiDifficultyData = load(DIFFICULTY_PATH % options["difficulty"])
 	var difficulties: Array[AiDifficultyData] = [difficulty, difficulty]
 	var duels: int = int(options["duels"])
-	var cast: Array[String] = MATRIX_CAST
-	if options["matrix"] != "all":
-		cast = []
+	var cast: Array[String] = []
+	if options["matrix"] == "all":
+		for id in CharacterRoster.DUEL_CAST:
+			cast.append(String(id))
+	else:
 		for id in String(options["matrix"]).split(","):
 			cast.append(id)
 	var totals: Dictionary = {}

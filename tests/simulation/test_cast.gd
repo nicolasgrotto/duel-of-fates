@@ -1,9 +1,6 @@
 extends TestCase
 
-const CAST: Array[StringName] = [
-	&"guardian", &"shadow", &"bastion", &"wasp", &"mirror", &"lance", &"ember", &"forge", &"heron",
-	&"reaper", &"echo", &"awakened_shadow", &"sovereign", &"elder", &"foretold", &"foretold_eclipse",
-]
+const CAST: Array[StringName] = CharacterRoster.IDS + CharacterRoster.VARIANTS
 
 
 func _light_from(duel: DuelFixture, attacker: int, gap: float) -> void:
@@ -260,7 +257,7 @@ func test_awakened_shadow_has_boss_health() -> void:
 
 
 func test_only_the_sovereign_holds_locks_with_the_flow() -> void:
-	for id in DuelMode.CAST + [&"sovereign", &"elder", &"foretold", &"awakened_shadow"]:
+	for id in CAST:
 		var expected: CharacterData.LockStyle = CharacterData.LockStyle.FLOW_HOLD if id == &"sovereign" else CharacterData.LockStyle.BLADE
 		assert_eq(DuelFixture.character(id).lock_style, expected, String(id))
 

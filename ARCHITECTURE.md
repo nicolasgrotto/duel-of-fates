@@ -574,6 +574,7 @@ godot --headless --path . --script res://tools/simulate.gd -- --duels 100 --diff
 - **Testes da ferramenta de inspeção** (Python unittest, `python -m unittest discover -s tools/inspect/tests`): funções puras de `compare/` e `report/` com dados sintéticos (máscaras, diff, ΔE, slots, vizinhos de pele, coerência, linhas dobradas e perdidas, recorte da cabeça, larguras da lâmina, resumos do `live`, do `leftovers` e do `ghost`). `support.py` põe as duas pastas no caminho.
 - Matriz de equilíbrio: `godot --headless --path . --script res://tools/simulate.gd -- --matrix all --duels 10 --difficulty hard` imprime a taxa de vitória de cada personagem contra cada outro (lados alternados) e o total.
 - `tools/headless_duel.gd` (`HeadlessDuel`) roda um duelo IA × IA sem tela; serve ao simulador e aos testes de IA.
+- **Fonte única do elenco** (`data/character_roster.gd`, `CharacterRoster`; plano 02 §6 02-F0f): `DUEL_CAST` (os 13 do Duelo e da matriz, na ordem da matriz), `SECRET_CAST` (Soberano, Ancião, Predestinado), `IDS = DUEL_CAST + SECRET_CAST` (16) e `VARIANTS` (Sombra Desperta, Predestinado Eclipse). `DuelMode.CAST`, a matriz de `tools/simulate.gd` e `tests/simulation/test_cast.gd` (`IDS + VARIANTS`) leem daí; mudar a ordem de `DUEL_CAST` muda as sementes da matriz (`a.hash()`) e a ordem de `IDS` muda a tabela de ouro das finalizações.
 
 ## Ferramenta de inspeção
 
