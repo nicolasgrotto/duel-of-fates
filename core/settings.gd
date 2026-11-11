@@ -8,6 +8,7 @@ const VOLUME_STEPS: int = 10
 const EFFECT_BUSES: Array[StringName] = [&"Effects", &"Blades", &"Ambience", &"Interface"]
 const HEADLESS_DISPLAY: String = "headless"
 const WEB_FEATURE: String = "web"
+const ESCAPE_LOCK_SCRIPT: String = "if (navigator.keyboard && navigator.keyboard.lock) { navigator.keyboard.lock(['Escape']).catch(function () {}); }"
 const TOUCH_SCALES: Array[int] = [100, 120, 140]
 const TOUCH_OPACITY_MIN: int = 40
 const TOUCH_OPACITY_MAX: int = 100
@@ -60,10 +61,21 @@ func apply() -> void:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 	var windowed: bool = DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN
 	if fullscreen and windowed:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		_enter_fullscreen()
 	elif not fullscreen and not windowed:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	_fit_window()
+
+
+func restore_fullscreen() -> void:
+	if fullscreen and OS.has_feature(WEB_FEATURE) and DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+		_enter_fullscreen()
+
+
+func _enter_fullscreen() -> void:
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if OS.has_feature(WEB_FEATURE):
+		JavaScriptBridge.eval(ESCAPE_LOCK_SCRIPT)
 
 
 static func fitted_window_size(window: Vector2i, room: Vector2i) -> Vector2i:

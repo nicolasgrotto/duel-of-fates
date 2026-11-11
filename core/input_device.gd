@@ -26,6 +26,8 @@ func _input(event: InputEvent) -> void:
 		_fullscreen_requested = true
 		Settings.fullscreen = true
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	elif activates_page(event):
+		Settings.restore_fullscreen()
 
 
 func set_device(device: int) -> void:
@@ -74,6 +76,14 @@ static func is_mobile_browser() -> bool:
 
 static func has_touch_hardware() -> bool:
 	return is_mobile_browser() or DisplayServer.is_touchscreen_available()
+
+
+static func activates_page(event: InputEvent) -> bool:
+	if event is InputEventKey:
+		return event.pressed and not event.echo and event.keycode != KEY_ESCAPE
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
+		return event.pressed
+	return false
 
 
 static func device_for(event: InputEvent, fallback: int) -> int:

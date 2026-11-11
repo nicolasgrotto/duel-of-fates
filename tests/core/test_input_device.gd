@@ -34,6 +34,26 @@ func test_small_stick_drift_does_not_leave_touch() -> void:
 	assert_eq(DEVICE.device_for(drift, TOUCH), PAD)
 
 
+func test_only_presses_other_than_escape_can_bring_back_fullscreen() -> void:
+	var key: InputEventKey = InputEventKey.new()
+	key.pressed = true
+	key.keycode = KEY_ENTER
+	assert_true(DEVICE.activates_page(key))
+	key.echo = true
+	assert_false(DEVICE.activates_page(key), "a held key does not count twice")
+	var escape: InputEventKey = InputEventKey.new()
+	escape.pressed = true
+	escape.keycode = KEY_ESCAPE
+	assert_false(DEVICE.activates_page(escape), "the browser never lets Escape enter fullscreen")
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.pressed = true
+	assert_true(DEVICE.activates_page(click))
+	assert_false(DEVICE.activates_page(InputEventMouseButton.new()), "releases do not count")
+	var pad: InputEventJoypadButton = InputEventJoypadButton.new()
+	pad.pressed = true
+	assert_false(DEVICE.activates_page(pad), "gamepad buttons are not page activations")
+
+
 func test_emulated_mouse_from_touch_keeps_touch() -> void:
 	var emulated: InputEventMouseButton = InputEventMouseButton.new()
 	emulated.pressed = true
