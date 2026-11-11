@@ -242,3 +242,9 @@ Inspeção individual e página no Chrome com exibição CSS64×64: traços prin
 - **Coldre** usa o rig do Guardião: os dados agora apontam para `holster_drawn/art.tres`, cuja arte-base é a do Guardião. Em preto, Coldre e Guardião continuam parecidos (mesmo rig, decisão do autor); o que separa os dois é o coldre e a pistola no quadril.
 - **Protagonista:** o corpo desenhado do estilo trazia o rosto, o cabelo e o capuz do lutador original. Agora ele é cortado no pescoço, e cabeça, cabelo, barba, capuz e máscara saem do rig, pelo traje e pela escolha do jogador. Conferidas as 240 combinações de cabelo (12) × barba (5) sobre os quatro corpos de estilo e os 11 trajes da História (`build/v12_batch6/protagonista.png`).
 - O corte no pescoço não pega a gola alta de alguns trajes: a gola do rig entra por cima, e na escala do jogo a emenda não aparece.
+
+## Task 60 — Predestinado Eclipse, 15/11/2026
+
+20 geradas / 16 selecionadas / 4 descartadas (12 corpos e 4 peças, sem idle novo). Uma imagem por pedido, originais sem retoque, cópias canônicas byte a byte. IoU 0,871–0,986 e zero erros de peça por frames.body_frame + extract.check_part, sem rodar frames nem escrever em assets. Relatório completo docs/art-briefs/_foretold-eclipse-review.md; folha local art/source/foretold_eclipse/pilot_b/contact_sheet.html.
+
+Referência única de geometria resolveu ataque 3 e caminhadas 3/4; o tecido ficou mais simples e precisa de revisão conjunta. Zero erros não garante IoU: walk_301 tinha 0,418 por detecção da grade. Descartar também manchas que parecem algarismos, sem tentar apagá-las (attack_302). Olho âmbar presente nas fontes, persistência de emissão após conversão ainda não verificada. Manga superior no Corpo escuro. Integração e validação completa reservadas ao Claude Code; aprovação humana pendente. Sem limite do plano sinalizado. Totais desta nova fila: 20/16/4; não somar novamente a história das integrações.
