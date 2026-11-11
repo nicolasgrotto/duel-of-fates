@@ -248,3 +248,9 @@ Inspeção individual e página no Chrome com exibição CSS64×64: traços prin
 20 geradas / 16 selecionadas / 4 descartadas (12 corpos e 4 peças, sem idle novo). Uma imagem por pedido, originais sem retoque, cópias canônicas byte a byte. IoU 0,871–0,986 e zero erros de peça por frames.body_frame + extract.check_part, sem rodar frames nem escrever em assets. Relatório completo docs/art-briefs/_foretold-eclipse-review.md; folha local art/source/foretold_eclipse/pilot_b/contact_sheet.html.
 
 Referência única de geometria resolveu ataque 3 e caminhadas 3/4; o tecido ficou mais simples e precisa de revisão conjunta. Zero erros não garante IoU: walk_301 tinha 0,418 por detecção da grade. Descartar também manchas que parecem algarismos, sem tentar apagá-las (attack_302). Olho âmbar presente nas fontes, persistência de emissão após conversão ainda não verificada. Manga superior no Corpo escuro. Integração e validação completa reservadas ao Claude Code; aprovação humana pendente. Sem limite do plano sinalizado. Totais desta nova fila: 20/16/4; não somar novamente a história das integrações.
+
+## Task 56 — trajes sem capuz, 15/11/2026
+
+80 geradas / 60 selecionadas / 20 descartadas. Detalhes por personagem e 60 IoU em docs/art-briefs/_hoodless-review.md. Uma imagem por chamada, fontes sem retoque e cópias byte a byte. Verificação individual body_frame/check_part sem frames nem escrita em assets; integração task 57 pelo Claude Code. Aprovação humana pendente.
+
+A referência de roupa não pode substituir a geometria poses_c1. Fundo branco não é removido pelo chroma magenta: quatro fontes de Eco descartadas, prompt corrigido. IoU sozinho não basta: no Espelho, roupa simplificada demais levou ao descarte de duas fontes que passavam. Conferir continuidade de gola, tecido e cabeça lado a lado. Sem limite de imagens sinalizado.

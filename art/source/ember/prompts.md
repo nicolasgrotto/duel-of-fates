@@ -254,3 +254,184 @@ Game sprite, ONE armless full body. Repaint Image1 in EXACT coarse pixel finish 
 | body_walk_401.png | IoU 0,825, abaixo de 0,85. |
 
 frames ember: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. A identidade manteve a lâmina longa invertida e a curta à frente, sem mudar golpes. As três primeiras walk_2 falharam na detecção da grade; a quarta passou. Corpos sem capa ou equipamentos. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+## Task 56 — body_guard01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_guard01.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/guard_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_guard.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (49, 98) occupied bounding box (6, 6, 43, 92). Target pose guard.
+```
+
+
+## Task 56 — body_attack_101
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_101.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/attack_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_attack_1.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (49, 96) occupied bounding box (6, 6, 43, 90). Target pose attack_1.
+```
+
+
+## Task 56 — body_attack_201
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_201.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/attack_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_attack_2.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (56, 89) occupied bounding box (6, 6, 50, 83). Target pose attack_2.
+```
+
+
+## Task 56 — body_attack_301
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_301.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/attack_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_attack_3.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (59, 93) occupied bounding box (6, 6, 47, 87). Target pose attack_3.
+```
+
+
+## Task 56 — body_defense01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_defense01.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/defense_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_defense.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (54, 94) occupied bounding box (6, 6, 48, 88). Target pose defense.
+```
+
+
+## Task 56 — body_hit01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_hit01.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/hit_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_hit.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (66, 91) occupied bounding box (6, 6, 60, 85). Target pose hit.
+```
+
+
+## Task 56 — body_walk_101
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_101.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/walk_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_walk_1.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (43, 99) occupied bounding box (6, 6, 35, 93). Target pose walk_1.
+```
+
+
+## Task 56 — body_walk_201
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_201.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (43, 98) occupied bounding box (6, 6, 37, 92). Target pose walk_2.
+```
+
+
+## Task 56 — body_walk_301
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_301.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/walk_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_walk_3.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (56, 97) occupied bounding box (6, 6, 50, 91). Target pose walk_3.
+```
+
+
+## Task 56 — body_walk_401
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_401.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/walk_4_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_walk_4.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (55, 98) occupied bounding box (6, 6, 49, 92). Target pose walk_4.
+```
+
+
+## Task 56 — body_dodge_101
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_dodge_101.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/dodge_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_dodge_1.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (53, 88) occupied bounding box (6, 6, 47, 82). Target pose dodge_1.
+```
+
+
+## Task 56 — body_dodge_201
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_dodge_201.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/dodge_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_dodge_2.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. Exact geometry in logical cells: Native canvas (53, 89) occupied bounding box (6, 6, 47, 83). Target pose dodge_2.
+```
+
+
+Resultado body_guard01.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.904, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_101.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.854, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_201.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.939, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_301.png: Descartada: IoU 0.71, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+Resultado body_defense01.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.885, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_hit01.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.895, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_101.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.93, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_201.png: Descartada: IoU 0.747, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+Resultado body_walk_301.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.93, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_401.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.871, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_dodge_101.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.952, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_dodge_201.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.861, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+## Task 56 — body_attack_302
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_302.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/attack_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_attack_3.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. CRITICAL: trace Image1 exact silhouette, ONLY Image1 controls geometry, including knees, boots, foot spacing and neck length. All pixel cells must have identical size, no smaller detail grid. Keep shading inside exact outline. Previous conversion failed the silhouette check. Exact geometry in logical cells: Native canvas (59, 93) occupied bounding box (6, 6, 47, 87). Target pose attack_3.
+```
+
+
+## Task 56 — body_walk_202
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_202.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png.
+
+```text
+ONE armless crisp pixel-art body, EXACT silhouette/pose of FIRST reference including uncovered head, neck, torso, short tunic, knees and feet. Second reference is approved cloth art: keep its folds, sash, palette and boots, remove ONLY hood. Third is identity only, never copy arms/weapons. Generic original science fiction duelist with short dark brown hair, brown skin and small bright amber eye, exactly as first reference. Burnt red short tunic #3d1a14 #5a2c1e #753e27, dark brown trousers #180c0a #24140f #2f1c13, leather #2a1a14, skin #65443a #8c6450, hair #130c0a #1a120e. No cape. Trace first reference geometry precisely; preserve second reference fabric fold pattern. ONE coarse uniform square pixel grid, same cell size for every detail, broad three-tone flat shading, tinted outlines. Full body side view facing right, feet visible, wide empty margins, exact solid #FF00FF background. NO hood, mask, arms, hands, weapon, blade, floor, shadow, rim light, gradients, texture, antialiasing, blur, dithering, letters, text, numbers, logos, emblems, insignia, symbols or watermark. One body only. CRITICAL: trace Image1 exact silhouette, ONLY Image1 controls geometry, including knees, boots, foot spacing and neck length. All pixel cells must have identical size, no smaller detail grid. Keep shading inside exact outline. Previous conversion failed the silhouette check. Exact geometry in logical cells: Native canvas (43, 98) occupied bounding box (6, 6, 37, 92). Target pose walk_2.
+```
+
+
+Resultado body_attack_302.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.953, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_202.png: Descartada: IoU 0.833, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+## Task 56 — body_walk_203
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Selecionada após inspeção individual, cópia canônica byte a byte; IoU 0,952, zero erros de peça. Arquivo: pilot_b_c1/body_walk_203.png. Sem capuz, sem texto/símbolos identificados; sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/ember/poses_c1/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/ember/idle_01.png. Aprovação do autor pendente.
+
+```text
+ONE crisp armless pixel-art body: TRACE EXACT SILHOUETTE OF IMAGE1, not Image2. First reference controls entire pose, body dimensions, exposed head/hair, neck length, feet placement and spacing. Second reference clothing folds/colors only. Third identity only. Same generic original science-fiction duelist, short dark brown hair and small amber eye; burnt red short tunic, dark brown trousers and boots, waist sash. Preserve clothing fold design while painting INSIDE Image1 outline. Exactly one uniform coarse square pixel lattice, no fine detail. Tunic #3d1a14 #5a2c1e #753e27, trousers #180c0a #24140f #2f1c13, skin #65443a #8c6450, hair #130c0a #1a120e. Side view facing right, full body feet visible. Solid exact #FF00FF background, wide empty margin. No hood, arms, weapons, cape, floor, shadow, rim lighting, gradients, blur, texture, antialiasing, dithering, text, letters, numbers, symbols, logos, emblems or insignia. Target body contour must not expand or contract. Exact geometry in logical cells: Native canvas (43, 98) occupied bounding box (6, 6, 37, 92).  Target pose: walk_2. Preserve Image1 geometry above everything else.
+```
+
+
+## Fechamento task 56
+
+15 geradas / 12 selecionadas / 3 descartadas; IoU 0.854–0.953. Cópias canônicas byte a byte verificadas. Sem frames ou escrita em assets. Folha local pilot_b_c1/contact_sheet.html; docs/art-briefs/_hoodless-review.md contém pendências. Aprovação humana pendente.

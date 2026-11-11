@@ -232,3 +232,151 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_guard01.png | IoU0,798 abaixo do limite de encaixe. |
 
 frames sovereign: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. Idle02 selecionado e copiado byte a byte para idle_01; primeiro idle preservado como idle_01_discard por barra parecida com glifos. Todos os mantos selecionados têm barra lisa sem os desenhos do manequim. guard02/dodge_202 usam manequim como referência única, mantendo capuz sem rosto e olho âmbar; comparar transição das dobras na integração. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+## Task 56 — body_guard01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_guard01.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/guard_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_guard.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (64, 104) occupied bounding box (6, 6, 54, 98). Target pose guard.
+```
+
+
+## Task 56 — body_attack_101
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_101.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/attack_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_attack_1.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (61, 109) occupied bounding box (6, 6, 55, 103). Target pose attack_1.
+```
+
+
+## Task 56 — body_attack_201
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_201.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/attack_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_attack_2.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (79, 106) occupied bounding box (6, 6, 60, 100). Target pose attack_2.
+```
+
+
+## Task 56 — body_attack_301
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_301.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/attack_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_attack_3.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (70, 107) occupied bounding box (6, 6, 51, 101). Target pose attack_3.
+```
+
+
+## Task 56 — body_defense01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_defense01.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/defense_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_defense.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (61, 109) occupied bounding box (6, 6, 53, 103). Target pose defense.
+```
+
+
+## Task 56 — body_hit01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_hit01.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/hit_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_hit.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (63, 106) occupied bounding box (6, 6, 57, 100). Target pose hit.
+```
+
+
+## Task 56 — body_walk_101
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_101.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/walk_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_walk_1.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (63, 105) occupied bounding box (6, 6, 57, 99). Target pose walk_1.
+```
+
+
+## Task 56 — body_walk_201
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_201.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (65, 106) occupied bounding box (6, 6, 59, 100). Target pose walk_2.
+```
+
+
+## Task 56 — body_walk_301
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_301.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/walk_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_walk_3.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (63, 105) occupied bounding box (6, 6, 50, 99). Target pose walk_3.
+```
+
+
+## Task 56 — body_walk_401
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_401.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/walk_4_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_walk_4.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (63, 107) occupied bounding box (6, 6, 55, 101). Target pose walk_4.
+```
+
+
+## Task 56 — body_dodge_101
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_dodge_101.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/dodge_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_dodge_1.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (66, 103) occupied bounding box (6, 6, 60, 97). Target pose dodge_1.
+```
+
+
+## Task 56 — body_dodge_201
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_dodge_201.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/sovereign/poses_c1/dodge_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/pilot_b/body_dodge_2.png; C:/dev/gd-sw-duel-of-fates/art/source/sovereign/idle_01.png.
+
+```text
+ONE armless pixel-art body of an original dark science fiction duelist. TRACE EXACT SILHOUETTE and coarse grid of IMAGE1 mannequin: exposed bald generic head, amber eye, narrow shoulders, tall collar, long black-violet robe, trailing cloak and boots, exactly same pose and proportions. IMAGE2 is approved clothing folds, color and material only; remove its hood and use first reference exposed head exactly. IMAGE3 identity materials only, do not copy its weapon or arms. Do not paint a mask absent from first reference; a separate rig supplies costume parts later. Same robe folds and garment coverage as approved second image, but smooth PLAIN hem without the noisy bottom decoration in mannequin. Cloth #16131b #211c27 #2c2433, body #0d0b0f #131016 #19151d, trim #292430 #3a3242, skin #5a4b47 #7d6a62. Small amber eye #ffb22e in same place as mannequin. Crisp hard square pixels, ONE uniform coarse grid. Flat exact #FF00FF MAGENTA background with empty margin. No hood, arms, weapons, ground, shadow, rim light, gradients, blur, texture, antialiasing, floating pixels. No text, letters, numbers, logos, insignia, emblems, glyphs, decorative symbols anywhere, especially hem. Preserve first image silhouette. Exact geometry in logical cells: Native canvas (64, 104) occupied bounding box (6, 6, 58, 98). Target pose dodge_2.
+```
+
+
+Resultado body_guard01.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.944, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_101.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.969, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_201.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.986, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_301.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.959, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_defense01.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.958, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_hit01.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.978, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_101.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.951, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_201.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.898, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_301.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.898, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_401.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.909, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_dodge_101.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.977, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_dodge_201.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.952, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+## Fechamento task 56
+
+12 geradas / 12 selecionadas / 0 descartadas; IoU 0.898–0.986. Cópias canônicas byte a byte verificadas. Sem frames ou escrita em assets. Folha local pilot_b_c1/contact_sheet.html; docs/art-briefs/_hoodless-review.md contém pendências. Aprovação humana pendente.

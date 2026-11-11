@@ -243,3 +243,212 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_walk_202.png | IoU0,991, mas máscara marrom e fenda âmbar divergiram do idle cinza com fenda escura. |
 
 frames echo: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. guard03 e walk_203 usam só os manequins e materiais descritos; máscara cinza com fenda escura comparada ao idle. As peças de braço são compartilhadas; rasgo exclusivo da manga dianteira e continuidade entre braços frente/trás exigem conferência na integração. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+## Task 56 — body_guard01
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_guard01.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/guard_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_guard.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure WHITE background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. White outside silhouette. Exact geometry in logical cells: Native canvas (49, 97) occupied bounding box (6, 6, 43, 91). Target pose guard.
+```
+
+
+## Task 56 — body_attack_101
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_101.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/attack_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_attack_1.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure WHITE background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. White outside silhouette. Exact geometry in logical cells: Native canvas (50, 95) occupied bounding box (7, 6, 44, 89). Target pose attack_1.
+```
+
+
+## Task 56 — body_attack_201
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_201.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/attack_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_attack_2.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure WHITE background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. White outside silhouette. Exact geometry in logical cells: Native canvas (56, 88) occupied bounding box (6, 6, 50, 82). Target pose attack_2.
+```
+
+
+## Task 56 — body_attack_301
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_301.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/attack_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_attack_3.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure WHITE background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. White outside silhouette. Exact geometry in logical cells: Native canvas (60, 92) occupied bounding box (6, 6, 47, 86). Target pose attack_3.
+```
+
+
+Resultado body_guard01.png: Descartada: IoU 0.371, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+Resultado body_attack_101.png: Descartada: IoU 0.374, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+Resultado body_attack_201.png: Descartada: IoU 0.374, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+Resultado body_attack_301.png: Descartada: IoU 0.343, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+## Task 56 — body_guard02
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_guard02.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/guard_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_guard.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (49, 97) occupied bounding box (6, 6, 43, 91). Target pose guard.
+```
+
+
+## Task 56 — body_attack_102
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_102.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/attack_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_attack_1.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (50, 95) occupied bounding box (7, 6, 44, 89). Target pose attack_1.
+```
+
+
+## Task 56 — body_attack_202
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_202.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/attack_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_attack_2.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (56, 88) occupied bounding box (6, 6, 50, 82). Target pose attack_2.
+```
+
+
+## Task 56 — body_attack_302
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_attack_302.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/attack_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_attack_3.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (60, 92) occupied bounding box (6, 6, 47, 86). Target pose attack_3.
+```
+
+
+## Task 56 — body_defense02
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_defense02.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/defense_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_defense.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (53, 93) occupied bounding box (6, 6, 47, 87). Target pose defense.
+```
+
+
+## Task 56 — body_hit02
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_hit02.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/hit_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_hit.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (66, 90) occupied bounding box (7, 6, 60, 84). Target pose hit.
+```
+
+
+## Task 56 — body_walk_102
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_102.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/walk_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_walk_1.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (56, 96) occupied bounding box (6, 6, 50, 90). Target pose walk_1.
+```
+
+
+## Task 56 — body_walk_202
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_202.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/walk_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_walk_2.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (47, 98) occupied bounding box (11, 6, 41, 92). Target pose walk_2.
+```
+
+
+## Task 56 — body_walk_302
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_302.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/walk_3_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_walk_3.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (46, 98) occupied bounding box (11, 6, 40, 92). Target pose walk_3.
+```
+
+
+## Task 56 — body_walk_402
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_walk_402.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/walk_4_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_walk_4.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (52, 98) occupied bounding box (6, 6, 46, 92). Target pose walk_4.
+```
+
+
+## Task 56 — body_dodge_102
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_dodge_102.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/dodge_1_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_dodge_1.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (56, 87) occupied bounding box (8, 6, 50, 81). Target pose dodge_1.
+```
+
+
+## Task 56 — body_dodge_202
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_dodge_202.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/dodge_2_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_dodge_2.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+Generate exactly ONE armless full-body pixel-art sprite on flat pure MAGENTA #FF00FF background. Image 1 is an exact geometric template: trace its occupied silhouette, pose, placement and pixel grid precisely; keep every limb position, proportions and head coordinates. Preserve canvas framing. Image 2 supplies clothing material, folds and shading, but replace its hood and face mask with the BALD, UNMASKED human head from Image 1. Image 3 supplies identity colors only. Original generic human fighter named Echo. Side profile facing right. Bald head, ordinary dark eye, no glowing eye, no hood, no face mask. Short dark violet tunic with dark inner shirt, black belt, trousers and boots; no cape. Retain the broad diagonal fabric folds and layered cloth shading from Image 2. No diagonal decorative stripe or symbol. Palette cloth #17161d #23202b #2e2a38, body #0c0b10 #121017 #18151e, trim #292630 #3a3542, skin #634c45 #8a6e60, leather #19161c. Crisp square chunky pixels, no smoothing or antialiasing, no floating pixels, no text, numbers, insignia, frame, ground, shadow, weapon or arms. Match Image 1 silhouette exactly, DO NOT redesign pose. Pure magenta outside silhouette. This chroma background is mandatory. Exact geometry in logical cells: Native canvas (55, 88) occupied bounding box (8, 6, 49, 82). Target pose dodge_2.
+```
+
+
+Resultado body_guard02.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.968, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_102.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.971, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_202.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.995, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_attack_302.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.963, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_defense02.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.983, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_hit02.png: Descartada: IoU 0.802, abaixo de 0,85; zero erros de peça. Aprovação do autor pendente.
+
+
+Resultado body_walk_102.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.997, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_202.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.961, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_302.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.895, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_walk_402.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.948, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_dodge_102.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.874, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+Resultado body_dodge_202.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.996, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+Complemento dos descartes guard01, attack_101, attack_201 e attack_301: fundo branco solicitado por erro de prompt, incompatível com chroma magenta; fontes intactas preservadas. Pedido de defense da execução interrompida não retornou arquivo; não incluído na contagem de imagens recebidas.
+
+## Task 56 — body_hit03
+
+15/11/2026. OpenAI image_gen integrado, uma imagem por pedido. Candidata aguardando inspeção e medição, não selecionada automaticamente. Arquivo: pilot_b_c1/body_hit03.png. Original sem retoque. Referências: C:/dev/gd-sw-duel-of-fates/art/reference/echo/poses_c1/hit_body_x6.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/pilot_b/body_hit.png; C:/dev/gd-sw-duel-of-fates/art/source/echo/idle_01.png.
+
+```text
+ONE armless pixel-art full body. TRACE EXACT silhouette and coarse pixel grid of Image 1, with head, neck, torso, both legs and feet at exactly the same coordinates. It is the sole geometry reference. Image 2 only supplies dark violet cloth colors and diagonal draped folds; do not copy its hood or mask. Image 3 is only material identity. BALD exposed generic human head exactly from first mannequin, no hood, mask, hair or glowing eye. Short violet tunic #17161d #23202b #2e2a38 over black trousers and boots #0c0b10 #121017 #18151e. Skin #634c45 #8a6e60. Bent legs, backward impact lean exactly first image. ONE uniform coarse square grid. No detail smaller than its cells. Flat exact #FF00FF magenta background, no arms, weapon, floor, shadow, rim light, text, symbols, logos, letters, emblems, insignia, blur, gradients, antialiasing or floating pixels. Preserve original folds within first image silhouette. Exact geometry in logical cells: Native canvas (66, 90) occupied bounding box (7, 6, 60, 84). Target pose hit.
+```
+
+
+Resultado body_hit03.png: Selecionada após inspeção individual, sem capuz/texto/símbolos identificados. IoU 0.879, zero erros de peça. Cópia canônica byte a byte. Aprovação do autor pendente.
+
+
+## Fechamento task 56
+
+17 geradas / 12 selecionadas / 5 descartadas; IoU 0.874–0.997. Cópias canônicas byte a byte verificadas. Sem frames ou escrita em assets. Folha local pilot_b_c1/contact_sheet.html; docs/art-briefs/_hoodless-review.md contém pendências. Aprovação humana pendente.
