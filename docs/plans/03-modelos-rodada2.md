@@ -528,8 +528,7 @@ Diagnóstico das tasks 11 e 12 (11/11/2026), aprovado pelo autor. Código de jog
 |---|---|---|---|---|
 | **B1** quadro fora da pose | 3923 | ver as três linhas abaixo | `DrawnBody` (`BodyFrameSet.nearest`) | acidental: **causa do relato do autor** |
 | B1a estado sem categoria (busca nos 12) | 3407 | DEAD 3059, CASTING 265, JUMPING 82, CHANNELING 1 | idem | |
-| B1b categoria `hit` sem nenhum quadro | 460 | HIT 287, STAGGERED 173 | idem | |
-| B1c nenhum quadro da categoria dentro de `match_limit` | 56 | ATTACKING 12, HEAVY_ATTACK 28, DODGING 14, BLOCKING 2 | idem | |
+| B1b nenhum quadro da categoria dentro de `match_limit` (busca nos 12) | 516 | HIT 287, STAGGERED 173 (quadro `hit` além do limite), HEAVY_ATTACK 28, DODGING 14, ATTACKING 12, BLOCKING 2 | idem | |
 | **B2** acessório vivo sobre o quadro | 22323 | todos | `cloth`, `shoulder_*`, `head`, `shin_*` | acidental (K1), corrige na 03-F2 |
 | **B5** cópia de finalização | 2758 | DEAD (vítima) | `f0:half` | corrige na 03-F2 |
 | **B4** imagens residuais | 1874 | esquivas, avanço com corte e os 0,22 s seguintes | `Afterimages` | intencional |
