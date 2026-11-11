@@ -194,7 +194,7 @@ def _value(node, *path):
 
 def _markdown(light, table):
     lines = [f"# Rodada 1: braços, juntas e empunhaduras (EV): {light}", "",
-             "Pixels da grade nativa. Células: p50 / p95 / máx. Espessura: mediana do segmento na coluna do meio. Folga da manga: borda superior do braço (coluna do ombro) − linha dos ombros pintada; negativo = acima da linha. Mão-cabo: distância do osso da mão ao segmento do cabo.", "",
+             "Pixels da grade nativa. Células: p50 / p95 / máx. Espessura: mediana do segmento na coluna do meio. Folga da manga: ponto mais alto do braço − ombro pintado (ombro do layout de referência do quadro); negativo = acima do ombro pintado. Mão-cabo: distância do osso da mão ao segmento do cabo.", "",
              "| Personagem | Espessura braço (frente, trás) | Espessura antebraço (frente, trás) | Folga da manga frente | Além do cotovelo (braço, frente) | Além do punho (antebraço, frente) | Salto angular braço frente ° | Viradas do cotovelo /min (frente, trás) | Mão-cabo frente | Mão-cabo trás | Δtronco ° | Ombro × pintado frente | Ombro × pintado em guarda (frente) |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for character, entry in table.items():
