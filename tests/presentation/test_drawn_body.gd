@@ -72,6 +72,83 @@ func test_drawn_body_replaces_the_body_parts_and_keeps_the_arms() -> void:
 	rig.free()
 
 
+func _shown_rig() -> FighterRig:
+	var probe: FighterRig = _rig_with(null)
+	var pose: RigPose = RigPose.new()
+	probe.apply(pose, 1, 1.0 / 60.0)
+	var key: PackedFloat32Array = BodyFrameSet.key_from(probe._bones)
+	var drop: float = _drop(probe._bones, 1.0 / probe.art.pixels_per_unit)
+	probe.free()
+	var frames: BodyFrameSet = _frames_with([key])
+	frames.frames[0].foot_drop = drop
+	var rig: FighterRig = _rig_with(frames)
+	rig.apply(pose, 1, 1.0 / 60.0)
+	return rig
+
+
+func test_painted_parts_join_the_legacy_parts_and_the_baked_covers() -> void:
+	var legacy: BodyFrameSet = BodyFrameSet.new()
+	legacy.baked_parts = PackedStringArray(["hood"])
+	for part in ["torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood"]:
+		assert_true(legacy.is_painted(part), part)
+	assert_false(legacy.is_painted("upper_arm"))
+	var written: BodyFrameSet = BodyFrameSet.new()
+	written.painted_parts = PackedStringArray(["torso", "mask"])
+	assert_true(written.is_painted("mask"))
+	assert_false(written.is_painted("head"), "the written field wins over the legacy lists")
+	assert_true(written.fits(PackedStringArray(["mask"])))
+	assert_false(written.fits(PackedStringArray(["hair"])), "the costume hides the painted mask")
+	assert_true(legacy.fits(PackedStringArray(["hood"])), "only the painted head covers decide the fit")
+
+
+func test_every_drawn_frame_set_writes_its_painted_parts() -> void:
+	for id in CharacterRoster.IDS + CharacterRoster.VARIANTS:
+		var frames: BodyFrameSet = (load(CharacterRoster.path(id)) as CharacterData).art.body_frames
+		if frames == null:
+			continue
+		assert_false(frames.painted_parts.is_empty(), String(id))
+		assert_true(frames.baked_parts.is_empty(), "%s keeps no legacy covers" % id)
+		for part in ["torso", "head", "hair", "thigh", "shin", "boot", "skirt"]:
+			assert_true(frames.painted_parts.has(part), "%s paints %s" % [id, part])
+
+
+func test_the_visibility_rule_is_recalculated_on_every_path() -> void:
+	var rig: FighterRig = _shown_rig()
+	var torso: Sprite2D = rig._sprites["torso:torso"]
+	var shin: Sprite2D = rig._sprites["shin_front:shin"]
+	var arm: Sprite2D = rig._sprites["upper_arm_front:upper_arm"]
+	assert_true(rig.drawn_body_shown())
+	assert_false(torso.visible, "painted while the frame shows")
+	assert_true(arm.visible, "never painted")
+	rig.wear_intro_cloak()
+	assert_false(torso.visible, "the intro cloak keeps the rule")
+	rig.remove_intro_cloak()
+	assert_false(torso.visible)
+	rig.sever(MoveData.Limb.LEG, true)
+	assert_false(shin.visible, "severed")
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_false(rig.drawn_body_shown(), "a cut drops the frame")
+	assert_true(torso.visible, "the rig body returns with the mannequin")
+	assert_false(shin.visible, "the severed shin stays hidden")
+	rig.restore()
+	assert_true(shin.visible)
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_true(rig.drawn_body_shown())
+	assert_false(torso.visible, "the frame hides the painted torso again")
+	assert_false(shin.visible, "the restored shin is painted too")
+	rig.free()
+
+
+func test_part_shown_is_the_single_rule() -> void:
+	var item: Node2D = Node2D.new()
+	assert_true(FighterRig.part_shown(item, true, false))
+	assert_false(FighterRig.part_shown(item, true, true))
+	assert_true(FighterRig.part_shown(item, false, true))
+	item.set_meta(FighterRig.SEVERED, true)
+	assert_false(FighterRig.part_shown(item, false, false))
+	item.free()
+
+
 func test_severed_leg_falls_back_to_the_rig_body() -> void:
 	var probe: FighterRig = _rig_with(null)
 	var pose: RigPose = RigPose.new()

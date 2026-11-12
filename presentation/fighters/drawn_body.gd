@@ -40,8 +40,6 @@ func update_pose(bones: Dictionary, delta: float = 0.0, category: StringName = &
 	visible = pick >= 0
 	var pelvis: Vector2 = (bones["pelvis"] as Bone2D).position
 	position = pelvis + Vector2(0.0, _foot_shift(bones, pelvis) * frame_texel())
-	for part in _parts:
-		part.visible = pick < 0 and not part.has_meta(&"severed")
 	if neck_cut and visible:
 		_cut_at_neck(bones)
 

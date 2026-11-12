@@ -16,6 +16,7 @@ ARM_PARTS = {"upper_arm": ("cloak", "body", "trim", "leather"), "forearm": ("clo
 BODY_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 FRAME_BEVEL_STRENGTH = 0.3
 HEAD_COVERS = ("hood", "mask")
+PAINTED_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 ARM_COVERAGE = 0.5
 
 
@@ -181,6 +182,11 @@ def baked_parts(base_art):
     return []
 
 
+def painted_list(baked=()):
+    painted = list(PAINTED_PARTS) + [part for part in baked if part not in PAINTED_PARTS]
+    return ", ".join(f'"{part}"' for part in painted)
+
+
 def _write_frame_set(target, frames, root, baked=()):
     folder = "res://" + os.path.relpath(target, root).replace(os.sep, "/")
     lines = ['[gd_resource type="Resource" script_class="BodyFrameSet" format=3]', "", '[ext_resource type="Script" path="res://presentation/fighters/body_frame_set.gd" id="set_script"]', '[ext_resource type="Script" path="res://presentation/fighters/body_frame.gd" id="frame_script"]']
@@ -192,9 +198,7 @@ def _write_frame_set(target, frames, root, baked=()):
         lines += ["", f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})", f'foot_drop = {frame.get("foot_drop", 0.0)}']
     items = ", ".join(f'SubResource("f_{frame["name"]}")' for frame in frames)
     lines += ["", "[resource]", 'script = ExtResource("set_script")', f'frames = Array[ExtResource("frame_script")]([{items}])']
-    if baked:
-        listed = ", ".join(f'"{part}"' for part in baked)
-        lines.append(f"baked_parts = PackedStringArray({listed})")
+    lines.append(f"painted_parts = PackedStringArray({painted_list(baked)})")
     with open(os.path.join(target, "body_frames.tres"), "w", encoding="utf-8", newline="\n") as handle:
         handle.write("\n".join(lines) + "\n")
 

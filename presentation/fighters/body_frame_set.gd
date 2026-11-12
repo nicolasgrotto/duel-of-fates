@@ -4,6 +4,7 @@ extends Resource
 const KEY_BONES: Array[String] = ["torso", "head", "thigh_front", "shin_front", "thigh_back", "shin_back"]
 const KEY_WEIGHTS: PackedFloat32Array = [1.5, 0.5, 1.0, 1.0, 1.0, 1.0]
 const MANNEQUIN: StringName = &"mannequin"
+const COVER_PARTS: PackedStringArray = ["hood", "mask"]
 const STATE_CATEGORIES: Dictionary = {
 	FighterState.State.IDLE: &"guard",
 	FighterState.State.WALKING: &"walk",
@@ -25,11 +26,29 @@ const STATE_CATEGORIES: Dictionary = {
 @export var min_hold_seconds: float = 0.1
 @export var foot_follow_limit: float = 2.0
 @export var baked_parts: PackedStringArray
+@export var painted_parts: PackedStringArray
+
+var _legacy_painted: PackedStringArray
+
+
+func painted() -> PackedStringArray:
+	if not painted_parts.is_empty():
+		return painted_parts
+	if _legacy_painted.is_empty():
+		_legacy_painted = PackedStringArray(parts)
+		for part in baked_parts:
+			if not _legacy_painted.has(part):
+				_legacy_painted.append(part)
+	return _legacy_painted
+
+
+func is_painted(part: String) -> bool:
+	return painted().has(part)
 
 
 func fits(visible_parts: PackedStringArray) -> bool:
-	for part in baked_parts:
-		if not visible_parts.has(part):
+	for part in COVER_PARTS:
+		if is_painted(part) and not visible_parts.has(part):
 			return false
 	return true
 

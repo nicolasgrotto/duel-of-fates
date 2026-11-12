@@ -151,6 +151,7 @@ func _new_piece() -> FighterRig:
 	var piece: FighterRig = FighterRig.new()
 	view.add_child(piece)
 	piece.build(view.fighter.character, view.costume)
+	piece.refresh_visibility()
 	piece.wind = rig.wind
 	return piece
 

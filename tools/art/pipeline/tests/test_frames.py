@@ -99,6 +99,12 @@ class FramesTest(unittest.TestCase):
             frame_set = handle.read()
         self.assertIn("pivot = Vector2(4.00, 13.00)", frame_set)
         self.assertIn("key = PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5)", frame_set)
+        self.assertIn('painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")', frame_set)
+        self.assertNotIn("baked_parts", frame_set)
+
+    def test_painted_parts_add_the_baked_head_covers(self):
+        self.assertEqual(frames.painted_list(["hood", "mask"]), '"torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood", "mask"')
+        self.assertEqual(frames.painted_list(), '"torso", "head", "hair", "thigh", "shin", "boot", "skirt"')
 
     def test_head_covers_of_the_base_art_are_recorded_as_baked(self):
         base = os.path.join(self.root, "base_art.tres")

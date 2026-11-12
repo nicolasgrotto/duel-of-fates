@@ -1,6 +1,7 @@
 class_name FighterRig
 extends Node2D
 
+const SEVERED: StringName = &"severed"
 const BACK_HAND_DEPTH: int = -8
 const MATERIAL_SHADER: Shader = preload("res://presentation/fighters/fighter_material.gdshader")
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
@@ -54,6 +55,7 @@ var _back_arm_in_front: bool = false
 var _intro_hood: Sprite2D
 var _intro_cloak: ClothStrip
 var _drawn: DrawnBody
+var _painted: Array[CanvasItem] = []
 var _drawn_material: ShaderMaterial
 var body_category: StringName = &""
 
@@ -139,6 +141,7 @@ func build(data: CharacterData, look: CostumeData) -> void:
 	_marks = CutMarks.new()
 	_marks.z_index = 16
 	add_child(_marks)
+	refresh_visibility()
 
 
 func _add_drawn_body() -> void:
@@ -148,14 +151,12 @@ func _add_drawn_body() -> void:
 		return
 	var replaced: Array[CanvasItem] = []
 	for key in _sprites:
-		var part: String = String(key).get_slice(":", 1)
-		if not art.drawn_head and _is_head_part(part):
-			continue
-		if part in art.body_frames.parts or art.body_frames.baked_parts.has(part):
+		if _is_painted(String(key).get_slice(":", 1)):
 			replaced.append(_sprites[key])
 	for cloth in _cloths:
-		if cloth.texture != null and _cloth_part(cloth) in art.body_frames.parts:
+		if cloth.texture != null and _is_painted(_cloth_part(cloth)):
 			replaced.append(cloth)
+	_painted = replaced
 	_drawn = DrawnBody.new()
 	_drawn_material = shader_material
 	if not art.drawn_head:
@@ -163,6 +164,26 @@ func _add_drawn_body() -> void:
 	_drawn.setup(art.body_frames, 1.0 / art.pixels_per_unit, _drawn_material, replaced, art.dim("scale"))
 	_drawn.neck_cut = not art.drawn_head
 	add_child(_drawn)
+
+
+func _is_painted(part: String) -> bool:
+	if not art.drawn_head and _is_head_part(part):
+		return false
+	return art.body_frames.is_painted(part)
+
+
+static func part_shown(item: CanvasItem, painted: bool, frame_shown: bool) -> bool:
+	return not item.has_meta(SEVERED) and not (painted and frame_shown)
+
+
+func refresh_visibility() -> void:
+	var frame_shown: bool = drawn_body_shown()
+	for item in _painted:
+		item.visible = part_shown(item, true, frame_shown)
+	for key in _sprites:
+		var sprite: CanvasItem = _sprites[key]
+		if sprite.has_meta(SEVERED) and not _painted.has(sprite):
+			sprite.visible = part_shown(sprite, false, frame_shown)
 
 
 func _is_head_part(part: String) -> bool:
@@ -230,6 +251,7 @@ func wear_intro_cloak() -> void:
 			if spec["name"] == INTRO_CLOAK:
 				_intro_cloak = _add_cloth(spec)
 	_layers.clear()
+	refresh_visibility()
 
 
 func lower_hood(progress: float, offset: Vector2, grid: float) -> void:
@@ -264,6 +286,7 @@ func remove_intro_cloak() -> void:
 		_intro_cloak.queue_free()
 		_intro_cloak = null
 	_layers.clear()
+	refresh_visibility()
 
 
 func apply(pose: RigPose, facing: int, delta: float) -> void:
@@ -304,6 +327,7 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 	_simulate_cloths(pose, pelvis, facing, delta)
 	if _drawn != null:
 		_drawn.update_pose(_bones, delta, body_category)
+		refresh_visibility()
 	_update_marks(delta)
 
 
@@ -532,10 +556,10 @@ func sever(limb: MoveData.Limb, front: bool) -> void:
 	for key in _sprites:
 		for bone_name in hidden_bones:
 			if key.begins_with(bone_name + ":"):
-				_sprites[key].visible = false
-				_sprites[key].set_meta(&"severed", true)
+				_sprites[key].set_meta(SEVERED, true)
 	if _drawn != null:
 		_drawn.blocked = true
+	refresh_visibility()
 	_lost_main_hand = _cuts.has("arm_front")
 	_hilt.visible = not _lost_main_hand
 	_marks.start_cut()
@@ -552,10 +576,11 @@ func restore() -> void:
 	_marks.clear()
 	for key in _sprites:
 		_sprites[key].visible = true
-		_sprites[key].remove_meta(&"severed")
+		_sprites[key].remove_meta(SEVERED)
 	if _drawn != null:
 		_drawn.blocked = false
 	_hilt.visible = true
+	refresh_visibility()
 
 
 func _update_marks(delta: float) -> void:
