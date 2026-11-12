@@ -147,6 +147,7 @@ dash_forward_by_default = false
 [sub_resource type="Resource" id="foretold_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 2
 hilt = 0
 blade_length = 92.0
 blade_width = 1.0

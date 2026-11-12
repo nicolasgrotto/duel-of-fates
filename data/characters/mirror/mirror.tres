@@ -144,6 +144,7 @@ perfect_response = true
 [sub_resource type="Resource" id="mirror_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 1
 hilt = 6
 blade_length = 94.0
 blade_width = 0.95

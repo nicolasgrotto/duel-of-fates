@@ -170,6 +170,7 @@ guard_break_level = 3
 [sub_resource type="Resource" id="forge_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 2
 hilt = 3
 blade_length = 92.0
 blade_width = 1.8

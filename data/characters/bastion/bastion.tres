@@ -168,6 +168,7 @@ vigor_cost = 0.0
 [sub_resource type="Resource" id="bastion_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 2
 hilt = 2
 blade_length = 92.0
 blade_width = 1.35

@@ -6,6 +6,7 @@ enum Hilt { RING, CURVED_POMMEL, WRAPPED, CROSSGUARD, BANDED, DOUBLE, PLAIN }
 enum Sidearm { NONE, BLASTER, HILT_EMITTER, HOLSTER }
 
 @export var kind: Kind = Kind.SINGLE
+@export_range(1, 2) var hands: int = 2
 @export var hilt: Hilt = Hilt.RING
 @export var blade_length: float = 92.0
 @export var blade_width: float = 1.0

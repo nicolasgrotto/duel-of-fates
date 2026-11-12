@@ -197,6 +197,7 @@ vigor_cost = 0.0
 [sub_resource type="Resource" id="awakened_shadow_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 2
 hilt = 1
 blade_length = 96.0
 blade_width = 1.35

@@ -196,6 +196,7 @@ vigor_cost = 0.0
 [sub_resource type="Resource" id="lance_weapon"]
 script = ExtResource("3_weapon")
 kind = 2
+hands = 2
 hilt = 4
 blade_length = 56.0
 blade_width = 0.95

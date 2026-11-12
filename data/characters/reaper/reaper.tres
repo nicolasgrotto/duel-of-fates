@@ -193,6 +193,7 @@ vigor_cost = 0.0
 [sub_resource type="Resource" id="reaper_weapon"]
 script = ExtResource("3_weapon")
 kind = 3
+hands = 2
 hilt = 5
 blade_length = 66.0
 blade_width = 0.9

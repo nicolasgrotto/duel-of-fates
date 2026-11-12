@@ -222,6 +222,7 @@ dive_when_falling = true
 [sub_resource type="Resource" id="elder_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 2
 hilt = 0
 blade_length = 90.0
 blade_width = 1.0

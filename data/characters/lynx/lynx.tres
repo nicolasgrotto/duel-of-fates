@@ -187,6 +187,7 @@ stance_stagger = 0.35
 [sub_resource type="Resource" id="lynx_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 1
 hilt = 4
 blade_length = 90.0
 blade_width = 1.0

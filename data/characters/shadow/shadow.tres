@@ -195,6 +195,7 @@ vigor_cost = 0.0
 [sub_resource type="Resource" id="shadow_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 2
 hilt = 1
 blade_length = 94.0
 blade_width = 1.0

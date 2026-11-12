@@ -229,6 +229,7 @@ dash_through = true
 [sub_resource type="Resource" id="wasp_weapon"]
 script = ExtResource("3_weapon")
 kind = 1
+hands = 2
 hilt = 2
 blade_length = 64.0
 blade_width = 0.75

@@ -199,6 +199,7 @@ stance_stagger = 0.35
 [sub_resource type="Resource" id="ember_weapon"]
 script = ExtResource("3_weapon")
 kind = 1
+hands = 2
 hilt = 2
 blade_length = 88.0
 blade_width = 1.0

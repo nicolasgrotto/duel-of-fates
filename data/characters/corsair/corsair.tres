@@ -167,6 +167,7 @@ dash_forward_by_default = false
 [sub_resource type="Resource" id="corsair_weapon"]
 script = ExtResource("3_weapon")
 kind = 0
+hands = 1
 hilt = 2
 blade_length = 84.0
 blade_width = 1.0
