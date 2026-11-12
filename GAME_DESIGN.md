@@ -340,7 +340,7 @@ Com o poder Foco ativo, um lutador **parado em guarda, sem nenhum comando**, esq
 | Caçada a chefes | sempre, kit fixo | sim | sim |
 | Tutorial e Treinos guiados | não | sim | — |
 | Desafios | cada desafio define | sim | cada desafio define |
-| Desafio de parry | não | não | — |
+| Desafio de parry | não | sim; sem morte (`endless`), então nenhuma finalização chega a acontecer | — |
 | Galeria de poderes | sim | — | sim |
 
 ## 10. Finalizações
