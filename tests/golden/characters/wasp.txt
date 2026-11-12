@@ -27,6 +27,7 @@ aerials_per_jump = 1
 agility = 7
 ai_profile = @res://data/characters/wasp/wasp_ai.tres
 air_dash_vigor = 8.000000000
+anatomy = @res://data/anatomy/wasp.tres
 art = @res://assets/characters/wasp_drawn/art.tres
 blade = 3
 blade_color_keys.0 = "BLADE_WASP_0"

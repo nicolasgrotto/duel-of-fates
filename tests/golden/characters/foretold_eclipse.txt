@@ -27,6 +27,7 @@ aerials_per_jump = 1
 agility = 9
 ai_profile = @res://data/characters/foretold/foretold_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/foretold.tres
 art = @res://assets/characters/foretold_eclipse/art.tres
 blade = 10
 blade_color_keys.0 = "BLADE_FORETOLD_ECLIPSE_0"

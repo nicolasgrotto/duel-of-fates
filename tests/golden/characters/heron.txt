@@ -82,6 +82,7 @@ aerials_per_jump = 2
 agility = 6
 ai_profile = @res://data/characters/heron/heron_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/heron.tres
 art = @res://assets/characters/heron_drawn/art.tres
 blade = 5
 blade_color_keys.0 = "BLADE_HERON_0"

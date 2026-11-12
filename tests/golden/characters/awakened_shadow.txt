@@ -82,6 +82,7 @@ aerials_per_jump = 1
 agility = 4
 ai_profile = @res://data/characters/shadow/shadow_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/awakened_shadow.tres
 art = @res://assets/characters/awakened_shadow_drawn/art.tres
 blade = 6
 blade_color_keys.0 = "BLADE_AWAKENED_SHADOW_0"

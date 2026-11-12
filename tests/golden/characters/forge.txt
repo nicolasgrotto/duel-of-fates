@@ -82,6 +82,7 @@ aerials_per_jump = 1
 agility = 3
 ai_profile = @res://data/characters/forge/forge_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/forge.tres
 art = @res://assets/characters/forge_drawn/art.tres
 blade = 6
 blade_color_keys.0 = "BLADE_FORGE_0"

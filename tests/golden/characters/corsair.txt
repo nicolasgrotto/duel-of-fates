@@ -27,6 +27,7 @@ aerials_per_jump = 1
 agility = 5
 ai_profile = @res://data/characters/corsair/corsair_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/corsair.tres
 art = @res://assets/characters/corsair_drawn/art.tres
 blade = 5
 blade_color_keys.0 = "BLADE_CORSAIR_0"

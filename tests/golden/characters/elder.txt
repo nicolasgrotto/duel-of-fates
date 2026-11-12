@@ -137,6 +137,7 @@ aerials_per_jump = 1
 agility = 8
 ai_profile = @res://data/characters/elder/elder_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/elder.tres
 art = @res://assets/characters/elder_drawn/art.tres
 blade = 8
 blade_color_keys.0 = "BLADE_ELDER_0"

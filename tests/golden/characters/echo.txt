@@ -27,6 +27,7 @@ aerials_per_jump = 1
 agility = 6
 ai_profile = @res://data/characters/echo/echo_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/echo.tres
 art = @res://assets/characters/echo_drawn/art.tres
 blade = 5
 blade_color_keys.0 = "BLADE_ECHO_0"

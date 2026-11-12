@@ -82,6 +82,7 @@ aerials_per_jump = 1
 agility = 4
 ai_profile = @res://data/characters/sovereign/sovereign_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/sovereign.tres
 art = @res://assets/characters/sovereign_drawn/art.tres
 blade = 9
 blade_color_keys.0 = "BLADE_SOVEREIGN_0"

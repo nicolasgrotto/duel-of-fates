@@ -62,6 +62,7 @@ aerials_per_jump = 2
 agility = 3
 ai_profile = @res://data/characters/heron/heron_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/heron.tres
 art.@type = "FighterArt"
 art.base_art = @res://assets/characters/heron/art.tres
 art.body_frames = @res://assets/characters/heron_drawn/body_frames.tres

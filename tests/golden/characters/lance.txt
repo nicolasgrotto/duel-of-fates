@@ -82,6 +82,7 @@ aerials_per_jump = 1
 agility = 3
 ai_profile = @res://data/characters/lance/lance_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/lance.tres
 art = @res://assets/characters/lance_drawn/art.tres
 blade = 4
 blade_color_keys.0 = "BLADE_LANCE_0"

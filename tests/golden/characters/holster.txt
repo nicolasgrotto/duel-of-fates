@@ -7,6 +7,7 @@ aerials_per_jump = 1
 agility = 4
 ai_profile = @res://data/characters/holster/holster_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/holster.tres
 art = @res://assets/characters/holster_drawn/art.tres
 blade = 4
 blade_color_keys.0 = "BLADE_GUARDIAN_0"

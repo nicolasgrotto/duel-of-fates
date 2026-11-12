@@ -7,6 +7,7 @@ aerials_per_jump = 1
 agility = 3
 ai_profile = @res://data/characters/shadow/shadow_ai.tres
 air_dash_vigor = 18.000000000
+anatomy = @res://data/anatomy/shadow.tres
 art.@type = "FighterArt"
 art.base_art = @res://assets/characters/shadow/art.tres
 art.body_frames = @res://assets/characters/shadow_drawn/body_frames.tres
