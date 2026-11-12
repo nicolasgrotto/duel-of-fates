@@ -138,4 +138,4 @@ foot_drop = 27.9
 [resource]
 script = ExtResource("set_script")
 frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
-painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
+painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt", "beard")

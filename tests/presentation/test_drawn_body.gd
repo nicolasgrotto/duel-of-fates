@@ -112,6 +112,17 @@ func test_every_drawn_frame_set_writes_its_painted_parts() -> void:
 			assert_true(frames.painted_parts.has(part), "%s paints %s" % [id, part])
 
 
+func test_declared_static_parts_are_shown_by_the_default_costume() -> void:
+	var declared: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/art/pipeline/painted_parts.json"))
+	assert_false(declared.is_empty())
+	for id in declared:
+		var data: CharacterData = load(CharacterRoster.path(StringName(id))) as CharacterData
+		var base: FighterArt = data.art.identity()
+		for part in declared[id]:
+			assert_true(base.default_parts.has(part), "%s shows %s by default" % [id, part])
+			assert_true(data.art.body_frames.painted_parts.has(part), "%s paints %s" % [id, part])
+
+
 func test_the_visibility_rule_is_recalculated_on_every_path() -> void:
 	var rig: FighterRig = _shown_rig()
 	var torso: Sprite2D = rig._sprites["torso:torso"]

@@ -102,6 +102,12 @@ class FramesTest(unittest.TestCase):
         self.assertIn('painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")', frame_set)
         self.assertNotIn("baked_parts", frame_set)
 
+    def test_declared_static_parts_join_the_painted_parts(self):
+        self.assertEqual(frames.declared_parts("bastion"), ["pad", "knee"])
+        self.assertEqual(frames.declared_parts("guardian"), [])
+        self.assertEqual(frames.painted_list(["hood"], ["pad", "hood"]), '"torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood", "pad"')
+        self.assertEqual(frames.declared_parts("bastion", os.path.join(self.root, "missing.json")), [])
+
     def test_painted_parts_add_the_baked_head_covers(self):
         self.assertEqual(frames.painted_list(["hood", "mask"]), '"torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood", "mask"')
         self.assertEqual(frames.painted_list(), '"torso", "head", "hair", "thigh", "shin", "boot", "skirt"')
