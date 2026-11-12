@@ -27,6 +27,7 @@ const STATE_CATEGORIES: Dictionary = {
 @export var foot_follow_limit: float = 2.0
 @export var baked_parts: PackedStringArray
 @export var painted_parts: PackedStringArray
+@export var painted_cloth: Dictionary = {}
 
 var _legacy_painted: PackedStringArray
 
@@ -40,6 +41,10 @@ func painted() -> PackedStringArray:
 			if not _legacy_painted.has(part):
 				_legacy_painted.append(part)
 	return _legacy_painted
+
+
+func painted_cloth_fraction(cloth: String) -> float:
+	return clampf(float(painted_cloth.get(cloth, 0.0)), 0.0, 1.0)
 
 
 func is_painted(part: String) -> bool:

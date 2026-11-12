@@ -56,6 +56,7 @@ var _intro_hood: Sprite2D
 var _intro_cloak: ClothStrip
 var _drawn: DrawnBody
 var _painted: Array[CanvasItem] = []
+var _cloth_painted: Dictionary = {}
 var _drawn_material: ShaderMaterial
 var body_category: StringName = &""
 
@@ -157,6 +158,10 @@ func _add_drawn_body() -> void:
 		if cloth.texture != null and _is_painted(_cloth_part(cloth)):
 			replaced.append(cloth)
 	_painted = replaced
+	for cloth in _cloths:
+		var fraction: float = art.body_frames.painted_cloth_fraction(_cloth_part(cloth))
+		if fraction > 0.0 and not replaced.has(cloth):
+			_cloth_painted[cloth] = fraction
 	_drawn = DrawnBody.new()
 	_drawn_material = shader_material
 	if not art.drawn_head:
@@ -180,6 +185,8 @@ func refresh_visibility() -> void:
 	var frame_shown: bool = drawn_body_shown()
 	for item in _painted:
 		item.visible = part_shown(item, true, frame_shown)
+	for cloth: ClothStrip in _cloth_painted:
+		cloth.painted_fraction = _cloth_painted[cloth] if frame_shown else 0.0
 	for key in _sprites:
 		var sprite: CanvasItem = _sprites[key]
 		if sprite.has_meta(SEVERED) and not _painted.has(sprite):

@@ -20,6 +20,7 @@ var floor_y: float = 0.0
 var wind: float = 0.0
 var released: bool = false
 var released_time: float = 0.0
+var painted_fraction: float = 0.0
 
 var _points: PackedVector2Array = []
 var _previous: PackedVector2Array = []
@@ -134,10 +135,12 @@ func _draw() -> void:
 		return
 	var inverse: Transform2D = get_global_transform().affine_inverse()
 	for i in segments:
-		var a: Vector2 = _points[i]
-		var b: Vector2 = _points[i + 1]
-		var t0: float = float(i) / segments
 		var t1: float = float(i + 1) / segments
+		if t1 <= painted_fraction:
+			continue
+		var t0: float = maxf(float(i) / segments, painted_fraction)
+		var a: Vector2 = _visible_start(i, t0)
+		var b: Vector2 = _points[i + 1]
 		var side_a: Vector2 = _side(i) * lerpf(top_width, bottom_width, t0) * 0.5
 		var side_b: Vector2 = _side(i + 1) * lerpf(top_width, bottom_width, t1) * 0.5
 		_polygon[0] = inverse * (a - side_a)
@@ -157,12 +160,15 @@ func draw_into(canvas: CanvasItem, placement: Transform2D, tint: Color) -> void:
 	for i in _mirror_colors.size():
 		_mirror_colors[i] = tint
 	for i in segments:
-		var t0: float = float(i) / segments
 		var t1: float = float(i + 1) / segments
+		if t1 <= painted_fraction:
+			continue
+		var t0: float = maxf(float(i) / segments, painted_fraction)
+		var start: Vector2 = _visible_start(i, t0)
 		var side_a: Vector2 = _side(i) * lerpf(top_width, bottom_width, t0) * 0.5
 		var side_b: Vector2 = _side(i + 1) * lerpf(top_width, bottom_width, t1) * 0.5
-		_mirror[0] = placement * (_points[i] - side_a)
-		_mirror[1] = placement * (_points[i] + side_a)
+		_mirror[0] = placement * (start - side_a)
+		_mirror[1] = placement * (start + side_a)
 		_mirror[2] = placement * (_points[i + 1] + side_b)
 		_mirror[3] = placement * (_points[i + 1] - side_b)
 		_uvs[0] = Vector2(0.0, t0)
@@ -170,6 +176,13 @@ func draw_into(canvas: CanvasItem, placement: Transform2D, tint: Color) -> void:
 		_uvs[2] = Vector2(1.0, t1)
 		_uvs[3] = Vector2(0.0, t1)
 		canvas.draw_primitive(_mirror, _mirror_colors, _uvs, texture)
+
+
+func _visible_start(index: int, from: float) -> Vector2:
+	var segment_start: float = float(index) / segments
+	if from <= segment_start:
+		return _points[index]
+	return _points[index].lerp(_points[index + 1], (from - segment_start) * segments)
 
 
 func _side(index: int) -> Vector2:

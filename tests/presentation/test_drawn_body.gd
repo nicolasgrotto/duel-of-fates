@@ -150,6 +150,69 @@ func test_the_visibility_rule_is_recalculated_on_every_path() -> void:
 	rig.free()
 
 
+func _caped_rig(painted_cloth: Dictionary) -> FighterRig:
+	var probe: FighterRig = _rig_with(null)
+	var pose: RigPose = RigPose.new()
+	probe.apply(pose, 1, 1.0 / 60.0)
+	var key: PackedFloat32Array = BodyFrameSet.key_from(probe._bones)
+	var drop: float = _drop(probe._bones, 1.0 / probe.art.pixels_per_unit)
+	probe.free()
+	var frames: BodyFrameSet = _frames_with([key])
+	frames.frames[0].foot_drop = drop
+	frames.painted_cloth = painted_cloth
+	var data: CharacterData = (load(CharacterRoster.path(&"guardian")) as CharacterData).duplicate()
+	var art: FighterArt = (load(BASE_ART) as FighterArt).duplicate()
+	art.body_frames = frames
+	data.art = art
+	var costume: CostumeData = data.costumes[0].duplicate()
+	costume.show_parts = PackedStringArray(["cape"])
+	var rig: FighterRig = FighterRig.new()
+	rig.build(data, costume)
+	rig.apply(pose, 1, 1.0 / 60.0)
+	return rig
+
+
+func _cape(rig: FighterRig) -> ClothStrip:
+	for cloth in rig._cloths:
+		if rig._cloth_part(cloth) == "cape":
+			return cloth
+	return null
+
+
+func test_a_painted_cloth_draws_only_below_its_painted_share() -> void:
+	var rig: FighterRig = _caped_rig({"cape": 0.4})
+	var cape: ClothStrip = _cape(rig)
+	assert_true(cape != null)
+	assert_true(rig.drawn_body_shown())
+	assert_true(cape.visible, "the cape is not hidden as a whole")
+	assert_almost(cape.painted_fraction, 0.4)
+	rig.sever(MoveData.Limb.LEG, true)
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_false(rig.drawn_body_shown())
+	assert_eq(cape.painted_fraction, 0.0, "the mannequin shows the whole cape")
+	rig.free()
+
+
+func test_without_a_declaration_the_cloth_draws_whole() -> void:
+	var rig: FighterRig = _caped_rig({})
+	var cape: ClothStrip = _cape(rig)
+	assert_true(rig.drawn_body_shown())
+	assert_eq(cape.painted_fraction, 0.0)
+	assert_true(rig._cloth_painted.is_empty())
+	rig.free()
+
+
+func test_cloth_strip_starts_below_the_painted_share() -> void:
+	var strip: ClothStrip = ClothStrip.new()
+	strip.configure({"length": 40.0, "segments": 4}, null)
+	strip.simulate(Vector2.ZERO, 0.0, 1, 1.0 / 60.0)
+	assert_eq(strip._visible_start(1, 0.25), strip._points[1], "a segment boundary keeps its point")
+	assert_eq(strip._visible_start(1, 0.1), strip._points[1], "a share above the segment keeps its start")
+	var middle: Vector2 = strip._visible_start(1, 0.375)
+	assert_true(middle.is_equal_approx(strip._points[1].lerp(strip._points[2], 0.5)), "half of the second segment")
+	strip.free()
+
+
 func test_part_shown_is_the_single_rule() -> void:
 	var item: Node2D = Node2D.new()
 	assert_true(FighterRig.part_shown(item, true, false))

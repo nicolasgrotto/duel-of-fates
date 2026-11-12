@@ -24,6 +24,7 @@ const WARMUP_FRAMES: int = 3
 const EXIT_USAGE: int = 2
 const EXIT_FIXED_FPS: int = 3
 const EXIT_MISSING: int = 4
+const NO_CLOTH_DECLARATION: float = -1.0
 
 
 func _ready() -> void:
@@ -76,6 +77,7 @@ func _run() -> void:
 		ghosts[light] = {}
 		arms[light] = {}
 		for id: String in options["ids"]:
+			var _held: CharacterData = _declare_cloth(StringName(id), options["cloth"])
 			var relative: String = light.path_join(id)
 			var folder: String = root.path_join(relative)
 			DirAccess.make_dir_recursive_absolute(folder)
@@ -176,7 +178,17 @@ func _parse(args: PackedStringArray) -> Dictionary:
 		for size in resolutions:
 			if not RESOLUTIONS.has(size):
 				return {}
-	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1"}
+	var cloth: float = float(values.get("cloth", str(NO_CLOTH_DECLARATION)))
+	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1", "cloth": cloth}
+
+
+func _declare_cloth(id: StringName, fraction: float) -> CharacterData:
+	var data: CharacterData = load(CharacterRoster.path(id)) as CharacterData
+	if fraction < 0.0 or data.art.body_frames == null:
+		return data
+	for spec: Dictionary in data.art.cloths:
+		data.art.body_frames.painted_cloth[spec["name"]] = fraction
+	return data
 
 
 func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary], extras: Dictionary) -> void:
@@ -195,6 +207,7 @@ func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary
 		"grid": grid,
 		"resolutions": Array(options["resolutions"]),
 		"synthetic": options["synthetic"],
+		"cloth": options["cloth"],
 		"images": images,
 	}
 	for name: String in extras:
