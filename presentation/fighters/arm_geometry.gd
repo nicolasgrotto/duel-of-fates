@@ -1,11 +1,7 @@
 class_name ArmGeometry
 
-const FRONT_SHOULDER: Vector2 = Vector2(2.0, 4.0)
-const BACK_SHOULDER: Vector2 = Vector2(-3.0, 4.0)
-
-
-static func shoulder(pose: RigPose, art: FighterArt, front: bool) -> Vector2:
-	var offset: Vector2 = FRONT_SHOULDER if front else BACK_SHOULDER
+static func shoulder(pose: RigPose, art: FighterArt, front: bool, anatomy: FighterAnatomy = null) -> Vector2:
+	var offset: Vector2 = FighterAnatomy.of(anatomy).shoulder_fallback(front)
 	return pose.pelvis + (Vector2.UP * art.dim("torso_length") + offset).rotated(pose.torso_angle)
 
 
@@ -17,8 +13,8 @@ static func constrain(pose: RigPose, character: CharacterData) -> void:
 	var art: FighterArt = character.art
 	if art == null:
 		return
-	var front: Vector2 = shoulder(pose, art, true)
-	var back: Vector2 = shoulder(pose, art, false)
+	var front: Vector2 = shoulder(pose, art, true, character.anatomy)
+	var back: Vector2 = shoulder(pose, art, false, character.anatomy)
 	var length: float = art.dim("upper_arm") + art.dim("forearm")
 	var radius: float = length * lerpf(character.family.arm_reach, character.family.arm_extension, pose.arm_extension)
 	var minimum: float = absf(art.dim("upper_arm") - art.dim("forearm")) + character.family.arm_fold_margin

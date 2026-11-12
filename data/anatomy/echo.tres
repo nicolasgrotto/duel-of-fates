@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FighterAnatomy" format=3]
+
+[ext_resource type="Script" path="res://presentation/fighters/fighter_anatomy.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+body_type = 1
+upper_arm_px = 11
+forearm_px = 10
+hand_px = Vector2i(8, 7)
+shoulder_front_fallback = Vector2(2, 4)
+shoulder_back_fallback = Vector2(-3, 4)
+grip_adjust = Vector2(0, 0)

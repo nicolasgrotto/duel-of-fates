@@ -396,6 +396,8 @@ Auditoria 01-F0 (tasks 13 e 14), **aprovada pelo autor em 14/11/2026**. Código 
 
 **Limites:** a mão de trás é medida contra o cabo principal (sem sentido em duas lâminas, blaster e mão livre); glow de tela não aparece em captura; cruzamentos de braços não medidos; o Predestinado Eclipse não entra.
 
+**Perfil anatômico (01-F1a, task 30, 15/11/2026):** `FighterAnatomy` em `data/anatomy/<id>.tres` (18 perfis; Predestinado Eclipse aponta o do Predestinado; a protagonista herda pelo `duplicate()`), referenciado pelo `CharacterData.anatomy`, porque `run.py frames` regrava o `art.tres` derivado a partir do texto da arte base (`variant.write_variant`) e perde campo posto só no derivado. Tipo físico pela fonte (`shoulder_half` do pintor, tabela do §5.3): **magro** Ancião, Soberano, Garça, Vespa, Ceifador e Lince (10–10,5); **intermediário** Guardião, Predestinado, Coldre, Sombra, Espelho, Haste, Eco, Brasa e Corsária (11–12); **musculoso** Sombra Desperta (14); **robusto** Bastião (15,5) e Forja (15). **PT:** Garça, Guardião, Sombra Desperta e Bastião (o único musculoso; Guardião e Garça e Bastião também estão no P6). Revisão dos tipos pelo autor: seguir autorizado em 15/11/2026 sem pausa; a classificação fica aberta a ajuste.
+
 ---
 
 ## Programa comum (bloco idêntico nos três planos)

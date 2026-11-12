@@ -281,8 +281,9 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 	_place("torso", pelvis, pose.torso_angle)
 	_place("chest", chest, pose.torso_angle)
 	_place("head", head_base, head_rotation)
-	var front_shoulder: Vector2 = ArmGeometry.shoulder(pose, art, true)
-	var back_shoulder: Vector2 = ArmGeometry.shoulder(pose, art, false)
+	var anatomy: FighterAnatomy = character.anatomy if character != null else null
+	var front_shoulder: Vector2 = ArmGeometry.shoulder(pose, art, true, anatomy)
+	var back_shoulder: Vector2 = ArmGeometry.shoulder(pose, art, false, anatomy)
 	_place("shoulder_front", front_shoulder, pose.torso_angle)
 	_place("shoulder_back", back_shoulder, pose.torso_angle)
 	front_hand = pose.grip

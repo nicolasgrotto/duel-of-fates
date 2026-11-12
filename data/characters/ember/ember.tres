@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://data/characters/common/aerial_heavy.tres" id="8_aerial_heavy"]
 [ext_resource type="Resource" path="res://data/characters/ember/ember_ai.tres" id="9_ai"]
 [ext_resource type="Resource" path="res://assets/characters/ember_drawn/art.tres" id="10_art"]
+[ext_resource type="Resource" path="res://data/anatomy/ember.tres" id="anatomy"]
 [ext_resource type="Resource" path="res://data/families/striker.tres" id="11_family"]
 [ext_resource type="Resource" path="res://data/finisher_pools/striker.tres" id="finisher_pool"]
 [ext_resource type="Script" path="res://data/ability_data.gd" id="12_ability"]
@@ -266,6 +267,7 @@ ability_key = "ABILITY_EMBER"
 secret = false
 selectable = true
 art = ExtResource("10_art")
+anatomy = ExtResource("anatomy")
 portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 finisher_pool = ExtResource("finisher_pool")

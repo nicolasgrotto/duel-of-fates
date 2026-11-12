@@ -1482,7 +1482,7 @@ func _off_blade_depth() -> float:
 
 func _within_off_reach(hand: Vector2) -> Vector2:
 	var art: FighterArt = character.art
-	var shoulder: Vector2 = Vector2.UP * art.dim("torso_length") + ArmGeometry.BACK_SHOULDER
+	var shoulder: Vector2 = Vector2.UP * art.dim("torso_length") + FighterAnatomy.of(character.anatomy).shoulder_back_fallback
 	var radius: float = (art.dim("upper_arm") + art.dim("forearm")) * family.arm_reach
 	return shoulder + (hand - shoulder).limit_length(radius)
 

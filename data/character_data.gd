@@ -80,6 +80,7 @@ enum LockStyle { BLADE, FLOW_HOLD }
 
 @export_group("Look")
 @export var art: FighterArt
+@export var anatomy: FighterAnatomy
 @export var portrait: Texture2D
 @export var family: MotionFamily
 @export var weapon: WeaponData

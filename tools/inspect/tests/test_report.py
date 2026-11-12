@@ -9,6 +9,7 @@ import support  # noqa: F401
 import ghost
 import leftovers
 import live
+import sheets
 
 
 def _tick(frame, frame_category="guard", distance=0.1, outside=(), pieces=()):
@@ -80,6 +81,23 @@ class GhostTest(unittest.TestCase):
                 Image.fromarray(image, "RGBA").save(os.path.join(folder, name + ".png"))
             counts = ghost.pixels(folder, {name: name + ".png" for name in ("frame", "rig", "effects")})
         self.assertEqual(counts, {"frame": 8, "rig": 4, "rig_outside_frame": 2, "rig_over_frame": 2, "effects": 0})
+
+
+
+class BodyTypeSheetTest(unittest.TestCase):
+    def test_body_type_comes_from_the_anatomy_profile(self):
+        self.assertEqual(sheets.body_type("heron"), "slim")
+        self.assertEqual(sheets.body_type("guardian"), "medium")
+        self.assertEqual(sheets.body_type("awakened_shadow"), "muscular")
+        self.assertEqual(sheets.body_type("bastion"), "robust")
+        self.assertEqual(sheets.body_type("foretold_eclipse"), "medium")
+        self.assertIsNone(sheets.body_type("no_such_fighter"))
+
+    def test_rows_group_by_body_type_keeping_the_order_inside_each_type(self):
+        rows = {"bastion": 1, "guardian": 2, "heron": 3, "shadow": 4, "unknown": 5}
+        types = {"bastion": "robust", "guardian": "medium", "heron": "slim", "shadow": "medium"}
+        self.assertEqual(list(sheets.group_by_body_type(rows, types)), ["heron", "guardian", "shadow", "bastion", "unknown"])
+        self.assertEqual(sheets.labels_for({"heron": 0, "unknown": 0}, types), {"heron": "heron (slim)", "unknown": "unknown"})
 
 
 if __name__ == "__main__":

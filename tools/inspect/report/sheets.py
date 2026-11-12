@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 from PIL import Image, ImageDraw
 
@@ -12,6 +13,11 @@ BACKGROUND = (24, 24, 28)
 TEXT = (230, 230, 210)
 MISSING = (90, 30, 30)
 SCALES = (1, 4, 8)
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+BODY_TYPES = ["slim", "medium", "muscular", "robust"]
+DEFAULT_BODY_TYPE = 1
+ANATOMY_REFERENCE = re.compile(r'path="res://(data/anatomy/[^"]+\.tres)"')
+BODY_TYPE_LINE = re.compile(r"^body_type = ([0-9]+)$", re.MULTILINE)
 Q12_ORDER = ["guard", "attack_1", "attack_2", "attack_3", "defense", "hit", "walk_1", "walk_2", "walk_3", "walk_4", "dodge_1", "dodge_2"]
 
 
@@ -62,7 +68,30 @@ def face_crop(folder, entry):
     return image.crop((x - FACE_HALF, y - FACE_HALF, x + FACE_HALF, y + FACE_HALF))
 
 
-def grid(tiles, characters, columns, tile_size, scale):
+def body_type(character, root=ROOT):
+    data = os.path.join(root, "data", "characters", character, f"{character}.tres")
+    if not os.path.exists(data):
+        return None
+    with open(data, encoding="utf-8") as handle:
+        found = ANATOMY_REFERENCE.search(handle.read())
+    if not found:
+        return None
+    with open(os.path.join(root, *found.group(1).split("/")), encoding="utf-8") as handle:
+        value = BODY_TYPE_LINE.search(handle.read())
+    return BODY_TYPES[int(value.group(1)) if value else DEFAULT_BODY_TYPE]
+
+
+def group_by_body_type(rows, types):
+    rank = {name: index for index, name in enumerate(BODY_TYPES)}
+    ordered = sorted(rows, key=lambda character: rank.get(types.get(character), len(BODY_TYPES)))
+    return {character: rows[character] for character in ordered}
+
+
+def labels_for(rows, types):
+    return {character: f"{character} ({types[character]})" if types.get(character) else character for character in rows}
+
+
+def grid(tiles, characters, columns, tile_size, scale, labels=None):
     width = LABEL_WIDTH + len(columns) * (tile_size[0] * scale + GAP)
     height = LABEL_HEIGHT + len(characters) * (tile_size[1] * scale + GAP)
     sheet = Image.new("RGB", (width, height), BACKGROUND)
@@ -71,7 +100,7 @@ def grid(tiles, characters, columns, tile_size, scale):
         draw.text((LABEL_WIDTH + index * (tile_size[0] * scale + GAP) + 2, 1), name, fill=TEXT)
     for row, character in enumerate(characters):
         top = LABEL_HEIGHT + row * (tile_size[1] * scale + GAP)
-        draw.text((4, top + 4), character, fill=TEXT)
+        draw.text((4, top + 4), (labels or {}).get(character, character), fill=TEXT)
         for index, name in enumerate(columns):
             left = LABEL_WIDTH + index * (tile_size[0] * scale + GAP)
             tile = tiles.get((character, name))
@@ -82,7 +111,7 @@ def grid(tiles, characters, columns, tile_size, scale):
     return sheet
 
 
-def build_sheet(folder, rows, columns, box, scale):
+def build_sheet(folder, rows, columns, box, scale, labels=None):
     tiles = {}
     for character, cells in rows.items():
         for name in columns:
@@ -90,7 +119,7 @@ def build_sheet(folder, rows, columns, box, scale):
             if tile is not None:
                 tiles[(character, name)] = tile
     size = (box[2] - box[0], box[3] - box[1])
-    return grid(tiles, list(rows), columns, size, scale)
+    return grid(tiles, list(rows), columns, size, scale, labels)
 
 
 def build_faces(folder, rows, columns, scale):
@@ -113,9 +142,11 @@ def write_sheets(folder, ids=None):
             rows = select(rows, ids)
             if not rows:
                 continue
+            types = {character: body_type(character) for character in rows}
+            rows = group_by_body_type(rows, types)
             columns = column_order(rows, preferred)
             path = os.path.join(target, f"{kind}_{light}_x1.png")
-            build_sheet(folder, rows, columns, BODY_BOX, 1).save(path)
+            build_sheet(folder, rows, columns, BODY_BOX, 1, labels_for(rows, types)).save(path)
             written.append(path)
             for character in rows:
                 for scale in SCALES[1:]:
