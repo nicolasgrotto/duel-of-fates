@@ -106,6 +106,22 @@ Nas missões, a câmera mantém o zoom uniforme de 1,8 e acompanha a nave com an
 
 - **Teste da silhueta**: pintado de preto, cada personagem continua reconhecível. Resolvem isso: capuz (levantado, pontudo, fundo, ausente), comprimento da roupa (capa até o chão, túnica curta), largura dos ombros, ombreiras, cachecol, postura e, principalmente, a **forma de segurar a lâmina** (guarda alta, baixa, invertida, haste longa, duas lâminas, bastão duplo).
 - O detalhe interno nunca compete com a silhueta: costuras, fivelas e faixas ficam discretas; o que muda a silhueta tem prioridade.
+
+### Tipo físico e espessura dos braços (task 30, plano 01 §5.3)
+
+Cada lutador tem um perfil anatômico (`FighterAnatomy`, `data/anatomy/<id>.tres`) com um **tipo físico**, classificado pela fonte (a largura de ombro `shoulder_half` do pintor), que dá a referência das espessuras. Em pixels renderizados, na escala do duelo:
+
+| Tipo | Braço | Largura de ombro (`shoulder_half`) | Elenco |
+|---|---:|---:|---|
+| Magro | 4–5 px | 10–10,5 u (~14 px) | Ancião, Soberano, Garça, Vespa, Ceifador, Lince |
+| Intermediário | 5 px | 11–12 u | Guardião, Predestinado (e Eclipse), Coldre, Sombra, Espelho, Haste, Eco, Brasa, Corsária |
+| Musculoso | 6 px | 13–14 u | Sombra Desperta |
+| Robusto | 7 px | 15–16 u | Bastião, Forja |
+
+- A fonte decide: diferença maior que 1 px da tabela é registrada com o motivo. Nenhuma redução ou aumento global.
+- O antebraço é ~1 px mais fino que o braço; a mão fechada acompanha o antebraço.
+- **Juntas**: o ombro nasce dentro da manga do corpo desenhado, nunca no pescoço; o cotovelo e o punho são juntas arredondadas, com a dobra coberta pela manga, para a emenda não aparecer ao girar. A posição do ombro vem da âncora do quadro desenhado (contrato C1, plano 01) e, só onde o manequim aparece, do ombro de reserva do perfil.
+- Os valores de hoje (braço 11 px e antebraço 10 px; Bastião e Forja 13 e 12) estão no perfil como estado atual, sem mudança visual; o alvo da tabela entra na correção dos braços (plano 01, 01-F2b).
 - Descrição de cada personagem em [content/CHARACTERS.md](../content/CHARACTERS.md).
 
 ## Paleta
