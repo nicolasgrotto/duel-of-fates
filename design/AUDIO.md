@@ -24,11 +24,13 @@ Segue [DESIGN.md](../DESIGN.md). Som e música são parte da sensação do duelo
 - **Ignição** no começo do round e **desligar** no K.O. do derrotado (tom caindo).
 - **Golpe**: "whoosh" elétrico; o forte é mais grave e longo.
 - **Acerto**: estalo elétrico curto com um baque grave.
-- **Bloqueio**: metálico e elétrico. **Choque**: o mais forte dos contatos. **Choque entre técnicas**: ainda mais grave e alto.
+- **Bloqueio**: metálico e elétrico. **Bloqueio de forte** (`block_heavy`): o mesmo metal mais grave e mais longo, com um baque por baixo; fica entre o bloqueio e o acerto forte, abaixo do choque. **Choque**: o mais forte dos contatos. **Choque entre técnicas**: ainda mais grave e alto.
 - **Parry**: tom metálico claro. **Parry perfeito**: tom claro com o mundo abafado por um instante.
 - **Quebra de guarda**: estalo forte e descendente.
 - **Golpe final**: baque grave, silêncio curto e a lâmina do derrotado apagando.
 - **Lâmina arremessada**: zumbido girando que vai e volta.
+
+- **Variações de impacto** (task 29): `hit_light`, `hit_heavy`, `block`, `block_heavy` e `clash` têm três arquivos cada (o original e `_2`, `_3`), com o mesmo nível de pico e timbre levemente deslocado (parciais e baque de ±3 a 6%, estalos de outra semente). `SoundBank.variants` lista os arquivos; `AudioDirector.play` sorteia um com o RNG global da Godot, só na apresentação, nunca com o da simulação. A variação de altura de ±5% continua por cima.
 
 ## Disputa de lâminas
 

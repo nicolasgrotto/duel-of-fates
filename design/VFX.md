@@ -5,7 +5,7 @@ Segue [ART_DIRECTION.md](ART_DIRECTION.md). Poderes em [content/POWERS.md](../co
 ## Princípios
 
 - Efeitos são **curtos e fortes**. Nenhum efeito de combate passa de ~0,5 s, exceto o K.O. e os canais de poder (que duram o canal).
-- A **intensidade acompanha a importância**: golpe leve < bloqueio < golpe forte < quebra de guarda < choque < K.O.
+- A **intensidade acompanha a importância**: golpe leve < bloqueio < bloqueio de forte < golpe forte < quebra de guarda < choque < K.O.
 - O efeito **nunca esconde** o que o oponente está fazendo.
 - **Cor**: faíscas de impacto brancas e amarelo-claras; luz de impacto na cor da lâmina de quem atacou (no choque, as duas cores); efeitos de poder na cor do **tier** de quem lança.
 - Efeitos são **apresentação**: reagem aos eventos da simulação e nunca mudam o resultado.
@@ -48,7 +48,8 @@ HUD       → barras, avisos
 | Luz da lâmina | sempre | uma luz por lâmina, com limite por cena: corpo, chão e ambiente | — | — |
 | Faísca de acerto | rápido acerta | 6–10 faíscas, luz pequena | — | — |
 | Impacto pesado | forte acerta | 12–16 faíscas, luz média | leve | fraco |
-| Faísca de bloqueio | bloqueio | 10–16 faíscas, luz média | muito leve | — |
+| Faísca de bloqueio | bloqueio de rápido | 10–16 faíscas, luz média | muito leve | — |
+| Bloqueio de forte | bloqueio de golpe forte | 10–16 faíscas na força do forte (13–21), luz média, vibração curta e fraca | leve | — |
 | Quebra de guarda | guarda quebra | 18–24 faíscas, luz forte | médio | fraco |
 | Choque | clash | 24–32 faíscas, luz forte nas duas cores | forte | médio |
 | Golpe final | K.O. | flash, tremor máximo, punch-in, câmera lenta | máximo | máximo |
@@ -182,7 +183,7 @@ Nada disso muda comprimento, hitbox ou pose: tudo vem dos dados e a simulação 
 
 ## Receitas e implementação provisória
 
-As contagens de faíscas, tremor, flash e punch-in deste catálogo estão em `data/balance/effects_config.tres`, uma receita por evento. O glow de tela do `WorldEnvironment` é sutil (ver ARCHITECTURE, verificação do renderer). Letterbox e câmera lenta já funcionam; a dessaturação do parry perfeito entra na fase 3.
+As contagens de faíscas, tremor, flash e punch-in deste catálogo estão em `data/balance/effects_config.tres`, uma receita por evento. O bloqueio tem duas: `block` (rápido) e `block_heavy`, escolhida por `CombatEvent.heavy` (task 29, achado G-F1). `block_heavy` fica entre o bloqueio e o forte que acerta: tremor 3 por 0,12 s e vibração 0,15/0,3 por 0,12 s, sem flash nem punch-in, que continuam só no forte que acerta e acima. O parry de forte **não** ganhou receita própria: o anel, a lâmina clareando e o tom claro já o separam do bloqueio, e o parry perfeito continua sendo o degrau acima (reavaliar no portão do autor se ainda soar igual). Nenhum efeito novo no rápido. O glow de tela do `WorldEnvironment` é sutil (ver ARCHITECTURE, verificação do renderer). Letterbox e câmera lenta já funcionam; a dessaturação do parry perfeito entra na fase 3.
 
 ## Finalizações cinematográficas
 
