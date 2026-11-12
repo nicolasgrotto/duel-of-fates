@@ -152,6 +152,7 @@ dodge_passes_through = false
 double_jump_ratio = 0.700000000
 eclipse_eyes = true
 family = @res://data/families/aggressor.tres
+finisher_pool = @res://data/finisher_pools/aggressor.tres
 finisher_style = null
 flow = 5
 forward_heavy.@type = "MoveData"

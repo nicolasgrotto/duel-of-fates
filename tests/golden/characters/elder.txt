@@ -187,6 +187,7 @@ dodge_passes_through = false
 double_jump_ratio = 0.700000000
 eclipse_eyes = false
 family = @res://data/families/guardian.tres
+finisher_pool = @res://data/finisher_pools/guardian.tres
 finisher_style = @res://data/finisher_styles/elder.tres
 flow = 8
 forward_heavy.@type = "MoveData"

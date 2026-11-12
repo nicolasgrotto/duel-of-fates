@@ -255,6 +255,7 @@ dodge_passes_through = true
 double_jump_ratio = 0.700000000
 eclipse_eyes = false
 family = @res://data/families/dancer.tres
+finisher_pool = @res://data/finisher_pools/dancer.tres
 finisher_style = @res://data/finisher_styles/heron.tres
 flow = 3
 forward_heavy.@type = "MoveData"

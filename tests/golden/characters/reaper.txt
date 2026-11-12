@@ -151,6 +151,7 @@ dodge_passes_through = false
 double_jump_ratio = 0.700000000
 eclipse_eyes = true
 family = @res://data/families/reaper.tres
+finisher_pool = @res://data/finisher_pools/reaper.tres
 finisher_style = null
 flow = 4
 forward_heavy.@type = "MoveData"

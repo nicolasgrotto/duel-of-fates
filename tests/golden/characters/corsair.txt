@@ -97,6 +97,7 @@ dodge_passes_through = false
 double_jump_ratio = 0.700000000
 eclipse_eyes = false
 family = @res://data/families/versatile.tres
+finisher_pool = @res://data/finisher_pools/versatile.tres
 finisher_style = @res://data/finisher_styles/corsair.tres
 flow = 4
 forward_heavy.@type = "MoveData"

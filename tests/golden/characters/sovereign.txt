@@ -134,6 +134,7 @@ dodge_passes_through = false
 double_jump_ratio = 0.700000000
 eclipse_eyes = true
 family = @res://data/families/fencer.tres
+finisher_pool = @res://data/finisher_pools/fencer.tres
 finisher_style = @res://data/finisher_styles/sovereign.tres
 flow = 9
 forward_heavy.@type = "MoveData"
