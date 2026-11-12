@@ -472,6 +472,7 @@ weapon.@type = "WeaponData"
 weapon.blade_length = 66.000000000
 weapon.blade_width = 0.900000000
 weapon.blaster = null
+weapon.hands = 2
 weapon.hilt = 5
 weapon.hilt_length = 44.000000000
 weapon.hum_detune = 0.020000000
