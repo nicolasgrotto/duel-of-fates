@@ -214,17 +214,50 @@ func test_each_family_offers_exclusive_finishers_that_fit_the_knockout() -> void
 	var config: CombatConfig = DuelFixture.CONFIG
 	for id in DuelMode.CAST + [&"awakened_shadow", &"sovereign", &"elder", &"foretold", &"foretold_eclipse", &"holster"]:
 		var data: CharacterData = DuelFixture.character(id)
-		assert_true(data.family.finisher_pool.size() >= 3, String(id))
-		for value in data.family.finisher_pool:
-			var kind: Finisher.Kind = value as Finisher.Kind
+		assert_true(data.finisher_pool.finishers.size() >= 3, String(id))
+		for kind in data.finisher_pool.kinds():
+			var value: int = kind
 			assert_true(Finisher.is_staged(kind), String(id))
-			seen[kind] = String(data.family.resource_path)
+			seen[kind] = String(data.finisher_pool.resource_path)
 			var motion: FinisherMotion = FinisherMotion.for_kind(kind, data.finisher_style)
 			assert_true(motion != null, "%s %d" % [id, value])
 			var extra: float = config.consequences.long_cinematic_ko_time if Finisher.is_long(kind) else config.consequences.cinematic_ko_time
 			var done: float = maxf(motion.end_time(), motion.reaction.fall_at + FighterView.KNEEL_TIME + FighterView.FALL_DURATION)
 			assert_lt(done, config.ko_duration + extra, "%s %d fits the knockout" % [id, value])
 	assert_eq(seen.size(), 32)
+
+
+func test_every_character_points_at_the_pool_of_its_family() -> void:
+	var ids: Array[StringName] = CharacterRoster.IDS + CharacterRoster.VARIANTS
+	ids.append(&"holster")
+	assert_eq(ids.size(), 19)
+	for id in ids:
+		var data: CharacterData = DuelFixture.character(id)
+		assert_true(data.finisher_pool != null, String(id))
+		assert_eq(data.finisher_pool.id, data.family.id, String(id))
+		assert_eq(data.finisher_pool.resource_path, "res://data/finisher_pools/%s.tres" % data.family.id, String(id))
+
+
+func test_pool_ids_name_existing_finishers() -> void:
+	for path in DirAccess.get_files_at("res://data/finisher_pools"):
+		var pool: FinisherPool = load("res://data/finisher_pools/%s" % path) as FinisherPool
+		for finisher in pool.finishers:
+			var kind: Finisher.Kind = Finisher.kind_of(finisher)
+			assert_ne(kind, Finisher.Kind.NONE, "%s %s" % [pool.id, finisher])
+			assert_eq(Finisher.id_of(kind), finisher)
+
+
+func test_protagonist_inherits_the_pool_of_the_style() -> void:
+	for style in StoryCampaign.CAMPAIGN.styles.size():
+		var campaign: StoryCampaign = StoryCampaign.create("Teste", 0, style, 0, 0, 1)
+		var source: CharacterData = CharacterRoster.character(StoryCampaign.CAMPAIGN.styles[style])
+		assert_eq(campaign.protagonist().finisher_pool, source.finisher_pool, "style %s" % StoryCampaign.CAMPAIGN.styles[style])
+
+
+func test_unfit_twin_blades_fall_back_to_the_execution() -> void:
+	assert_eq(Finisher.suited(Finisher.Kind.TWIN_BLADES, WeaponData.Kind.SINGLE), Finisher.Kind.TWIN_BLADES)
+	assert_eq(Finisher.suited(Finisher.Kind.TWIN_BLADES, WeaponData.Kind.DUAL), Finisher.Kind.EXECUTION)
+	assert_eq(Finisher.suited(Finisher.Kind.SCISSORS, WeaponData.Kind.DUAL), Finisher.Kind.SCISSORS)
 
 
 func test_finishers_the_author_removed_stay_out() -> void:
@@ -310,8 +343,8 @@ func test_deciding_heavy_draws_from_the_family_pool_with_variety() -> void:
 		var duel: DuelFixture = _duel(&"guardian", &"shadow", 1, true, false)
 		duel.step(tick_offset)
 		var result: Dictionary = _heavy(duel, false)
-		var family: PackedInt32Array = DuelFixture.character(&"guardian").family.finisher_pool
-		assert_true(result["finisher"] == Finisher.Kind.TWIN_BLADES or family.has(int(result["finisher"])), str(result["finisher"]))
+		var pool: FinisherPool = DuelFixture.character(&"guardian").finisher_pool
+		assert_true(result["finisher"] == Finisher.Kind.TWIN_BLADES or pool.has_kind(result["finisher"]), str(result["finisher"]))
 		drawn[result["finisher"]] = true
 	assert_gt(float(drawn.size()), 2.0, "the draw varies")
 

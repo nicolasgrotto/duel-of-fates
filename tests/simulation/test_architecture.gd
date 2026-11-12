@@ -2,9 +2,7 @@ extends TestCase
 
 const SIMULATION_ROOT: String = "res://simulation"
 const PRESENTATION_TOKENS: Array[String] = ["MotionFamily", "FinisherStyle", "PoseSolver", ".family", ".finisher_style"]
-const KNOWN_READS: Dictionary = {
-	"res://simulation/combat/consequences.gd": ["MotionFamily", ".family"],
-}
+const KNOWN_READS: Dictionary = {}
 
 
 func test_simulation_reads_no_presentation() -> void:

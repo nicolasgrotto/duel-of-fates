@@ -51,12 +51,11 @@ static func family_finisher(sim: MatchSimulation, killer: FighterState, victim: 
 		return base
 	if move.kind != MoveData.Kind.HEAVY and move.kind != MoveData.Kind.FORWARD_HEAVY:
 		return base
-	var family: MotionFamily = killer.character.family
-	if family == null or family.finisher_pool.is_empty():
+	var pool: FinisherPool = killer.character.finisher_pool
+	if pool == null or pool.finishers.is_empty():
 		return base
 	var options: Array[Finisher.Kind] = [base]
-	for value in family.finisher_pool:
-		options.append(value as Finisher.Kind)
+	options.append_array(pool.kinds())
 	options = options.filter(func(kind: Finisher.Kind) -> bool: return Finisher.fits(kind, victim.character.weapon.kind))
 	if options.is_empty():
 		return base

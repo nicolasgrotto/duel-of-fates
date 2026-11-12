@@ -4,6 +4,8 @@ enum Kind { NONE, DASH_THROUGH, WAIST, VERTICAL, DIAGONAL, PULL_CUT, CHARRED, BL
 
 const STAGED: Array[Kind] = [Kind.EXECUTION, Kind.SCISSORS, Kind.STAB, Kind.TWIN_BLADES, Kind.OVERHEAD, Kind.DOUBLE_ROTATION, Kind.WHIRL, Kind.CROSSED_EXECUTION, Kind.PRECISE_SENTENCE, Kind.GUARDIAN_DISARM, Kind.GUARDIAN_RETURN, Kind.GUARDIAN_COUNTER, Kind.GUARDIAN_BOW, Kind.AGGRESSOR_RISING, Kind.AGGRESSOR_THREE, Kind.AGGRESSOR_THROAT, Kind.COLOSSUS_CRUSH, Kind.COLOSSUS_CLEAVE, Kind.COLOSSUS_LEG, Kind.WASP_REVERSE, Kind.WASP_SWARM, Kind.WASP_CROSS, Kind.WASP_SPIRAL, Kind.FENCER_SALUTE, Kind.FENCER_TRIPLE, Kind.FENCER_LINE, Kind.FENCER_HEART, Kind.STRIKER_FEINT, Kind.STRIKER_ANSWER, Kind.STRIKER_BEHIND, Kind.STRIKER_DOUBLE, Kind.DANCER_LEAP, Kind.DANCER_LOW, Kind.DANCER_DESCENT, Kind.REAPER_WHEEL, Kind.REAPER_HOOK, Kind.REAPER_X, Kind.REAPER_CHEST, Kind.VERSATILE_SHOT_CUT, Kind.VERSATILE_TWO_SHOTS, Kind.VERSATILE_POINT_BLANK]
 
+const UNFIT_FALLBACK: Kind = Kind.EXECUTION
+
 const BEHIND: Array[Kind] = [Kind.GUARDIAN_RETURN, Kind.FENCER_LINE, Kind.STRIKER_BEHIND, Kind.DANCER_LEAP]
 
 
@@ -25,3 +27,15 @@ static func is_long(kind: Kind) -> bool:
 
 static func fits(kind: Kind, victim_weapon: WeaponData.Kind) -> bool:
 	return kind != Kind.TWIN_BLADES or victim_weapon == WeaponData.Kind.SINGLE
+
+
+static func suited(kind: Kind, victim_weapon: WeaponData.Kind) -> Kind:
+	return kind if fits(kind, victim_weapon) else UNFIT_FALLBACK
+
+
+static func kind_of(id: StringName) -> Kind:
+	return Kind.get(String(id).to_upper(), Kind.NONE)
+
+
+static func id_of(kind: Kind) -> StringName:
+	return StringName(String(Kind.find_key(kind)).to_lower())

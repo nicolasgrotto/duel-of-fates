@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://data/characters/shadow/shadow_ai.tres" id="9_ai"]
 [ext_resource type="Resource" path="res://assets/characters/shadow_drawn/art.tres" id="10_art"]
 [ext_resource type="Resource" path="res://data/families/aggressor.tres" id="11_family"]
+[ext_resource type="Resource" path="res://data/finisher_pools/aggressor.tres" id="finisher_pool"]
 [ext_resource type="Script" path="res://data/ability_data.gd" id="12_ability"]
 [ext_resource type="Script" path="res://data/powers/power_data.gd" id="14_power"]
 [ext_resource type="Resource" path="res://data/powers/choke.tres" id="p_choke"]
@@ -263,6 +264,7 @@ selectable = true
 art = ExtResource("10_art")
 portrait = ExtResource("portrait")
 family = ExtResource("11_family")
+finisher_pool = ExtResource("finisher_pool")
 weapon = SubResource("shadow_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("shadow_costume_0"), SubResource("shadow_costume_1"), SubResource("shadow_costume_2")])
 blade_colors = PackedColorArray(1.0000, 0.2471, 0.6196, 1, 0.7608, 0.2353, 1.0000, 1, 1.0000, 0.1647, 0.2275, 1)

@@ -167,7 +167,7 @@ func test_every_family_finisher_has_a_named_entry_and_a_wielder_of_that_family()
 		assert_ne(TranslationServer.translate(key), key)
 		kinds[entry.cinematic_finisher] = true
 		var owner: StringName = entry.get_meta(GalleryPanel.FINISHER_WIELDER)
-		assert_true(DuelMode.character(owner).family.finisher_pool.has(entry.cinematic_finisher))
+		assert_true(DuelMode.character(owner).finisher_pool.has_kind(entry.cinematic_finisher))
 		assert_eq(GalleryPanel.wielder_for(entry, DuelMode.character(owner)), &"")
 		if owner != &"guardian":
 			assert_eq(GalleryPanel.wielder_for(entry, DuelMode.character(&"guardian")), owner)

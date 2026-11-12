@@ -84,8 +84,8 @@ static func family_finisher_entries() -> Array[MoveData]:
 	var entries: Array[MoveData] = []
 	for id in FINISHER_WIELDERS:
 		var character: CharacterData = DuelMode.character(id)
-		for value in character.family.finisher_pool:
-			entries.append(_finisher_entry(character.heavy, value as Finisher.Kind, id))
+		for kind in character.finisher_pool.kinds():
+			entries.append(_finisher_entry(character.heavy, kind, id))
 	return entries
 
 

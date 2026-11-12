@@ -3,7 +3,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "data/finishers"
-FAMILY_FOLDER = ROOT / "data/families"
+POOL_FOLDER = ROOT / "data/finisher_pools"
 KIND_ORDER = "data/finisher.gd"
 HEADER = '''[gd_resource type="Resource" script_class="FinisherMotion" format=3]
 
@@ -427,25 +427,25 @@ def motion_text(data):
     return "\n\n".join(parts) + "\n"
 
 
-def set_pool(family, names, order):
-    path = FAMILY_FOLDER / f"{family}.tres"
-    text = path.read_text(encoding="utf-8")
-    values = ", ".join(str(order.index(name)) for name in names)
-    line = f"finisher_pool = PackedInt32Array({values})"
-    text = re.sub(r"^finisher_pool = .*$\n", "", text, flags=re.M)
-    head, marker, tail = text.partition("[resource]\n")
-    lines = tail.split("\n")
-    lines.insert(1, line)
-    path.write_text(head + marker + "\n".join(lines), encoding="utf-8", newline="\n")
+def set_pool(family, names):
+    ids = ", ".join(f'&"{name.lower()}"' for name in names)
+    text = (
+        '[gd_resource type="Resource" script_class="FinisherPool" format=3]\n\n'
+        '[ext_resource type="Script" path="res://data/finisher_pool.gd" id="1_script"]\n\n'
+        '[resource]\n'
+        'script = ExtResource("1_script")\n'
+        f'id = &"{family}"\n'
+        f'finishers = Array[StringName]([{ids}])\n'
+    )
+    (POOL_FOLDER / f"{family}.tres").write_text(text, encoding="utf-8", newline="\n")
 
 
 def main():
-    order = ORDER
     for family, finishers in FAMILIES.items():
         for name, data in finishers.items():
             validate(name, data)
             (FOLDER / f"{name.lower()}.tres").write_text(motion_text(data), encoding="utf-8", newline="\n")
-        set_pool(family, list(finishers), order)
+        set_pool(family, list(finishers))
     print(sum(len(f) for f in FAMILIES.values()), "finishers")
     print("BEHIND", sorted(BEHIND))
 

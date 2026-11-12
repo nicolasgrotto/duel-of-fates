@@ -47,6 +47,9 @@ enum LockStyle { BLADE, FLOW_HOLD }
 @export var aerials_per_jump: int = 1
 @export var can_feint: bool = false
 
+@export_group("Finishers")
+@export var finisher_pool: FinisherPool
+
 @export_group("Ability")
 @export var directional_ability_fallback: bool = true
 @export var ability: AbilityData
