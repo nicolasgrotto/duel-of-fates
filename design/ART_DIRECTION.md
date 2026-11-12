@@ -107,6 +107,15 @@ Nas missões, a câmera mantém o zoom uniforme de 1,8 e acompanha a nave com an
 - **Teste da silhueta**: pintado de preto, cada personagem continua reconhecível. Resolvem isso: capuz (levantado, pontudo, fundo, ausente), comprimento da roupa (capa até o chão, túnica curta), largura dos ombros, ombreiras, cachecol, postura e, principalmente, a **forma de segurar a lâmina** (guarda alta, baixa, invertida, haste longa, duas lâminas, bastão duplo).
 - O detalhe interno nunca compete com a silhueta: costuras, fivelas e faixas ficam discretas; o que muda a silhueta tem prioridade.
 
+### Acessórios pintados no corpo desenhado (task 32 e task 33, plano 03 §6 03-F2)
+
+O quadro desenhado mostra o lutador com o traje padrão. Uma peça do rig que o quadro já mostra é **pintada**: some enquanto o quadro aparece e volta com o manequim (regra única do contrato C3). Assim nada aparece em dobro.
+
+- **Pintadas:** tronco, cabeça, cabelo, coxa, canela, bota e saia; o capuz e a máscara quando a arte original os mostra por padrão; e, declarados por personagem no pipeline, os acessórios estáticos do traje padrão que o quadro traz: a barba do Ancião e da Forja, as ombreiras e as joelheiras do Bastião, as ombreiras da Sombra Desperta.
+- **Continuam do rig:** os acessórios que só um traje alternativo acrescenta (gola, lenço, ombreira, capuz, placa), porque o quadro não os mostra. Eles aparecem por cima do quadro, como parte do traje.
+- Só se declara pintado o que o quadro realmente mostra. Uma peça que o traje padrão não tem nunca entra na lista, nem para esconder uma sobra.
+- Tecidos com física (capa, faixa, cachecol) ficam fora desta regra: a escolha por acessório é a decisão D8 (tasks 34 e 43).
+
 ### Tipo físico e espessura dos braços (task 30, plano 01 §5.3)
 
 Cada lutador tem um perfil anatômico (`FighterAnatomy`, `data/anatomy/<id>.tres`) com um **tipo físico**, classificado pela fonte (a largura de ombro `shoulder_half` do pintor), que dá a referência das espessuras. Em pixels renderizados, na escala do duelo:
