@@ -5,6 +5,7 @@ extends Resource
 @export var hit_light: EffectRecipe
 @export var hit_heavy: EffectRecipe
 @export var block: EffectRecipe
+@export var block_heavy: EffectRecipe
 @export var guard_break: EffectRecipe
 @export var clash: EffectRecipe
 @export var parry: EffectRecipe

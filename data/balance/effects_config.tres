@@ -40,6 +40,17 @@ rumble_weak = 0.4
 rumble_strong = 0.5
 rumble_duration = 0.15
 
+[sub_resource type="Resource" id="block_heavy"]
+script = ExtResource("2_recipe")
+sparks_min = 10
+sparks_max = 16
+spark_speed = 560.0
+shake = 3.0
+shake_duration = 0.12
+rumble_weak = 0.15
+rumble_strong = 0.3
+rumble_duration = 0.12
+
 [sub_resource type="Resource" id="block"]
 script = ExtResource("2_recipe")
 sparks_min = 10
@@ -271,6 +282,7 @@ script = ExtResource("1_script")
 hit_light = SubResource("hit_light")
 hit_heavy = SubResource("hit_heavy")
 block = SubResource("block")
+block_heavy = SubResource("block_heavy")
 guard_break = SubResource("guard_break")
 clash = SubResource("clash")
 parry = SubResource("parry")

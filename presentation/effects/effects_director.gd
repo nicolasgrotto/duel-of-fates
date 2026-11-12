@@ -52,7 +52,7 @@ func _ready() -> void:
 func on_event(event: CombatEvent) -> void:
 	if event.type == CombatEvent.Type.BLADE_LOCK_STARTED or event.type == CombatEvent.Type.BLADE_PRESS_STARTED:
 		_lock_height = -event.position.y
-	var recipe: EffectRecipe = _recipe_for(event)
+	var recipe: EffectRecipe = recipe_for(event)
 	if recipe == null:
 		return
 	var contact: Vector2 = _blade_contact(event, Vector2(event.position.x, -event.position.y))
@@ -70,12 +70,12 @@ func on_event(event: CombatEvent) -> void:
 		rumbled.emit(recipe.rumble_weak, recipe.rumble_strong, recipe.rumble_duration, event.source, event.target)
 
 
-func _recipe_for(event: CombatEvent) -> EffectRecipe:
+func recipe_for(event: CombatEvent) -> EffectRecipe:
 	match event.type:
 		CombatEvent.Type.HIT:
 			return config.hit_heavy if event.heavy else config.hit_light
 		CombatEvent.Type.BLOCK:
-			return config.block
+			return config.block_heavy if event.heavy else config.block
 		CombatEvent.Type.GUARD_BREAK:
 			return config.guard_break
 		CombatEvent.Type.CLASH:

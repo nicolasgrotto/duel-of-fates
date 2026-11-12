@@ -10,6 +10,7 @@ import json
 import subprocess
 import sys
 import os
+import re
 import wave
 
 import numpy as np
@@ -23,6 +24,8 @@ AMBIENCE_SECONDS = 10.0
 SFX_REPORT = {}
 SFX_MODE = False
 THEME_RATE = 22050
+VARIANT_SUFFIX = re.compile(r"_[0-9]+$")
+IMPACT_VARIANTS = ["hit_light", "hit_heavy", "block", "block_heavy", "clash"]
 
 
 def t_axis(seconds, rate=RATE):
@@ -122,10 +125,10 @@ def save(path, signal, rate=RATE, peak=0.89):
             edge = (signal[0] + signal[-1]) / 2
             signal[:ramp] += (edge - signal[0]) * np.linspace(1, 0, ramp) ** 2
             signal[-ramp:] += (edge - signal[-1]) * np.linspace(0, 1, ramp) ** 2
-        name = os.path.basename(path).removesuffix(".wav")
+        name = VARIANT_SUFFIX.sub("", os.path.basename(path).removesuffix(".wav"))
         if name == "clash":
             signal = np.tanh(signal * 3.0)
-        levels = {"clash": 0.84, "hit_light": 0.47, "hit_heavy": 0.61, "block": 0.43,
+        levels = {"clash": 0.84, "hit_light": 0.47, "hit_heavy": 0.61, "block": 0.43, "block_heavy": 0.52,
                   "parry": 0.49, "perfect_parry": 0.55, "guard_break": 0.59,
                   "blade_hum": 0.30, "ignition": 0.62, "extinguish": 0.44,
                   "swing_light": 0.42, "swing_heavy": 0.53, "knockout": 0.72}
@@ -185,6 +188,28 @@ def impact_sounds():
     save("sfx/knockout.wav", 1.4 * thump(55, 1.3, 0.4) + 0.4 * lowpass(noise(1.3), 300) * envelope(1.3, 0.005, 2.0))
     save("sfx/shove.wav", thump(110, 0.22, 0.6) + 0.3 * lowpass(noise(0.22), 500) * envelope(0.22, 0.002, 3.0))
     save("sfx/wound.wav", 1.2 * thump(65, 0.55, 0.5) + 0.6 * crackle(0.55, 0.08) * envelope(0.55, 0.001, 2.0))
+
+
+def impact_voice(name, shift):
+    if name == "hit_light":
+        return crackle(0.25, 0.08) * envelope(0.25, 0.001, 3.0) + 0.9 * thump(95 * shift, 0.25)
+    if name == "hit_heavy":
+        return crackle(0.45, 0.1) * envelope(0.45, 0.001, 2.5) + 1.3 * thump(70 * shift, 0.45, 0.45)
+    if name == "block":
+        metal = partials([f * shift for f in [820, 1290, 2110, 3170]], 0.32, [14, 18, 24, 30])
+        return 0.8 * metal + 0.6 * crackle(0.32, 0.05) * envelope(0.32, 0.001, 3.0)
+    if name == "block_heavy":
+        metal = partials([f * shift for f in [610, 960, 1580, 2390]], 0.42, [10, 13, 18, 24])
+        return 0.8 * metal + 0.6 * crackle(0.42, 0.06) * envelope(0.42, 0.001, 2.8) + 0.9 * thump(85 * shift, 0.42, 0.5)
+    clash = partials([f * shift for f in [640, 1010, 1730, 2650, 3900]], 0.7, [7, 9, 12, 15, 20])
+    return clash + 1.0 * crackle(0.7, 0.12) * envelope(0.7, 0.001, 2.5) + 1.2 * thump(60 * shift, 0.7, 0.5)
+
+
+def impact_variations():
+    save("sfx/block_heavy.wav", impact_voice("block_heavy", 1.0))
+    for name in IMPACT_VARIANTS:
+        for index, shift in ((2, 0.95), (3, 1.04)):
+            save("sfx/%s_%d.wav" % (name, index), impact_voice(name, shift))
 
 
 def blade_lock_sounds():
@@ -533,7 +558,8 @@ if __name__ == "__main__":
     SFX_MODE = True
     generators = [blade_sounds, impact_sounds, blade_lock_sounds, body_sounds,
                   interface_sounds, power_sounds, instinct_sounds,
-                  singularity_sounds, bolt_sounds, infiltration_sounds, space_sounds]
+                  singularity_sounds, bolt_sounds, infiltration_sounds, space_sounds,
+                  impact_variations]
     for generate in generators:
         generate()
     if args.verify:
@@ -542,9 +568,12 @@ if __name__ == "__main__":
         for generate in generators:
             generate()
         assert original == SFX_REPORT, "Sound effects are not reproducible"
-    assert SFX_REPORT["sfx/clash.wav"]["peak_dbfs"] > max(SFX_REPORT["sfx/" + name + ".wav"]["peak_dbfs"] for name in ["block", "hit_light", "hit_heavy", "parry", "perfect_parry"])
-    assert SFX_REPORT["sfx/clash.wav"]["rms_dbfs"] > max(SFX_REPORT["sfx/" + name + ".wav"]["rms_dbfs"] for name in ["block", "hit_light", "hit_heavy", "parry", "perfect_parry"])
-    with open(os.path.join(ROOT, "tools/audio/sfx_manifest.json"), "w", encoding="utf-8") as report:
+    contacts = ["block", "block_heavy", "hit_light", "hit_heavy", "parry", "perfect_parry"]
+    contact_files = ["sfx/%s.wav" % name for name in contacts] + ["sfx/%s_%d.wav" % (name, index) for name in IMPACT_VARIANTS if name != "clash" for index in (2, 3)]
+    for clash in ["sfx/clash.wav", "sfx/clash_2.wav", "sfx/clash_3.wav"]:
+        assert SFX_REPORT[clash]["peak_dbfs"] > max(SFX_REPORT[path]["peak_dbfs"] for path in contact_files), clash
+        assert SFX_REPORT[clash]["rms_dbfs"] > max(SFX_REPORT[path]["rms_dbfs"] for path in contact_files), clash
+    with open(os.path.join(ROOT, "tools/audio/sfx_manifest.json"), "w", encoding="utf-8", newline="\n") as report:
         json.dump(SFX_REPORT, report, indent=2, sort_keys=True)
         report.write("\n")
     if not args.sfx:

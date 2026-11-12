@@ -12,7 +12,6 @@ const KNOCKOUT_MUFFLE: float = 1.1
 const LOCK_DUCK: float = 0.5
 const PITCH_JITTER: float = 0.05
 const SOUNDS: Dictionary = {
-	CombatEvent.Type.BLOCK: &"block",
 	CombatEvent.Type.GUARD_BREAK: &"guard_break",
 	CombatEvent.Type.PARRY: &"parry",
 	CombatEvent.Type.RESPONSE: &"parry",
@@ -189,6 +188,8 @@ func on_event(event: CombatEvent) -> void:
 	match event.type:
 		CombatEvent.Type.HIT:
 			AudioDirector.play(&"hit_heavy" if event.heavy else &"hit_light", at, 0.0, randf_range(0.95, 1.05))
+		CombatEvent.Type.BLOCK:
+			AudioDirector.play(block_sound(event), at, 0.0, randf_range(1.0 - PITCH_JITTER, 1.0 + PITCH_JITTER))
 		CombatEvent.Type.PERFECT_PARRY:
 			AudioDirector.muffle(sim.config.perfect_parry_slow_motion)
 		CombatEvent.Type.BLADE_LOCK_STARTED, CombatEvent.Type.BLADE_PRESS_STARTED:
@@ -220,6 +221,10 @@ func on_event(event: CombatEvent) -> void:
 		CombatEvent.Type.EXHAUSTION:
 			AudioDirector.play(&"exhaustion", views[event.source].global_position)
 	_on_flow_event(event, at)
+
+
+static func block_sound(event: CombatEvent) -> StringName:
+	return &"block_heavy" if event.heavy else &"block"
 
 
 func _on_flow_event(event: CombatEvent, at: Vector2) -> void:

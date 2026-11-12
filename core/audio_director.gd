@@ -64,7 +64,7 @@ func _exit_tree() -> void:
 
 
 func play(id: StringName, at: Vector2, volume_db: float = 0.0, pitch: float = 1.0, bus: StringName = &"Effects") -> void:
-	var sound: AudioStream = BANK.stream(id)
+	var sound: AudioStream = BANK.pick(id, randi())
 	if sound == null:
 		return
 	var voice: AudioStreamPlayer2D = _voices[_next_voice]
