@@ -419,11 +419,15 @@ func _draw_projectile(projectile: Projectile) -> void:
 func _draw_spinning_blade(at: Vector2, spin: float, half: float, tint: Color) -> void:
 	var direction: Vector2 = Vector2.from_angle(spin) * half
 	var glow: float = EFFECTS.reduced_glow_scale if reduced else 1.0
-	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_wide_alpha * glow), EFFECTS.blade_halo_wide_width)
-	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_outer_alpha * glow), EFFECTS.blade_halo_outer_width)
-	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_inner_alpha * glow), EFFECTS.blade_halo_inner_width)
-	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_color_alpha), EFFECTS.blade_color_width)
-	draw_line(at - direction, at + direction, Color.WHITE, EFFECTS.blade_core_width)
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_wide_alpha * glow), _thrown_width(BladeView.Layer.WIDE))
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_outer_alpha * glow), _thrown_width(BladeView.Layer.OUTER))
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_halo_inner_alpha * glow), _thrown_width(BladeView.Layer.INNER))
+	draw_line(at - direction, at + direction, Color(tint, EFFECTS.blade_color_alpha), _thrown_width(BladeView.Layer.COLOR))
+	draw_line(at - direction, at + direction, Color.WHITE, _thrown_width(BladeView.Layer.CORE))
+
+
+static func _thrown_width(layer: BladeView.Layer) -> float:
+	return BladeView.stacked_pixels(EFFECTS, 1.0, 1.0, layer) * EFFECTS.units_per_pixel
 
 
 func _draw_dual_throw(projectile: Projectile, at: Vector2, weapon: WeaponData, tint: Color) -> void:

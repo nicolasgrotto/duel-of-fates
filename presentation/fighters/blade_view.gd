@@ -1,6 +1,8 @@
 class_name BladeView
 extends Node2D
 
+enum Layer { WIDE, OUTER, INNER, COLOR, CORE }
+
 const DEFAULT_CONFIG: EffectsConfig = preload("res://data/balance/effects_config.tres")
 const THINNEST: float = 0.6
 const OUTER_WIDTH: float = 11.0
@@ -20,6 +22,7 @@ const EYE_HALO_ALPHA: float = 0.25
 const GLINT_SIZE: float = 9.0
 const GLINT_CORE: float = 2.0
 const EMITTER_ALPHA: float = 0.9
+const LAYER_STEP: float = 2.0
 
 var config: EffectsConfig = DEFAULT_CONFIG
 var color: Color = Color.WHITE
@@ -149,11 +152,11 @@ func _draw_blade(base: Vector2, tip: Vector2, tint: Color) -> void:
 	var boost: float = 1.0 + flare * FLARE_GROWTH
 	var thickness: float = maxf(width_scale, THINNEST)
 	if wide_halo:
-		_pixel_beam(base, tip, layer_pixels(config.blade_halo_wide_width * thickness * boost, grid), Color(tint, config.blade_halo_wide_alpha * alpha * boost), 0)
-	_pixel_beam(base, tip, layer_pixels(config.blade_halo_outer_width * thickness * boost, grid), Color(tint, config.blade_halo_outer_alpha * alpha * boost), 0)
-	_pixel_beam(base, tip, layer_pixels(config.blade_halo_inner_width * thickness * boost, grid), Color(tint, config.blade_halo_inner_alpha * alpha * boost), 1)
-	_pixel_beam(base, tip, layer_pixels(config.blade_color_width * thickness, grid), Color(tint, config.blade_color_alpha), 1)
-	_pixel_beam(base, tip, config.blade_core_width * thickness / grid, Color.WHITE, 2)
+		_pixel_beam(base, tip, stacked_pixels(config, thickness, boost, Layer.WIDE), Color(tint, config.blade_halo_wide_alpha * alpha * boost), 0)
+	_pixel_beam(base, tip, stacked_pixels(config, thickness, boost, Layer.OUTER), Color(tint, config.blade_halo_outer_alpha * alpha * boost), 0)
+	_pixel_beam(base, tip, stacked_pixels(config, thickness, boost, Layer.INNER), Color(tint, config.blade_halo_inner_alpha * alpha * boost), 1)
+	_pixel_beam(base, tip, stacked_pixels(config, thickness, boost, Layer.COLOR), Color(tint, config.blade_color_alpha), 1)
+	_pixel_beam(base, tip, stacked_pixels(config, thickness, boost, Layer.CORE), Color.WHITE, 2)
 	var cell: Vector2 = Vector2(grid, grid)
 	draw_rect(Rect2(base.snapped(cell) - cell, cell * 2.0), Color(Color.WHITE, EMITTER_ALPHA))
 
@@ -186,6 +189,29 @@ func _pixel_beam(base: Vector2, tip: Vector2, pixels: float, tint: Color, taper:
 static func layer_pixels(units: float, grid: float) -> float:
 	var whole: int = maxi(int(round(units / grid)), 1)
 	return float(whole if whole % 2 == 1 else whole + 1)
+
+
+static func layer_units(effects: EffectsConfig, layer: Layer) -> float:
+	match layer:
+		Layer.WIDE:
+			return effects.blade_halo_wide_width
+		Layer.OUTER:
+			return effects.blade_halo_outer_width
+		Layer.INNER:
+			return effects.blade_halo_inner_width
+		Layer.COLOR:
+			return effects.blade_color_width
+	return effects.blade_core_width
+
+
+static func stacked_pixels(effects: EffectsConfig, thickness: float, boost: float, layer: Layer) -> float:
+	var outer: float = INF
+	var pixels: float = 1.0
+	for index in layer + 1:
+		var growth: float = boost if index <= Layer.INNER else 1.0
+		pixels = maxf(minf(layer_pixels(layer_units(effects, index) * thickness * growth, effects.units_per_pixel), outer - LAYER_STEP), 1.0)
+		outer = pixels
+	return pixels
 
 
 func _draw_reflection(base: Vector2, tip: Vector2, tint: Color) -> void:

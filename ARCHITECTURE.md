@@ -433,7 +433,7 @@ Implementação provisória (fases 1 e 2, arte de formas simples, substituída n
 
 ### Lâmina, cabos e medição (task 23)
 
-- `BladeView` desenha núcleo, cor e halo em degraus, com larguras em unidades (`EffectsConfig`, grupo Blade layers) convertidas em número ímpar de pixels por `layer_pixels`. Nada lê a grade por constante: vale `EffectsConfig.units_per_pixel`. `wide_halo` acrescenta o degrau largo quando não há glow de tela. `advance_flicker` só depende do tempo próprio e de `reduced`.
+- `BladeView` desenha núcleo, cor e halo em degraus, com larguras em unidades (`EffectsConfig`, grupo Blade layers) convertidas em número ímpar de pixels por `layer_pixels`; `stacked_pixels(effects, espessura, flare, BladeView.Layer)` calcula de fora para dentro (halo largo, externo, interno, cor, núcleo) e limita cada camada a 2 px menos que a de fora, para todas, núcleo inclusive, serem inteiras, ímpares e visíveis (task 31). A lâmina arremessada (`PowerView._draw_spinning_blade`) usa as mesmas larguras, com espessura 1. Nada lê a grade por constante: vale `EffectsConfig.units_per_pixel`. `wide_halo` acrescenta o degrau largo quando não há glow de tela. `advance_flicker` só depende do tempo próprio e de `reduced`.
 - `BladeTrail` guarda os segmentos e decide a faixa pela idade (`band_alpha`, `band_base`).
 - `FighterView` tem uma `PointLight2D` e, para Vespa, Brasa e Ceifador (armas `DUAL` e `STAFF`), uma segunda opcional. `FighterView.assign_lights(views, limite)`, chamada por `DuelScreen`, reparte o limite por cena e dá prioridade à primeira lâmina de cada lutador.
 - `EffectsDirector.contact_force` traduz o evento existente em força das faíscas. Nenhum evento novo, nenhuma mudança em `simulation/`.

@@ -34,6 +34,36 @@ func test_layer_widths_are_odd_pixel_counts() -> void:
 		assert_eq(pixels % 2, 1, "%.0f u" % units)
 
 
+func test_every_layer_is_odd_and_shows_a_pixel_on_each_side() -> void:
+	for id in _all_ids():
+		var weapon: WeaponData = load(CharacterRoster.path(id)).weapon
+		var thickness: float = maxf(weapon.blade_width, BladeView.THINNEST)
+		for boost in [1.0, 1.0 + BladeView.FLARE_GROWTH]:
+			var outer: float = INF
+			for layer in BladeView.Layer.values():
+				var pixels: float = BladeView.stacked_pixels(EFFECTS, thickness, boost, layer)
+				assert_eq(int(pixels) % 2, 1, "%s layer %d is odd" % [id, layer])
+				assert_eq(pixels, floorf(pixels), "%s layer %d is whole" % [id, layer])
+				assert_true(pixels <= outer - BladeView.LAYER_STEP, "%s layer %d nests" % [id, layer])
+				outer = pixels
+
+
+func test_core_follows_the_same_pixel_rule() -> void:
+	assert_eq(BladeView.stacked_pixels(EFFECTS, 1.0, 1.0, BladeView.Layer.CORE), 3.0)
+	assert_eq(BladeView.stacked_pixels(EFFECTS, 0.75, 1.0, BladeView.Layer.CORE), 1.0, "the wasp keeps its color band")
+	assert_eq(BladeView.stacked_pixels(EFFECTS, 1.8, 1.0, BladeView.Layer.CORE), 5.0)
+
+
+func test_blade_widths_keep_the_order_of_the_weapons() -> void:
+	var widths: Dictionary = {}
+	for id in [&"wasp", &"guardian", &"bastion", &"forge"]:
+		var weapon: WeaponData = load(CharacterRoster.path(id)).weapon
+		widths[id] = BladeView.stacked_pixels(EFFECTS, maxf(weapon.blade_width, BladeView.THINNEST), 1.0, BladeView.Layer.INNER)
+	assert_lt(widths[&"wasp"], widths[&"guardian"])
+	assert_lt(widths[&"guardian"], widths[&"bastion"])
+	assert_lt(widths[&"bastion"], widths[&"forge"])
+
+
 func test_flicker_breathes_and_reduced_effects_stops_it() -> void:
 	var blade: BladeView = BladeView.new()
 	var seen: Dictionary = {}
