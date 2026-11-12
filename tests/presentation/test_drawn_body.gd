@@ -198,14 +198,51 @@ func test_frames_of_the_state_category_win_over_a_closer_frame() -> void:
 	assert_eq(frames.nearest(key), 1, "without a category the closest frame wins")
 	assert_eq(frames.nearest(key, -1, &"guard"), 0, "standing keeps the guard frame")
 	assert_eq(frames.nearest(key, 0, &"walk"), 1, "walking leaves the guard frame")
-	assert_eq(frames.nearest(key, -1, &"dodge"), 1, "a category without frames falls back to every frame")
+	assert_eq(frames.nearest(key, -1, &"dodge"), -1, "a category without frames uses the mannequin")
+	assert_eq(frames.nearest(key, 1, BodyFrameSet.MANNEQUIN), -1, "a state without frames uses the mannequin")
+
+
+func test_every_state_has_a_category_or_the_mannequin() -> void:
 	var fighter: FighterState = FighterState.new()
-	fighter.state = FighterState.State.IDLE
-	assert_eq(BodyFrameSet.category_for(fighter), &"guard")
-	fighter.state = FighterState.State.HEAVY_ATTACK
-	assert_eq(BodyFrameSet.category_for(fighter), &"attack")
-	fighter.state = FighterState.State.JUMPING
-	assert_eq(BodyFrameSet.category_for(fighter), &"")
+	var expected: Dictionary = {
+		FighterState.State.IDLE: &"guard", FighterState.State.WALKING: &"walk", FighterState.State.ATTACKING: &"attack",
+		FighterState.State.HEAVY_ATTACK: &"attack", FighterState.State.BLADE_LOCK: &"attack", FighterState.State.BLOCKING: &"defense",
+		FighterState.State.HIT: &"hit", FighterState.State.STAGGERED: &"hit", FighterState.State.STUNNED: &"hit", FighterState.State.DODGING: &"dodge",
+	}
+	for state: int in FighterState.State.values():
+		fighter.state = state
+		assert_eq(BodyFrameSet.category_for(fighter), expected.get(state, BodyFrameSet.MANNEQUIN), "state %s" % FighterState.State.keys()[state])
+
+
+func test_each_category_has_its_own_distance_limit() -> void:
+	var frames: BodyFrameSet = _frames_with([PackedFloat32Array([0, 0, 0, 0, 0, 0])])
+	frames.frames[0].id = &"walk_1"
+	frames.frames.append(_frame(&"attack_1", PackedFloat32Array([0, 0, 0, 0, 0, 0])))
+	var key: PackedFloat32Array = PackedFloat32Array([0.6, 0, 0, 0, 0, 0])
+	var gap: float = BodyFrameSet.distance(key, frames.frames[0].key)
+	assert_lt(frames.limit_for(&"walk"), gap)
+	assert_lt(gap, frames.limit_for(&"attack"))
+	assert_eq(frames.nearest(key, -1, &"walk"), -1, "walking past its limit uses the mannequin")
+	assert_eq(frames.nearest(key, -1, &"attack"), 1, "attacks keep a wider limit")
+	assert_eq(frames.nearest(key, 0, &"walk"), -1, "the current frame is not kept past the limit")
+
+
+func test_the_minimum_hold_never_keeps_a_frame_of_another_category() -> void:
+	var frames: BodyFrameSet = BodyFrameSet.new()
+	frames.frames.append(_frame(&"guard", PackedFloat32Array([0, 0, 0, 0, 0, 0])))
+	frames.frames.append(_frame(&"walk_1", PackedFloat32Array([0.1, 0, 0, 0, 0, 0])))
+	var drawn: DrawnBody = DrawnBody.new()
+	drawn.setup(frames, 1.0, null, [])
+	var bones: Dictionary = _bones([0.05, 0, 0, 0, 0, 0], 0.0)
+	drawn.update_pose(bones, 0.0, &"guard")
+	assert_eq(drawn.current, 0)
+	drawn.update_pose(bones, 0.0, &"walk")
+	assert_eq(drawn.current, 1, "walking switches at once, even inside the minimum hold")
+	drawn.update_pose(bones, 0.0, BodyFrameSet.MANNEQUIN)
+	assert_eq(drawn.current, -1, "a jump drops the frame at once")
+	assert_false(drawn.visible)
+	_free(bones)
+	drawn.free()
 
 
 func test_protagonist_keeps_the_rig_head_over_a_body_cut_at_the_neck() -> void:

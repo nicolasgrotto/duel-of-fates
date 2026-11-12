@@ -9,6 +9,7 @@ var _parts: Array[CanvasItem] = []
 var _texel: float = 1.0
 var _body_scale: float = 1.0
 var _held: float = 0.0
+var _left_frame: bool = false
 
 
 func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, parts: Array[CanvasItem], body_scale: float = 1.0) -> void:
@@ -24,10 +25,12 @@ func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, par
 
 func update_pose(bones: Dictionary, delta: float = 0.0, category: StringName = &"") -> void:
 	_held += delta
-	var pick: int = -1 if blocked else frame_set.nearest(BodyFrameSet.key_from(bones), current, category)
-	if pick >= 0 and current >= 0 and pick != current and _held < frame_set.min_hold_seconds:
+	var key: PackedFloat32Array = BodyFrameSet.key_from(bones)
+	var pick: int = -1 if blocked else frame_set.nearest(key, current, category)
+	if pick >= 0 and pick != current and _held < frame_set.min_hold_seconds and (frame_set.accepts(current, key, category) or (current < 0 and _left_frame)):
 		pick = current
 	if pick != current:
+		_left_frame = pick < 0 and not blocked
 		current = pick
 		_held = 0.0
 		if pick >= 0:
