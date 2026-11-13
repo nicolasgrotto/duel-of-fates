@@ -9,8 +9,6 @@ const KNEEL_TIME: float = 0.45
 const LEG_FALL_SPEED: float = 0.7
 const HIT_SHAKE: float = 2.5
 const WALK_PHASE_PER_UNIT: float = 0.06
-const ATTACK_FOLLOW: float = 60.0
-const POSE_FOLLOW: float = 16.0
 const WEB_FEATURE: String = "web"
 const LIGHT_TEXTURE_SIZE: int = 256
 const CHARGE_FLARE: float = 0.08
@@ -465,9 +463,9 @@ func _process(delta: float) -> void:
 	if not frozen:
 		_observe_guard()
 		_solver.solve(fighter, opponent, _target)
-		var follow: float = ATTACK_FOLLOW if fighter.is_attacking() else POSE_FOLLOW
+		var follow: float = effects.attack_follow if fighter.is_attacking() else effects.pose_follow
 		if fighter.state == FighterState.State.CASTING and fighter.power != null and fighter.power.kind == PowerData.Kind.REPULSE and fighter.power_phase != FighterState.Phase.STARTUP:
-			follow = ATTACK_FOLLOW
+			follow = effects.attack_follow
 		if _snap_pose or fighter.state == FighterState.State.BLOCKING:
 			_pose.copy_from(_target)
 			_snap_pose = false

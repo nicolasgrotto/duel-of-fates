@@ -59,6 +59,10 @@ extends Resource
 @export var reduced_motion_scale: float = 0.25
 @export var reduced_spark_scale: float = 0.5
 
+@export_group("Pose follow")
+@export var attack_follow: float = 60.0
+@export var pose_follow: float = 16.0
+
 @export_group("Blade")
 @export var ignition: float = 0.3
 @export var extinguish: float = 0.45
