@@ -44,6 +44,7 @@ can_feint = true
 challenge_key = "CHALLENGE_COLOR_ECHO"
 challenge_stat = "feints"
 challenge_target = 5
+combat_style = @res://data/styles/technical.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.137300000, 0.125499994, 0.168599993, 1.000000000)
 costumes.0.colors.1 = rgba(0.070600003, 0.062700003, 0.090200000, 1.000000000)

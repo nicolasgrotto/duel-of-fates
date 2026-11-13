@@ -99,6 +99,7 @@ can_feint = false
 challenge_key = "CHALLENGE_COLOR_HERON"
 challenge_stat = "aerial_hits"
 challenge_target = 4
+combat_style = @res://data/styles/acrobatic.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.184300005, 0.290199995, 0.321599990, 1.000000000)
 costumes.0.colors.1 = rgba(0.086300001, 0.137300000, 0.164700001, 1.000000000)

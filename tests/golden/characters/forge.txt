@@ -99,6 +99,7 @@ can_feint = false
 challenge_key = "CHALLENGE_COLOR_FORGE"
 challenge_stat = "guard_breaks"
 challenge_target = 2
+combat_style = @res://data/styles/heavy.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.290199995, 0.227500007, 0.188199997, 1.000000000)
 costumes.0.colors.1 = rgba(0.129400000, 0.101999998, 0.082400002, 1.000000000)

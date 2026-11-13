@@ -44,6 +44,7 @@ can_feint = false
 challenge_key = "CHALLENGE_COLOR_CORSAIR"
 challenge_stat = "bolt_hits"
 challenge_target = 12
+combat_style = @res://data/styles/technical.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.415699989, 0.290199995, 0.180399999, 1.000000000)
 costumes.0.colors.1 = rgba(0.172499999, 0.203899994, 0.250999987, 1.000000000)

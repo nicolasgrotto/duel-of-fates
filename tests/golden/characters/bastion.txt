@@ -99,6 +99,7 @@ can_feint = false
 challenge_key = "CHALLENGE_COLOR_BASTION"
 challenge_stat = "blocks"
 challenge_target = 12
+combat_style = @res://data/styles/heavy.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.239199996, 0.274500012, 0.211799994, 1.000000000)
 costumes.0.colors.1 = rgba(0.121600002, 0.137300000, 0.109800003, 1.000000000)

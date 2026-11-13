@@ -99,6 +99,7 @@ can_feint = false
 challenge_key = "CHALLENGE_COLOR_EMBER"
 challenge_stat = "responses"
 challenge_target = 3
+combat_style = @res://data/styles/defensive.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.352899998, 0.172499999, 0.117600001, 1.000000000)
 costumes.0.colors.1 = rgba(0.141200006, 0.078400001, 0.058800001, 1.000000000)

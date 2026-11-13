@@ -44,6 +44,7 @@ can_feint = false
 challenge_key = "CHALLENGE_COLOR_WASP"
 challenge_stat = "best_combo"
 challenge_target = 4
+combat_style = @res://data/styles/aggressive.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.360799998, 0.290199995, 0.200000003, 1.000000000)
 costumes.0.colors.1 = rgba(0.164700001, 0.133300006, 0.097999997, 1.000000000)

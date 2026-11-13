@@ -44,6 +44,7 @@ can_feint = false
 challenge_key = "CHALLENGE_COLOR_MIRROR"
 challenge_stat = "perfect_parries"
 challenge_target = 4
+combat_style = @res://data/styles/defensive.tres
 costumes.0.@type = "CostumeData"
 costumes.0.colors.0 = rgba(0.725499988, 0.737299979, 0.780399978, 1.000000000)
 costumes.0.colors.1 = rgba(0.227500007, 0.239199996, 0.278400004, 1.000000000)
