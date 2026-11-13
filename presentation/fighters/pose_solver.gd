@@ -1509,13 +1509,16 @@ func _visual_progress(fighter: FighterState, move: MoveData) -> float:
 
 static func _progress(fighter: FighterState, move: MoveData) -> float:
 	var length: int = 1
+	var own: bool = move == fighter.move
 	match fighter.move_phase:
 		FighterState.Phase.STARTUP:
-			length = move.startup_ticks()
+			length = fighter.move_startup_ticks() if own else move.startup_ticks()
 		FighterState.Phase.ACTIVE:
 			length = move.active_ticks()
 		FighterState.Phase.RECOVERY:
 			length = move.recovery_ticks()
+			if own:
+				length = fighter.recovery_cut if fighter.recovery_cut >= 0 else fighter.move_recovery_ticks()
 	return clampf(float(fighter.phase_ticks) / maxf(length, 1.0), 0.0, 1.0)
 
 
