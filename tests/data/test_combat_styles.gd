@@ -27,6 +27,10 @@ const APPROVED_UNRATED_PAIRS: Array[StringName] = []
 const DEFAULT_POOLS: Dictionary = {
 	&"technical": &"guardian", &"aggressive": &"aggressor", &"defensive": &"fencer", &"acrobatic": &"dancer", &"heavy": &"colossus",
 }
+const INHERITED_SLOTS: Dictionary = {
+	&"holster": [&"light_chain", &"heavy", &"forward_heavy"],
+}
+const STYLE_MODELS: Dictionary = {&"technical": &"guardian"}
 
 
 func _style(id: StringName) -> CombatStyleData:
@@ -90,11 +94,26 @@ func test_each_style_offers_a_default_pool_and_the_shared_moves() -> void:
 			assert_true(is_same(style.get(slot), common.get(slot)), "%s %s" % [id, slot])
 
 
-func test_the_current_cast_keeps_every_value_as_an_override() -> void:
+func test_the_cast_keeps_every_value_as_an_override_except_the_inherited_slots() -> void:
 	for id in APPROVED_STYLES:
-		var character: CharacterData = CharacterRoster.character(id)
-		assert_false(character.combat_style.fills(character), String(id))
-		assert_true(is_same(CharacterResolver.resolve(character), character), String(id))
+		var source: CharacterData = CharacterRoster.source(id)
+		var inherited: Array = INHERITED_SLOTS.get(id, [])
+		for slot in StyleMoves.SLOTS:
+			assert_eq(StyleMoves.is_unset(source.get(slot)), inherited.has(slot), "%s %s" % [id, slot])
+		if inherited.is_empty():
+			assert_true(is_same(CharacterResolver.resolve(source), source), String(id))
+
+
+func test_the_holster_takes_the_guardian_moves_from_the_technical_style() -> void:
+	var guardian: CharacterData = CharacterRoster.character(STYLE_MODELS[&"technical"])
+	var holster: CharacterData = CharacterRoster.character(&"holster")
+	assert_true(is_same(holster.heavy, guardian.heavy))
+	assert_true(is_same(holster.forward_heavy, guardian.forward_heavy))
+	assert_eq(holster.light_chain.size(), guardian.light_chain.size())
+	for i in guardian.light_chain.size():
+		assert_true(is_same(holster.light_chain[i], guardian.light_chain[i]), "light %d" % i)
+	for slot in [&"light_chain", &"heavy", &"forward_heavy"]:
+		assert_false(StyleMoves.is_unset(_style(&"technical").get(slot)), String(slot))
 
 
 func test_the_style_fills_only_the_empty_slots_of_a_copy() -> void:
@@ -106,7 +125,8 @@ func test_the_style_fills_only_the_empty_slots_of_a_copy() -> void:
 	assert_true(source.counter == null)
 	assert_true(source.light_chain.is_empty())
 	assert_true(is_same(resolved.counter, source.combat_style.counter))
-	assert_true(resolved.light_chain.is_empty())
+	assert_eq(resolved.light_chain, source.combat_style.light_chain)
+	assert_false(is_same(resolved.light_chain, source.combat_style.light_chain))
 	assert_true(is_same(resolved.heavy, source.heavy))
 	assert_true(is_same(resolved.finisher_pool, source.finisher_pool))
 

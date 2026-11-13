@@ -9,7 +9,7 @@ func _characters() -> Array[CharacterData]:
 	for folder in DirAccess.get_directories_at(CHARACTERS_ROOT):
 		var path: String = "%s/%s/%s.tres" % [CHARACTERS_ROOT, folder, folder]
 		if ResourceLoader.exists(path):
-			found.append(load(path) as CharacterData)
+			found.append(CharacterResolver.resolve(load(path) as CharacterData))
 	return found
 
 

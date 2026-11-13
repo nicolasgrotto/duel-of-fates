@@ -15,4 +15,8 @@ static func path(id: StringName) -> String:
 
 
 static func character(id: StringName) -> CharacterData:
+	return CharacterResolver.resolve(source(id))
+
+
+static func source(id: StringName) -> CharacterData:
 	return load(path(id)) as CharacterData

@@ -6,15 +6,23 @@ const AI_SLOTS: Array[StringName] = [&"light_chain", &"heavy", &"forward_heavy",
 func _every_character() -> Array[CharacterData]:
 	var found: Array[CharacterData] = []
 	for id in CharacterRoster.IDS + CharacterRoster.VARIANTS:
-		found.append(CharacterRoster.character(id))
-	found.append(CharacterRoster.character(&"holster"))
+		found.append(CharacterRoster.source(id))
+	found.append(CharacterRoster.source(&"holster"))
 	return found
 
 
 func test_a_character_without_a_style_resolves_to_itself() -> void:
 	for character in _every_character():
-		assert_true(is_same(CharacterResolver.resolve(character), character), String(character.id))
+		var copy: CharacterData = character.duplicate() as CharacterData
+		copy.combat_style = null
+		assert_true(is_same(CharacterResolver.resolve(copy), copy), String(character.id))
 	assert_true(CharacterResolver.resolve(null) == null)
+
+
+func test_a_character_the_style_fills_nothing_resolves_to_itself() -> void:
+	for character in _every_character():
+		if not character.combat_style.fills(character):
+			assert_true(is_same(CharacterResolver.resolve(character), character), String(character.id))
 
 
 func test_resolution_never_changes_the_source_resource() -> void:
@@ -34,7 +42,11 @@ func test_the_ai_reads_the_same_slots_after_resolution() -> void:
 	for character in _every_character():
 		var resolved: CharacterData = CharacterResolver.resolve(character)
 		for slot in AI_SLOTS:
-			assert_true(is_same(resolved.get(slot), character.get(slot)) or resolved.get(slot) == character.get(slot), "%s %s" % [character.id, slot])
+			var expected: Variant = character.get(slot)
+			if StyleMoves.SLOTS.has(slot) and StyleMoves.is_unset(expected):
+				expected = character.combat_style.get(slot)
+			assert_true(is_same(resolved.get(slot), expected) or resolved.get(slot) == expected, "%s %s" % [character.id, slot])
+			assert_false(StyleMoves.SLOTS.has(slot) and StyleMoves.is_unset(resolved.get(slot)), "%s %s empty" % [character.id, slot])
 
 
 func test_duel_mode_hands_out_the_resolved_character() -> void:

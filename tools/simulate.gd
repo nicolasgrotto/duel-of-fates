@@ -45,7 +45,7 @@ func _initialize() -> void:
 
 
 func _character(id: String) -> CharacterData:
-	return load(CHARACTER_PATH % [id, id])
+	return CharacterResolver.resolve(load(CHARACTER_PATH % [id, id]) as CharacterData)
 
 
 func _parse_options(defaults: Dictionary) -> Dictionary:

@@ -8,7 +8,7 @@ func _characters() -> Array[CharacterData]:
 	for id in DirAccess.get_directories_at(ROOT):
 		var path: String = "%s/%s/%s.tres" % [ROOT, id, id]
 		if ResourceLoader.exists(path):
-			var data: CharacterData = load(path)
+			var data: CharacterData = CharacterResolver.resolve(load(path) as CharacterData)
 			if data.art != null:
 				characters.append(data)
 	return characters

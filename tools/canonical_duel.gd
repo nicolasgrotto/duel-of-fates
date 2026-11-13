@@ -14,7 +14,7 @@ func _initialize() -> void:
 		"every": "600",
 		"out": "res://build/canonical/duel.txt",
 	})
-	var characters: Array[CharacterData] = [load(CHARACTER_PATH % [options["p1"], options["p1"]]), load(CHARACTER_PATH % [options["p2"], options["p2"]])]
+	var characters: Array[CharacterData] = [CharacterResolver.resolve(load(CHARACTER_PATH % [options["p1"], options["p1"]])), CharacterResolver.resolve(load(CHARACTER_PATH % [options["p2"], options["p2"]]))]
 	var difficulty: AiDifficultyData = load(DIFFICULTY_PATH % options["difficulty"])
 	var duel: HeadlessDuel = HeadlessDuel.new(load(CONFIG_PATH), characters, [difficulty, difficulty], int(options["seed"]))
 	var text: String = _play(duel, int(options["every"]))

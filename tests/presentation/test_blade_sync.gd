@@ -11,7 +11,7 @@ func _characters() -> Array[CharacterData]:
 	for folder in DirAccess.get_directories_at(CHARACTERS_ROOT):
 		var path: String = "%s/%s/%s.tres" % [CHARACTERS_ROOT, folder, folder]
 		if ResourceLoader.exists(path):
-			var data: CharacterData = load(path)
+			var data: CharacterData = CharacterResolver.resolve(load(path) as CharacterData)
 			if data.art != null:
 				found.append(data)
 	return found

@@ -28,7 +28,7 @@ static func versus(first: StringName, second: StringName) -> DuelFixture:
 
 
 static func character(id: StringName) -> CharacterData:
-	return load("res://data/characters/%s/%s.tres" % [id, id]) as CharacterData
+	return CharacterRoster.character(id)
 
 
 func give_power(index: int, id: StringName, slot: int = 0) -> PowerData:

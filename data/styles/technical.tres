@@ -7,9 +7,17 @@
 [ext_resource type="Resource" path="res://data/characters/common/aerial_heavy.tres" id="5_aerial_heavy"]
 [ext_resource type="Resource" path="res://data/finisher_pools/guardian.tres" id="6_pool"]
 [ext_resource type="Resource" path="res://data/characters/guardian/guardian_ai.tres" id="7_ai"]
+[ext_resource type="Script" path="res://data/move_data.gd" id="8_move"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian_light_1.tres" id="guardian_light_1"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian_light_2.tres" id="guardian_light_2"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian_heavy.tres" id="guardian_heavy"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian_forward_heavy.tres" id="guardian_forward_heavy"]
 
 [resource]
 script = ExtResource("1_script")
+light_chain = Array[ExtResource("8_move")]([ExtResource("guardian_light_1"), ExtResource("guardian_light_2")])
+heavy = ExtResource("guardian_heavy")
+forward_heavy = ExtResource("guardian_forward_heavy")
 counter = ExtResource("2_counter")
 shove = ExtResource("3_shove")
 aerial_light = ExtResource("4_aerial_light")
