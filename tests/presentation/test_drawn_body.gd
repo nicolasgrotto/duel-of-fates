@@ -490,3 +490,15 @@ func test_protagonist_on_the_heron_body_keeps_one_texel_per_pixel() -> void:
 	var rig: FighterRig = _guard_rig(data, campaign.appearance())
 	_assert_one_texel_per_pixel_on_the_ankles(rig, "protagonist on the heron body")
 	rig.free()
+
+
+func test_every_cloth_follows_the_dynamic_tip_chosen_by_the_author() -> void:
+	var approved: Dictionary = {
+		&"shadow": {"cape": 0.75}, &"awakened_shadow": {"cape": 0.75}, &"mirror": {"cape": 0.75}, &"sovereign": {"cape": 0.75},
+		&"ember": {"sash": 0.5}, &"reaper": {"sash": 0.5}, &"heron": {"scarf": 0.5},
+	}
+	for id in CharacterRoster.IDS + [&"awakened_shadow", &"holster", &"foretold_eclipse"]:
+		var frames: BodyFrameSet = CharacterRoster.character(id).art.body_frames
+		if frames == null:
+			continue
+		assert_eq(frames.painted_cloth, approved.get(id, {}), String(id))

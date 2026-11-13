@@ -18,6 +18,7 @@ FRAME_BEVEL_STRENGTH = 0.3
 HEAD_COVERS = ("hood", "mask")
 PAINTED_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 DECLARED_PAINTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "painted_parts.json")
+DECLARED_CLOTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "painted_cloth.json")
 ARM_COVERAGE = 0.5
 
 
@@ -168,7 +169,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
             arms[part] = arm_part(path, palette, part, fit=fits.get(part))
             report.stat(part, "size", f"{arms[part]['color'].shape[1]}x{arms[part]['color'].shape[0]}")
     variant.write_variant(base_art, target, arms, palette, processed, root=root)
-    _write_frame_set(target, frames, root, baked_parts(base_art), declared_parts(identifier))
+    _write_frame_set(target, frames, root, baked_parts(base_art), declared_parts(identifier), declared_cloth(identifier))
     _link_frames(os.path.join(target, "art.tres"), target, root)
     return frames
 
@@ -190,6 +191,18 @@ def declared_parts(identifier, path=DECLARED_PAINTED):
         return json.load(handle).get(identifier, [])
 
 
+def declared_cloth(identifier, path=DECLARED_CLOTH):
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle).get(identifier, {})
+
+
+def cloth_line(cloth):
+    items = ", ".join(f'"{name}": {cloth[name]}' for name in sorted(cloth))
+    return f"painted_cloth = {{{items}}}"
+
+
 def painted_list(baked=(), declared=()):
     painted = list(PAINTED_PARTS)
     for part in list(baked) + list(declared):
@@ -198,7 +211,7 @@ def painted_list(baked=(), declared=()):
     return ", ".join(f'"{part}"' for part in painted)
 
 
-def _write_frame_set(target, frames, root, baked=(), declared=()):
+def _write_frame_set(target, frames, root, baked=(), declared=(), cloth=None):
     folder = "res://" + os.path.relpath(target, root).replace(os.sep, "/")
     lines = ['[gd_resource type="Resource" script_class="BodyFrameSet" format=3]', "", '[ext_resource type="Script" path="res://presentation/fighters/body_frame_set.gd" id="set_script"]', '[ext_resource type="Script" path="res://presentation/fighters/body_frame.gd" id="frame_script"]']
     for frame in frames:
@@ -210,6 +223,8 @@ def _write_frame_set(target, frames, root, baked=(), declared=()):
     items = ", ".join(f'SubResource("f_{frame["name"]}")' for frame in frames)
     lines += ["", "[resource]", 'script = ExtResource("set_script")', f'frames = Array[ExtResource("frame_script")]([{items}])']
     lines.append(f"painted_parts = PackedStringArray({painted_list(baked, declared)})")
+    if cloth:
+        lines.append(cloth_line(cloth))
     with open(os.path.join(target, "body_frames.tres"), "w", encoding="utf-8", newline="\n") as handle:
         handle.write("\n".join(lines) + "\n")
 

@@ -90,8 +90,12 @@ static func _entry(item: CanvasItem, view: FighterView, name: String, group: Str
 		"group": group,
 		"z": item.z_index,
 		"z_total": _total_z(item, view),
-		"outside": frame_shown and not ALLOWED_GROUPS.has(group),
+		"outside": frame_shown and not allowed(item, group),
 	}
+
+
+static func allowed(item: Node, group: String) -> bool:
+	return ALLOWED_GROUPS.has(group) or (item is ClothStrip and (item as ClothStrip).painted_fraction > 0.0)
 
 
 static func _total_z(item: CanvasItem, view: FighterView) -> int:

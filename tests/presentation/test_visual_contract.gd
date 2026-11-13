@@ -28,28 +28,21 @@ const KNOWN_OUTSIDE: Dictionary = {
 	"foretold/4": {"origin": "K2", "pieces": ["cloth:cape", "head:mask"]},
 	"holster/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
 	"holster/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
-	"shadow/0": {"origin": "K1", "pieces": ["cloth:cape"]},
-	"shadow/2": {"origin": "K1 K2", "pieces": ["cloth:cape", "shoulder_back:pad", "shoulder_front:pad"]},
-	"awakened_shadow/0": {"origin": "K1", "pieces": ["cloth:cape"]},
+	"shadow/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
 	"bastion/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
 	"forge/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
 	"forge/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
-	"mirror/0": {"origin": "K1", "pieces": ["cloth:cape"]},
-	"mirror/2": {"origin": "K1 K2", "pieces": ["cloth:cape", "shoulder_back:pad", "shoulder_front:pad"]},
-	"sovereign/0": {"origin": "K1", "pieces": ["cloth:cape"]},
+	"mirror/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
 	"lance/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
 	"lance/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
 	"echo/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
-	"ember/0": {"origin": "K1", "pieces": ["cloth:sash"]},
-	"ember/2": {"origin": "K1 K2", "pieces": ["cloth:sash", "shoulder_back:pad", "shoulder_front:pad"]},
-	"heron/0": {"origin": "K1", "pieces": ["cloth:scarf"]},
-	"heron/1": {"origin": "K1 K2", "pieces": ["chest:collar", "chest:neckerchief", "cloth:scarf"]},
-	"heron/2": {"origin": "K1 K2", "pieces": ["cloth:scarf", "shoulder_back:pad", "shoulder_front:pad"]},
+	"ember/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
+	"heron/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
+	"heron/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
 	"wasp/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
 	"wasp/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
-	"reaper/0": {"origin": "K1", "pieces": ["cloth:sash"]},
-	"reaper/1": {"origin": "K1 K2", "pieces": ["cloth:cape", "cloth:sash", "head:hood"]},
-	"reaper/2": {"origin": "K1 K2", "pieces": ["cloth:sash", "shoulder_back:pad", "shoulder_front:pad"]},
+	"reaper/1": {"origin": "K2", "pieces": ["cloth:cape", "head:hood"]},
+	"reaper/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
 	"corsair/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
 	"corsair/2": {"origin": "K2", "pieces": ["shoulder_back:pad", "shoulder_front:pad"]},
 	"lynx/1": {"origin": "K2", "pieces": ["chest:collar", "chest:neckerchief"]},
@@ -118,7 +111,7 @@ func _rig_in_guard(data: CharacterData, costume: CostumeData) -> FighterRig:
 func _outside_pieces(rig: FighterRig) -> PackedStringArray:
 	var names: PackedStringArray = []
 	for item: Dictionary in Layers.rig_items(rig):
-		if not Layers.ALLOWED_GROUPS.has(item["group"]):
+		if not Layers.allowed(item["item"], item["group"]):
 			names.append(item["name"])
 	names.sort()
 	return names

@@ -101,6 +101,18 @@ class FramesTest(unittest.TestCase):
         self.assertIn("key = PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5)", frame_set)
         self.assertIn('painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")', frame_set)
         self.assertNotIn("baked_parts", frame_set)
+        self.assertNotIn("painted_cloth", frame_set)
+
+    def test_declared_cloth_follows_the_author_choice_per_accessory(self):
+        capes = ["shadow", "awakened_shadow", "mirror", "sovereign"]
+        for identifier in capes:
+            self.assertEqual(frames.declared_cloth(identifier), {"cape": 0.75})
+        self.assertEqual(frames.declared_cloth("ember"), {"sash": 0.5})
+        self.assertEqual(frames.declared_cloth("reaper"), {"sash": 0.5})
+        self.assertEqual(frames.declared_cloth("heron"), {"scarf": 0.5})
+        self.assertEqual(frames.declared_cloth("guardian"), {})
+        self.assertEqual(frames.declared_cloth("shadow", os.path.join(self.root, "missing.json")), {})
+        self.assertEqual(frames.cloth_line({"sash": 0.5, "cape": 0.75}), 'painted_cloth = {"cape": 0.75, "sash": 0.5}')
 
     def test_declared_static_parts_join_the_painted_parts(self):
         self.assertEqual(frames.declared_parts("bastion"), ["pad", "knee"])

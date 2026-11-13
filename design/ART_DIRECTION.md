@@ -114,7 +114,7 @@ O quadro desenhado mostra o lutador com o traje padrão. Uma peça do rig que o 
 - **Pintadas:** tronco, cabeça, cabelo, coxa, canela, bota e saia; o capuz e a máscara quando a arte original os mostra por padrão; e, declarados por personagem no pipeline, os acessórios estáticos do traje padrão que o quadro traz: a barba do Ancião e da Forja, as ombreiras e as joelheiras do Bastião, as ombreiras da Sombra Desperta.
 - **Continuam do rig:** os acessórios que só um traje alternativo acrescenta (gola, lenço, ombreira, capuz, placa), porque o quadro não os mostra. Eles aparecem por cima do quadro, como parte do traje.
 - Só se declara pintado o que o quadro realmente mostra. Uma peça que o traje padrão não tem nunca entra na lista, nem para esconder uma sobra.
-- Tecidos com física (capa, faixa, cachecol) ficam fora desta regra: a escolha por acessório é a decisão D8 (tasks 34 e 43).
+- Tecidos com física (capa, faixa, cachecol) ficam fora desta regra: a escolha por acessório é a decisão D8 (c), **respondida em 16/11/2026: ponta dinâmica em todos**. Enquanto o quadro desenhado aparece, some o trecho de cima que ele já pinta e só a ponta balança: 3/4 do comprimento nas capas (Sombra, Sombra Desperta, Espelho, Soberano), metade nas faixas (Brasa, Ceifador) e no cachecol (Garça). No manequim o tecido aparece inteiro. A fração mora no `painted_cloth` do conjunto de quadros (task 43).
 
 ### Tipo físico e espessura dos braços (task 30, plano 01 §5.3)
 

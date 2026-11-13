@@ -1,0 +1,23 @@
+{
+  "awakened_shadow": {
+    "cape": 0.75
+  },
+  "ember": {
+    "sash": 0.5
+  },
+  "heron": {
+    "scarf": 0.5
+  },
+  "mirror": {
+    "cape": 0.75
+  },
+  "reaper": {
+    "sash": 0.5
+  },
+  "shadow": {
+    "cape": 0.75
+  },
+  "sovereign": {
+    "cape": 0.75
+  }
+}
