@@ -84,8 +84,8 @@ static func family_finisher_entries() -> Array[MoveData]:
 	var entries: Array[MoveData] = []
 	for id in FINISHER_WIELDERS:
 		var character: CharacterData = DuelMode.character(id)
-		for kind in character.finisher_pool.kinds():
-			entries.append(_finisher_entry(character.heavy, kind, id))
+		for finisher in character.finisher_pool.finishers:
+			entries.append(_finisher_entry(character.heavy, Finisher.catalog().find(finisher).kind(), id))
 	return entries
 
 
@@ -391,7 +391,7 @@ func _entry_name(entry: Resource, power: PowerData) -> String:
 	if power != null:
 		return power.name_key
 	if is_finisher_entry(entry):
-		return "FINISHER_%s" % Finisher.Kind.keys()[(entry as MoveData).cinematic_finisher]
+		return Finisher.catalog().entry((entry as MoveData).cinematic_finisher).name_key()
 	return PowerCatalog.technique_key(entry as MoveData)
 
 

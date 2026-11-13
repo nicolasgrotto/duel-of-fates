@@ -35,12 +35,8 @@ static func staged_kinds() -> Array[Kind]:
 	return catalog().staged_kinds()
 
 
-static func fits(kind: Kind, victim_weapon: WeaponData.Kind) -> bool:
-	return kind != Kind.TWIN_BLADES or victim_weapon == WeaponData.Kind.SINGLE
-
-
-static func suited(kind: Kind, victim_weapon: WeaponData.Kind) -> Kind:
-	return kind if fits(kind, victim_weapon) else UNFIT_FALLBACK
+static func suited(kind: Kind, victim: CharacterData) -> Kind:
+	return kind if catalog().suits_victim(kind, victim) else UNFIT_FALLBACK
 
 
 static func kind_of(id: StringName) -> Kind:

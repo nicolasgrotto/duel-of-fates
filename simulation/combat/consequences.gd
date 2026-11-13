@@ -54,9 +54,10 @@ static func family_finisher(sim: MatchSimulation, killer: FighterState, victim: 
 	var pool: FinisherPool = killer.character.finisher_pool
 	if pool == null or pool.finishers.is_empty():
 		return base
+	var catalog: FinisherCatalog = Finisher.catalog()
 	var options: Array[Finisher.Kind] = [base]
 	options.append_array(pool.kinds())
-	options = options.filter(func(kind: Finisher.Kind) -> bool: return Finisher.fits(kind, victim.character.weapon.kind))
+	options = options.filter(func(kind: Finisher.Kind) -> bool: return catalog.accepts(kind, killer.character, victim.character, move))
 	if options.is_empty():
 		return base
 	return options[posmod(sim.seed_value * FINISHER_SEED_MIX + sim.tick * FINISHER_TICK_MIX + sim.round_number, options.size())]

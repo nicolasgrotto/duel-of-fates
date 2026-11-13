@@ -255,13 +255,26 @@ func test_protagonist_inherits_the_pool_of_the_style() -> void:
 
 
 func test_unfit_twin_blades_fall_back_to_the_execution() -> void:
-	assert_eq(Finisher.suited(Finisher.Kind.TWIN_BLADES, WeaponData.Kind.SINGLE), Finisher.Kind.TWIN_BLADES)
-	assert_eq(Finisher.suited(Finisher.Kind.TWIN_BLADES, WeaponData.Kind.DUAL), Finisher.Kind.EXECUTION)
-	assert_eq(Finisher.suited(Finisher.Kind.SCISSORS, WeaponData.Kind.DUAL), Finisher.Kind.SCISSORS)
+	var single: CharacterData = DuelFixture.character(&"shadow")
+	var dual: CharacterData = DuelFixture.character(&"wasp")
+	assert_eq(Finisher.suited(Finisher.Kind.TWIN_BLADES, single), Finisher.Kind.TWIN_BLADES)
+	assert_eq(Finisher.suited(Finisher.Kind.TWIN_BLADES, dual), Finisher.Kind.EXECUTION)
+	assert_eq(Finisher.suited(Finisher.Kind.SCISSORS, dual), Finisher.Kind.SCISSORS)
+	assert_eq(Finisher.suited(Finisher.Kind.NONE, dual), Finisher.Kind.NONE)
+
+
+func test_the_fallback_execution_keeps_the_forward_heavy_requirement_of_the_table() -> void:
+	var requirements: FinisherRequirements = Finisher.catalog().entry(Finisher.UNFIT_FALLBACK).requirements
+	assert_eq(requirements.move_kinds, [MoveData.Kind.FORWARD_HEAVY] as Array[MoveData.Kind])
+	assert_true(requirements.victim_weapons.is_empty())
+	var guardian: CharacterData = DuelFixture.character(&"guardian")
+	assert_eq(guardian.heavy.kind, MoveData.Kind.HEAVY)
+	assert_eq(Finisher.suited(guardian.heavy.cinematic_finisher, DuelFixture.character(&"wasp")), Finisher.UNFIT_FALLBACK)
 
 
 const OLD_STAGED: Array[Finisher.Kind] = [Finisher.Kind.EXECUTION, Finisher.Kind.SCISSORS, Finisher.Kind.STAB, Finisher.Kind.TWIN_BLADES, Finisher.Kind.OVERHEAD, Finisher.Kind.DOUBLE_ROTATION, Finisher.Kind.WHIRL, Finisher.Kind.CROSSED_EXECUTION, Finisher.Kind.PRECISE_SENTENCE, Finisher.Kind.GUARDIAN_DISARM, Finisher.Kind.GUARDIAN_RETURN, Finisher.Kind.GUARDIAN_COUNTER, Finisher.Kind.GUARDIAN_BOW, Finisher.Kind.AGGRESSOR_RISING, Finisher.Kind.AGGRESSOR_THREE, Finisher.Kind.AGGRESSOR_THROAT, Finisher.Kind.COLOSSUS_CRUSH, Finisher.Kind.COLOSSUS_CLEAVE, Finisher.Kind.COLOSSUS_LEG, Finisher.Kind.WASP_REVERSE, Finisher.Kind.WASP_SWARM, Finisher.Kind.WASP_CROSS, Finisher.Kind.WASP_SPIRAL, Finisher.Kind.FENCER_SALUTE, Finisher.Kind.FENCER_TRIPLE, Finisher.Kind.FENCER_LINE, Finisher.Kind.FENCER_HEART, Finisher.Kind.STRIKER_FEINT, Finisher.Kind.STRIKER_ANSWER, Finisher.Kind.STRIKER_BEHIND, Finisher.Kind.STRIKER_DOUBLE, Finisher.Kind.DANCER_LEAP, Finisher.Kind.DANCER_LOW, Finisher.Kind.DANCER_DESCENT, Finisher.Kind.REAPER_WHEEL, Finisher.Kind.REAPER_HOOK, Finisher.Kind.REAPER_X, Finisher.Kind.REAPER_CHEST, Finisher.Kind.VERSATILE_SHOT_CUT, Finisher.Kind.VERSATILE_TWO_SHOTS, Finisher.Kind.VERSATILE_POINT_BLANK]
 const OLD_BEHIND: Array[Finisher.Kind] = [Finisher.Kind.WHIRL, Finisher.Kind.PRECISE_SENTENCE, Finisher.Kind.GUARDIAN_RETURN, Finisher.Kind.FENCER_LINE, Finisher.Kind.STRIKER_BEHIND, Finisher.Kind.DANCER_LEAP]
+const POOL_DIR: String = "res://data/finisher_pools"
 const OLD_LONG: Array[Finisher.Kind] = [Finisher.Kind.TWIN_BLADES, Finisher.Kind.CROSSED_EXECUTION, Finisher.Kind.PRECISE_SENTENCE]
 
 
@@ -316,9 +329,58 @@ func test_requirements_match_the_current_rule_on_every_pair() -> void:
 				var requirements: FinisherRequirements = Finisher.catalog().entry(kind).requirements
 				for victim in fighters:
 					var label: String = "%s %s on %s" % [killer.id, Finisher.Kind.keys()[kind], victim.id]
-					assert_eq(requirements.accepts(killer, victim, move), Finisher.fits(kind, victim.weapon.kind), label)
+					assert_eq(requirements.accepts(killer, victim, move), _rule_before_the_catalog(kind, victim), label)
 					checked += 1
 	assert_gt(float(checked), 2000.0)
+
+
+func _rule_before_the_catalog(kind: Finisher.Kind, victim: CharacterData) -> bool:
+	return kind != Finisher.Kind.TWIN_BLADES or victim.weapon.kind == WeaponData.Kind.SINGLE
+
+
+func test_the_victim_check_matches_the_rule_before_the_catalog_for_every_finisher() -> void:
+	var fighters: Array[CharacterData] = _every_fighter()
+	for kind in Finisher.Kind.values():
+		for victim in fighters:
+			assert_eq(Finisher.catalog().suits_victim(kind, victim), _rule_before_the_catalog(kind, victim), "%s on %s" % [Finisher.Kind.keys()[kind], victim.id])
+
+
+func test_every_finisher_of_every_pool_accepts_a_target_of_the_roster() -> void:
+	var fighters: Array[CharacterData] = _every_fighter()
+	var pools: Dictionary = {}
+	for killer in fighters:
+		if killer.finisher_pool != null:
+			pools[killer.finisher_pool.id] = killer.finisher_pool
+	for file in DirAccess.get_files_at(POOL_DIR):
+		if file.ends_with(".tres"):
+			var pool: FinisherPool = load(POOL_DIR.path_join(file)) as FinisherPool
+			assert_true(pools.has(pool.id), "%s has a wielder" % pool.id)
+	for id in pools:
+		for finisher in pools[id].finishers:
+			assert_true(Finisher.catalog().find(finisher) != null, "%s %s in the catalog" % [id, finisher])
+			assert_true(_someone_can_receive(fighters, pools[id], finisher), "%s %s" % [id, finisher])
+
+
+func _someone_can_receive(fighters: Array[CharacterData], pool: FinisherPool, finisher: StringName) -> bool:
+	var requirements: FinisherRequirements = Finisher.catalog().find(finisher).requirements
+	for killer in fighters:
+		if killer.finisher_pool != pool:
+			continue
+		for move in [killer.heavy, killer.forward_heavy]:
+			for victim in fighters:
+				if requirements.accepts(killer, victim, move):
+					return true
+	return false
+
+
+func test_the_draw_reads_the_requirements_of_the_killer() -> void:
+	var duel: DuelFixture = _duel(&"guardian", &"shadow", 1, true, false)
+	var killer: FighterState = duel.fighter(0)
+	var heavy: MoveData = killer.character.heavy
+	killer.character = killer.character.duplicate() as CharacterData
+	killer.character.weapon = killer.character.weapon.duplicate() as WeaponData
+	killer.character.weapon.kind = WeaponData.Kind.DUAL
+	assert_eq(Consequences.family_finisher(duel.sim, killer, duel.fighter(1), heavy, heavy.cinematic_finisher), heavy.cinematic_finisher)
 
 
 func test_free_hands_come_from_the_weapon() -> void:

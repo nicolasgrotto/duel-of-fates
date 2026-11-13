@@ -331,7 +331,7 @@ func kill(victim: FighterState, killer: FighterState, move: MoveData, power: Pow
 	victim.finisher_kind = Consequences.finisher_for(self, move if thrown == null else thrown, power, deciding)
 	if power == null and thrown == null:
 		victim.finisher_kind = Consequences.family_finisher(self, killer, victim, move, victim.finisher_kind)
-	victim.finisher_kind = Finisher.suited(victim.finisher_kind, victim.character.weapon.kind)
+	victim.finisher_kind = Finisher.suited(victim.finisher_kind, victim.character)
 	victim.finisher_limb = Consequences.finisher_limb(self, killer, victim, move, deciding) if victim.finisher_kind == Finisher.Kind.NONE else MoveData.Limb.NONE
 	victim.finisher_from_front = CombatGeometry.faces(victim, killer)
 	cinematic_ko = victim.finisher_kind != Finisher.Kind.NONE

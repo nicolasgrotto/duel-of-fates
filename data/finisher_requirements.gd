@@ -30,6 +30,10 @@ func accepts(killer: CharacterData, victim: CharacterData, move: MoveData) -> bo
 		return false
 	if free_hands(killer.weapon) < killer_free_hands:
 		return false
-	if not victim_weapons.is_empty() and not victim_weapons.has(victim.weapon.kind):
+	if not accepts_victim(victim):
 		return false
 	return move_kinds.is_empty() or move == null or move_kinds.has(move.kind)
+
+
+func accepts_victim(victim: CharacterData) -> bool:
+	return victim_weapons.is_empty() or victim_weapons.has(victim.weapon.kind)

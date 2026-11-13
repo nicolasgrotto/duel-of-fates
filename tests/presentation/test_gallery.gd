@@ -163,7 +163,7 @@ func test_every_family_finisher_has_a_named_entry_and_a_wielder_of_that_family()
 	for entry in entries:
 		assert_true(GalleryPanel.is_finisher_entry(entry))
 		assert_true(GalleryPanel.has_finisher(entry))
-		var key: String = "FINISHER_%s" % Finisher.Kind.keys()[entry.cinematic_finisher]
+		var key: String = Finisher.catalog().entry(entry.cinematic_finisher).name_key()
 		assert_ne(TranslationServer.translate(key), key)
 		kinds[entry.cinematic_finisher] = true
 		var owner: StringName = entry.get_meta(GalleryPanel.FINISHER_WIELDER)
@@ -191,7 +191,7 @@ func test_the_original_executions_are_all_in_the_gallery_with_names() -> void:
 	for entry in entries:
 		assert_true(expected.has(entry.cinematic_finisher), str(entry.cinematic_finisher))
 		assert_true(entry.has_meta(GalleryPanel.FINISHER_SIGNATURE))
-		var key: String = "FINISHER_%s" % Finisher.Kind.keys()[entry.cinematic_finisher]
+		var key: String = Finisher.catalog().entry(entry.cinematic_finisher).name_key()
 		assert_ne(TranslationServer.translate(key), key)
 		assert_true(FinisherMotion.for_kind(entry.cinematic_finisher) != null, key)
 
