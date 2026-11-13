@@ -59,7 +59,7 @@ static func _mini_matrix_row(duel: HeadlessDuel, winner: int) -> String:
 static func characters() -> Dictionary:
 	var texts: Dictionary = {}
 	for id in CharacterRoster.IDS + EXTRA_CHARACTERS:
-		texts[String(id)] = CanonicalState.of_resource(CharacterRoster.character(id))
+		texts[String(id)] = CanonicalState.of_resource(CharacterResolver.resolve(CharacterRoster.character(id)))
 	for style in StoryCampaign.CAMPAIGN.styles.size():
 		var campaign: StoryCampaign = StoryCampaign.create(PROTAGONIST_NAME, 0, style, 0, 0, 1)
 		texts["protagonist_%s" % StoryCampaign.CAMPAIGN.styles[style]] = CanonicalState.of_resource(campaign.protagonist())

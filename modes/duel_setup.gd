@@ -25,6 +25,11 @@ var bout: ExhibitionBout
 var bout_skip_key: String = "HINT_NEXT_BOUT"
 
 
+func resolve_characters() -> void:
+	for i in characters.size():
+		characters[i] = CharacterResolver.resolve(characters[i])
+
+
 func fill_default_looks() -> void:
 	for i in characters.size():
 		if costumes.size() <= i:

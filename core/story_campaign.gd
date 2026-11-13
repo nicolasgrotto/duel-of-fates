@@ -438,7 +438,7 @@ func blade_color() -> Color:
 
 
 func protagonist() -> CharacterData:
-	var base: CharacterData = style_character()
+	var base: CharacterData = CharacterResolver.resolve(style_character())
 	var data: CharacterData = base.duplicate()
 	if blaster_equipped():
 		data.weapon = base.weapon.duplicate() as WeaponData

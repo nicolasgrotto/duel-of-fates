@@ -80,7 +80,7 @@ static func difficulty(id: StringName) -> AiDifficultyData:
 
 
 static func character(id: StringName) -> CharacterData:
-	return load(CHARACTER_PATH % [id, id]) as CharacterData
+	return CharacterResolver.resolve(load(CHARACTER_PATH % [id, id]) as CharacterData)
 
 
 func required_resources() -> PackedStringArray:

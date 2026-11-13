@@ -60,6 +60,7 @@ func required_resources(params: Dictionary) -> PackedStringArray:
 func open(params: Dictionary) -> void:
 	mode = params["mode"]
 	setup = mode.build_setup()
+	setup.resolve_characters()
 	setup.fill_default_looks()
 	sim = MatchSimulation.new(CONFIG, setup.rules, setup.characters, setup.match_seed)
 	for i in sim.fighters.size():
