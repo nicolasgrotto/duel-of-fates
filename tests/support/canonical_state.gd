@@ -5,6 +5,7 @@ const FLOAT_FORMAT: String = "%.9f"
 const SEPARATOR: String = " = "
 const DIFF_LIMIT: int = 20
 const ID_RESOURCES: Array[String] = ["CharacterData", "MoveData"]
+const VALUE_RESOURCES: Array[String] = ["MoveData"]
 const TYPE_KEY: String = "@type"
 const MAX_DEPTH: int = 6
 
@@ -67,7 +68,7 @@ static func _inline(resource: Resource, depth: int) -> Dictionary:
 
 
 static func _expand(value: Variant, depth: int) -> Variant:
-	if value is Resource and depth > 0 and _owns_no_file(value):
+	if value is Resource and depth > 0 and (_owns_no_file(value) or _type_name(value) in VALUE_RESOURCES):
 		return _inline(value, depth)
 	if value is Array:
 		return value.map(func(item: Variant) -> Variant: return _expand(item, depth))

@@ -38,6 +38,16 @@ func test_resources_become_stable_ids() -> void:
 	assert_false(text.contains("Object#"), "no memory addresses")
 
 
+func test_a_resource_writes_moves_by_value_even_when_they_have_a_file() -> void:
+	var guardian: CharacterData = CharacterRoster.character(&"guardian")
+	assert_false(guardian.counter.resource_path.is_empty())
+	var text: String = CanonicalState.of_resource(guardian)
+	assert_true(text.contains("counter.@type = \"MoveData\"\n"), "counter by value")
+	assert_true(text.contains("counter.id = \"%s\"\n" % guardian.counter.id), "counter id")
+	assert_false(text.contains("counter = @"), "counter not by reference")
+	assert_true(text.contains("ai_profile = @%s\n" % guardian.ai_profile.resource_path), "other resources by path")
+
+
 func test_unsaved_character_uses_its_id() -> void:
 	var copy: CharacterData = DuelFixture.character(&"guardian").duplicate() as CharacterData
 	assert_eq(copy.resource_path, "")
