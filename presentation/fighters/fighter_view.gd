@@ -10,6 +10,7 @@ const LEG_FALL_SPEED: float = 0.7
 const HIT_SHAKE: float = 2.5
 const WALK_PHASE_PER_UNIT: float = 0.06
 const WEB_FEATURE: String = "web"
+const SNAP_ON_ENTRY: Array[FighterState.State] = [FighterState.State.DODGING, FighterState.State.HIT]
 const LIGHT_TEXTURE_SIZE: int = 256
 const CHARGE_FLARE: float = 0.08
 const TELEPORT_DISTANCE: float = 150.0
@@ -51,6 +52,7 @@ var _extinguish: float = 0.0
 var _sheathed: bool = false
 var _turned: bool = false
 var _snap_pose: bool = true
+var _posed_state: FighterState.State = FighterState.State.IDLE
 var _severed: Array[SeveredPiece] = []
 var _fall_limb: MoveData.Limb = MoveData.Limb.NONE
 var _lost_blade: bool = false
@@ -463,6 +465,9 @@ func _process(delta: float) -> void:
 	if not frozen:
 		_observe_guard()
 		_solver.solve(fighter, opponent, _target)
+		if fighter.state != _posed_state and SNAP_ON_ENTRY.has(fighter.state):
+			_snap_pose = true
+		_posed_state = fighter.state
 		var follow: float = effects.attack_follow if fighter.is_attacking() else effects.pose_follow
 		if fighter.state == FighterState.State.CASTING and fighter.power != null and fighter.power.kind == PowerData.Kind.REPULSE and fighter.power_phase != FighterState.Phase.STARTUP:
 			follow = effects.attack_follow
