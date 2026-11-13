@@ -3,12 +3,7 @@ extends TestCase
 const CHARACTERS_FOLDER: String = "res://data/characters"
 const CHARACTER_COUNT: int = 19
 const TWO_HANDED_WEAPONS: Array[int] = [WeaponData.Kind.DUAL, WeaponData.Kind.LANCE, WeaponData.Kind.STAFF]
-
-
-static func family_hands(data: CharacterData) -> int:
-	if TWO_HANDED_WEAPONS.has(data.weapon.kind):
-		return 2
-	return 1 if data.family.grip == MotionFamily.Grip.ONE_HANDED else 2
+const ONE_HANDED: Array[StringName] = [&"mirror", &"sovereign", &"echo", &"corsair", &"lynx"]
 
 
 func _every_character() -> Array[CharacterData]:
@@ -20,11 +15,14 @@ func _every_character() -> Array[CharacterData]:
 	return found
 
 
-func test_weapon_hands_match_family_grip() -> void:
+func test_weapon_hands_keep_the_grips_the_families_gave() -> void:
 	var characters: Array[CharacterData] = _every_character()
 	assert_eq(characters.size(), CHARACTER_COUNT)
 	for data in characters:
-		assert_eq(data.weapon.hands, family_hands(data), "%s grip hands" % data.id)
+		var expected: int = 1 if ONE_HANDED.has(data.id) else 2
+		assert_eq(data.weapon.hands, expected, "%s hands" % data.id)
+		if expected == 1:
+			assert_false(TWO_HANDED_WEAPONS.has(data.weapon.kind), "%s one hand on a two-handed weapon" % data.id)
 
 
 func test_every_character_file_writes_its_hands() -> void:

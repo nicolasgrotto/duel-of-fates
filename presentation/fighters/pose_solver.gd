@@ -1316,18 +1316,17 @@ func _place_off_hand(fighter: FighterState, pose: RigPose) -> void:
 	if _holds_two_blades():
 		pose.off_hand = family.off_guard_hand + pose.pelvis
 		return
-	match family.grip:
-		MotionFamily.Grip.TWO_HANDED:
-			pose.hand_spacing = minf(family.back_hand_spacing, character.weapon.hilt_length * 0.5)
-			pose.off_hand = pose.grip - direction * family.back_hand_spacing
-		MotionFamily.Grip.STAFF:
-			pose.hand_spacing = family.staff_hand_spacing
-			pose.off_hand = pose.grip - direction * pose.hand_spacing
-		MotionFamily.Grip.ONE_HANDED:
-			var armed: bool = character.weapon.sidearm == WeaponData.Sidearm.BLASTER
-			pose.off_hand = (family.sidearm_hand if armed else family.free_hand) + pose.pelvis + Vector2(sin(time * 1.1) * 1.5, 0.0)
-			if fighter.state == FighterState.State.WALKING:
-				pose.off_hand = (family.walk_sidearm_hand if armed else family.walk_free_hand) + pose.pelvis + Vector2(sin(walk_phase) * family.sway, 0.0)
+	if character.weapon.kind == WeaponData.Kind.STAFF:
+		pose.hand_spacing = family.staff_hand_spacing
+		pose.off_hand = pose.grip - direction * pose.hand_spacing
+	elif character.weapon.hands >= 2:
+		pose.hand_spacing = minf(family.back_hand_spacing, character.weapon.hilt_length * 0.5)
+		pose.off_hand = pose.grip - direction * family.back_hand_spacing
+	else:
+		var armed: bool = character.weapon.sidearm == WeaponData.Sidearm.BLASTER
+		pose.off_hand = (family.sidearm_hand if armed else family.free_hand) + pose.pelvis + Vector2(sin(time * 1.1) * 1.5, 0.0)
+		if fighter.state == FighterState.State.WALKING:
+			pose.off_hand = (family.walk_sidearm_hand if armed else family.walk_free_hand) + pose.pelvis + Vector2(sin(walk_phase) * family.sway, 0.0)
 
 
 func _holds_two_blades() -> bool:
