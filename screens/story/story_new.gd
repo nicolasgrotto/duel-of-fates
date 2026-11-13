@@ -85,8 +85,8 @@ func _show_step() -> void:
 			_list.set_item_color(&"0", PALETTE.aurora)
 			_list.set_item_color(&"1", PALETTE.eclipse)
 		&"style":
-			for i in _campaign_data.style_keys.size():
-				_list.add_item(StringName(str(i)), tr(_campaign_data.style_keys[i]))
+			for i in _campaign_data.styles.size():
+				_list.add_item(StringName(str(i)), tr(_campaign_data.styles[i].name_key))
 		&"look":
 			for i in _campaign_data.outfits.size():
 				_list.add_item(StringName(str(i)), tr(_campaign_data.outfits[i].name_key))

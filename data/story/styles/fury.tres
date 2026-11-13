@@ -6,5 +6,6 @@
 [resource]
 script = ExtResource("1_style")
 id = &"fury"
+name_key = "STYLE_FURY"
 character = ExtResource("2_character")
 

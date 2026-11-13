@@ -7,5 +7,6 @@
 [resource]
 script = ExtResource("1_style")
 id = &"flight"
+name_key = "STYLE_FLIGHT"
 character = ExtResource("2_character")
 technique_forward = ExtResource("3_forward")

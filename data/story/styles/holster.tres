@@ -2,9 +2,18 @@
 
 [ext_resource type="Script" path="res://data/story/story_style_data.gd" id="1_style"]
 [ext_resource type="Resource" path="res://data/characters/holster/holster.tres" id="2_character"]
+[ext_resource type="Resource" path="res://data/techniques/dash_slash.tres" id="3_forward"]
+[ext_resource type="Resource" path="res://data/techniques/blade_throw.tres" id="4_back"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="5_ability_source"]
+[ext_resource type="Resource" path="res://data/blasters/holster_pistol.tres" id="6_blaster"]
 
 [resource]
 script = ExtResource("1_style")
 id = &"holster"
+name_key = "STYLE_HOLSTER"
 character = ExtResource("2_character")
-
+technique_forward = ExtResource("3_forward")
+technique_back = ExtResource("4_back")
+ability_source = ExtResource("5_ability_source")
+uses_blaster = true
+starting_blaster = ExtResource("6_blaster")

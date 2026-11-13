@@ -70,7 +70,7 @@ static func create(player_name: String, flow_path: int, style_index: int, look_i
 	var free_skill: StringName = CAMPAIGN.blaster_tree[0].node_id()
 	campaign.blaster_bought = [free_skill]
 	if campaign.uses_blaster_style():
-		campaign.blaster_id = CAMPAIGN.blasters[0].id
+		campaign.blaster_id = campaign.style_data().starting_blaster.id
 		campaign.owned_blasters = [campaign.blaster_id]
 		campaign.blaster_active = [free_skill]
 	return campaign
@@ -363,24 +363,11 @@ func style_data() -> StoryStyleData:
 
 
 func style_character() -> CharacterData:
-	var base: CharacterData = style_data().base_character()
-	if uses_blaster_style():
-		return _holster_blade_kit(base)
-	return base
-
-
-func _holster_blade_kit(base: CharacterData) -> CharacterData:
-	var source: CharacterData = load(CHARACTER_PATH % [CAMPAIGN.holster_blade_source, CAMPAIGN.holster_blade_source]) as CharacterData
-	var resolved: CharacterData = base.duplicate() as CharacterData
-	resolved.technique_forward = source.technique_forward
-	resolved.technique_back = source.technique_back
-	resolved.ability = source.ability
-	resolved.ability_key = source.ability_key
-	return resolved
+	return style_data().base_character()
 
 
 func uses_blaster_style() -> bool:
-	return style_data().id == &"holster"
+	return style_data().uses_blaster
 
 
 func blaster_equipped() -> bool:
@@ -536,8 +523,8 @@ func _load_blaster_state(data: Dictionary) -> void:
 	var legacy_slot: int = data.get("blaster_slot", -1)
 	blaster_carried = data.get("blaster_carried", legacy_slot >= 0)
 	owned_blasters.assign(data.get("owned_blasters", []))
-	if uses_blaster_style() and not owned_blasters.has(CAMPAIGN.blasters[0].id):
-		owned_blasters.append(CAMPAIGN.blasters[0].id)
+	if uses_blaster_style() and not owned_blasters.has(style_data().starting_blaster.id):
+		owned_blasters.append(style_data().starting_blaster.id)
 	if blaster_equipped() and not owned_blasters.has(blaster_id):
 		owned_blasters.append(blaster_id)
 	var free_skill: StringName = CAMPAIGN.blaster_tree[0].node_id()

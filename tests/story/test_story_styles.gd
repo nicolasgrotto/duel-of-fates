@@ -2,6 +2,8 @@ extends TestCase
 
 const FROZEN_ORDER: Array[StringName] = [&"technique", &"fury", &"flight", &"holster"]
 const FROZEN_CHARACTERS: Array[StringName] = [&"guardian", &"shadow", &"heron", &"holster"]
+const FROZEN_KEYS: PackedStringArray = ["STYLE_TECHNIQUE", "STYLE_FURY", "STYLE_FLIGHT", "STYLE_HOLSTER"]
+const STORY_CODE: String = "res://core/story_campaign.gd"
 
 
 func test_the_order_of_the_four_styles_is_frozen() -> void:
@@ -10,6 +12,7 @@ func test_the_order_of_the_four_styles_is_frozen() -> void:
 	for index in FROZEN_ORDER.size():
 		assert_eq(styles[index].id, FROZEN_ORDER[index], "style %d" % index)
 		assert_eq(styles[index].character.id, FROZEN_CHARACTERS[index], "style %d" % index)
+		assert_eq(styles[index].name_key, FROZEN_KEYS[index], "style %d" % index)
 
 
 func test_an_old_save_opens_with_the_same_style() -> void:
@@ -52,3 +55,29 @@ func test_typed_overrides_replace_the_character_fields_without_touching_it() -> 
 	assert_eq(resolved.combat_style, lance.combat_style)
 	assert_eq(style.character.weapon.hands, guardian.weapon.hands)
 	assert_ne(style.character.family, lance.family)
+
+
+func test_only_the_holster_style_draws_a_blaster_and_it_starts_with_one() -> void:
+	for style in StoryCampaign.CAMPAIGN.styles:
+		assert_eq(style.uses_blaster, style.id == &"holster", String(style.id))
+		assert_eq(style.starting_blaster != null, style.uses_blaster, String(style.id))
+	var holster: StoryCampaign = StoryCampaign.create("Iria", 0, 3, 0, 0, 1)
+	assert_eq(holster.blaster_id, StoryCampaign.CAMPAIGN.styles[3].starting_blaster.id)
+	assert_eq(holster.owned_blasters, [holster.blaster_id])
+
+
+func test_the_holster_blade_kit_comes_from_the_style_data() -> void:
+	var holster: StoryStyleData = StoryCampaign.CAMPAIGN.styles[3]
+	var kit: CharacterData = holster.base_character()
+	assert_eq(kit.technique_forward, holster.ability_source.technique_forward)
+	assert_eq(kit.technique_back, holster.ability_source.technique_back)
+	assert_true(is_same(kit.ability, holster.ability_source.ability))
+	assert_eq(kit.ability_key, holster.ability_source.ability_key)
+	assert_eq(kit.technique_air, holster.character.technique_air)
+
+
+func test_the_story_code_names_no_character() -> void:
+	var source: String = FileAccess.get_file_as_string(STORY_CODE)
+	assert_ne(source, "")
+	for id in CharacterRoster.IDS + GoldenTables.EXTRA_CHARACTERS:
+		assert_false(source.contains("\"%s\"" % id), "%s names %s" % [STORY_CODE, id])

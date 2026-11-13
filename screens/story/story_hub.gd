@@ -64,7 +64,7 @@ func _build_info() -> void:
 	var path: Label = _label(tr("PATH_AURORA" if campaign.path == 0 else "PATH_ECLIPSE"), &"InfoLabel")
 	path.add_theme_color_override(&"font_color", PALETTE.aurora if campaign.path == 0 else PALETTE.eclipse)
 	column.add_child(path)
-	column.add_child(_label("%s · %s" % [tr("SELECT_STYLE"), tr(StoryCampaign.CAMPAIGN.style_keys[campaign.style])], &"InfoLabel"))
+	column.add_child(_label("%s · %s" % [tr("SELECT_STYLE"), tr(campaign.style_data().name_key)], &"InfoLabel"))
 	column.add_child(_label(tr("SELECT_POWERS"), &"InfoLabel"))
 	for power in campaign.equipped_powers():
 		if power != null:

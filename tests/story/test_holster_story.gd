@@ -7,7 +7,6 @@ func _campaign(path: int = 0) -> StoryCampaign:
 
 func test_holster_creation_has_fourth_style_and_the_expected_initial_kit() -> void:
 	assert_eq(StoryCampaign.CAMPAIGN.styles.size(), 4)
-	assert_eq(StoryCampaign.CAMPAIGN.style_keys.size(), 4)
 	for path in 2:
 		var story: StoryCampaign = _campaign(path)
 		assert_true(story.uses_blaster_style())
