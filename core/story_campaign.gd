@@ -358,19 +358,15 @@ func attribute_total() -> int:
 	return total
 
 
+func style_data() -> StoryStyleData:
+	return CAMPAIGN.styles[style]
+
+
 func style_character() -> CharacterData:
-	var id: StringName = CAMPAIGN.styles[style]
-	var base: CharacterData = load(CHARACTER_PATH % [id, id]) as CharacterData
+	var base: CharacterData = style_data().base_character()
 	if uses_blaster_style():
 		return _holster_blade_kit(base)
-	if base.technique_forward != null and base.technique_air != null:
-		return base
-	var resolved: CharacterData = base.duplicate() as CharacterData
-	if resolved.technique_forward == null:
-		resolved.technique_forward = CAMPAIGN.style_forward_fallback
-	if resolved.technique_air == null:
-		resolved.technique_air = CAMPAIGN.style_air_fallback
-	return resolved
+	return base
 
 
 func _holster_blade_kit(base: CharacterData) -> CharacterData:
@@ -384,7 +380,7 @@ func _holster_blade_kit(base: CharacterData) -> CharacterData:
 
 
 func uses_blaster_style() -> bool:
-	return CAMPAIGN.styles[style] == &"holster"
+	return style_data().id == &"holster"
 
 
 func blaster_equipped() -> bool:

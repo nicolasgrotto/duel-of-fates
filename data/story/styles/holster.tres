@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryStyleData" format=3]
+
+[ext_resource type="Script" path="res://data/story/story_style_data.gd" id="1_style"]
+[ext_resource type="Resource" path="res://data/characters/holster/holster.tres" id="2_character"]
+
+[resource]
+script = ExtResource("1_style")
+id = &"holster"
+character = ExtResource("2_character")
+

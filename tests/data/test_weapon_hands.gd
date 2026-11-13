@@ -41,5 +41,5 @@ func test_ember_and_lance_hold_with_two_hands() -> void:
 func test_protagonist_inherits_the_hands_of_the_style() -> void:
 	for style in StoryCampaign.CAMPAIGN.styles.size():
 		var campaign: StoryCampaign = StoryCampaign.create("Teste", 0, style, 0, 0, 1)
-		var source: CharacterData = CharacterRoster.character(StoryCampaign.CAMPAIGN.styles[style])
-		assert_eq(campaign.protagonist().weapon.hands, source.weapon.hands, "style %s" % StoryCampaign.CAMPAIGN.styles[style])
+		var source: CharacterData = CharacterRoster.character(StoryCampaign.CAMPAIGN.styles[style].character.id)
+		assert_eq(campaign.protagonist().weapon.hands, source.weapon.hands, "style %s" % StoryCampaign.CAMPAIGN.styles[style].id)

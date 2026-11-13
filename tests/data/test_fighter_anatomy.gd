@@ -51,8 +51,8 @@ func test_the_eclipse_variant_shares_the_foretold_profile() -> void:
 func test_protagonist_inherits_the_profile_of_the_style() -> void:
 	for style in StoryCampaign.CAMPAIGN.styles.size():
 		var campaign: StoryCampaign = StoryCampaign.create("Teste", 0, style, 0, 0, 1)
-		var source: CharacterData = CharacterRoster.character(StoryCampaign.CAMPAIGN.styles[style])
-		assert_eq(campaign.protagonist().anatomy, source.anatomy, "style %s" % StoryCampaign.CAMPAIGN.styles[style])
+		var source: CharacterData = CharacterRoster.character(StoryCampaign.CAMPAIGN.styles[style].character.id)
+		assert_eq(campaign.protagonist().anatomy, source.anatomy, "style %s" % StoryCampaign.CAMPAIGN.styles[style].id)
 
 
 func test_shoulder_reads_the_fallback_of_the_profile() -> void:

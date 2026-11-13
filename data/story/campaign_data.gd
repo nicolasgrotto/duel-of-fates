@@ -25,7 +25,10 @@ const TreeNodeData = preload("res://data/story/story_tree_node.gd")
 @export var eclipse_normal_ending: EndingData
 @export var eclipse_secret_ending: EndingData
 @export var names: PackedStringArray = DEFAULT_NAMES
-@export var styles: Array[StringName] = [&"guardian", &"shadow", &"heron", &"holster"]
+@export var styles: Array[StoryStyleData] = [
+	preload("res://data/story/styles/technique.tres"), preload("res://data/story/styles/fury.tres"),
+	preload("res://data/story/styles/flight.tres"), preload("res://data/story/styles/holster.tres"),
+]
 @export var blasters: Array[BlasterData] = [
 	preload("res://data/blasters/holster_pistol.tres"), preload("res://data/blasters/thigh_revolver.tres"),
 	preload("res://data/blasters/lumbar_carbine.tres"), preload("res://data/blasters/back_rifle.tres"),
@@ -59,8 +62,6 @@ const TreeNodeData = preload("res://data/story/story_tree_node.gd")
 @export var default_skin: int = 1
 @export var blade_sources: Array[StringName] = [&"guardian", &"shadow", &"bastion", &"wasp", &"mirror", &"lance", &"ember", &"forge", &"heron", &"reaper"]
 @export var blade_tree: Array[TreeNodeData] = []
-@export var style_forward_fallback: MoveData = preload("res://data/techniques/thrust.tres")
-@export var style_air_fallback: MoveData = preload("res://data/techniques/plunge.tres")
 @export var aurora_tree: Array[TreeNodeData] = []
 @export var eclipse_tree: Array[TreeNodeData] = []
 @export var skill_points_win: int = 3

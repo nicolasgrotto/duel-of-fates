@@ -250,8 +250,8 @@ func test_pool_ids_name_existing_finishers() -> void:
 func test_protagonist_inherits_the_pool_of_the_style() -> void:
 	for style in StoryCampaign.CAMPAIGN.styles.size():
 		var campaign: StoryCampaign = StoryCampaign.create("Teste", 0, style, 0, 0, 1)
-		var source: CharacterData = CharacterRoster.character(StoryCampaign.CAMPAIGN.styles[style])
-		assert_eq(campaign.protagonist().finisher_pool, source.finisher_pool, "style %s" % StoryCampaign.CAMPAIGN.styles[style])
+		var source: CharacterData = CharacterRoster.character(StoryCampaign.CAMPAIGN.styles[style].character.id)
+		assert_eq(campaign.protagonist().finisher_pool, source.finisher_pool, "style %s" % StoryCampaign.CAMPAIGN.styles[style].id)
 
 
 func test_unfit_twin_blades_fall_back_to_the_execution() -> void:

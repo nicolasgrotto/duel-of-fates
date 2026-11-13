@@ -144,7 +144,7 @@ func test_purchases_and_slot_survive_a_save() -> void:
 
 func test_any_style_can_buy_equip_and_fire_a_blaster() -> void:
 	for style in CAMPAIGN.styles.size():
-		if CAMPAIGN.styles[style] == &"holster":
+		if CAMPAIGN.styles[style].id == &"holster":
 			continue
 		var story: StoryCampaign = _story(style)
 		var plain: CharacterData = story.protagonist()
