@@ -53,6 +53,7 @@ var _sheathed: bool = false
 var _turned: bool = false
 var _snap_pose: bool = true
 var _posed_state: FighterState.State = FighterState.State.IDLE
+var _recoil_age: float = -1.0
 var _severed: Array[SeveredPiece] = []
 var _fall_limb: MoveData.Limb = MoveData.Limb.NONE
 var _lost_blade: bool = false
@@ -144,6 +145,7 @@ func snap() -> void:
 
 func reset_round(ignite: bool) -> void:
 	_death_time = -1.0
+	_recoil_age = -1.0
 	_lost_blade = false
 	_extinguish = 0.0
 	_sheathed = false
@@ -211,6 +213,7 @@ func on_event(event: CombatEvent) -> void:
 			if event.target == fighter.index:
 				_on_evaded(event)
 		CombatEvent.Type.BLOCK:
+			_start_recoil(event)
 			if event.target == fighter.index:
 				blade.flare = effects.parry_flare * fighter.character.family.block_parry_recoil
 				_solver.guard_recoiled(event.heavy, false)
@@ -231,6 +234,8 @@ func on_event(event: CombatEvent) -> void:
 				if event.type == CombatEvent.Type.TECHNIQUE_CLASH:
 					_solver.start_tumble()
 		CombatEvent.Type.HIT, CombatEvent.Type.GUARD_BREAK, CombatEvent.Type.BLADE_LOCK_ENDED, CombatEvent.Type.BLADE_PRESS_ENDED, CombatEvent.Type.BOLT_HIT:
+			if event.type == CombatEvent.Type.HIT:
+				_start_recoil(event)
 			if event.target == fighter.index and not reduced_effects:
 				_flash_left = effects.hit_flash_duration
 			if event.type != CombatEvent.Type.HIT and event.type != CombatEvent.Type.GUARD_BREAK and event.type != CombatEvent.Type.BOLT_HIT and event.target == fighter.index:
@@ -359,6 +364,28 @@ func _update_cutter(delta: float) -> void:
 		z_index = 0
 
 
+func _start_recoil(event: CombatEvent) -> void:
+	if event.source == fighter.index and event.heavy:
+		_recoil_age = 0.0
+
+
+func _recoil_shift(delta: float) -> float:
+	if _recoil_age < 0.0:
+		return 0.0
+	_recoil_age += delta
+	if _recoil_age >= effects.attacker_recoil_time:
+		_recoil_age = -1.0
+		return 0.0
+	var scale_factor: float = effects.reduced_motion_scale if reduced_effects else 1.0
+	return -fighter.facing * recoil_offset(_recoil_age, effects.attacker_recoil_time, effects.attacker_recoil) * scale_factor
+
+
+static func recoil_offset(age: float, duration: float, distance: float) -> float:
+	if age < 0.0 or age >= duration:
+		return 0.0
+	return distance * sin(PI * age / duration)
+
+
 func _travel_shift() -> float:
 	if _travel_offset == 0.0 or _cutter == null:
 		return 0.0
@@ -455,7 +482,7 @@ func _process(delta: float) -> void:
 	_freeze_time = _freeze_time + delta if frozen else 0.0
 	if frozen:
 		shake += freeze_tremor(_freeze_time, POWER_VFX.freeze_tremor, POWER_VFX.freeze_tremor_rate)
-	position = _previous.lerp(_current, alpha) + Vector2(shake + _travel_shift(), 0.0)
+	position = _previous.lerp(_current, alpha) + Vector2(shake + _travel_shift() + _recoil_shift(delta), 0.0)
 	_advance_solver(delta)
 	_check_vault()
 	scale.x = -fighter.facing if (_solver.vault_turned() and _solver.vault_progress < 1.0 and not fighter.on_ground) or _faces_back() else fighter.facing

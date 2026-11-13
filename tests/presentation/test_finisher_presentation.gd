@@ -309,3 +309,38 @@ func test_finisher_copies_inherit_the_composition_of_the_main_rig() -> void:
 			assert_eq(piece.body_category, rig.body_category, "kind %d follows the category" % kind)
 		view.runner.free()
 		view.free()
+
+
+func _contact(type: CombatEvent.Type, source: int, heavy: bool) -> CombatEvent:
+	var event: CombatEvent = CombatEvent.new()
+	event.type = type
+	event.source = source
+	event.target = 1 - source
+	event.heavy = heavy
+	return event
+
+
+func test_only_a_heavy_contact_pushes_the_attacker_back_in_presentation() -> void:
+	var view: FighterView = _finisher_view()
+	view.blade = BladeView.new()
+	view.add_child(view.blade)
+	view._solver.setup(view.fighter.character, view.fighter.character.art)
+	var x: float = view.fighter.x
+	for type in [CombatEvent.Type.HIT, CombatEvent.Type.BLOCK]:
+		view._recoil_age = -1.0
+		view.on_event(_contact(type, 1, true))
+		assert_eq(view._recoil_age, -1.0, "the defender does not recoil")
+		view.on_event(_contact(type, 0, false))
+		assert_eq(view._recoil_age, -1.0, "a light contact does not recoil")
+		view.on_event(_contact(type, 0, true))
+		assert_eq(view._recoil_age, 0.0, "a heavy contact recoils the attacker")
+	view.on_event(_contact(CombatEvent.Type.CLASH, 0, true))
+	assert_eq(view.fighter.x, x, "the simulation position never moves")
+	var duration: float = view.effects.attacker_recoil_time
+	var distance: float = view.effects.attacker_recoil
+	assert_eq(FighterView.recoil_offset(0.0, duration, distance), 0.0)
+	assert_almost(FighterView.recoil_offset(duration * 0.5, duration, distance), distance)
+	assert_eq(FighterView.recoil_offset(duration, duration, distance), 0.0)
+	assert_eq(FighterView.recoil_offset(-1.0, duration, distance), 0.0)
+	view.runner.free()
+	view.free()

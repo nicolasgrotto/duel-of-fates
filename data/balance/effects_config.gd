@@ -62,6 +62,8 @@ extends Resource
 @export_group("Pose follow")
 @export var attack_follow: float = 60.0
 @export var pose_follow: float = 16.0
+@export var attacker_recoil: float = 3.0
+@export var attacker_recoil_time: float = 0.12
 
 @export_group("Blade")
 @export var ignition: float = 0.3
