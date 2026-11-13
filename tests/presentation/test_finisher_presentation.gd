@@ -89,7 +89,7 @@ func test_rig_keeps_every_severed_part() -> void:
 func test_staged_kinds_play_their_motion_and_fall_forward() -> void:
 	var player: FinisherPlayer = FinisherPlayer.new()
 	player.config = load("res://data/balance/effects_config.tres")
-	for kind in Finisher.STAGED:
+	for kind in Finisher.staged_kinds():
 		var motion: FinisherMotion = FinisherMotion.for_kind(kind)
 		assert_true(motion != null and not motion.keys.is_empty(), "kind %d has a motion" % kind)
 		player.kind = kind
@@ -173,7 +173,7 @@ func test_motion_ends_and_hands_back_the_guard() -> void:
 
 func test_every_finisher_keeps_its_layers_and_known_sounds() -> void:
 	var bank: Resource = load("res://data/audio/sound_bank.tres")
-	for kind in Finisher.STAGED:
+	for kind in Finisher.staged_kinds():
 		var motion: FinisherMotion = FinisherMotion.for_kind(kind)
 		assert_true(motion.reaction != null and motion.effects != null, "kind %d has reaction and effects" % kind)
 		assert_false(motion.cues.is_empty(), "kind %d has sound cues" % kind)

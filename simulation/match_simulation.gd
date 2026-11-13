@@ -335,16 +335,19 @@ func kill(victim: FighterState, killer: FighterState, move: MoveData, power: Pow
 	victim.finisher_limb = Consequences.finisher_limb(self, killer, victim, move, deciding) if victim.finisher_kind == Finisher.Kind.NONE else MoveData.Limb.NONE
 	victim.finisher_from_front = CombatGeometry.faces(victim, killer)
 	cinematic_ko = victim.finisher_kind != Finisher.Kind.NONE
-	long_cinematic = Finisher.is_long(victim.finisher_kind)
-	if victim.finisher_kind == Finisher.Kind.DASH_THROUGH:
-		_pass_behind(killer, victim)
-	elif Finisher.passes_behind(victim.finisher_kind):
-		_pass_behind(killer, victim)
-		victim.vx = 0.0
-		killer.facing = int(signf(victim.x - killer.x)) if victim.x != killer.x else killer.facing
-	elif Finisher.is_staged(victim.finisher_kind):
-		_hold_in_front(killer, victim)
-		if Finisher.steps_back(victim.finisher_kind):
+	var entry: FinisherEntry = Finisher.catalog().entry(victim.finisher_kind)
+	long_cinematic = entry != null and entry.long_ko
+	match entry.staging if entry != null else FinisherEntry.Staging.NONE:
+		FinisherEntry.Staging.DASH_THROUGH:
+			_pass_behind(killer, victim)
+		FinisherEntry.Staging.PASS_BEHIND:
+			_pass_behind(killer, victim)
+			victim.vx = 0.0
+			killer.facing = int(signf(victim.x - killer.x)) if victim.x != killer.x else killer.facing
+		FinisherEntry.Staging.HOLD_FRONT:
+			_hold_in_front(killer, victim)
+		FinisherEntry.Staging.STEP_BACK:
+			_hold_in_front(killer, victim)
 			_step_back(killer, victim)
 	change_state(victim, FighterState.State.DEAD)
 	var event: CombatEvent = emit(CombatEvent.Type.DEATH, killer.index, victim.index)

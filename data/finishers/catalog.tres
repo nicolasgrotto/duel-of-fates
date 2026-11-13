@@ -1,0 +1,539 @@
+[gd_resource type="Resource" script_class="FinisherCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/finisher_entry.gd" id="entry_script"]
+[ext_resource type="Script" path="res://data/finisher_requirements.gd" id="requirements_script"]
+[ext_resource type="Script" path="res://data/finisher_catalog.gd" id="catalog_script"]
+
+[sub_resource type="Resource" id="req_aggressor_rising"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_aggressor_rising"]
+script = ExtResource("entry_script")
+id = &"aggressor_rising"
+requirements = SubResource("req_aggressor_rising")
+staging = 1
+
+[sub_resource type="Resource" id="req_aggressor_three"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_aggressor_three"]
+script = ExtResource("entry_script")
+id = &"aggressor_three"
+requirements = SubResource("req_aggressor_three")
+staging = 1
+
+[sub_resource type="Resource" id="req_aggressor_throat"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_aggressor_throat"]
+script = ExtResource("entry_script")
+id = &"aggressor_throat"
+requirements = SubResource("req_aggressor_throat")
+staging = 1
+
+[sub_resource type="Resource" id="req_blast"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_blast"]
+script = ExtResource("entry_script")
+id = &"blast"
+requirements = SubResource("req_blast")
+
+[sub_resource type="Resource" id="req_charred"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_charred"]
+script = ExtResource("entry_script")
+id = &"charred"
+requirements = SubResource("req_charred")
+
+[sub_resource type="Resource" id="req_choked"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_choked"]
+script = ExtResource("entry_script")
+id = &"choked"
+requirements = SubResource("req_choked")
+
+[sub_resource type="Resource" id="req_colossus_cleave"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_colossus_cleave"]
+script = ExtResource("entry_script")
+id = &"colossus_cleave"
+requirements = SubResource("req_colossus_cleave")
+staging = 1
+
+[sub_resource type="Resource" id="req_colossus_crush"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_colossus_crush"]
+script = ExtResource("entry_script")
+id = &"colossus_crush"
+requirements = SubResource("req_colossus_crush")
+staging = 1
+
+[sub_resource type="Resource" id="req_colossus_leg"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_colossus_leg"]
+script = ExtResource("entry_script")
+id = &"colossus_leg"
+requirements = SubResource("req_colossus_leg")
+staging = 1
+
+[sub_resource type="Resource" id="req_crossed_execution"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+killer_sidearms = Array[int]([1])
+move_kinds = Array[int]([1])
+
+[sub_resource type="Resource" id="entry_crossed_execution"]
+script = ExtResource("entry_script")
+id = &"crossed_execution"
+requirements = SubResource("req_crossed_execution")
+staging = 3
+long_ko = true
+
+[sub_resource type="Resource" id="req_dancer_descent"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_dancer_descent"]
+script = ExtResource("entry_script")
+id = &"dancer_descent"
+requirements = SubResource("req_dancer_descent")
+staging = 1
+
+[sub_resource type="Resource" id="req_dancer_leap"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_dancer_leap"]
+script = ExtResource("entry_script")
+id = &"dancer_leap"
+requirements = SubResource("req_dancer_leap")
+staging = 2
+
+[sub_resource type="Resource" id="req_dancer_low"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_dancer_low"]
+script = ExtResource("entry_script")
+id = &"dancer_low"
+requirements = SubResource("req_dancer_low")
+staging = 1
+
+[sub_resource type="Resource" id="req_dash_through"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_dash_through"]
+script = ExtResource("entry_script")
+id = &"dash_through"
+requirements = SubResource("req_dash_through")
+staging = 4
+
+[sub_resource type="Resource" id="req_diagonal"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_diagonal"]
+script = ExtResource("entry_script")
+id = &"diagonal"
+requirements = SubResource("req_diagonal")
+
+[sub_resource type="Resource" id="req_double_rotation"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([3])
+move_kinds = Array[int]([1])
+
+[sub_resource type="Resource" id="entry_double_rotation"]
+script = ExtResource("entry_script")
+id = &"double_rotation"
+requirements = SubResource("req_double_rotation")
+staging = 1
+
+[sub_resource type="Resource" id="req_execution"]
+script = ExtResource("requirements_script")
+move_kinds = Array[int]([2])
+
+[sub_resource type="Resource" id="entry_execution"]
+script = ExtResource("entry_script")
+id = &"execution"
+requirements = SubResource("req_execution")
+staging = 1
+
+[sub_resource type="Resource" id="req_fencer_heart"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 2])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_fencer_heart"]
+script = ExtResource("entry_script")
+id = &"fencer_heart"
+requirements = SubResource("req_fencer_heart")
+staging = 1
+
+[sub_resource type="Resource" id="req_fencer_line"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 2])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_fencer_line"]
+script = ExtResource("entry_script")
+id = &"fencer_line"
+requirements = SubResource("req_fencer_line")
+staging = 2
+
+[sub_resource type="Resource" id="req_fencer_salute"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 2])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_fencer_salute"]
+script = ExtResource("entry_script")
+id = &"fencer_salute"
+requirements = SubResource("req_fencer_salute")
+staging = 1
+
+[sub_resource type="Resource" id="req_fencer_triple"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 2])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_fencer_triple"]
+script = ExtResource("entry_script")
+id = &"fencer_triple"
+requirements = SubResource("req_fencer_triple")
+staging = 1
+
+[sub_resource type="Resource" id="req_guardian_bow"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_guardian_bow"]
+script = ExtResource("entry_script")
+id = &"guardian_bow"
+requirements = SubResource("req_guardian_bow")
+staging = 1
+
+[sub_resource type="Resource" id="req_guardian_counter"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_guardian_counter"]
+script = ExtResource("entry_script")
+id = &"guardian_counter"
+requirements = SubResource("req_guardian_counter")
+staging = 1
+
+[sub_resource type="Resource" id="req_guardian_disarm"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_guardian_disarm"]
+script = ExtResource("entry_script")
+id = &"guardian_disarm"
+requirements = SubResource("req_guardian_disarm")
+staging = 1
+
+[sub_resource type="Resource" id="req_guardian_return"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_guardian_return"]
+script = ExtResource("entry_script")
+id = &"guardian_return"
+requirements = SubResource("req_guardian_return")
+staging = 2
+
+[sub_resource type="Resource" id="req_overhead"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1])
+
+[sub_resource type="Resource" id="entry_overhead"]
+script = ExtResource("entry_script")
+id = &"overhead"
+requirements = SubResource("req_overhead")
+staging = 1
+
+[sub_resource type="Resource" id="req_precise_sentence"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+killer_sidearms = Array[int]([2])
+move_kinds = Array[int]([1])
+
+[sub_resource type="Resource" id="entry_precise_sentence"]
+script = ExtResource("entry_script")
+id = &"precise_sentence"
+requirements = SubResource("req_precise_sentence")
+staging = 2
+long_ko = true
+
+[sub_resource type="Resource" id="req_pull_cut"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_pull_cut"]
+script = ExtResource("entry_script")
+id = &"pull_cut"
+requirements = SubResource("req_pull_cut")
+
+[sub_resource type="Resource" id="req_reaper_chest"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([3])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_reaper_chest"]
+script = ExtResource("entry_script")
+id = &"reaper_chest"
+requirements = SubResource("req_reaper_chest")
+staging = 1
+
+[sub_resource type="Resource" id="req_reaper_hook"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([3])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_reaper_hook"]
+script = ExtResource("entry_script")
+id = &"reaper_hook"
+requirements = SubResource("req_reaper_hook")
+staging = 1
+
+[sub_resource type="Resource" id="req_reaper_wheel"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([3])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_reaper_wheel"]
+script = ExtResource("entry_script")
+id = &"reaper_wheel"
+requirements = SubResource("req_reaper_wheel")
+staging = 1
+
+[sub_resource type="Resource" id="req_reaper_x"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([3])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_reaper_x"]
+script = ExtResource("entry_script")
+id = &"reaper_x"
+requirements = SubResource("req_reaper_x")
+staging = 1
+
+[sub_resource type="Resource" id="req_scissors"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_scissors"]
+script = ExtResource("entry_script")
+id = &"scissors"
+requirements = SubResource("req_scissors")
+staging = 1
+
+[sub_resource type="Resource" id="req_stab"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 2])
+move_kinds = Array[int]([2])
+
+[sub_resource type="Resource" id="entry_stab"]
+script = ExtResource("entry_script")
+id = &"stab"
+requirements = SubResource("req_stab")
+staging = 1
+
+[sub_resource type="Resource" id="req_striker_answer"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_striker_answer"]
+script = ExtResource("entry_script")
+id = &"striker_answer"
+requirements = SubResource("req_striker_answer")
+staging = 1
+
+[sub_resource type="Resource" id="req_striker_behind"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_striker_behind"]
+script = ExtResource("entry_script")
+id = &"striker_behind"
+requirements = SubResource("req_striker_behind")
+staging = 2
+
+[sub_resource type="Resource" id="req_striker_double"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_striker_double"]
+script = ExtResource("entry_script")
+id = &"striker_double"
+requirements = SubResource("req_striker_double")
+staging = 1
+
+[sub_resource type="Resource" id="req_striker_feint"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_striker_feint"]
+script = ExtResource("entry_script")
+id = &"striker_feint"
+requirements = SubResource("req_striker_feint")
+staging = 1
+
+[sub_resource type="Resource" id="req_twin_blades"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0, 2])
+killer_free_hands = 1
+victim_weapons = Array[int]([0])
+move_kinds = Array[int]([1])
+
+[sub_resource type="Resource" id="entry_twin_blades"]
+script = ExtResource("entry_script")
+id = &"twin_blades"
+requirements = SubResource("req_twin_blades")
+staging = 1
+long_ko = true
+
+[sub_resource type="Resource" id="req_versatile_point_blank"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_versatile_point_blank"]
+script = ExtResource("entry_script")
+id = &"versatile_point_blank"
+requirements = SubResource("req_versatile_point_blank")
+staging = 1
+
+[sub_resource type="Resource" id="req_versatile_shot_cut"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_versatile_shot_cut"]
+script = ExtResource("entry_script")
+id = &"versatile_shot_cut"
+requirements = SubResource("req_versatile_shot_cut")
+staging = 1
+
+[sub_resource type="Resource" id="req_versatile_two_shots"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_versatile_two_shots"]
+script = ExtResource("entry_script")
+id = &"versatile_two_shots"
+requirements = SubResource("req_versatile_two_shots")
+staging = 1
+
+[sub_resource type="Resource" id="req_vertical"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_vertical"]
+script = ExtResource("entry_script")
+id = &"vertical"
+requirements = SubResource("req_vertical")
+
+[sub_resource type="Resource" id="req_waist"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_waist"]
+script = ExtResource("entry_script")
+id = &"waist"
+requirements = SubResource("req_waist")
+
+[sub_resource type="Resource" id="req_wasp_cross"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_wasp_cross"]
+script = ExtResource("entry_script")
+id = &"wasp_cross"
+requirements = SubResource("req_wasp_cross")
+staging = 1
+
+[sub_resource type="Resource" id="req_wasp_reverse"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_wasp_reverse"]
+script = ExtResource("entry_script")
+id = &"wasp_reverse"
+requirements = SubResource("req_wasp_reverse")
+staging = 1
+
+[sub_resource type="Resource" id="req_wasp_spiral"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_wasp_spiral"]
+script = ExtResource("entry_script")
+id = &"wasp_spiral"
+requirements = SubResource("req_wasp_spiral")
+staging = 1
+
+[sub_resource type="Resource" id="req_wasp_swarm"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([1])
+move_kinds = Array[int]([1, 2])
+
+[sub_resource type="Resource" id="entry_wasp_swarm"]
+script = ExtResource("entry_script")
+id = &"wasp_swarm"
+requirements = SubResource("req_wasp_swarm")
+staging = 1
+
+[sub_resource type="Resource" id="req_whirl"]
+script = ExtResource("requirements_script")
+killer_weapons = Array[int]([0])
+move_kinds = Array[int]([2])
+
+[sub_resource type="Resource" id="entry_whirl"]
+script = ExtResource("entry_script")
+id = &"whirl"
+requirements = SubResource("req_whirl")
+staging = 2
+
+[sub_resource type="Resource" id="req_x_cut"]
+script = ExtResource("requirements_script")
+
+[sub_resource type="Resource" id="entry_x_cut"]
+script = ExtResource("entry_script")
+id = &"x_cut"
+requirements = SubResource("req_x_cut")
+
+[resource]
+script = ExtResource("catalog_script")
+entries = Array[ExtResource("entry_script")]([SubResource("entry_aggressor_rising"), SubResource("entry_aggressor_three"), SubResource("entry_aggressor_throat"), SubResource("entry_blast"), SubResource("entry_charred"), SubResource("entry_choked"), SubResource("entry_colossus_cleave"), SubResource("entry_colossus_crush"), SubResource("entry_colossus_leg"), SubResource("entry_crossed_execution"), SubResource("entry_dancer_descent"), SubResource("entry_dancer_leap"), SubResource("entry_dancer_low"), SubResource("entry_dash_through"), SubResource("entry_diagonal"), SubResource("entry_double_rotation"), SubResource("entry_execution"), SubResource("entry_fencer_heart"), SubResource("entry_fencer_line"), SubResource("entry_fencer_salute"), SubResource("entry_fencer_triple"), SubResource("entry_guardian_bow"), SubResource("entry_guardian_counter"), SubResource("entry_guardian_disarm"), SubResource("entry_guardian_return"), SubResource("entry_overhead"), SubResource("entry_precise_sentence"), SubResource("entry_pull_cut"), SubResource("entry_reaper_chest"), SubResource("entry_reaper_hook"), SubResource("entry_reaper_wheel"), SubResource("entry_reaper_x"), SubResource("entry_scissors"), SubResource("entry_stab"), SubResource("entry_striker_answer"), SubResource("entry_striker_behind"), SubResource("entry_striker_double"), SubResource("entry_striker_feint"), SubResource("entry_twin_blades"), SubResource("entry_versatile_point_blank"), SubResource("entry_versatile_shot_cut"), SubResource("entry_versatile_two_shots"), SubResource("entry_vertical"), SubResource("entry_waist"), SubResource("entry_wasp_cross"), SubResource("entry_wasp_reverse"), SubResource("entry_wasp_spiral"), SubResource("entry_wasp_swarm"), SubResource("entry_whirl"), SubResource("entry_x_cut")])

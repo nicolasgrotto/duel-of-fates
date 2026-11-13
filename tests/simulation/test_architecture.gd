@@ -1,7 +1,7 @@
 extends TestCase
 
 const SIMULATION_ROOT: String = "res://simulation"
-const PRESENTATION_TOKENS: Array[String] = ["MotionFamily", "FinisherStyle", "PoseSolver", ".family", ".finisher_style"]
+const PRESENTATION_TOKENS: Array[String] = ["MotionFamily", "FinisherStyle", "PoseSolver", "FinisherMotion", "PoseTrack", ".family", ".finisher_style"]
 const KNOWN_READS: Dictionary = {}
 
 
@@ -20,6 +20,7 @@ func test_simulation_reads_no_presentation() -> void:
 func test_scanner_finds_a_planted_read() -> void:
 	assert_eq(_tokens_in("var pose: PoseSolver\nvar style := character.finisher_style\n"), ["PoseSolver", ".finisher_style"] as Array[String])
 	assert_eq(_tokens_in("var family_size: int = 0\n"), [] as Array[String])
+	assert_eq(_tokens_in("var motion: FinisherMotion\nvar track: PoseTrack\n"), ["FinisherMotion", "PoseTrack"] as Array[String])
 
 
 func _tokens_in(source: String) -> Array[String]:

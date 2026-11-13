@@ -260,6 +260,73 @@ func test_unfit_twin_blades_fall_back_to_the_execution() -> void:
 	assert_eq(Finisher.suited(Finisher.Kind.SCISSORS, WeaponData.Kind.DUAL), Finisher.Kind.SCISSORS)
 
 
+const OLD_STAGED: Array[Finisher.Kind] = [Finisher.Kind.EXECUTION, Finisher.Kind.SCISSORS, Finisher.Kind.STAB, Finisher.Kind.TWIN_BLADES, Finisher.Kind.OVERHEAD, Finisher.Kind.DOUBLE_ROTATION, Finisher.Kind.WHIRL, Finisher.Kind.CROSSED_EXECUTION, Finisher.Kind.PRECISE_SENTENCE, Finisher.Kind.GUARDIAN_DISARM, Finisher.Kind.GUARDIAN_RETURN, Finisher.Kind.GUARDIAN_COUNTER, Finisher.Kind.GUARDIAN_BOW, Finisher.Kind.AGGRESSOR_RISING, Finisher.Kind.AGGRESSOR_THREE, Finisher.Kind.AGGRESSOR_THROAT, Finisher.Kind.COLOSSUS_CRUSH, Finisher.Kind.COLOSSUS_CLEAVE, Finisher.Kind.COLOSSUS_LEG, Finisher.Kind.WASP_REVERSE, Finisher.Kind.WASP_SWARM, Finisher.Kind.WASP_CROSS, Finisher.Kind.WASP_SPIRAL, Finisher.Kind.FENCER_SALUTE, Finisher.Kind.FENCER_TRIPLE, Finisher.Kind.FENCER_LINE, Finisher.Kind.FENCER_HEART, Finisher.Kind.STRIKER_FEINT, Finisher.Kind.STRIKER_ANSWER, Finisher.Kind.STRIKER_BEHIND, Finisher.Kind.STRIKER_DOUBLE, Finisher.Kind.DANCER_LEAP, Finisher.Kind.DANCER_LOW, Finisher.Kind.DANCER_DESCENT, Finisher.Kind.REAPER_WHEEL, Finisher.Kind.REAPER_HOOK, Finisher.Kind.REAPER_X, Finisher.Kind.REAPER_CHEST, Finisher.Kind.VERSATILE_SHOT_CUT, Finisher.Kind.VERSATILE_TWO_SHOTS, Finisher.Kind.VERSATILE_POINT_BLANK]
+const OLD_BEHIND: Array[Finisher.Kind] = [Finisher.Kind.WHIRL, Finisher.Kind.PRECISE_SENTENCE, Finisher.Kind.GUARDIAN_RETURN, Finisher.Kind.FENCER_LINE, Finisher.Kind.STRIKER_BEHIND, Finisher.Kind.DANCER_LEAP]
+const OLD_LONG: Array[Finisher.Kind] = [Finisher.Kind.TWIN_BLADES, Finisher.Kind.CROSSED_EXECUTION, Finisher.Kind.PRECISE_SENTENCE]
+
+
+func _every_fighter() -> Array[CharacterData]:
+	var found: Array[CharacterData] = []
+	for id in CharacterRoster.IDS + CharacterRoster.VARIANTS:
+		found.append(DuelFixture.character(id))
+	found.append(DuelFixture.character(&"holster"))
+	return found
+
+
+func test_catalog_lists_every_finisher_once_by_stable_id() -> void:
+	var entries: Array[FinisherEntry] = Finisher.catalog().entries
+	assert_eq(entries.size(), Finisher.Kind.size() - 1)
+	var previous: String = ""
+	for entry in entries:
+		assert_ne(entry.kind(), Finisher.Kind.NONE, String(entry.id))
+		assert_true(String(entry.id) > previous, "%s sorted and unique" % entry.id)
+		assert_true(entry.requirements != null, String(entry.id))
+		assert_eq(entry.requirements.approach, FinisherRequirements.Approach.ANY)
+		assert_eq(entry.requirements.victim_stance, FinisherRequirements.VictimStance.ANY)
+		previous = String(entry.id)
+	assert_true(Finisher.catalog().entry(Finisher.Kind.NONE) == null)
+
+
+func test_staging_in_data_reproduces_the_old_lists() -> void:
+	for kind in Finisher.Kind.values():
+		var name: String = Finisher.Kind.keys()[kind]
+		assert_eq(Finisher.is_staged(kind), OLD_STAGED.has(kind), "%s staged" % name)
+		assert_eq(Finisher.passes_behind(kind), OLD_BEHIND.has(kind), "%s behind" % name)
+		assert_eq(Finisher.steps_back(kind), kind == Finisher.Kind.CROSSED_EXECUTION, "%s steps back" % name)
+		assert_eq(Finisher.is_long(kind), OLD_LONG.has(kind), "%s long" % name)
+	assert_eq(Finisher.catalog().staging(Finisher.Kind.DASH_THROUGH), FinisherEntry.Staging.DASH_THROUGH)
+	assert_eq(Finisher.staged_kinds(), OLD_STAGED)
+
+
+func test_requirements_match_the_current_rule_on_every_pair() -> void:
+	var fighters: Array[CharacterData] = _every_fighter()
+	var checked: int = 0
+	for killer in fighters:
+		var moves: Array[MoveData] = [killer.heavy, killer.forward_heavy]
+		for move in [killer.heavy, killer.forward_heavy]:
+			if move != null and move.heavy_chain != null:
+				moves.append(move.heavy_chain)
+		for move in moves:
+			if move == null or move.cinematic_finisher == Finisher.Kind.NONE:
+				continue
+			var options: Array[Finisher.Kind] = [move.cinematic_finisher]
+			if move.kind == MoveData.Kind.HEAVY or move.kind == MoveData.Kind.FORWARD_HEAVY:
+				options.append_array(killer.finisher_pool.kinds())
+			for kind in options:
+				var requirements: FinisherRequirements = Finisher.catalog().entry(kind).requirements
+				for victim in fighters:
+					var label: String = "%s %s on %s" % [killer.id, Finisher.Kind.keys()[kind], victim.id]
+					assert_eq(requirements.accepts(killer, victim, move), Finisher.fits(kind, victim.weapon.kind), label)
+					checked += 1
+	assert_gt(float(checked), 2000.0)
+
+
+func test_free_hands_come_from_the_weapon() -> void:
+	var expected: Dictionary = {&"guardian": 1, &"lance": 1, &"reaper": 1, &"holster": 1, &"lynx": 1, &"ember": 0, &"wasp": 0, &"corsair": 0}
+	for id in expected:
+		assert_eq(FinisherRequirements.free_hands(DuelFixture.character(id).weapon), expected[id], String(id))
+
+
 func test_finishers_the_author_removed_stay_out() -> void:
 	for name in ["AGGRESSOR_KICK", "COLOSSUS_SHOVE", "DANCER_PIROUETTE", "VERSATILE_BUTT"]:
 		assert_false(Finisher.Kind.has(name), name)
@@ -313,7 +380,7 @@ func test_the_slow_dancer_cuts_swing_through_a_readable_arc() -> void:
 
 
 func test_family_finishers_never_restore_a_limb_through_a_split() -> void:
-	for kind in Finisher.STAGED:
+	for kind in Finisher.staged_kinds():
 		var motion: FinisherMotion = FinisherMotion.for_kind(kind)
 		var reaction: FinisherReaction = motion.reaction
 		if reaction.split_at < 0.0 or kind == Finisher.Kind.OVERHEAD:
@@ -329,7 +396,7 @@ func test_every_new_finisher_has_a_name_in_both_languages() -> void:
 	var saved: String = TranslationServer.get_locale()
 	for locale in ["pt_BR", "en"]:
 		TranslationServer.set_locale(locale)
-		for kind in Finisher.STAGED:
+		for kind in Finisher.staged_kinds():
 			if kind < Finisher.Kind.GUARDIAN_DISARM:
 				continue
 			var key: String = "FINISHER_%s" % Finisher.Kind.keys()[kind]
