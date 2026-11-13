@@ -502,3 +502,17 @@ func test_every_cloth_follows_the_dynamic_tip_chosen_by_the_author() -> void:
 		if frames == null:
 			continue
 		assert_eq(frames.painted_cloth, approved.get(id, {}), String(id))
+
+
+func test_an_arm_cut_keeps_the_frame_and_a_leg_cut_returns_to_the_mannequin() -> void:
+	var rig: FighterRig = _caped_rig({})
+	rig.sever(MoveData.Limb.ARM, true)
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_true(rig.drawn_body_shown(), "the arms are rig pieces, the frame stays")
+	rig.sever(MoveData.Limb.LEG, true)
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_false(rig.drawn_body_shown())
+	rig.restore()
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_true(rig.drawn_body_shown())
+	rig.free()

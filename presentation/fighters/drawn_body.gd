@@ -61,6 +61,19 @@ func _foot_shift(bones: Dictionary, pelvis: Vector2) -> float:
 	return clampf(live - frame_set.frames[current].foot_drop, -frame_set.foot_follow_limit, frame_set.foot_follow_limit)
 
 
+func follow(other: DrawnBody) -> void:
+	blocked = other.blocked
+	current = other.current
+	_held = other._held
+	_left_frame = other._left_frame
+	visible = other.visible
+	position = other.position
+	if current >= 0:
+		var frame: BodyFrame = frame_set.frames[current]
+		texture = frame.canvas_texture()
+		offset = -frame.pivot
+
+
 func frame_texel() -> float:
 	return _texel / _body_scale
 

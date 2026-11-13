@@ -549,6 +549,31 @@ func sever(limb: MoveData.Limb, front: bool) -> void:
 			severed = "leg_" + side
 	if not _cuts.has(severed):
 		_cuts.append(severed)
+	_apply_cuts()
+	_marks.start_cut()
+
+
+func copy_state_from(source: FighterRig) -> void:
+	for key in _sprites:
+		if source._sprites.has(key) and source._sprites[key].material == source.prosthetic_material:
+			_sprites[key].material = prosthetic_material
+	follow_rig(source)
+	if _drawn != null and source._drawn != null:
+		_drawn.follow(source._drawn)
+	refresh_visibility()
+
+
+func follow_rig(source: FighterRig) -> void:
+	body_category = source.body_category
+	set_wound(source._wound)
+	if _cuts == source._cuts:
+		return
+	_missing = source._missing
+	_cuts = source._cuts.duplicate()
+	_apply_cuts()
+
+
+func _apply_cuts() -> void:
 	var hidden_bones: Array[String] = []
 	for cut in _cuts:
 		match cut:
@@ -565,11 +590,10 @@ func sever(limb: MoveData.Limb, front: bool) -> void:
 			if key.begins_with(bone_name + ":"):
 				_sprites[key].set_meta(SEVERED, true)
 	if _drawn != null:
-		_drawn.blocked = true
+		_drawn.blocked = _cuts.any(func(cut: String) -> bool: return not cut.begins_with("arm_"))
 	refresh_visibility()
 	_lost_main_hand = _cuts.has("arm_front")
 	_hilt.visible = not _lost_main_hand
-	_marks.start_cut()
 
 
 func lost_main_hand() -> bool:

@@ -480,9 +480,9 @@ func _process(delta: float) -> void:
 	rig.rotation = _pose.spin
 	rig.scale.x = fighter.character.art.dim("scale") * _turn_factor(_pose.turn)
 	rig.position = _pose.pelvis - _pose.pelvis.rotated(_pose.spin) if _pose.spin != 0.0 else Vector2.ZERO
+	rig.body_category = BodyFrameSet.category_for(fighter)
 	if _finisher != null:
 		_finisher.update(delta, _pose, fighter.facing)
-	rig.body_category = BodyFrameSet.category_for(fighter)
 	rig.apply(_pose, fighter.facing, delta)
 	rig.set_flash(1.0 if _flash_left > 0.0 else 0.0)
 	if fighter.character.weapon.sidearm == WeaponData.Sidearm.HILT_EMITTER:

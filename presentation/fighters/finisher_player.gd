@@ -151,7 +151,7 @@ func _new_piece() -> FighterRig:
 	var piece: FighterRig = FighterRig.new()
 	view.add_child(piece)
 	piece.build(view.fighter.character, view.costume)
-	piece.refresh_visibility()
+	piece.copy_state_from(rig)
 	piece.wind = rig.wind
 	return piece
 
@@ -178,6 +178,7 @@ func update(delta: float, pose: RigPose, facing: int) -> void:
 	var base: Transform2D = rig.transform
 	if is_split():
 		half.transform = _half_motion(base) * base
+		half.follow_rig(rig)
 		half.apply(pose, facing, delta)
 		rig.transform = _rest_motion(base) * base
 		_apply_clip(rig, -_cut_normal)
@@ -233,6 +234,7 @@ func _update_sides(base: Transform2D, pose: RigPose, facing: int, delta: float) 
 	for index in sides.size():
 		var outward: float = 1.0 if index == 0 else -1.0
 		sides[index].transform = _side_motion(base, outward) * base
+		sides[index].follow_rig(rig)
 		sides[index].apply(pose, facing, delta)
 		_apply_clip(sides[index], X_RISING * outward)
 		_apply_second_clip(sides[index], -X_FALLING * outward)

@@ -237,3 +237,75 @@ func test_pulled_half_comes_to_rest_after_landing() -> void:
 	assert_almost(late.x, early.x, 0.01, "the half stops sliding once it lands")
 	assert_lt(absf(late.x), player.config.finisher_fling_speed.x, "it lands close to the cut")
 	player.free()
+
+
+func _finisher_view() -> FighterView:
+	var fixture: DuelFixture = DuelFixture.create(MatchRules.new(), null, 7, [DuelFixture.SHADOW, DuelFixture.GUARDIAN])
+	var view: FighterView = FighterView.new()
+	view.fighter = fixture.fighter(0)
+	view.opponent = fixture.fighter(1)
+	view.runner = TickRunner.new()
+	view.runner.sim = fixture.sim
+	view.effects = load("res://data/balance/effects_config.tres")
+	view.costume = view.fighter.character.costumes[0]
+	view.rig = FighterRig.new()
+	view.add_child(view.rig)
+	view.rig.build(view.fighter.character, view.costume)
+	return view
+
+
+func _guard_pose(view: FighterView) -> RigPose:
+	var solver: PoseSolver = PoseSolver.new()
+	solver.setup(view.fighter.character, view.fighter.character.art)
+	var pose: RigPose = RigPose.new()
+	solver.solve(view.fighter, view.opponent, pose)
+	return pose
+
+
+func _assert_same_composition(piece: FighterRig, rig: FighterRig, label: String) -> void:
+	assert_eq(piece._cuts, rig._cuts, label)
+	assert_eq(piece.body_category, rig.body_category, label)
+	assert_eq(piece.drawn_body_shown(), rig.drawn_body_shown(), label)
+	assert_eq(piece._drawn.current, rig._drawn.current, label)
+	assert_eq(piece._drawn.blocked, rig._drawn.blocked, label)
+	assert_eq(piece._wound, rig._wound, label)
+	assert_eq(piece.visible_parts, rig.visible_parts, label)
+	for key in rig._sprites:
+		var mine: Sprite2D = piece._sprites[key]
+		var theirs: Sprite2D = rig._sprites[key]
+		assert_eq(mine.visible, theirs.visible, "%s %s" % [label, key])
+		assert_eq(mine.has_meta(FighterRig.SEVERED), theirs.has_meta(FighterRig.SEVERED), "%s %s" % [label, key])
+		assert_eq(mine.material == piece.prosthetic_material, theirs.material == rig.prosthetic_material, "%s %s" % [label, key])
+	for index in rig._cloths.size():
+		assert_eq(piece._cloths[index].visible, rig._cloths[index].visible, label)
+		assert_almost(piece._cloths[index].painted_fraction, rig._cloths[index].painted_fraction)
+
+
+func test_finisher_copies_inherit_the_composition_of_the_main_rig() -> void:
+	for kind in [Finisher.Kind.WAIST, Finisher.Kind.X_CUT]:
+		var view: FighterView = _finisher_view()
+		var rig: FighterRig = view.rig
+		var pose: RigPose = _guard_pose(view)
+		rig.body_category = &"guard"
+		for tick in 4:
+			rig.apply(pose, 1, 1.0 / 60.0)
+		assert_true(rig.drawn_body_shown(), "the shadow shows its frame in guard")
+		rig.sever(MoveData.Limb.ARM, false)
+		rig.set_wound(FighterState.Wound.LEG)
+		rig.set_prosthetic(MoveData.Limb.LEG, false)
+		rig.apply(pose, 1, 1.0 / 60.0)
+		assert_true(rig.drawn_body_shown(), "an arm cut keeps the frame")
+		var player: FinisherPlayer = FinisherPlayer.new()
+		view.add_child(player)
+		player.start(view, kind, view.fighter.x + 40.0)
+		var pieces: Array[FighterRig] = [player.half]
+		pieces.append_array(player.sides)
+		for piece in pieces:
+			_assert_same_composition(piece, rig, "kind %d at the start" % kind)
+		rig.body_category = &"hit"
+		player.update(1.0 / 60.0, pose, 1)
+		rig.apply(pose, 1, 1.0 / 60.0)
+		for piece in pieces:
+			assert_eq(piece.body_category, rig.body_category, "kind %d follows the category" % kind)
+		view.runner.free()
+		view.free()
