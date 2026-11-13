@@ -50,6 +50,9 @@ enum LockStyle { BLADE, FLOW_HOLD }
 @export_group("Finishers")
 @export var finisher_pool: FinisherPool
 
+@export_group("Style")
+@export var combat_style: CombatStyleData
+
 @export_group("Ability")
 @export var directional_ability_fallback: bool = true
 @export var ability: AbilityData

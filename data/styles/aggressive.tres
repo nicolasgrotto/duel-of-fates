@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatStyleData" format=3]
+
+[ext_resource type="Script" path="res://data/combat_style_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/characters/common/counter.tres" id="2_counter"]
+[ext_resource type="Resource" path="res://data/characters/common/shove.tres" id="3_shove"]
+[ext_resource type="Resource" path="res://data/characters/common/aerial_light.tres" id="4_aerial_light"]
+[ext_resource type="Resource" path="res://data/characters/common/aerial_heavy.tres" id="5_aerial_heavy"]
+[ext_resource type="Resource" path="res://data/finisher_pools/aggressor.tres" id="6_pool"]
+[ext_resource type="Resource" path="res://data/characters/shadow/shadow_ai.tres" id="7_ai"]
+
+[resource]
+script = ExtResource("1_script")
+counter = ExtResource("2_counter")
+shove = ExtResource("3_shove")
+aerial_light = ExtResource("4_aerial_light")
+aerial_heavy = ExtResource("5_aerial_heavy")
+finisher_pool = ExtResource("6_pool")
+ai_profile = ExtResource("7_ai")
+id = &"aggressive"
+compatibility = Array[int]([1, 0, 0, 1, 0, 0])

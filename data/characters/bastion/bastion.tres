@@ -24,6 +24,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_strike.png" id="blade_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/bastion.png" id="portrait"]
+[ext_resource type="Resource" path="res://data/styles/heavy.tres" id="combat_style"]
 
 [sub_resource type="Resource" id="bastion_light_1"]
 script = ExtResource("2_move")
@@ -240,6 +241,7 @@ anatomy = ExtResource("anatomy")
 portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 finisher_pool = ExtResource("finisher_pool")
+combat_style = ExtResource("combat_style")
 weapon = SubResource("bastion_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("bastion_costume_0"), SubResource("bastion_costume_1"), SubResource("bastion_costume_2")])
 blade_colors = PackedColorArray(0.6157, 1.0000, 0.2471, 1, 1.0000, 0.8784, 0.5412, 1, 0.2471, 0.8157, 1.0000, 1)

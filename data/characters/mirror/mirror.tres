@@ -24,6 +24,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_stance.png" id="blade_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/mirror.png" id="portrait"]
+[ext_resource type="Resource" path="res://data/styles/defensive.tres" id="combat_style"]
 
 [sub_resource type="Resource" id="mirror_light_1"]
 script = ExtResource("2_move")
@@ -216,6 +217,7 @@ anatomy = ExtResource("anatomy")
 portrait = ExtResource("portrait")
 family = ExtResource("11_family")
 finisher_pool = ExtResource("finisher_pool")
+combat_style = ExtResource("combat_style")
 weapon = SubResource("mirror_weapon")
 costumes = Array[ExtResource("4_costume")]([SubResource("mirror_costume_0"), SubResource("mirror_costume_1"), SubResource("mirror_costume_2")])
 blade_colors = PackedColorArray(0.9098, 0.9333, 1.0000, 1, 0.6235, 0.8471, 1.0000, 1, 1.0000, 0.8863, 0.6902, 1)
