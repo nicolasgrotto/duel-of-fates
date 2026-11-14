@@ -22,6 +22,7 @@ DECLARED_PAINTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pai
 DECLARED_CLOTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "painted_cloth.json")
 ANCHOR_CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anchor_corrections.json")
 ARM_COVERAGE = 0.5
+ARM_THICKNESS_MARGIN = 3
 
 
 def reduce_raw(path, palette, block=None, *, strip_blade=True):
@@ -94,21 +95,45 @@ def arm_part(path, palette, part, block=None, fit=None):
 
 
 def fitted_part(path, palette, part, fit):
-    size, pivot = fit
+    size, pivot, box = fit
     keyed, _ = steps.remove_chroma(steps.load_rgba(path))
     ys, xs = np.nonzero(keyed[..., 3] > 0)
-    box = keyed[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
-    alpha = box[..., 3:] / 255.0
-    premultiplied = np.concatenate([box[..., :3] * alpha, alpha], axis=-1)
+    crop = keyed[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
+    length, thickness = limb_size(crop.shape, box)
+    alpha = crop[..., 3:] / 255.0
+    premultiplied = np.concatenate([crop[..., :3] * alpha, alpha], axis=-1)
     image = Image.fromarray(np.clip(premultiplied * np.array([1.0, 1.0, 1.0, 255.0]), 0, 255).astype(np.uint8), "RGBA")
-    small = np.asarray(image.resize(size, Image.BOX), np.float32)
+    small = np.asarray(image.resize((length, thickness), Image.BOX), np.float32)
     coverage = small[..., 3] / 255.0
     rgba = np.zeros(small.shape, np.uint8)
     solid = coverage >= ARM_COVERAGE
     rgba[solid, :3] = np.clip(small[solid, :3] / coverage[solid, None], 0, 255).astype(np.uint8)
     rgba[solid, 3] = 255
-    color = clean(extract.quantize_part(rgba, palette, ARM_PARTS[part]), palette)
-    return {"color": color, "pivot": pivot, "block": round((xs.max() - xs.min() + 1) / size[0], 2)}
+    limb = clean(extract.quantize_part(rgba, palette, ARM_PARTS[part]), palette)
+    limb, _ = steps.darken_shadow_outline(limb, palette)
+    color = np.zeros((size[1], size[0], 4), np.uint8)
+    left, top = limb_origin(box, thickness, size)
+    color[top:top + thickness, left:left + length] = limb[:size[1] - top, :size[0] - left]
+    return {"color": color, "pivot": pivot, "block": round((xs.max() - xs.min() + 1) / length, 2), "thickness": thickness}
+
+
+def limb_size(source_shape, box):
+    left, top, right, bottom = box
+    length = right - left + 1
+    thickness = max(1, int(round(source_shape[0] * length / source_shape[1])))
+    return length, min(thickness, bottom - top + 1 + ARM_THICKNESS_MARGIN * 2)
+
+
+def limb_origin(box, thickness, size):
+    left, top, right, bottom = box
+    center = (top + bottom + 1) * 0.5
+    return left, int(np.clip(round(center - thickness * 0.5), 0, size[1] - thickness))
+
+
+def limb_box(image):
+    solid = image[..., 3] > 0
+    ys, xs = np.nonzero(solid)
+    return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
 def arm_fits(base_folder, base_art):
@@ -118,8 +143,8 @@ def arm_fits(base_folder, base_art):
     for part in ARM_PARTS:
         path = os.path.join(base_folder, f"{part}.png")
         if os.path.exists(path) and part in pivots:
-            with Image.open(path) as image:
-                fits[part] = (image.size, pivots[part])
+            base = steps.load_rgba(path)
+            fits[part] = ((base.shape[1], base.shape[0]), pivots[part], limb_box(base))
     return fits
 
 
