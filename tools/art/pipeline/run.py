@@ -159,6 +159,21 @@ def run_poses(args):
     return Report(), output
 
 
+def run_anchors(args):
+    palette = palettes.load(args.palette or args.id)
+    reference = args.reference or os.path.join(ROOT, "art", "reference", args.id, "poses")
+    source = args.source or os.path.join(ROOT, "art", "source", args.id, "pilot_b")
+    report = Report()
+    found, issues, mismatched = frames.refresh_anchors(args.id, reference, source, ROOT, palette)
+    for name in mismatched:
+        report.error(name, "frame_changed", "o quadro recalculado difere do PNG atual; âncoras não gravadas")
+    for name, codes in issues.items():
+        report.stat(name, "eye_visible", found[name]["eye_visible"])
+        for code in codes:
+            report.error(name, code, f"âncora: {code}")
+    return report, os.path.join(ROOT, "art", "processed", args.id, "drawn")
+
+
 def run_frames(args):
     palette = palettes.load(args.palette or args.id)
     suffix = f"_c{args.costume}" if args.costume else ""
@@ -231,6 +246,12 @@ def build_parser():
     poses.add_argument("--godot")
     poses.add_argument("--costume", type=int, default=0)
     poses.set_defaults(handler=run_poses)
+    anchors_command = commands.add_parser("anchors")
+    anchors_command.add_argument("id")
+    anchors_command.add_argument("--palette")
+    anchors_command.add_argument("--reference")
+    anchors_command.add_argument("--source")
+    anchors_command.set_defaults(handler=run_anchors)
     frames_command = commands.add_parser("frames")
     frames_command.add_argument("id")
     frames_command.add_argument("--palette")

@@ -35,6 +35,11 @@ normal = ExtResource("n_guard")
 pivot = Vector2(23.00, 54.98)
 key = PackedFloat32Array(0.24435, 0.10996, 0.8342, 1.86319, 1.31166, 2.34064)
 foot_drop = 38.35
+neck = Vector2(29.50, 21.50)
+eye = Vector2(35.96, 16.14)
+shoulder_front = Vector2(29.70, 30.50)
+shoulder_back = Vector2(24.30, 30.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_attack_1"]
 script = ExtResource("frame_script")
@@ -44,6 +49,11 @@ normal = ExtResource("n_attack_1")
 pivot = Vector2(21.06, 56.46)
 key = PackedFloat32Array(0.12427, 0.05592, 0.67573, 1.82801, 1.16412, 2.42558)
 foot_drop = 35.87
+neck = Vector2(22.50, 26.50)
+eye = Vector2(29.93, 16.08)
+shoulder_front = Vector2(24.05, 30.50)
+shoulder_back = Vector2(18.95, 30.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_attack_2"]
 script = ExtResource("frame_script")
@@ -53,6 +63,11 @@ normal = ExtResource("n_attack_2")
 pivot = Vector2(21.78, 52.00)
 key = PackedFloat32Array(0.56743, 0.25534, 0.56591, 2.01976, 1.30786, 2.67995)
 foot_drop = 32.33
+neck = Vector2(36.50, 24.50)
+eye = Vector2(44.52, 17.28)
+shoulder_front = Vector2(37.05, 26.50)
+shoulder_back = Vector2(31.95, 26.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_attack_3"]
 script = ExtResource("frame_script")
@@ -62,6 +77,11 @@ normal = ExtResource("n_attack_3")
 pivot = Vector2(18.35, 53.39)
 key = PackedFloat32Array(0.52521, 0.23634, 0.6752, 1.95979, 1.34518, 2.55383)
 foot_drop = 34.94
+neck = Vector2(32.50, 24.50)
+eye = Vector2(40.16, 17.87)
+shoulder_front = Vector2(32.05, 29.50)
+shoulder_back = Vector2(26.95, 29.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_defense"]
 script = ExtResource("frame_script")
@@ -71,6 +91,11 @@ normal = ExtResource("n_defense")
 pivot = Vector2(19.87, 54.94)
 key = PackedFloat32Array(0.27925, 0.12566, 0.62495, 1.91014, 1.27548, 2.56067)
 foot_drop = 34.39
+neck = Vector2(27.50, 22.50)
+eye = Vector2(33.99, 16.03)
+shoulder_front = Vector2(27.70, 28.50)
+shoulder_back = Vector2(22.30, 28.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_hit"]
 script = ExtResource("frame_script")
@@ -80,6 +105,11 @@ normal = ExtResource("n_hit")
 pivot = Vector2(36.02, 44.12)
 key = PackedFloat32Array(-0.44992, -0.69969, 0.52376, 1.88954, 1.26166, 2.51017)
 foot_drop = 35.21
+neck = Vector2(19.00, 15.50)
+eye = Vector2(19.51, 6.23)
+shoulder_front = Vector2(26.65, 24.50)
+shoulder_back = Vector2(20.35, 24.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_walk_1"]
 script = ExtResource("frame_script")
@@ -89,6 +119,11 @@ normal = ExtResource("n_walk_1")
 pivot = Vector2(22.30, 55.17)
 key = PackedFloat32Array(0.24435, 0.10996, 0.65098, 1.74824, 1.4686, 2.45812)
 foot_drop = 37.11
+neck = Vector2(28.50, 24.50)
+eye = Vector2(35.03, 15.83)
+shoulder_front = Vector2(28.70, 30.50)
+shoulder_back = Vector2(23.30, 30.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_walk_2"]
 script = ExtResource("frame_script")
@@ -98,6 +133,11 @@ normal = ExtResource("n_walk_2")
 pivot = Vector2(24.41, 54.81)
 key = PackedFloat32Array(0.24435, 0.10996, 0.90765, 1.99089, 1.11827, 2.3586)
 foot_drop = 38.47
+neck = Vector2(30.50, 24.50)
+eye = Vector2(36.89, 16.02)
+shoulder_front = Vector2(31.05, 28.50)
+shoulder_back = Vector2(25.95, 28.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_walk_3"]
 script = ExtResource("frame_script")
@@ -107,6 +147,11 @@ normal = ExtResource("n_walk_3")
 pivot = Vector2(24.52, 55.32)
 key = PackedFloat32Array(0.24435, 0.10996, 0.95749, 2.03084, 1.11656, 2.25472)
 foot_drop = 38.79
+neck = Vector2(30.50, 25.50)
+eye = Vector2(37.29, 16.90)
+shoulder_front = Vector2(31.05, 30.50)
+shoulder_back = Vector2(25.95, 30.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_walk_4"]
 script = ExtResource("frame_script")
@@ -116,6 +161,11 @@ normal = ExtResource("n_walk_4")
 pivot = Vector2(23.85, 55.12)
 key = PackedFloat32Array(0.24435, 0.10996, 0.87846, 2.06196, 1.17325, 2.23445)
 foot_drop = 38.84
+neck = Vector2(30.50, 21.50)
+eye = Vector2(36.91, 16.03)
+shoulder_front = Vector2(30.05, 30.50)
+shoulder_back = Vector2(24.95, 30.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_dodge_1"]
 script = ExtResource("frame_script")
@@ -125,6 +175,11 @@ normal = ExtResource("n_dodge_1")
 pivot = Vector2(27.52, 55.32)
 key = PackedFloat32Array(-0.10328, -0.04648, 0.42163, 2.14537, 1.06478, 2.78852)
 foot_drop = 28.01
+neck = Vector2(23.50, 20.50)
+eye = Vector2(29.03, 15.04)
+shoulder_front = Vector2(25.05, 28.50)
+shoulder_back = Vector2(19.95, 28.50)
+eye_visible = true
 
 [sub_resource type="Resource" id="f_dodge_2"]
 script = ExtResource("frame_script")
@@ -134,6 +189,11 @@ normal = ExtResource("n_dodge_2")
 pivot = Vector2(26.05, 54.65)
 key = PackedFloat32Array(-0.10472, -0.04712, 0.44588, 2.13255, 1.07509, 2.76175)
 foot_drop = 28.68
+neck = Vector2(21.50, 22.50)
+eye = Vector2(27.02, 14.00)
+shoulder_front = Vector2(23.70, 28.50)
+shoulder_back = Vector2(18.30, 28.50)
+eye_visible = true
 
 [resource]
 script = ExtResource("set_script")

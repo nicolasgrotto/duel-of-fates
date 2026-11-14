@@ -5,6 +5,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image
 
+import anchors
 import extract
 import image_steps as steps
 import palettes as palette_module
@@ -152,6 +153,9 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
         data = body_frame(path, mannequin, entry, palette)
         if not eyes:
             data["color"] = without_eyes(data["color"], palette)
+        data["anchors"], issues = find_anchors(path, entry, data, palette)
+        for code in issues:
+            report.error(entry["name"], code, f"âncora: {code}")
         for code, message, x, y in extract.check_part(data["color"], palette):
             report.error(entry["name"], code, message, x, y)
         report.stat(entry["name"], "iou", data["iou"])
@@ -160,7 +164,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
         steps.save_png(data["color"], os.path.join(processed, f"body_{entry['name']}_color.png"))
         steps.save_png(steps.material_map(data["color"], palette, palette_module.SLOT_INDEX), os.path.join(frames_folder, f"{entry['name']}.png"))
         steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{entry['name']}_n.png"))
-        frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry)})
+        frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry), "anchors": data["anchors"]})
     arms = {}
     fits = arm_fits(os.path.dirname(base_art), base_art) if os.path.exists(base_art) else {}
     for part in ARM_PARTS:
@@ -172,6 +176,60 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     _write_frame_set(target, frames, root, baked_parts(base_art), declared_parts(identifier), declared_cloth(identifier))
     _link_frames(os.path.join(target, "art.tres"), target, root)
     return frames
+
+
+def find_anchors(path, entry, data, palette):
+    material = steps.material_map(data["color"], palette, palette_module.SLOT_INDEX)
+    keyed, _ = steps.remove_chroma(steps.load_rgba(path))
+    origin = anchors.frame_origin(entry, data["pivot"])
+    neck_point = anchors.neck(anchors.opaque(material), data["pivot"])
+    eye = anchors.source_eye(keyed, palette.slots.get("eyes", []), anchors.grid_of(keyed), data["offset"], origin, neck_point)
+    found = anchors.detect(material, data["pivot"], eye)
+    return found, anchors.problems(material, found)
+
+
+def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
+    target = os.path.join(root, "assets", "characters", f"{identifier}_drawn{suffix}")
+    tres = os.path.join(target, "body_frames.tres")
+    with open(tres, encoding="utf-8") as handle:
+        text = handle.read()
+    entries = anchors.manifest_entries(reference)
+    eyes = base_has_eyes(variant.base_art_path(root, identifier))
+    found_by_name = {}
+    issues_by_name = {}
+    mismatched = []
+    for name, entry in entries.items():
+        if f'id = &"{name}"' not in text:
+            continue
+        path = os.path.join(source, f"body_{name}.png")
+        mannequin = steps.load_rgba(os.path.join(reference, f"{name}_body.png"))
+        data = body_frame(path, mannequin, entry, palette)
+        if not eyes:
+            data["color"] = without_eyes(data["color"], palette)
+        current = steps.load_rgba(os.path.join(target, "frames", f"{name}.png"))
+        material = steps.material_map(data["color"], palette, palette_module.SLOT_INDEX)
+        if current.shape != material.shape or not np.array_equal(current, material):
+            mismatched.append(name)
+            continue
+        found_by_name[name], issues_by_name[name] = find_anchors(path, entry, data, palette)
+    with open(tres, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(with_anchor_lines(text, found_by_name))
+    return found_by_name, issues_by_name, mismatched
+
+
+def with_anchor_lines(text, found_by_name):
+    lines = text.split("\n")
+    output = []
+    current = None
+    for line in lines:
+        if line.startswith("id = &\""):
+            current = line[len("id = &\""):-1]
+        if current in found_by_name and any(line.startswith(name + " = ") for name in anchors.NAMES + ("eye_visible",)):
+            continue
+        output.append(line)
+        if line.startswith("foot_drop = ") and current in found_by_name:
+            output.extend(anchors.line(found_by_name[current]))
+    return "\n".join(output)
 
 
 def baked_parts(base_art):
@@ -220,6 +278,8 @@ def _write_frame_set(target, frames, root, baked=(), declared=(), cloth=None):
     for frame in frames:
         key = ", ".join(f"{value}" for value in frame["key"])
         lines += ["", f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})", f'foot_drop = {frame.get("foot_drop", 0.0)}']
+        if "anchors" in frame:
+            lines += anchors.line(frame["anchors"])
     items = ", ".join(f'SubResource("f_{frame["name"]}")' for frame in frames)
     lines += ["", "[resource]", 'script = ExtResource("set_script")', f'frames = Array[ExtResource("frame_script")]([{items}])']
     lines.append(f"painted_parts = PackedStringArray({painted_list(baked, declared)})")

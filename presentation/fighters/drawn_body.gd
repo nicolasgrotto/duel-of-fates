@@ -74,6 +74,14 @@ func follow(other: DrawnBody) -> void:
 		offset = -frame.pivot
 
 
+func anchor_point(anchor: Vector2) -> Vector2:
+	return position + (anchor - frame_set.frames[current].pivot) * frame_texel()
+
+
+func anchor(name: StringName) -> Vector2:
+	return anchor_point(frame_set.frames[current].get(name))
+
+
 func frame_texel() -> float:
 	return _texel / _body_scale
 

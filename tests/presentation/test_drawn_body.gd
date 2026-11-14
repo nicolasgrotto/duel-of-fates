@@ -516,3 +516,36 @@ func test_an_arm_cut_keeps_the_frame_and_a_leg_cut_returns_to_the_mannequin() ->
 	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
 	assert_true(rig.drawn_body_shown())
 	rig.free()
+
+
+func test_every_drawn_frame_carries_its_anatomical_anchors() -> void:
+	var checked: int = 0
+	for id in CharacterRoster.IDS + [&"awakened_shadow", &"holster", &"foretold_eclipse"]:
+		var frames: BodyFrameSet = CharacterRoster.character(id).art.body_frames
+		if frames == null:
+			continue
+		for frame in frames.frames:
+			var size: Vector2 = Vector2(frame.texture.get_width(), frame.texture.get_height())
+			var label: String = "%s/%s" % [id, frame.id]
+			for point: Vector2 in [frame.neck, frame.eye, frame.shoulder_front, frame.shoulder_back]:
+				assert_true(point != Vector2.ZERO and Rect2(Vector2.ZERO, size).grow(1.0).has_point(point), "%s anchor %s inside the frame" % [label, point])
+			assert_gt(frame.shoulder_front.y, frame.neck.y, label)
+			assert_gt(frame.shoulder_back.y, frame.neck.y, label)
+			assert_lt(frame.eye.y, frame.neck.y, label)
+			checked += 1
+	assert_eq(checked, 216)
+
+
+func test_an_anchor_converts_to_the_rig_through_the_frame_pivot_and_texel() -> void:
+	var frames: BodyFrameSet = _frames_with([PackedFloat32Array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0])])
+	frames.frames[0].pivot = Vector2(10.0, 40.0)
+	frames.frames[0].neck = Vector2(12.0, 14.0)
+	var body: DrawnBody = DrawnBody.new()
+	body.setup(frames, 0.5, null, [], 1.25)
+	body.current = 0
+	body.position = Vector2(3.0, -7.0)
+	assert_eq(body.anchor_point(frames.frames[0].pivot), body.position)
+	var expected: Vector2 = body.position + Vector2(2.0, -26.0) * body.frame_texel()
+	assert_true(body.anchor(&"neck").is_equal_approx(expected))
+	assert_almost(body.frame_texel(), 0.4)
+	body.free()

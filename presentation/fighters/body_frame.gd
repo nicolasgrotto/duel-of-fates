@@ -7,6 +7,11 @@ extends Resource
 @export var pivot: Vector2 = Vector2.ZERO
 @export var key: PackedFloat32Array
 @export var foot_drop: float = 0.0
+@export var neck: Vector2 = Vector2.ZERO
+@export var eye: Vector2 = Vector2.ZERO
+@export var eye_visible: bool = false
+@export var shoulder_front: Vector2 = Vector2.ZERO
+@export var shoulder_back: Vector2 = Vector2.ZERO
 
 var _canvas: CanvasTexture
 
