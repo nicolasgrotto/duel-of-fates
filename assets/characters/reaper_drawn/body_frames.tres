@@ -107,7 +107,7 @@ key = PackedFloat32Array(-0.45279, -0.70296, 0.54246, 1.91015, 1.2442, 2.48934)
 foot_drop = 35.45
 neck = Vector2(10.50, 12.50)
 eye = Vector2(9.96, 3.99)
-shoulder_front = Vector2(18.45, 17.50)
+shoulder_front = Vector2(15.58, 16.35)
 shoulder_back = Vector2(14.55, 17.50)
 eye_visible = true
 
@@ -175,10 +175,10 @@ normal = ExtResource("n_dodge_1")
 pivot = Vector2(43.05, 29.06)
 key = PackedFloat32Array(-2.04409, -1.94834, -1.42325, 0.2983, -0.82829, 0.89326)
 foot_drop = 1.86
-neck = Vector2(53.00, 14.50)
-eye = Vector2(67.00, 6.53)
-shoulder_front = Vector2(61.75, 23.50)
-shoulder_back = Vector2(51.25, 23.50)
+neck = Vector2(14.99, 44.47)
+eye = Vector2(4.68, 41.70)
+shoulder_front = Vector2(17.75, 41.01)
+shoulder_back = Vector2(19.68, 43.49)
 eye_visible = false
 
 [sub_resource type="Resource" id="f_dodge_2"]
@@ -189,10 +189,10 @@ normal = ExtResource("n_dodge_2")
 pivot = Vector2(37.10, 29.30)
 key = PackedFloat32Array(1.99466, 2.09066, 2.64331, -1.96121, -3.05966, -1.38099)
 foot_drop = -7.54
-neck = Vector2(17.50, 11.50)
-eye = Vector2(20.00, 5.17)
-shoulder_front = Vector2(17.90, 15.50)
-shoulder_back = Vector2(16.10, 15.50)
+neck = Vector2(66.65, 41.62)
+eye = Vector2(70.92, 51.40)
+shoulder_front = Vector2(62.21, 41.62)
+shoulder_back = Vector2(62.94, 38.57)
 eye_visible = false
 
 [resource]

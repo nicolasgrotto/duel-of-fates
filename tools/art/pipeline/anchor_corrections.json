@@ -1,0 +1,955 @@
+{
+  "awakened_shadow": {
+    "attack_2": {
+      "eye": [
+        49.45,
+        13.4
+      ],
+      "neck": [
+        41.07,
+        25.42
+      ],
+      "shoulder_front": [
+        39.02,
+        30.0
+      ]
+    },
+    "attack_3": {
+      "eye": [
+        43.57,
+        16.94
+      ],
+      "neck": [
+        35.31,
+        29.09
+      ],
+      "shoulder_back": [
+        28.43,
+        31.26
+      ],
+      "shoulder_front": [
+        33.44,
+        33.75
+      ]
+    },
+    "defense": {
+      "shoulder_front": [
+        29.26,
+        30.41
+      ]
+    },
+    "hit": {
+      "eye": [
+        16.72,
+        2.01
+      ],
+      "shoulder_back": [
+        19.41,
+        22.91
+      ],
+      "shoulder_front": [
+        24.28,
+        20.16
+      ]
+    }
+  },
+  "bastion": {
+    "attack_3": {
+      "shoulder_front": [
+        28.0,
+        19.4
+      ]
+    },
+    "dodge_1": {
+      "shoulder_back": [
+        7.45,
+        20.6
+      ]
+    },
+    "dodge_2": {
+      "shoulder_back": [
+        7.41,
+        20.19
+      ]
+    },
+    "hit": {
+      "neck": [
+        12.5,
+        12.18
+      ],
+      "shoulder_back": [
+        12.52,
+        18.03
+      ],
+      "shoulder_front": [
+        17.13,
+        15.63
+      ]
+    }
+  },
+  "corsair": {
+    "hit": {
+      "neck": [
+        12.19,
+        13.63
+      ],
+      "shoulder_back": [
+        12.42,
+        17.31
+      ]
+    }
+  },
+  "echo": {
+    "attack_2": {
+      "neck": [
+        28.92,
+        21.44
+      ],
+      "shoulder_back": [
+        26.33,
+        23.22
+      ]
+    },
+    "attack_3": {
+      "shoulder_front": [
+        27.54,
+        23.08
+      ]
+    },
+    "defense": {
+      "shoulder_back": [
+        18.29,
+        23.8
+      ],
+      "shoulder_front": [
+        22.32,
+        23.73
+      ]
+    },
+    "dodge_1": {
+      "shoulder_front": [
+        11.21,
+        23.39
+      ]
+    },
+    "dodge_2": {
+      "neck": [
+        8.69,
+        22.24
+      ],
+      "shoulder_back": [
+        7.47,
+        25.14
+      ],
+      "shoulder_front": [
+        11.23,
+        23.7
+      ]
+    },
+    "guard": {
+      "shoulder_back": [
+        16.43,
+        23.8
+      ],
+      "shoulder_front": [
+        20.45,
+        23.73
+      ]
+    },
+    "hit": {
+      "neck": [
+        15.19,
+        18.77
+      ],
+      "shoulder_back": [
+        14.93,
+        21.92
+      ],
+      "shoulder_front": [
+        18.07,
+        19.39
+      ]
+    }
+  },
+  "elder": {
+    "attack_1": {
+      "neck": [
+        9.98,
+        15.89
+      ],
+      "shoulder_back": [
+        7.35,
+        18.83
+      ],
+      "shoulder_front": [
+        11.2,
+        19.72
+      ]
+    },
+    "attack_2": {
+      "shoulder_back": [
+        21.77,
+        18.71
+      ],
+      "shoulder_front": [
+        25.24,
+        20.62
+      ]
+    },
+    "attack_3": {
+      "neck": [
+        21.56,
+        15.19
+      ],
+      "shoulder_back": [
+        18.33,
+        17.46
+      ],
+      "shoulder_front": [
+        21.9,
+        19.19
+      ]
+    },
+    "defense": {
+      "eye": [
+        20.52,
+        4.0
+      ],
+      "neck": [
+        16.07,
+        12.67
+      ],
+      "shoulder_back": [
+        13.19,
+        15.37
+      ],
+      "shoulder_front": [
+        16.96,
+        16.58
+      ]
+    },
+    "dodge_1": {
+      "neck": [
+        7.42,
+        16.35
+      ],
+      "shoulder_back": [
+        5.51,
+        19.81
+      ],
+      "shoulder_front": [
+        9.48,
+        19.8
+      ]
+    },
+    "dodge_2": {
+      "neck": [
+        7.96,
+        16.78
+      ],
+      "shoulder_back": [
+        6.06,
+        20.24
+      ],
+      "shoulder_front": [
+        10.02,
+        20.22
+      ]
+    },
+    "guard": {
+      "shoulder_front": [
+        16.46,
+        20.02
+      ]
+    },
+    "hit": {
+      "neck": [
+        13.73,
+        15.1
+      ],
+      "shoulder_back": [
+        12.45,
+        18.83
+      ]
+    },
+    "walk_1": {
+      "shoulder_back": [
+        16.26,
+        19.58
+      ],
+      "shoulder_front": [
+        19.98,
+        20.92
+      ]
+    },
+    "walk_2": {
+      "eye": [
+        23.99,
+        8.13
+      ],
+      "neck": [
+        19.48,
+        16.74
+      ],
+      "shoulder_back": [
+        16.51,
+        19.34
+      ],
+      "shoulder_front": [
+        20.23,
+        20.68
+      ]
+    },
+    "walk_3": {
+      "eye": [
+        18.06,
+        7.54
+      ],
+      "neck": [
+        13.55,
+        16.15
+      ],
+      "shoulder_back": [
+        10.58,
+        18.75
+      ],
+      "shoulder_front": [
+        14.3,
+        20.09
+      ]
+    },
+    "walk_4": {
+      "neck": [
+        12.8,
+        15.58
+      ],
+      "shoulder_back": [
+        9.83,
+        18.17
+      ],
+      "shoulder_front": [
+        13.55,
+        19.52
+      ]
+    }
+  },
+  "ember": {
+    "attack_1": {
+      "neck": [
+        12.35,
+        17.9
+      ]
+    },
+    "attack_2": {
+      "neck": [
+        29.51,
+        19.38
+      ],
+      "shoulder_back": [
+        26.34,
+        22.24
+      ]
+    },
+    "defense": {
+      "shoulder_back": [
+        18.7,
+        23.22
+      ],
+      "shoulder_front": [
+        22.75,
+        23.19
+      ]
+    },
+    "dodge_1": {
+      "neck": [
+        7.81,
+        19.67
+      ],
+      "shoulder_back": [
+        6.7,
+        23.79
+      ],
+      "shoulder_front": [
+        10.5,
+        22.37
+      ]
+    },
+    "dodge_2": {
+      "shoulder_back": [
+        7.22,
+        23.96
+      ]
+    },
+    "hit": {
+      "neck": [
+        14.21,
+        16.74
+      ],
+      "shoulder_back": [
+        14.42,
+        21.01
+      ],
+      "shoulder_front": [
+        17.6,
+        18.49
+      ]
+    },
+    "walk_1": {
+      "neck": [
+        14.4,
+        21.33
+      ],
+      "shoulder_back": [
+        11.95,
+        24.82
+      ],
+      "shoulder_front": [
+        16.0,
+        24.79
+      ]
+    },
+    "walk_3": {
+      "neck": [
+        23.51,
+        21.38
+      ]
+    },
+    "walk_4": {
+      "neck": [
+        13.84,
+        18.99
+      ],
+      "shoulder_back": [
+        11.39,
+        22.48
+      ],
+      "shoulder_front": [
+        15.44,
+        22.45
+      ]
+    }
+  },
+  "foretold": {
+    "attack_3": {
+      "neck": [
+        20.78,
+        15.0
+      ]
+    },
+    "dodge_1": {
+      "shoulder_back": [
+        5.78,
+        20.86
+      ]
+    },
+    "dodge_2": {
+      "shoulder_back": [
+        6.08,
+        21.25
+      ]
+    },
+    "hit": {
+      "eye": [
+        10.14,
+        4.65
+      ],
+      "neck": [
+        12.26,
+        13.65
+      ],
+      "shoulder_front": [
+        16.35,
+        16.97
+      ]
+    }
+  },
+  "forge": {
+    "dodge_1": {
+      "shoulder_back": [
+        6.47,
+        24.59
+      ]
+    },
+    "dodge_2": {
+      "shoulder_back": [
+        7.21,
+        24.08
+      ]
+    },
+    "hit": {
+      "shoulder_back": [
+        14.89,
+        21.1
+      ],
+      "shoulder_front": [
+        19.0,
+        19.47
+      ]
+    }
+  },
+  "guardian": {
+    "dodge_1": {
+      "shoulder_back": [
+        4.38,
+        20.53
+      ],
+      "shoulder_front": [
+        7.74,
+        19.34
+      ]
+    },
+    "dodge_2": {
+      "shoulder_back": [
+        3.89,
+        19.85
+      ],
+      "shoulder_front": [
+        7.24,
+        18.67
+      ]
+    },
+    "hit": {
+      "shoulder_back": [
+        10.34,
+        17.94
+      ],
+      "shoulder_front": [
+        13.43,
+        16.19
+      ]
+    },
+    "walk_4": {
+      "neck": [
+        18.91,
+        15.98
+      ]
+    }
+  },
+  "heron": {
+    "dodge_1": {
+      "eye": [
+        6.33,
+        40.98
+      ],
+      "neck": [
+        15.29,
+        43.09
+      ],
+      "shoulder_back": [
+        19.38,
+        43.1
+      ],
+      "shoulder_front": [
+        18.38,
+        41.2
+      ]
+    },
+    "dodge_2": {
+      "eye": [
+        72.88,
+        49.1
+      ],
+      "neck": [
+        68.94,
+        40.77
+      ],
+      "shoulder_back": [
+        66.4,
+        37.56
+      ],
+      "shoulder_front": [
+        65.55,
+        39.52
+      ]
+    },
+    "hit": {
+      "shoulder_front": [
+        17.64,
+        17.13
+      ]
+    }
+  },
+  "holster": {
+    "guard": {
+      "eye": [
+        19.99,
+        6.07
+      ],
+      "eye_visible": false
+    },
+    "hit": {
+      "neck": [
+        12.2,
+        13.5
+      ],
+      "shoulder_back": [
+        13.04,
+        18.74
+      ]
+    },
+    "walk_2": {
+      "neck": [
+        15.31,
+        13.26
+      ],
+      "shoulder_back": [
+        13.42,
+        18.23
+      ],
+      "shoulder_front": [
+        17.14,
+        18.69
+      ]
+    },
+    "walk_3": {
+      "shoulder_front": [
+        20.36,
+        22.09
+      ]
+    }
+  },
+  "lance": {
+    "attack_1": {
+      "neck": [
+        7.32,
+        12.72
+      ]
+    },
+    "dodge_1": {
+      "shoulder_back": [
+        6.2,
+        20.32
+      ]
+    },
+    "hit": {
+      "shoulder_front": [
+        15.94,
+        17.28
+      ]
+    },
+    "walk_4": {
+      "neck": [
+        13.43,
+        11.34
+      ],
+      "shoulder_back": [
+        11.34,
+        16.25
+      ],
+      "shoulder_front": [
+        14.74,
+        16.35
+      ]
+    }
+  },
+  "lynx": {
+    "attack_1": {
+      "eye": [
+        12.25,
+        31.49
+      ],
+      "neck": [
+        17.33,
+        23.66
+      ],
+      "shoulder_front": [
+        16.1,
+        20.97
+      ]
+    },
+    "attack_3": {
+      "shoulder_back": [
+        22.03,
+        18.1
+      ]
+    },
+    "guard": {
+      "shoulder_front": [
+        15.59,
+        21.19
+      ]
+    },
+    "hit": {
+      "neck": [
+        12.61,
+        13.15
+      ],
+      "shoulder_back": [
+        13.33,
+        17.5
+      ]
+    },
+    "walk_1": {
+      "shoulder_back": [
+        17.14,
+        18.27
+      ],
+      "shoulder_front": [
+        20.22,
+        18.77
+      ]
+    },
+    "walk_2": {
+      "shoulder_back": [
+        10.5,
+        19.05
+      ],
+      "shoulder_front": [
+        13.58,
+        19.55
+      ]
+    },
+    "walk_3": {
+      "shoulder_back": [
+        9.86,
+        17.4
+      ],
+      "shoulder_front": [
+        12.94,
+        17.9
+      ]
+    }
+  },
+  "mirror": {
+    "attack_1": {
+      "eye": [
+        30.36,
+        13.65
+      ],
+      "neck": [
+        23.99,
+        22.91
+      ],
+      "shoulder_back": [
+        21.27,
+        26.49
+      ],
+      "shoulder_front": [
+        26.37,
+        25.71
+      ]
+    },
+    "attack_3": {
+      "neck": [
+        25.87,
+        14.3
+      ]
+    },
+    "dodge_1": {
+      "eye": [
+        18.35,
+        5.2
+      ],
+      "neck": [
+        12.23,
+        15.41
+      ],
+      "shoulder_back": [
+        10.39,
+        19.52
+      ],
+      "shoulder_front": [
+        15.19,
+        17.61
+      ]
+    },
+    "dodge_2": {
+      "eye": [
+        20.05,
+        9.9
+      ],
+      "neck": [
+        13.94,
+        20.11
+      ],
+      "shoulder_back": [
+        12.11,
+        24.22
+      ],
+      "shoulder_front": [
+        16.91,
+        22.3
+      ]
+    },
+    "guard": {
+      "eye": [
+        32.42,
+        13.78
+      ],
+      "neck": [
+        25.96,
+        22.6
+      ],
+      "shoulder_back": [
+        22.83,
+        25.83
+      ],
+      "shoulder_front": [
+        27.98,
+        25.67
+      ]
+    },
+    "hit": {
+      "eye": [
+        12.41,
+        10.09
+      ],
+      "neck": [
+        14.31,
+        19.93
+      ],
+      "shoulder_back": [
+        12.91,
+        24.21
+      ],
+      "shoulder_front": [
+        17.48,
+        21.82
+      ]
+    },
+    "walk_1": {
+      "shoulder_back": [
+        21.94,
+        19.4
+      ],
+      "shoulder_front": [
+        27.09,
+        19.24
+      ]
+    },
+    "walk_2": {
+      "eye": [
+        30.4,
+        8.09
+      ],
+      "neck": [
+        23.94,
+        16.91
+      ],
+      "shoulder_back": [
+        20.81,
+        20.15
+      ],
+      "shoulder_front": [
+        25.97,
+        19.99
+      ]
+    },
+    "walk_3": {
+      "shoulder_back": [
+        20.67,
+        17.52
+      ],
+      "shoulder_front": [
+        25.83,
+        17.36
+      ]
+    },
+    "walk_4": {
+      "neck": [
+        24.44,
+        14.15
+      ],
+      "shoulder_back": [
+        21.31,
+        17.38
+      ],
+      "shoulder_front": [
+        26.47,
+        17.22
+      ]
+    }
+  },
+  "reaper": {
+    "dodge_1": {
+      "eye": [
+        4.68,
+        41.7
+      ],
+      "neck": [
+        14.99,
+        44.47
+      ],
+      "shoulder_back": [
+        19.68,
+        43.49
+      ],
+      "shoulder_front": [
+        17.75,
+        41.01
+      ]
+    },
+    "dodge_2": {
+      "eye": [
+        70.92,
+        51.4
+      ],
+      "neck": [
+        66.65,
+        41.62
+      ],
+      "shoulder_back": [
+        62.94,
+        38.57
+      ],
+      "shoulder_front": [
+        62.21,
+        41.62
+      ]
+    },
+    "hit": {
+      "shoulder_front": [
+        15.58,
+        16.35
+      ]
+    }
+  },
+  "shadow": {
+    "attack_2": {
+      "shoulder_front": [
+        36.0,
+        30.0
+      ]
+    },
+    "dodge_1": {
+      "neck": [
+        22.56,
+        23.39
+      ]
+    },
+    "hit": {
+      "shoulder_front": [
+        24.78,
+        20.46
+      ]
+    }
+  },
+  "sovereign": {
+    "hit": {
+      "neck": [
+        15.82,
+        17.51
+      ],
+      "shoulder_back": [
+        13.55,
+        22.29
+      ],
+      "shoulder_front": [
+        18.62,
+        20.43
+      ]
+    }
+  },
+  "wasp": {
+    "hit": {
+      "neck": [
+        11.47,
+        13.7
+      ],
+      "shoulder_back": [
+        11.43,
+        19.25
+      ]
+    }
+  }
+}

@@ -33,6 +33,7 @@ import measures  # noqa: E402
 import live  # noqa: E402
 import ghost  # noqa: E402
 import arms  # noqa: E402
+import anchor_edit  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "compare"))
 import compare  # noqa: E402
@@ -48,6 +49,8 @@ FIXED_FPS = "60"
 APP_NAME = "Duel of Fates"
 SAVES = ("progress.cfg", "settings.cfg")
 MIN_FREE_BYTES = 1 << 30
+ANCHOR_CORRECTIONS = os.path.join(ROOT, "tools", "art", "pipeline", "anchor_corrections.json")
+PIPELINE = os.path.join(ROOT, "tools", "art", "pipeline", "run.py")
 EXIT_DISK = 6
 EXIT_SAVES = 5
 
@@ -242,6 +245,17 @@ def run_arms(args):
     return report(arms.write(folder, expand(option(args.options, "ids")), live_folder))
 
 
+def run_anchor(args):
+    options = dict(item.split("=", 1) for item in args.options if "=" in item)
+    identifier, frame = options.pop("id", None), options.pop("frame", None)
+    values = anchor_edit.parse(options)
+    if not identifier or not frame or not values:
+        print("anchor: informe id=, frame= e ao menos uma de neck=, eye=, shoulder_front=, shoulder_back=, eye_visible=")
+        return 2
+    print(anchor_edit.apply_edit(ANCHOR_CORRECTIONS, identifier, frame, values))
+    return subprocess.call([sys.executable, PIPELINE, "anchors", identifier])
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -279,6 +293,9 @@ def build_parser():
     limbs = commands.add_parser("arms", help="Rodada 1: braços, juntas, empunhaduras e tronco por personagem, JSON e resumo (captura com set=arms; live= acrescenta o IA20)")
     limbs.add_argument("options", nargs="*", help="out=, ids=, live=")
     limbs.set_defaults(handler=run_arms)
+    anchor = commands.add_parser("anchor", help="corrige uma âncora do quadro (tools/art/pipeline/anchor_corrections.json) e regrava o body_frames.tres pelo pipeline")
+    anchor.add_argument("options", nargs="*", help="id=, frame=, neck=x,y, eye=x,y, shoulder_front=x,y, shoulder_back=x,y, eye_visible=0|1")
+    anchor.set_defaults(handler=run_anchor)
     return parser
 
 

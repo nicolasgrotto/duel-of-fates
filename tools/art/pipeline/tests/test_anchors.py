@@ -1,4 +1,6 @@
+import json
 import os
+import tempfile
 import sys
 import unittest
 
@@ -67,6 +69,27 @@ class AnchorTest(unittest.TestCase):
         self.assertEqual(sum(1 for line in updated if line.startswith("neck = ")), 1)
         self.assertEqual(updated[6], "eye_visible = false")
         self.assertEqual(updated[-2:], ["foot_drop = 2.0", ""])
+
+    def test_a_manual_correction_wins_over_the_detection(self):
+        found = anchors.detect(silhouette(), (10.0, 32.0))
+        fixed = anchors.corrected(found, {"neck": [9.0, 11.0], "eye_visible": True})
+        self.assertEqual(fixed["neck"], (9.0, 11.0))
+        self.assertTrue(fixed["eye_visible"])
+        self.assertEqual(fixed["shoulder_front"], found["shoulder_front"])
+
+    def test_corrections_are_read_per_character_from_the_versioned_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "anchor_corrections.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump({"elder": {"guard": {"neck": [1, 2]}}}, handle)
+            self.assertEqual(frames.anchor_corrections("elder", path), {"guard": {"neck": [1, 2]}})
+            self.assertEqual(frames.anchor_corrections("guardian", path), {})
+        self.assertIn("elder", json.load(open(frames.ANCHOR_CORRECTIONS, encoding="utf-8")))
+
+    def test_rebuilding_keeps_the_corrections_in_the_frame_set(self):
+        found = anchors.corrected(anchors.detect(silhouette(), (10.0, 32.0)), {"neck": [9.0, 11.0]})
+        lines = anchors.line(found)
+        self.assertIn("neck = Vector2(9.00, 11.00)", lines)
 
 
 if __name__ == "__main__":

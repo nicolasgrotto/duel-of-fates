@@ -172,15 +172,20 @@ def near_silhouette(mask, point):
     return bool(distance <= BORDER_TOLERANCE + 0.5)
 
 
-def problems(material, found):
+def _down(found, name, torso_angle):
+    direction = (-np.sin(torso_angle), np.cos(torso_angle))
+    return (found[name][0] - found["neck"][0]) * direction[0] + (found[name][1] - found["neck"][1]) * direction[1]
+
+
+def problems(material, found, torso_angle=0.0):
     mask = opaque(material)
     issues = []
     for name in NAMES:
         if not near_silhouette(mask, found[name]):
             issues.append(f"{name}_outside")
-    if found["shoulder_front"][1] <= found["neck"][1] or found["shoulder_back"][1] <= found["neck"][1]:
+    if _down(found, "shoulder_front", torso_angle) <= 0.0 or _down(found, "shoulder_back", torso_angle) <= 0.0:
         issues.append("shoulder_above_neck")
-    if found["eye"][1] >= found["neck"][1]:
+    if _down(found, "eye", torso_angle) >= 0.0:
         issues.append("eye_below_neck")
     return issues
 
@@ -203,3 +208,13 @@ def load_material(path):
 def manifest_entries(reference):
     with open(os.path.join(reference, "poses.json"), encoding="utf-8") as handle:
         return {entry["name"]: entry for entry in json.load(handle)["frames"]}
+
+
+def corrected(found, correction):
+    result = dict(found)
+    for name in NAMES:
+        if name in correction:
+            result[name] = tuple(correction[name])
+    if "eye_visible" in correction:
+        result["eye_visible"] = bool(correction["eye_visible"])
+    return result

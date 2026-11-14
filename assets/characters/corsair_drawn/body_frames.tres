@@ -105,10 +105,10 @@ normal = ExtResource("n_hit")
 pivot = Vector2(27.01, 42.96)
 key = PackedFloat32Array(-0.45255, -0.70247, 0.6327, 1.88628, 1.27804, 2.38938)
 foot_drop = 37.37
-neck = Vector2(7.50, 11.50)
+neck = Vector2(12.19, 13.63)
 eye = Vector2(12.00, 5.17)
 shoulder_front = Vector2(13.35, 15.50)
-shoulder_back = Vector2(7.65, 15.50)
+shoulder_back = Vector2(12.42, 17.31)
 eye_visible = false
 
 [sub_resource type="Resource" id="f_walk_1"]

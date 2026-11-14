@@ -20,6 +20,7 @@ HEAD_COVERS = ("hood", "mask")
 PAINTED_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 DECLARED_PAINTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "painted_parts.json")
 DECLARED_CLOTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "painted_cloth.json")
+ANCHOR_CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anchor_corrections.json")
 ARM_COVERAGE = 0.5
 
 
@@ -144,6 +145,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     frames = []
     base_art = variant.base_art_path(root, identifier)
     eyes = base_has_eyes(base_art)
+    fixes = anchor_corrections(identifier)
     for entry in manifest["frames"]:
         path = os.path.join(source, f"body_{entry['name']}.png")
         if not os.path.exists(path):
@@ -153,7 +155,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
         data = body_frame(path, mannequin, entry, palette)
         if not eyes:
             data["color"] = without_eyes(data["color"], palette)
-        data["anchors"], issues = find_anchors(path, entry, data, palette)
+        data["anchors"], issues = find_anchors(path, entry, data, palette, fixes.get(entry["name"]))
         for code in issues:
             report.error(entry["name"], code, f"âncora: {code}")
         for code, message, x, y in extract.check_part(data["color"], palette):
@@ -178,14 +180,21 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     return frames
 
 
-def find_anchors(path, entry, data, palette):
+def find_anchors(path, entry, data, palette, correction=None):
     material = steps.material_map(data["color"], palette, palette_module.SLOT_INDEX)
     keyed, _ = steps.remove_chroma(steps.load_rgba(path))
     origin = anchors.frame_origin(entry, data["pivot"])
     neck_point = anchors.neck(anchors.opaque(material), data["pivot"])
     eye = anchors.source_eye(keyed, palette.slots.get("eyes", []), anchors.grid_of(keyed), data["offset"], origin, neck_point)
-    found = anchors.detect(material, data["pivot"], eye)
-    return found, anchors.problems(material, found)
+    found = anchors.corrected(anchors.detect(material, data["pivot"], eye), correction or {})
+    return found, anchors.problems(material, found, entry["anchors"].get("torso_angle", 0.0))
+
+
+def anchor_corrections(identifier, path=ANCHOR_CORRECTIONS):
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle).get(identifier, {})
 
 
 def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
@@ -195,6 +204,7 @@ def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
         text = handle.read()
     entries = anchors.manifest_entries(reference)
     eyes = base_has_eyes(variant.base_art_path(root, identifier))
+    fixes = anchor_corrections(identifier)
     found_by_name = {}
     issues_by_name = {}
     mismatched = []
@@ -211,7 +221,7 @@ def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
         if current.shape != material.shape or not np.array_equal(current, material):
             mismatched.append(name)
             continue
-        found_by_name[name], issues_by_name[name] = find_anchors(path, entry, data, palette)
+        found_by_name[name], issues_by_name[name] = find_anchors(path, entry, data, palette, fixes.get(name))
     with open(tres, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(with_anchor_lines(text, found_by_name))
     return found_by_name, issues_by_name, mismatched

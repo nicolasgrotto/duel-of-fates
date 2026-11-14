@@ -1,5 +1,6 @@
 extends RefCounted
 
+const ANCHORS: Array[StringName] = [&"neck", &"eye", &"shoulder_front", &"shoulder_back"]
 const SCREEN: PackedScene = preload("res://screens/duel/duel_screen.tscn")
 const Controller := preload("res://tools/inspect/capture/scripted_controller.gd")
 const Lights := preload("res://tools/inspect/capture/lights.gd")
@@ -171,6 +172,11 @@ func subject_points() -> Dictionary:
 	}
 	for bone: String in OVERLAY_BONES:
 		points[bone] = _native_point((rig._bones[bone] as Bone2D).global_position)
+	points["rig_eye"] = points["eye"]
+	if rig.drawn_body_shown():
+		for anchor: StringName in ANCHORS:
+			points["anchor_" + anchor] = _native_point(rig.to_global(rig._drawn.anchor(anchor)))
+		points["eye"] = points["anchor_eye"]
 	return points
 
 

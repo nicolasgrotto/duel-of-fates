@@ -21,6 +21,12 @@ POINT_COLORS = {
     "hilt_to": (255, 255, 255),
     "eye": (255, 60, 255),
 }
+ANCHOR_COLORS = {
+    "anchor_neck": (255, 255, 0),
+    "anchor_eye": (0, 255, 255),
+    "anchor_shoulder_front": (255, 255, 255),
+    "anchor_shoulder_back": (200, 200, 200),
+}
 LEGEND_HEIGHT = 14
 
 
@@ -45,6 +51,10 @@ def overlay_tile(folder, entry, scale):
     for name, color in POINT_COLORS.items():
         x, y = place(name)
         draw.ellipse((x - MARKER_RADIUS, y - MARKER_RADIUS, x + MARKER_RADIUS, y + MARKER_RADIUS), outline=color)
+    for name, color in ANCHOR_COLORS.items():
+        if name in entry["points"]:
+            x, y = place(name)
+            draw.rectangle((x - MARKER_RADIUS, y - MARKER_RADIUS, x + MARKER_RADIUS, y + MARKER_RADIUS), fill=color)
     return tile
 
 
