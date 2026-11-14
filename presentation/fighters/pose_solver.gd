@@ -1310,14 +1310,14 @@ func _place_off_hand(fighter: FighterState, pose: RigPose) -> void:
 		pose.off_hand = pose.pelvis + blaster.carry_anchor.lerp(pose.grip - pose.pelvis - direction * family.back_hand_spacing, smoothstep(0.0, 1.0, returning))
 		return
 	if character.weapon.kind == WeaponData.Kind.LANCE:
-		pose.hand_spacing = family.lance_hand_spacing
+		pose.hand_spacing = WeaponPoseProfile.for_weapon(character.weapon).hand_spacing
 		pose.off_hand = pose.grip - direction * pose.hand_spacing
 		return
 	if _holds_two_blades():
 		pose.off_hand = family.off_guard_hand + pose.pelvis
 		return
 	if character.weapon.kind == WeaponData.Kind.STAFF:
-		pose.hand_spacing = family.staff_hand_spacing
+		pose.hand_spacing = WeaponPoseProfile.for_weapon(character.weapon).hand_spacing
 		pose.off_hand = pose.grip - direction * pose.hand_spacing
 	elif character.weapon.hands >= 2:
 		pose.hand_spacing = minf(family.back_hand_spacing, character.weapon.hilt_length * 0.5)
@@ -1476,7 +1476,7 @@ func _guard_with_off(pose: RigPose, weight: float, recoil: Vector2) -> void:
 
 
 func _off_blade_depth() -> float:
-	return character.weapon.second_blade_length * family.block_blade_share + WeaponPose.DUAL_HILT * 0.5
+	return character.weapon.second_blade_length * family.block_blade_share + WeaponPoseProfile.dual().second_hilt * 0.5
 
 
 func _within_off_reach(hand: Vector2) -> Vector2:

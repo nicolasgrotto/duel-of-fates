@@ -1,8 +1,6 @@
 class_name WeaponPose
 extends RefCounted
 
-const DUAL_HILT: float = 10.0
-
 var hilt_from: Vector2 = Vector2.ZERO
 var hilt_to: Vector2 = Vector2.ZERO
 var blade_base: Vector2 = Vector2.ZERO
@@ -19,12 +17,8 @@ var second_length: float = 0.0
 func compute(weapon: WeaponData, pose: RigPose) -> void:
 	var direction: Vector2 = pose.blade_direction()
 	var hilt: float = weapon.hilt_length
-	var behind: float = 0.5
-	match weapon.kind:
-		WeaponData.Kind.LANCE:
-			behind = 0.6
-		WeaponData.Kind.STAFF:
-			behind = 0.65
+	var profile: WeaponPoseProfile = WeaponPoseProfile.for_weapon(weapon)
+	var behind: float = profile.hilt_behind
 	hilt_from = pose.grip - direction * hilt * behind
 	hilt_to = pose.grip + direction * hilt * (1.0 - behind)
 	blade_base = hilt_to
@@ -42,8 +36,8 @@ func compute(weapon: WeaponData, pose: RigPose) -> void:
 		WeaponData.Kind.DUAL:
 			has_second = true
 			second_direction = Vector2.from_angle(deg_to_rad(pose.off_blade_angle))
-			second_hilt_from = pose.off_hand - second_direction * DUAL_HILT * 0.5
-			second_hilt_to = pose.off_hand + second_direction * DUAL_HILT * 0.5
+			second_hilt_from = pose.off_hand - second_direction * profile.second_hilt * 0.5
+			second_hilt_to = pose.off_hand + second_direction * profile.second_hilt * 0.5
 			second_base = second_hilt_to
 			second_length = weapon.second_blade_length
 

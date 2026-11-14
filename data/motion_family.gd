@@ -36,8 +36,6 @@ enum LightGuard { MAIN, OFF, ALTERNATE }
 @export var walk_free_hand: Vector2 = Vector2(-12.0, -14.0)
 @export var sidearm_hand: Vector2 = Vector2(6.0, 4.0)
 @export var walk_sidearm_hand: Vector2 = Vector2(2.0, 0.0)
-@export var lance_hand_spacing: float = 22.0
-@export var staff_hand_spacing: float = 11.0
 
 @export_group("Responsive guard")
 @export var block_grip_offset: Vector2 = Vector2(-2.0, -6.0)
