@@ -81,7 +81,7 @@ func _render_frame(rig: FighterRig, items: Array[Dictionary]) -> void:
 func _render_leftovers(items: Array[Dictionary]) -> PackedStringArray:
 	var remaining: Array[Dictionary] = []
 	for item in items:
-		var keep: bool = not HIDDEN_GROUPS.has(item["group"])
+		var keep: bool = not HIDDEN_GROUPS.has(item["group"]) and not _declared_tip(item["item"])
 		item["item"].visible = keep
 		if keep:
 			remaining.append(item)
@@ -124,3 +124,7 @@ func _texture_mapping(stage: Stage, rig: FighterRig) -> Dictionary:
 		"native_to_texel": [from_native.x.x, from_native.x.y, from_native.y.x, from_native.y.y, from_native.origin.x, from_native.origin.y],
 		"offset": [drawn.offset.x, drawn.offset.y],
 	}
+
+
+func _declared_tip(item: CanvasItem) -> bool:
+	return item is ClothStrip and (item as ClothStrip).painted_fraction > 0.0
