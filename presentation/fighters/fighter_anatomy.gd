@@ -3,6 +3,8 @@ extends Resource
 
 enum BodyType { SLIM, MEDIUM, MUSCULAR, ROBUST }
 
+const GRIP_ADJUST_LIMIT: float = 2.0
+
 static var _standard: FighterAnatomy
 
 @export var body_type: BodyType = BodyType.MEDIUM
@@ -20,6 +22,10 @@ static func of(anatomy: FighterAnatomy) -> FighterAnatomy:
 	if _standard == null:
 		_standard = FighterAnatomy.new()
 	return _standard
+
+
+func grip_offset() -> Vector2:
+	return grip_adjust.clamp(-Vector2.ONE * GRIP_ADJUST_LIMIT, Vector2.ONE * GRIP_ADJUST_LIMIT)
 
 
 func shoulder_fallback(front: bool) -> Vector2:

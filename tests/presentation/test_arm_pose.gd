@@ -243,3 +243,60 @@ func test_free_back_arm_hangs_below_the_shoulder_without_folding() -> void:
 				assert_true(hand.distance_to(shoulder) > length * 0.65, "%s free arm not folded" % context)
 				assert_true(elbow.y > shoulder.y, "%s free elbow below shoulder" % context)
 		rig.free()
+
+
+func test_the_hilt_axis_passes_through_the_grip_texel_of_the_hand() -> void:
+	for id in ["guardian", "mirror", "corsair", "lynx", "holster", "bastion", "forge", "awakened_shadow", "wasp", "ember", "reaper", "lance"]:
+		var data: CharacterData = CharacterRoster.character(StringName(id))
+		var fighter: FighterState = FighterState.new()
+		fighter.setup(0, data, DuelFixture.CONFIG)
+		var solver: PoseSolver = PoseSolver.new()
+		solver.setup(data, data.art)
+		var pose: RigPose = RigPose.new()
+		var rig: FighterRig = FighterRig.new()
+		rig.build(data, data.costumes[0])
+		for tick in 20:
+			solver.advance(Ticks.DELTA)
+			solver.solve(fighter, fighter, pose)
+			rig.apply(pose, 1, 0.0)
+		var hilt: PackedVector2Array = rig.hilt_segment()
+		var hand: Vector2 = rig.to_global((rig._bones["hand_front"] as Bone2D).position)
+		var axis: Vector2 = (hilt[1] - hilt[0]).normalized()
+		var offset: Vector2 = hand - hilt[0]
+		var distance: float = absf(offset.x * axis.y - offset.y * axis.x)
+		assert_true(distance <= 1.0, "%s hilt axis %.2f px from the grip texel" % [id, distance])
+		var texel: Vector2 = data.art.pivot("hand")
+		var image: Image = (data.art.textures["hand"] as Texture2D).get_image()
+		assert_true(_inside_fist(image, texel), "%s grip texel %s inside the fist" % [id, texel])
+		rig.free()
+
+
+func test_grip_precedence_adds_the_character_adjust_within_its_limit() -> void:
+	var anatomy: FighterAnatomy = FighterAnatomy.new()
+	anatomy.grip_adjust = Vector2(1.0, -1.5)
+	assert_eq(anatomy.grip_offset(), Vector2(1.0, -1.5))
+	anatomy.grip_adjust = Vector2(5.0, -3.0)
+	assert_eq(anatomy.grip_offset(), Vector2(FighterAnatomy.GRIP_ADJUST_LIMIT, -FighterAnatomy.GRIP_ADJUST_LIMIT))
+	assert_eq(FighterAnatomy.of(null).grip_offset(), Vector2.ZERO)
+	var data: CharacterData = DuelFixture.GUARDIAN
+	var profile: WeaponPoseProfile = WeaponPoseProfile.for_weapon(data.weapon)
+	assert_true(profile.holds_back_hand(data.family.back_hand_spacing), "the family position stays inside the weapon range")
+
+
+func _inside_fist(image: Image, texel: Vector2) -> bool:
+	var x: int = int(floor(texel.x))
+	var y: int = int(floor(texel.y))
+	var row: bool = false
+	var column: bool = false
+	for step in image.get_width():
+		row = row or (image.get_pixel(step, clampi(y, 0, image.get_height() - 1)).a > 0.0 and step < x) and _any_right(image, x, y)
+	for step in image.get_height():
+		column = column or image.get_pixel(clampi(x, 0, image.get_width() - 1), step).a > 0.0
+	return row and column
+
+
+func _any_right(image: Image, x: int, y: int) -> bool:
+	for step in range(x, image.get_width()):
+		if image.get_pixel(step, clampi(y, 0, image.get_height() - 1)).a > 0.0:
+			return true
+	return false

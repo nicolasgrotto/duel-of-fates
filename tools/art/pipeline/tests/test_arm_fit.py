@@ -42,6 +42,17 @@ class ArmFitTest(unittest.TestCase):
         box = (3, 3, 22, 7)
         self.assertLessEqual(pivot - box[0], 2.5)
 
+    def test_the_grip_texel_is_the_hole_of_the_fist_or_its_center(self):
+        fist = np.zeros((7, 8, 4), np.uint8)
+        fist[0:5, 1:6, 3] = 255
+        fist[2, 3, 3] = 0
+        self.assertEqual(frames.grip_texel(fist), (3.5, 2.5))
+        fist[2, 3, 3] = 255
+        self.assertEqual(frames.grip_texel(fist), (3.5, 2.5))
+        fist[0:5, 1:6, 3] = 0
+        fist[1:5, 1:5, 3] = 255
+        self.assertEqual(frames.grip_texel(fist), (3.0, 3.0))
+
 
 if __name__ == "__main__":
     unittest.main()

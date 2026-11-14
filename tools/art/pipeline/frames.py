@@ -23,6 +23,7 @@ DECLARED_CLOTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paint
 ANCHOR_CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anchor_corrections.json")
 ARM_COVERAGE = 0.5
 ARM_THICKNESS_MARGIN = 3
+GRIP_PART = "hand"
 
 
 def reduce_raw(path, palette, block=None, *, strip_blade=True):
@@ -115,7 +116,18 @@ def fitted_part(path, palette, part, fit):
     color = np.zeros((size[1], size[0], 4), np.uint8)
     left, top = limb_origin(box, thickness, size)
     color[top:top + thickness, left:left + length] = limb[:size[1] - top, :size[0] - left]
+    if part == GRIP_PART:
+        pivot = grip_texel(color)
     return {"color": color, "pivot": pivot, "block": round((xs.max() - xs.min() + 1) / length, 2), "thickness": thickness}
+
+
+def grip_texel(color):
+    solid = color[..., 3] > 0
+    ys, xs = np.nonzero(solid)
+    top, bottom, left, right = ys.min(), ys.max(), xs.min(), xs.max()
+    holes = [(y, x) for y in range(top + 1, bottom) for x in range(left + 1, right) if not solid[y, x] and solid[y, :x].any() and solid[y, x + 1:].any() and solid[:y, x].any() and solid[y + 1:, x].any()]
+    points = holes if holes else list(zip(ys, xs))
+    return (round(float(np.mean([x for _, x in points])) + 0.5, 2), round(float(np.mean([y for y, _ in points])) + 0.5, 2))
 
 
 def limb_size(source_shape, box):

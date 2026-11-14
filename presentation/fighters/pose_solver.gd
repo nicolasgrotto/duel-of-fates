@@ -454,6 +454,9 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		var skid: float = 1.0 - smoothstep(0.5, 1.0, 1.0 - tumble_left / family.tumble_time)
 		pose.off_hand = pose.off_hand.lerp(Vector2(SKID_HAND.x, 0.0), skid)
 	_set_arm_intent(fighter, pose)
+	var adjust: Vector2 = FighterAnatomy.of(character.anatomy).grip_offset().rotated(pose.torso_angle)
+	pose.grip += adjust
+	pose.off_hand += adjust
 	ArmGeometry.constrain(pose, character)
 
 
