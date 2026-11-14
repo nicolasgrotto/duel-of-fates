@@ -330,3 +330,21 @@ func test_afterimages_copy_only_the_shown_representation() -> void:
 			assert_eq(copied, PackedStringArray(), "%s afterimage copies only the frame, the allowed pieces and the catalogued ones" % id)
 			assert_true(_afterimage_sources(rig).has(rig._drawn), "%s afterimage copies the frame" % id)
 		rig.free()
+
+
+func test_the_eclipse_circle_sits_on_the_eye_anchor_of_the_shown_frame() -> void:
+	for id in [&"shadow", &"ember", &"reaper", &"sovereign", &"awakened_shadow"]:
+		var data: CharacterData = CharacterRoster.character(id)
+		assert_true(data.eclipse_eyes, String(id))
+		var rig: FighterRig = _rig_in_guard(data, data.costumes[0])
+		assert_true(rig.drawn_body_shown(), String(id))
+		var frame: BodyFrame = rig._drawn.frame_set.frames[rig._drawn.current]
+		var anchor: Vector2 = rig._drawn.position + (frame.eye - frame.pivot) * rig._drawn.frame_texel()
+		assert_true(rig.eye_position().distance_to(anchor) <= 0.5, "%s circle on the eye anchor" % id)
+		assert_eq(rig.shows_eyes(), frame.eye_visible, "%s shows the circle only where the frame shows the eye" % id)
+		rig.free()
+	var masked: FighterRig = _rig_in_guard(CharacterRoster.character(&"awakened_shadow"), CharacterRoster.character(&"awakened_shadow").costumes[0])
+	assert_false(masked.shows_eyes(), "no effect over the painted mask")
+	masked.free()
+	assert_false(CharacterRoster.character(&"sovereign").art.eye_halo, "the sovereign keeps only the slit")
+	assert_true(CharacterRoster.character(&"shadow").art.eye_halo)

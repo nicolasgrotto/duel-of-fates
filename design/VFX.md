@@ -183,6 +183,10 @@ A lâmina é a coisa mais impressionante da tela. Três camadas definidas, desen
 
 Nada disso muda comprimento, hitbox ou pose: tudo vem dos dados e a simulação não é tocada.
 
+## Olho do Eclipse (task 52)
+
+O círculo do olho do Eclipse (núcleo e halo, desenhados pela `BladeView`) fica centrado na âncora `eye` do quadro desenhado exibido (C1), convertida pelo `DrawnBody`; com o manequim, no ponto do rig, como antes. Sem efeito quando o quadro exibido não mostra o olho (`eye_visible` falso, como a máscara da Sombra Desperta) ou com a peça `mask` (proposta da D8 (d): nenhum efeito sobre máscara). O Soberano mostra só a fenda, sem o disco do halo (proposta da D8 (b), `FighterArt.eye_halo = false`). As duas propostas aguardam a aprovação do autor sobre as capturas.
+
 ## Receitas e implementação provisória
 
 As contagens de faíscas, tremor, flash e punch-in deste catálogo estão em `data/balance/effects_config.tres`, uma receita por evento. O bloqueio tem duas: `block` (rápido) e `block_heavy`, escolhida por `CombatEvent.heavy` (task 29, achado G-F1). `block_heavy` fica entre o bloqueio e o forte que acerta: tremor 3 por 0,12 s e vibração 0,15/0,3 por 0,12 s, sem flash nem punch-in, que continuam só no forte que acerta e acima. O parry de forte **não** ganhou receita própria: o anel, a lâmina clareando e o tom claro já o separam do bloqueio, e o parry perfeito continua sendo o degrau acima (reavaliar no portão do autor se ainda soar igual). Nenhum efeito novo no rápido. O glow de tela do `WorldEnvironment` é sutil (ver ARCHITECTURE, verificação do renderer). Letterbox e câmera lenta já funcionam; a dessaturação do parry perfeito entra na fase 3.

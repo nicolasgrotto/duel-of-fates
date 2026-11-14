@@ -35,6 +35,7 @@ func show_fighter(data: CharacterData, costume: CostumeData, blade_color: Color,
 	_blade.color = blade_color
 	_blade.width_scale = data.weapon.blade_width
 	_blade.length_ratio = 1.0
+	_blade.eyes_halo = data.art.eye_halo
 
 
 func _process(delta: float) -> void:

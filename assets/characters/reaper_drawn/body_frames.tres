@@ -179,7 +179,7 @@ neck = Vector2(14.99, 44.47)
 eye = Vector2(4.68, 41.70)
 shoulder_front = Vector2(17.75, 41.01)
 shoulder_back = Vector2(19.68, 43.49)
-eye_visible = false
+eye_visible = true
 
 [sub_resource type="Resource" id="f_dodge_2"]
 script = ExtResource("frame_script")
@@ -193,7 +193,7 @@ neck = Vector2(66.65, 41.62)
 eye = Vector2(70.92, 51.40)
 shoulder_front = Vector2(62.21, 41.62)
 shoulder_back = Vector2(62.94, 38.57)
-eye_visible = false
+eye_visible = true
 
 [resource]
 script = ExtResource("set_script")

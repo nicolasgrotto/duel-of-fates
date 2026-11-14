@@ -676,11 +676,15 @@ func limb_anchor(limb: MoveData.Limb, front: bool = true) -> Vector2:
 
 
 func eye_position() -> Vector2:
+	if drawn_body_shown():
+		return _drawn.anchor(&"eye")
 	return head_base + (EYE_OFFSET * art.dim("head")).rotated(head_rotation)
 
 
 func shows_eyes() -> bool:
-	return character.eclipse_eyes and not visible_parts.has("mask") and _missing != MoveData.Limb.HEAD
+	if not character.eclipse_eyes or visible_parts.has("mask") or _missing == MoveData.Limb.HEAD:
+		return false
+	return not drawn_body_shown() or _drawn.frame_set.frames[_drawn.current].eye_visible
 
 
 func draw_reflection(canvas: CanvasItem, flip: Transform2D, tint: Color) -> void:

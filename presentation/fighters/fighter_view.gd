@@ -121,6 +121,7 @@ func _build(glow_layer: Node) -> void:
 	blade.glint_duration = effects.heavy_glint
 	blade.width_scale = fighter.character.weapon.blade_width
 	blade.eyes_color = costume.color(CostumeData.Slot.EYES)
+	blade.eyes_halo = fighter.character.art.eye_halo
 	evade_glow.duration = effects.evade_glow_duration
 	evade_glow.radius = effects.evade_glow_radius
 	evade_glow.alpha = effects.evade_glow_alpha

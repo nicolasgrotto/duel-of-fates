@@ -42,6 +42,7 @@ var wide_halo: bool = true
 var flicker: float = 1.0
 var eyes_visible: bool = false
 var eyes_position: Vector2 = Vector2.ZERO
+var eyes_halo: bool = true
 var eyes_color: Color = Color("#ffb22e")
 var eyes_core: Color = Color("#e2321e")
 
@@ -121,7 +122,8 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	if eyes_visible:
-		draw_circle(eyes_position, EYE_HALO, Color(eyes_color, EYE_HALO_ALPHA))
+		if eyes_halo:
+			draw_circle(eyes_position, EYE_HALO, Color(eyes_color, EYE_HALO_ALPHA))
 		draw_circle(eyes_position, EYE_RADIUS, eyes_core.lerp(eyes_color, 0.5))
 	if length_ratio <= 0.0:
 		return

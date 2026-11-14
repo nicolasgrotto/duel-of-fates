@@ -43,6 +43,7 @@ func show_fighter(data: CharacterData, costume: CostumeData, blade_color: Color)
 	_blade.width_scale = data.weapon.blade_width
 	_blade.length_ratio = 1.0
 	_blade.eyes_color = costume.color(CostumeData.Slot.EYES)
+	_blade.eyes_halo = _rig.art.eye_halo
 
 
 func _build_grid() -> void:

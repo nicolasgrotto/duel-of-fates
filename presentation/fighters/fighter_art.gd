@@ -12,6 +12,7 @@ extends Resource
 @export var body_frames: BodyFrameSet
 @export var drawn_body: bool = true
 @export var drawn_head: bool = true
+@export var eye_halo: bool = true
 
 var _canvas_textures: Dictionary = {}
 
