@@ -431,9 +431,10 @@ func _apply_borrowed() -> void:
 	if not _borrowing or _geometry.has_second:
 		return
 	var direction: Vector2 = Vector2.from_angle(deg_to_rad(_pose.off_blade_angle))
-	var half: Vector2 = direction * _borrow_weapon.hilt_length * 0.5
-	_geometry_hilt_from = _pose.off_hand - half
-	_geometry_hilt_to = _pose.off_hand + half
+	var hilt: Vector2 = direction * _borrow_weapon.hilt_length
+	var behind: float = WeaponPoseProfile.for_weapon(_borrow_weapon).hilt_behind
+	_geometry_hilt_from = _pose.off_hand - hilt * behind
+	_geometry_hilt_to = _pose.off_hand + hilt * (1.0 - behind)
 	_geometry.has_second = true
 	_geometry.second_hilt_from = _geometry_hilt_from
 	_geometry.second_hilt_to = _geometry_hilt_to

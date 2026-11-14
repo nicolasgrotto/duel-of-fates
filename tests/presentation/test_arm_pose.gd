@@ -300,3 +300,36 @@ func _any_right(image: Image, x: int, y: int) -> bool:
 		if image.get_pixel(step, clampi(y, 0, image.get_height() - 1)).a > 0.0:
 			return true
 	return false
+
+
+func test_the_back_hand_stays_on_the_hilt_while_the_grip_is_two_handed() -> void:
+	for id in ["guardian", "holster", "bastion", "forge", "awakened_shadow", "lance", "reaper"]:
+		var fixture: DuelFixture = DuelFixture.create(null, null, 7, [DuelFixture.character(StringName(id)), DuelFixture.SHADOW])
+		fixture.skip_intro()
+		fixture.place(40.0)
+		var data: CharacterData = fixture.fighter(0).character
+		var solver: PoseSolver = PoseSolver.new()
+		solver.setup(data, data.art)
+		var pose: RigPose = RigPose.new()
+		var rig: FighterRig = FighterRig.new()
+		rig.build(data, data.costumes[0])
+		var linked: int = 0
+		for tick in 180:
+			if tick % 45 == 5:
+				fixture.press(0, Intent.Command.LIGHT if tick % 90 == 5 else Intent.Command.HEAVY)
+			fixture.step()
+			solver.advance(Ticks.DELTA)
+			solver.solve(fixture.fighter(0), fixture.fighter(1), pose)
+			rig.apply(pose, 1, Ticks.DELTA)
+			if pose.hand_spacing <= 0.0:
+				continue
+			linked += 1
+			var hilt: PackedVector2Array = rig.hilt_segment()
+			var hand: Vector2 = rig.to_global((rig._bones["hand_back"] as Bone2D).position)
+			var axis: Vector2 = hilt[1] - hilt[0]
+			var along: float = (hand - hilt[0]).dot(axis) / axis.length_squared()
+			var past: float = maxf(maxf(-along, along - 1.0), 0.0) * axis.length()
+			var across: float = absf((hand - hilt[0]).cross(axis.normalized()))
+			assert_true(across <= 1.0 and past <= 1.0, "%s tick %d back hand %.2f px across and %.2f px past the hilt" % [id, tick, across, past])
+		assert_gt(linked, 0, "%s holds the hilt with both hands at some point" % id)
+		rig.free()
