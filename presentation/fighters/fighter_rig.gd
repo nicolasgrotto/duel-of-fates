@@ -297,7 +297,6 @@ func remove_intro_cloak() -> void:
 
 
 func apply(pose: RigPose, facing: int, delta: float) -> void:
-	ArmGeometry.constrain(pose, character)
 	var up: Vector2 = Vector2.UP.rotated(pose.torso_angle)
 	var torso_length: float = art.dim("torso_length")
 	var pelvis: Vector2 = pose.pelvis
@@ -311,9 +310,15 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 	_place("torso", pelvis, pose.torso_angle)
 	_place("chest", chest, pose.torso_angle)
 	_place("head", head_base, head_rotation)
-	var anatomy: FighterAnatomy = character.anatomy if character != null else null
-	var front_shoulder: Vector2 = ArmGeometry.shoulder(pose, art, true, anatomy)
-	var back_shoulder: Vector2 = ArmGeometry.shoulder(pose, art, false, anatomy)
+	var hip_front: Vector2 = pelvis + Vector2(3.0, 0.0)
+	var hip_back: Vector2 = pelvis + Vector2(-3.0, 0.0)
+	front_knee = _leg("front", hip_front, pose.front_foot)
+	back_knee = _leg("back", hip_back, pose.back_foot)
+	if _drawn != null:
+		_drawn.update_pose(_bones, delta, body_category)
+	var front_shoulder: Vector2 = shoulder_point(pose, true)
+	var back_shoulder: Vector2 = shoulder_point(pose, false)
+	ArmGeometry.constrain(pose, character, PackedVector2Array([front_shoulder, back_shoulder]))
 	_place("shoulder_front", front_shoulder, pose.torso_angle)
 	_place("shoulder_back", back_shoulder, pose.torso_angle)
 	front_hand = pose.grip
@@ -321,10 +326,6 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 	front_elbow = _arm("front", front_shoulder, front_hand, pose.front_elbow_hint.rotated(pose.torso_angle))
 	back_elbow = _arm("back", back_shoulder, back_hand, pose.back_elbow_hint.rotated(pose.torso_angle))
 	_set_back_arm_depth(pose.hand_spacing > 0.0 or ArmGeometry.to_body(back_hand, pose).x > 0.0)
-	var hip_front: Vector2 = pelvis + Vector2(3.0, 0.0)
-	var hip_back: Vector2 = pelvis + Vector2(-3.0, 0.0)
-	front_knee = _leg("front", hip_front, pose.front_foot)
-	back_knee = _leg("back", hip_back, pose.back_foot)
 	_set_open_hand(pose.open_hand)
 	_hilt.update_pose(pose, front_hand, back_hand)
 	if _sidearm != null:
@@ -333,9 +334,14 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 		_carried_blaster.update_pose(pose)
 	_simulate_cloths(pose, pelvis, facing, delta)
 	if _drawn != null:
-		_drawn.update_pose(_bones, delta, body_category)
 		refresh_visibility()
 	_update_marks(delta)
+
+
+func shoulder_point(pose: RigPose, front: bool) -> Vector2:
+	if drawn_body_shown():
+		return _drawn.anchor(&"shoulder_front" if front else &"shoulder_back")
+	return ArmGeometry.shoulder(pose, art, front, character.anatomy if character != null else null)
 
 
 func _set_back_arm_depth(in_front: bool) -> void:

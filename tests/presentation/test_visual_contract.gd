@@ -348,3 +348,15 @@ func test_the_eclipse_circle_sits_on_the_eye_anchor_of_the_shown_frame() -> void
 	masked.free()
 	assert_false(CharacterRoster.character(&"sovereign").art.eye_halo, "the sovereign keeps only the slit")
 	assert_true(CharacterRoster.character(&"shadow").art.eye_halo)
+
+
+func test_the_arms_start_on_the_painted_shoulders_of_the_shown_frame() -> void:
+	for id in _subjects():
+		var data: CharacterData = CharacterRoster.character(StringName(id))
+		var rig: FighterRig = _rig_in_guard(data, data.costumes[0])
+		if rig.drawn_body_shown():
+			for side in ["front", "back"]:
+				var root: Vector2 = (rig._bones["upper_arm_" + side] as Node2D).position
+				var anchor: Vector2 = rig._drawn.anchor(StringName("shoulder_" + side))
+				assert_true(root.distance_to(anchor) * absf(rig.scale.x) <= 1.0, "%s %s arm root on the shoulder anchor" % [id, side])
+		rig.free()

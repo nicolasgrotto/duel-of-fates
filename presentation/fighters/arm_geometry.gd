@@ -9,12 +9,12 @@ static func to_body(point: Vector2, pose: RigPose) -> Vector2:
 	return (point - pose.pelvis).rotated(-pose.torso_angle)
 
 
-static func constrain(pose: RigPose, character: CharacterData) -> void:
+static func constrain(pose: RigPose, character: CharacterData, shoulders: PackedVector2Array = PackedVector2Array()) -> void:
 	var art: FighterArt = character.art
 	if art == null:
 		return
-	var front: Vector2 = shoulder(pose, art, true, character.anatomy)
-	var back: Vector2 = shoulder(pose, art, false, character.anatomy)
+	var front: Vector2 = shoulders[0] if shoulders.size() == 2 else shoulder(pose, art, true, character.anatomy)
+	var back: Vector2 = shoulders[1] if shoulders.size() == 2 else shoulder(pose, art, false, character.anatomy)
 	var length: float = art.dim("upper_arm") + art.dim("forearm")
 	var radius: float = length * lerpf(character.family.arm_reach, character.family.arm_extension, pose.arm_extension)
 	var minimum: float = absf(art.dim("upper_arm") - art.dim("forearm")) + character.family.arm_fold_margin
