@@ -100,6 +100,7 @@ def fitted_part(path, palette, part, fit):
     ys, xs = np.nonzero(keyed[..., 3] > 0)
     crop = keyed[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.float32)
     length, thickness = limb_size(crop.shape, box)
+    length, thickness = min(length, size[0] - box[0]), min(thickness, size[1])
     alpha = crop[..., 3:] / 255.0
     premultiplied = np.concatenate([crop[..., :3] * alpha, alpha], axis=-1)
     image = Image.fromarray(np.clip(premultiplied * np.array([1.0, 1.0, 1.0, 255.0]), 0, 255).astype(np.uint8), "RGBA")
