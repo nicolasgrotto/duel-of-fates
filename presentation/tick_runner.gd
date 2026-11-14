@@ -39,12 +39,15 @@ func slow_motion(scale: float, seconds: float) -> void:
 	_slow_left = seconds
 
 
+func effective_scale() -> float:
+	return time_scale * (_slow_scale if _slow_left > 0.0 else 1.0)
+
+
 func _process(delta: float) -> void:
 	if sim == null:
 		return
-	var scale: float = time_scale
+	var scale: float = effective_scale()
 	if _slow_left > 0.0:
-		scale *= _slow_scale
 		_slow_left -= delta
 	_accumulator += delta * scale
 	var steps: int = 0

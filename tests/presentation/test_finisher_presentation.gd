@@ -344,3 +344,117 @@ func test_only_a_heavy_contact_pushes_the_attacker_back_in_presentation() -> voi
 	assert_eq(FighterView.recoil_offset(-1.0, duration, distance), 0.0)
 	view.runner.free()
 	view.free()
+
+
+func test_the_runner_scale_is_the_time_scale_times_the_slow_motion() -> void:
+	var runner: TickRunner = TickRunner.new()
+	assert_almost(runner.effective_scale(), 1.0)
+	runner.time_scale = 0.45
+	assert_almost(runner.effective_scale(), 0.45)
+	runner.time_scale = 1.0
+	runner.slow_motion(0.3, 0.8)
+	assert_almost(runner.effective_scale(), 0.3)
+	runner.time_scale = 0.5
+	assert_almost(runner.effective_scale(), 0.15)
+	runner.allows_slow_motion = false
+	runner._slow_left = 0.0
+	runner.slow_motion(0.3, 0.8)
+	assert_almost(runner.effective_scale(), 0.5)
+	assert_almost(FighterView.presentation_delta(0.1, runner), 0.05)
+	assert_almost(FighterView.presentation_delta(0.1, null), 0.1)
+	runner.free()
+
+
+func _duel_views(show_finishers: bool) -> Array:
+	var fixture: DuelFixture = DuelFixture.create(MatchRules.new(), null, 7, [DuelFixture.GUARDIAN, DuelFixture.SHADOW])
+	var runner: TickRunner = TickRunner.new()
+	runner.sim = fixture.sim
+	var root: Node2D = Node2D.new()
+	var views: Array[FighterView] = []
+	for index in 2:
+		var view: FighterView = FighterView.new()
+		view.show_finishers = show_finishers
+		root.add_child(view)
+		var state: FighterState = fixture.fighter(index)
+		view.setup(state, fixture.fighter(1 - index), runner, load("res://data/balance/effects_config.tres"), root, state.character.costumes[0], false)
+		views.append(view)
+	views[0].rival = views[1]
+	views[1].rival = views[0]
+	return [root, runner, views]
+
+
+func _death(kind: Finisher.Kind) -> CombatEvent:
+	var event: CombatEvent = CombatEvent.new()
+	event.type = CombatEvent.Type.DEATH
+	event.source = 0
+	event.target = 1
+	event.finisher = kind
+	event.heavy = true
+	return event
+
+
+func test_killer_and_victim_share_the_choreography_clock() -> void:
+	for scale in [1.0, 0.3, 0.45]:
+		var parts: Array = _duel_views(true)
+		var runner: TickRunner = parts[1]
+		var views: Array[FighterView] = parts[2]
+		runner.time_scale = scale
+		var event: CombatEvent = _death(Finisher.Kind.GUARDIAN_RETURN)
+		for view in views:
+			view.on_event(event)
+		assert_true(views[1]._finisher != null and views[0]._cutter != null, "both sides play the finisher")
+		for frame in 30:
+			for view in views:
+				view._process(1.0 / 60.0)
+			assert_almost(views[1]._finisher.age, views[0]._cutter_time, 0.0001, "scale %.2f frame %d" % [scale, frame])
+		assert_almost(views[1]._finisher.age, 30.0 / 60.0 * scale, 0.0001, "the choreography runs at the runner scale")
+		runner.free()
+		parts[0].free()
+
+
+func test_a_new_round_clears_the_finisher_and_switching_finishers_off_only_hides_the_drawing() -> void:
+	var parts: Array = _duel_views(true)
+	var views: Array[FighterView] = parts[2]
+	views[1].on_event(_death(Finisher.Kind.WAIST))
+	assert_true(views[1]._finisher != null and views[1]._finisher.is_split())
+	var round_started: CombatEvent = CombatEvent.new()
+	round_started.type = CombatEvent.Type.ROUND_STARTED
+	views[1].on_event(round_started)
+	assert_true(views[1]._finisher == null, "the endless round restart clears the finisher")
+	parts[1].free()
+	parts[0].free()
+	var hidden: Array = _duel_views(false)
+	var quiet: Array[FighterView] = hidden[2]
+	var x: float = quiet[1].fighter.x
+	for view in quiet:
+		view.on_event(_death(Finisher.Kind.WAIST))
+	assert_true(quiet[1]._finisher == null, "no finisher drawing")
+	assert_true(quiet[0]._cutter == null, "no cutter choreography")
+	assert_true(quiet[1]._death_time >= 0.0, "the victim still dies")
+	assert_eq(quiet[1].fighter.x, x)
+	hidden[1].free()
+	hidden[0].free()
+
+
+func _choreography_end(motion: FinisherMotion) -> float:
+	var end: float = 0.0
+	for key in motion.keys:
+		end = maxf(end, key.time)
+	for at in [motion.travel_to, motion.pull_at, motion.catch_at, motion.release_at, motion.extinguish_at]:
+		end = maxf(end, at)
+	for cue in motion.cues:
+		end = maxf(end, cue.time)
+	for field in [&"front_arm_at", &"back_arm_at", &"front_leg_at", &"back_leg_at", &"kneel_at", &"head_at", &"split_at", &"fall_at", &"turn_at"]:
+		end = maxf(end, float(motion.reaction.get(field)))
+	return end
+
+
+func test_the_replay_tail_holds_every_choreography_on_the_scaled_clock() -> void:
+	var config: CombatConfig = load("res://data/balance/combat_config.tres")
+	var catalog: FinisherCatalog = load("res://data/finishers/catalog.tres")
+	for kind in Finisher.Kind.values():
+		var motion: FinisherMotion = FinisherMotion.for_kind(kind)
+		if motion == null:
+			continue
+		var tail: float = config.consequences.long_replay_tail if catalog.long_ko(kind) else config.replay_tail
+		assert_true(_choreography_end(motion) <= tail, "%s ends at %.2f, tail %.2f" % [Finisher.Kind.keys()[kind], _choreography_end(motion), tail])

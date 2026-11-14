@@ -380,6 +380,10 @@ func _recoil_shift(delta: float) -> float:
 	return -fighter.facing * recoil_offset(_recoil_age, effects.attacker_recoil_time, effects.attacker_recoil) * scale_factor
 
 
+static func presentation_delta(delta: float, owner_runner: TickRunner) -> float:
+	return delta * owner_runner.effective_scale() if owner_runner != null else delta
+
+
 static func recoil_offset(age: float, duration: float, distance: float) -> float:
 	if age < 0.0 or age >= duration:
 		return 0.0
@@ -475,6 +479,7 @@ func _process(delta: float) -> void:
 	_flash_left = maxf(_flash_left - delta, 0.0)
 	_emitter_left = maxf(_emitter_left - delta, 0.0)
 	var alpha: float = runner.alpha if runner != null else 1.0
+	var clock: float = presentation_delta(delta, runner)
 	var shake: float = 0.0
 	var frozen: bool = fighter.state == FighterState.State.HELD and not fighter.held_by_choke
 	if fighter.freeze_ticks > 0 and fighter.state == FighterState.State.HIT:
@@ -503,7 +508,7 @@ func _process(delta: float) -> void:
 			_snap_pose = false
 		else:
 			_pose.blend_toward(_target, 1.0 - exp(-follow * delta))
-	_update_death(delta)
+	_update_death(clock)
 	if not _staging:
 		_ignition = maxf(_ignition - delta / effects.ignition, 0.0) if _sheathed else minf(_ignition + delta / effects.ignition, 1.0)
 		_second_ignition = 1.0
@@ -512,7 +517,7 @@ func _process(delta: float) -> void:
 	rig.position = _pose.pelvis - _pose.pelvis.rotated(_pose.spin) if _pose.spin != 0.0 else Vector2.ZERO
 	rig.body_category = BodyFrameSet.category_for(fighter)
 	if _finisher != null:
-		_finisher.update(delta, _pose, fighter.facing)
+		_finisher.update(clock, _pose, fighter.facing)
 	rig.apply(_pose, fighter.facing, delta)
 	rig.set_flash(1.0 if _flash_left > 0.0 else 0.0)
 	if fighter.character.weapon.sidearm == WeaponData.Sidearm.HILT_EMITTER:
@@ -520,7 +525,7 @@ func _process(delta: float) -> void:
 	rig.set_wound(fighter.wound)
 	rig.set_blade_out(fighter.blade_out)
 	_update_blade()
-	_update_cutter(delta)
+	_update_cutter(clock)
 	if (fighter.state == FighterState.State.DODGING or _solver.afterimage or _solver.holds_evade(fighter)) and not reduced_effects:
 		afterimages.capture(rig, delta)
 	evade_glow.follow(rig.to_global(rig.chest.lerp(rig.pelvis_point, CHEST_GLOW_DROP)))
