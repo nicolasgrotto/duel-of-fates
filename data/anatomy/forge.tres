@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_script")
 body_type = 3
-upper_arm_px = 13
-forearm_px = 12
+upper_arm_px = 6
+forearm_px = 5
 hand_px = Vector2i(8, 7)
 shoulder_front_fallback = Vector2(2, 4)
 shoulder_back_fallback = Vector2(-3, 4)

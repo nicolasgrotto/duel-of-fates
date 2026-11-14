@@ -35,8 +35,8 @@ func test_profile_reproduces_the_current_arms() -> void:
 	for id in P18:
 		var data: CharacterData = load(CharacterRoster.path(id)) as CharacterData
 		var anatomy: FighterAnatomy = data.anatomy
-		assert_eq(anatomy.upper_arm_px, (data.art.textures["upper_arm"] as Texture2D).get_height(), String(id))
-		assert_eq(anatomy.forearm_px, (data.art.textures["forearm"] as Texture2D).get_height(), String(id))
+		assert_eq(anatomy.upper_arm_px, _painted_rows(data.art.textures["upper_arm"]), String(id))
+		assert_eq(anatomy.forearm_px, _painted_rows(data.art.textures["forearm"]), String(id))
 		assert_eq(anatomy.hand_px, Vector2i((data.art.textures["hand"] as Texture2D).get_size()), String(id))
 		assert_eq(anatomy.shoulder_front_fallback, FighterAnatomy.of(null).shoulder_front_fallback, String(id))
 		assert_eq(anatomy.shoulder_back_fallback, FighterAnatomy.of(null).shoulder_back_fallback, String(id))
@@ -63,3 +63,14 @@ func test_shoulder_reads_the_fallback_of_the_profile() -> void:
 	var base: Vector2 = ArmGeometry.shoulder(pose, data.art, true, data.anatomy)
 	assert_almost(ArmGeometry.shoulder(pose, data.art, true, shifted).x - base.x, 1.0, 0.001)
 	assert_eq(ArmGeometry.shoulder(pose, data.art, true), base)
+
+
+func _painted_rows(texture: Texture2D) -> int:
+	var image: Image = texture.get_image()
+	var rows: int = 0
+	for y in image.get_height():
+		for x in image.get_width():
+			if image.get_pixel(x, y).a > 0.0:
+				rows += 1
+				break
+	return rows
