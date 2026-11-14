@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Sets := preload("res://tools/inspect/capture/sets.gd")
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const EV := preload("res://tools/inspect/capture/ev.gd")
 const Probe := preload("res://tools/inspect/capture/body_probe.gd")
@@ -7,10 +8,14 @@ const ROLES: Dictionary = {"finisher_victim": "victim", "finisher_executor": "ex
 const SAMPLE_EVERY: int = 6
 const SAMPLE_TICKS: int = 150
 const SEED_ATTEMPTS: int = 8
+const HEAD_ATTEMPTS: int = 32
+const HEAD: String = "head"
+
+var wanted: String = "split"
 
 
 func capture(stage: Stage, hero_id: StringName, folder: String, relative: String) -> Dictionary:
-	var hero: CharacterData = CharacterRoster.character(hero_id)
+	var hero: CharacterData = Sets.character(hero_id)
 	var rival: CharacterData = CharacterRoster.character(Stage.RIVAL)
 	var result: Dictionary = {"weapon": WeaponData.Kind.keys()[hero.weapon.kind]}
 	for scenario in EV.new().scenarios(hero, rival):
@@ -24,17 +29,25 @@ func _until_split(stage: Stage, hero_id: StringName, scenario: Dictionary, folde
 	var base: int = stage.seed_value
 	var tried: Array[String] = []
 	var played: Dictionary = {}
-	for attempt in SEED_ATTEMPTS:
+	for attempt in HEAD_ATTEMPTS if wanted == HEAD else SEED_ATTEMPTS:
 		stage.seed_value = base + attempt
 		played = await _play(stage, hero_id, scenario, folder, relative)
 		played["seed"] = stage.seed_value
 		tried.append(played["kind"])
-		if _has_split(played):
+		if _satisfied(played):
 			break
 	stage.seed_value = base
 	played["tried"] = tried
 	played["split"] = _has_split(played)
 	return played
+
+
+func _satisfied(played: Dictionary) -> bool:
+	if wanted != HEAD:
+		return _has_split(played)
+	var kind: int = Finisher.Kind.keys().find(String(played["kind"]))
+	var motion: FinisherMotion = FinisherMotion.for_kind(kind) if kind > 0 else null
+	return motion != null and motion.reaction != null and motion.reaction.head_at >= 0.0
 
 
 func _has_split(played: Dictionary) -> bool:

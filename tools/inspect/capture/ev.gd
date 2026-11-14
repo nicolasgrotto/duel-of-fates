@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Sets := preload("res://tools/inspect/capture/sets.gd")
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const HERO: int = 0
 const RIVAL: int = 1
@@ -28,7 +29,7 @@ const STATES: PackedStringArray = [
 
 
 func capture(stage: Stage, hero_id: StringName, folder: String, relative: String) -> Dictionary:
-	var hero: CharacterData = CharacterRoster.character(hero_id)
+	var hero: CharacterData = Sets.character(hero_id)
 	var rival: CharacterData = CharacterRoster.character(Stage.RIVAL)
 	var reached: Dictionary = {}
 	var unreachable: Dictionary = {}

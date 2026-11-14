@@ -550,3 +550,24 @@ func test_an_anchor_converts_to_the_rig_through_the_frame_pivot_and_texel() -> v
 	assert_true(body.anchor(&"neck").is_equal_approx(expected))
 	assert_almost(body.frame_texel(), 0.4)
 	body.free()
+
+
+func test_a_head_cut_clips_the_drawn_head_at_the_neck_instead_of_dropping_the_frame() -> void:
+	var rig: FighterRig = _caped_rig({})
+	assert_true(rig.art.drawn_head)
+	var shared: Material = rig._drawn.material
+	rig.sever(MoveData.Limb.HEAD, true)
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_true(rig.drawn_body_shown(), "the frame stays after a head cut")
+	assert_true(rig._drawn.neck_cut)
+	assert_true(rig._drawn.material != shared, "the neck plane never clips the rig pieces")
+	assert_true((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"clip2_enabled"))
+	var copy: FighterRig = FighterRig.new()
+	copy.build(rig.character, rig.costume)
+	copy.copy_state_from(rig)
+	assert_true(copy._drawn.neck_cut, "finisher copies reproduce the head cut")
+	copy.free()
+	rig.restore()
+	assert_false(rig._drawn.neck_cut)
+	assert_false((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"clip2_enabled"))
+	rig.free()

@@ -3,6 +3,7 @@ extends RefCounted
 const ANCHORS: Array[StringName] = [&"neck", &"eye", &"shoulder_front", &"shoulder_back"]
 const SCREEN: PackedScene = preload("res://screens/duel/duel_screen.tscn")
 const Controller := preload("res://tools/inspect/capture/scripted_controller.gd")
+const Sets := preload("res://tools/inspect/capture/sets.gd")
 const Lights := preload("res://tools/inspect/capture/lights.gd")
 const RIVAL: StringName = &"shadow"
 const SETTLE_TICKS: int = 40
@@ -65,7 +66,7 @@ func open(hero_id: StringName, distance: float, ai: bool = false, finishing: boo
 	var mode: StageMode = StageMode.new()
 	mode.ai = ai
 	mode.finishing = finishing
-	mode.hero = CharacterRoster.character(hero_id)
+	mode.hero = Sets.character(hero_id)
 	mode.rival = CharacterRoster.character(RIVAL)
 	mode.stage_arena = Lights.arena(light)
 	mode.seed_value = seed_value

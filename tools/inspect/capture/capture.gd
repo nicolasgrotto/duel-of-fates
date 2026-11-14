@@ -102,7 +102,9 @@ func _run() -> void:
 				lives[light][id] = live_summary
 				print("%s %s live: %d ticks sha256 %s" % [light, id, live_summary["ticks"], live_summary["sha256"]])
 			if sets.has("finisher"):
-				var finisher: Dictionary = await Finishers.new().capture(stage, StringName(id), folder.path_join("finisher"), relative.path_join("finisher"))
+				var finishers_capture: Finishers = Finishers.new()
+				finishers_capture.wanted = options["finish"]
+				var finisher: Dictionary = await finishers_capture.capture(stage, StringName(id), folder.path_join("finisher"), relative.path_join("finisher"))
 				finishers[light][id] = finisher
 				print("%s %s finisher %s: victim %s, executor %s" % [light, id, finisher["weapon"], finisher.get("victim", {}).get("kind", "-"), finisher.get("executor", {}).get("kind", "-")])
 			if sets.has("ghost"):
@@ -169,7 +171,7 @@ func _parse(args: PackedStringArray) -> Dictionary:
 			return {}
 	var ids: PackedStringArray = Sets.expand(String(values["ids"]).split(",", false))
 	for id in ids:
-		if not ResourceLoader.exists(CharacterRoster.path(StringName(id))):
+		if not Sets.exists(id):
 			printerr("unknown character: " + id)
 			return {}
 	var resolutions: PackedStringArray = []
@@ -179,10 +181,12 @@ func _parse(args: PackedStringArray) -> Dictionary:
 			if not RESOLUTIONS.has(size):
 				return {}
 	var cloth: float = float(values.get("cloth", str(NO_CLOTH_DECLARATION)))
-	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1", "cloth": cloth}
+	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1", "cloth": cloth, "finish": values.get("finish", "split")}
 
 
 func _declare_cloth(id: StringName, fraction: float) -> CharacterData:
+	if Sets.is_protagonist(id):
+		return null
 	var data: CharacterData = load(CharacterRoster.path(id)) as CharacterData
 	if fraction < 0.0 or data.art.body_frames == null:
 		return data
@@ -208,6 +212,7 @@ func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary
 		"resolutions": Array(options["resolutions"]),
 		"synthetic": options["synthetic"],
 		"cloth": options["cloth"],
+		"finish": options["finish"],
 		"images": images,
 	}
 	for name: String in extras:

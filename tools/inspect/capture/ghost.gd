@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Sets := preload("res://tools/inspect/capture/sets.gd")
 const Stage := preload("res://tools/inspect/capture/inspect_stage.gd")
 const EV := preload("res://tools/inspect/capture/ev.gd")
 const Layers := preload("res://tools/inspect/capture/layers.gd")
@@ -30,7 +31,7 @@ func _init(force_duplicate: bool = false) -> void:
 
 
 func capture(stage: Stage, hero_id: StringName, folder: String, relative: String) -> Dictionary:
-	var hero: CharacterData = CharacterRoster.character(hero_id)
+	var hero: CharacterData = Sets.character(hero_id)
 	var rival: CharacterData = CharacterRoster.character(Stage.RIVAL)
 	var scenarios: Dictionary = {}
 	DirAccess.make_dir_recursive_absolute(folder.path_join(RENDER_FOLDER))
