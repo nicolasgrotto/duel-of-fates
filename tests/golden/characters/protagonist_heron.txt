@@ -166,6 +166,7 @@ art.dims.upper_arm = 23.000000000
 art.dims.waist_half = 8.000000000
 art.drawn_body = true
 art.drawn_head = false
+art.eye_halo = true
 art.normals.beard_full = @res://assets/characters/heron/beard_full_n.png
 art.normals.beard_long = @res://assets/characters/heron/beard_long_n.png
 art.normals.beard_mustache = @res://assets/characters/heron/beard_mustache_n.png
