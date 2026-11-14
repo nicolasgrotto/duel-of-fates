@@ -41,8 +41,8 @@
 [resource]
 script = ExtResource("1_script")
 body_frames = ExtResource("body_frames")
-eye_halo = false
 base_art = ExtResource("base_art")
+eye_halo = false
 pixels_per_unit = 0.6666666666666666
 textures = {"torso": ExtResource("t_torso"), "head": ExtResource("t_head"), "hood": ExtResource("t_hood"), "mask": ExtResource("t_mask"), "upper_arm": ExtResource("t_upper_arm"), "forearm": ExtResource("t_forearm"), "hand": ExtResource("t_hand"), "hand_open": ExtResource("t_hand_open"), "thigh": ExtResource("t_thigh"), "shin": ExtResource("t_shin"), "boot": ExtResource("t_boot"), "pad": ExtResource("t_pad"), "neckerchief": ExtResource("t_neckerchief"), "plate": ExtResource("t_plate"), "collar": ExtResource("t_collar"), "skirt": ExtResource("t_skirt"), "cape": ExtResource("t_cape")}
 normals = {"torso": ExtResource("n_torso"), "head": ExtResource("n_head"), "hood": ExtResource("n_hood"), "mask": ExtResource("n_mask"), "upper_arm": ExtResource("n_upper_arm"), "forearm": ExtResource("n_forearm"), "hand": ExtResource("n_hand"), "hand_open": ExtResource("n_hand_open"), "thigh": ExtResource("n_thigh"), "shin": ExtResource("n_shin"), "boot": ExtResource("n_boot"), "pad": ExtResource("n_pad"), "neckerchief": ExtResource("n_neckerchief"), "plate": ExtResource("n_plate"), "collar": ExtResource("n_collar"), "skirt": ExtResource("n_skirt"), "cape": ExtResource("n_cape")}
