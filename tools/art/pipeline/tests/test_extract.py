@@ -128,6 +128,37 @@ class ExtractTest(unittest.TestCase):
         result = extract.quantize_by_region(drawn, PALETTE, list(SLOTS), regions)
         self.assertEqual(table[tuple(result[2, 1, :3])][0], "skin", "an unmistakable color still wins over the region")
 
+    def test_metal_stays_off_the_skin_region_unless_declared(self):
+        reference = np.zeros((6, 6, 4), np.uint8)
+        reference[:, :] = (*SLOTS["skin"][1], 255)
+        reference[:, 4:] = (*SLOTS["cloak"][1], 255)
+        drawn = np.zeros((6, 6, 4), np.uint8)
+        drawn[:, :] = (*SLOTS["metal"][0], 255)
+        regions = extract.region_map(reference, PALETTE, list(SLOTS), (6, 6))
+        table = PALETTE.lookup()
+        rules = extract.body_rules(regions, 6, 3)
+        result = extract.quantize_by_region(drawn, PALETTE, list(SLOTS), regions, forbidden=rules)
+        self.assertNotEqual(table[tuple(result[2, 1, :3])][0], "metal", "no metal on the face")
+        self.assertEqual(table[tuple(result[5, 1, :3])][0], "metal", "a clasp below the neck stays metal")
+        self.assertEqual(table[tuple(result[2, 5, :3])][0], "metal", "metal elsewhere stays free")
+        declared = extract.body_rules(regions, 6, 3, metal_on_skin=True)
+        result = extract.quantize_by_region(drawn, PALETTE, list(SLOTS), regions, forbidden=declared)
+        self.assertEqual(table[tuple(result[2, 1, :3])][0], "metal", "a declared metal mask keeps its metal")
+
+    def test_hair_stays_above_the_pelvis_outside_the_hair_region(self):
+        reference = np.zeros((8, 4, 4), np.uint8)
+        reference[:, :] = (*SLOTS["body"][1], 255)
+        reference[:3, :] = (*SLOTS["hair"][1], 255)
+        reference[6:, 0] = (*SLOTS["hair"][1], 255)
+        drawn = np.zeros((8, 4, 4), np.uint8)
+        drawn[:, :] = (*SLOTS["hair"][1], 255)
+        regions = extract.region_map(reference, PALETTE, list(SLOTS), (4, 8))
+        result = extract.quantize_by_region(drawn, PALETTE, list(SLOTS), regions, forbidden=extract.body_rules(regions, 4.0, 0))
+        table = PALETTE.lookup()
+        self.assertEqual(table[tuple(result[1, 2, :3])][0], "hair", "hair above the pelvis is kept")
+        self.assertNotEqual(table[tuple(result[6, 2, :3])][0], "hair", "no hair on the legs and boots")
+        self.assertEqual(table[tuple(result[7, 0, :3])][0], "hair", "a head rolled below the pelvis keeps its hair")
+
     def test_region_map_reaches_pixels_outside_the_reference(self):
         reference = np.zeros((4, 4, 4), np.uint8)
         reference[1, 1] = (*SLOTS["skin"][1], 255)

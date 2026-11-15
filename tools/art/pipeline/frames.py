@@ -25,6 +25,7 @@ ARM_COVERAGE = 0.5
 ARM_THICKNESS_MARGIN = 3
 GRIP_PART = "hand"
 DARK_EYE_SHADE = 0.12
+METAL_ON_SKIN = ("echo", "mirror", "awakened_shadow")
 DARK_EYE_RED = int(round(DARK_EYE_SHADE * 255))
 EYE_SLOT_GREEN = int(round(palette_module.SLOT_INDEX["eyes"] / 7.0 * 255))
 
@@ -60,8 +61,10 @@ def body_frame(path, mannequin, entry, palette, block=None):
     aligned, offset, score = align(raw, mannequin)
     size = (mannequin.shape[1], mannequin.shape[0])
     regions = extract.region_map(mannequin, palette, BODY_SLOTS, size)
-    placed = clean(extract.quantize_by_region(aligned, palette, BODY_SLOTS, regions), palette)
     pelvis = entry["anchors"]["pelvis"]
+    neck_row = anchors.neck_row(mannequin[..., 3] > 0, (pelvis[0], pelvis[1]))
+    rules = extract.body_rules(regions, pelvis[1], neck_row, palette.name in METAL_ON_SKIN)
+    placed = clean(extract.quantize_by_region(aligned, palette, BODY_SLOTS, regions, forbidden=rules), palette)
     cropped, pivot = extract.crop(placed, (pelvis[0], pelvis[1]))
     return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period}
 

@@ -463,7 +463,19 @@ def region_map(reference, palette, slots, size):
     return grown
 
 
-def quantize_by_region(color, palette, slots, regions, penalty=REGION_PENALTY):
+def body_rules(regions, pelvis_row, neck_row, metal_on_skin=False):
+    rules = {}
+    if not metal_on_skin:
+        face = np.zeros(regions.shape, bool)
+        face[:max(int(neck_row) + 1, 0)] = True
+        rules["metal"] = face & (regions == palette_module.SLOT_INDEX["skin"])
+    below = np.zeros(regions.shape, bool)
+    below[max(int(np.ceil(pelvis_row)), 0):] = True
+    rules["hair"] = below & (regions != palette_module.SLOT_INDEX["hair"])
+    return rules
+
+
+def quantize_by_region(color, palette, slots, regions, penalty=REGION_PENALTY, forbidden=None):
     solid = color[..., 3] > 0
     result = np.zeros_like(color)
     if not solid.any():
@@ -482,6 +494,9 @@ def quantize_by_region(color, palette, slots, regions, penalty=REGION_PENALTY):
             owner = names[int(label)]
             if choice[0] != owner:
                 extra[region == label, index] = REGION_KIN.get(owner, {}).get(choice[0], penalty)
+    for index, choice in enumerate(choices):
+        if forbidden and choice[0] in forbidden:
+            extra[forbidden[choice[0]][solid], index] = np.inf
     chosen = (distances + extra).argmin(axis=-1)
     result[solid, :3] = np.array([choices[i][2] for i in chosen], np.uint8)
     result[solid, 3] = 255
