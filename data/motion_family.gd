@@ -33,6 +33,9 @@ enum LightGuard { MAIN, OFF, ALTERNATE }
 @export var front_elbow: Vector2 = Vector2(-0.25, 1.0)
 @export var back_elbow: Vector2 = Vector2(-1.0, 0.6)
 @export var windup_elbow: Vector2 = Vector2(-1.0, 0.3)
+@export_range(0.0, 1.0) var elbow_hold: float = 0.7
+@export_range(0.0, 2.0) var elbow_switch_spread: float = 0.6
+@export_range(0.0, 1.0) var elbow_hold_strong: float = 0.95
 @export var walk_free_hand: Vector2 = Vector2(-12.0, -14.0)
 @export var sidearm_hand: Vector2 = Vector2(6.0, 4.0)
 @export var walk_sidearm_hand: Vector2 = Vector2(2.0, 0.0)

@@ -1,6 +1,7 @@
 extends TestCase
 
 const ROOT: String = "res://data/characters"
+const SETTLED_GUARD_TICKS: int = 20
 
 
 func _characters() -> Array[CharacterData]:
@@ -332,4 +333,76 @@ func test_the_back_hand_stays_on_the_hilt_while_the_grip_is_two_handed() -> void
 			var across: float = absf((hand - hilt[0]).cross(axis.normalized()))
 			assert_true(across <= 1.0 and past <= 1.0, "%s tick %d back hand %.2f px across and %.2f px past the hilt" % [id, tick, across, past])
 		assert_gt(linked, 0, "%s holds the hilt with both hands at some point" % id)
+		rig.free()
+
+
+func _elbow_branch(rig: FighterRig, side: String) -> int:
+	var shoulder: Vector2 = (rig._bones["upper_arm_" + side] as Bone2D).position
+	var elbow: Vector2 = (rig._bones["forearm_" + side] as Bone2D).position
+	var hand: Vector2 = (rig._bones["hand_" + side] as Bone2D).position
+	return TwoBoneIk.branch(shoulder, hand, elbow)
+
+
+func _free_branch(rig: FighterRig, side: String, data: CharacterData, pose: RigPose) -> int:
+	var shoulder: Vector2 = (rig._bones["upper_arm_" + side] as Bone2D).position
+	var hand: Vector2 = (rig._bones["hand_" + side] as Bone2D).position
+	var hint: Vector2 = (pose.front_elbow_hint if side == "front" else pose.back_elbow_hint).rotated(pose.torso_angle)
+	var elbow: Vector2 = TwoBoneIk.solve(shoulder, hand, data.art.dim("upper_arm"), data.art.dim("forearm"), hint)
+	return TwoBoneIk.branch(shoulder, hand, elbow)
+
+
+func _windup_flip(fighter: FighterState) -> bool:
+	return fighter.is_attacking() and fighter.move_phase in [FighterState.Phase.STARTUP, FighterState.Phase.ACTIVE]
+
+
+func _script_command(tick: int) -> int:
+	match tick:
+		150, 172, 230, 300:
+			return Intent.Command.LIGHT
+		260, 340:
+			return Intent.Command.HEAVY
+		380:
+			return Intent.Command.DODGE
+	return 0
+
+
+func test_elbows_only_change_side_in_the_windup_of_a_strike() -> void:
+	for id in ["wasp", "guardian", "shadow", "bastion", "heron", "forge", "mirror", "corsair", "reaper", "lance"]:
+		var fixture: DuelFixture = DuelFixture.create(null, null, 7, [DuelFixture.character(StringName(id)), DuelFixture.SHADOW])
+		fixture.skip_intro()
+		fixture.place(60.0)
+		var data: CharacterData = fixture.fighter(0).character
+		var solver: PoseSolver = PoseSolver.new()
+		solver.setup(data, data.art)
+		var pose: RigPose = RigPose.new()
+		var rig: FighterRig = FighterRig.new()
+		rig.build(data, data.costumes[0])
+		var last: Dictionary = {"front": 0, "back": 0}
+		var stray: PackedStringArray = []
+		var kept: PackedStringArray = []
+		for tick in 440:
+			fixture.release(0)
+			if tick >= 40 and tick < 90:
+				fixture.intents[0].move_x = 1
+			elif tick >= 90 and tick < 140:
+				fixture.intents[0].move_x = -1
+			var command: int = _script_command(tick)
+			if command != 0:
+				fixture.press(0, command)
+			fixture.step()
+			var fighter: FighterState = fixture.fighter(0)
+			solver.advance(Ticks.DELTA)
+			solver.solve(fighter, fixture.fighter(1), pose)
+			rig.apply(pose, 1, Ticks.DELTA)
+			for side in ["front", "back"]:
+				var branch: int = _elbow_branch(rig, side)
+				if branch == 0:
+					continue
+				if last[side] != 0 and branch != last[side] and not _windup_flip(fighter):
+					stray.append("%s tick %d state %d phase %d" % [side, tick, fighter.state, fighter.move_phase])
+				last[side] = branch
+				if fighter.state == FighterState.State.IDLE and fighter.state_ticks > SETTLED_GUARD_TICKS and branch != _free_branch(rig, side, data, pose):
+					kept.append("%s tick %d" % [side, tick])
+		assert_true(stray.is_empty(), "%s elbow changed side outside a windup: %s" % [id, ", ".join(stray)])
+		assert_true(kept.is_empty(), "%s settled guard keeps an elbow side the pose does not ask for: %s" % [id, ", ".join(kept)])
 		rig.free()

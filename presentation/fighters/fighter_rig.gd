@@ -52,6 +52,7 @@ var _missing: MoveData.Limb = MoveData.Limb.NONE
 var _wound: FighterState.Wound = FighterState.Wound.NONE
 var _open_hand: bool = false
 var _back_arm_in_front: bool = false
+var _elbow_branches: Dictionary = {"front": 0, "back": 0}
 var _intro_hood: Sprite2D
 var _intro_cloak: ClothStrip
 var _drawn: DrawnBody
@@ -376,7 +377,11 @@ func _place(bone_name: String, at: Vector2, angle: float) -> void:
 func _arm(side: String, shoulder: Vector2, hand: Vector2, prefer: Vector2) -> Vector2:
 	var upper: float = art.dim("upper_arm")
 	var lower: float = art.dim("forearm")
-	var elbow: Vector2 = TwoBoneIk.solve(shoulder, hand, upper, lower, prefer)
+	var family: MotionFamily = character.family if character != null else null
+	var elbow: Vector2 = TwoBoneIk.solve(shoulder, hand, upper, lower, prefer) if family == null else TwoBoneIk.solve_held(shoulder, hand, upper, lower, prefer, _elbow_branches[side], family.elbow_hold, family.elbow_switch_spread, family.elbow_hold_strong)
+	var branch: int = TwoBoneIk.branch(shoulder, hand, elbow)
+	if branch != 0:
+		_elbow_branches[side] = branch
 	var reach: Vector2 = elbow + (hand - elbow).limit_length(lower)
 	_place("upper_arm_" + side, shoulder, (elbow - shoulder).angle())
 	_place("forearm_" + side, elbow, (reach - elbow).angle())
