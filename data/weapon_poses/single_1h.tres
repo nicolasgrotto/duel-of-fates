@@ -7,3 +7,4 @@ script = ExtResource("1_profile")
 id = &"single_1h"
 kind = 0
 hands = 1
+hilt_behind = 0.35

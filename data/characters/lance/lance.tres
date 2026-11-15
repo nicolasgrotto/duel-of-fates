@@ -203,7 +203,7 @@ hands = 2
 hilt = 4
 blade_length = 56.0
 blade_width = 0.95
-hilt_length = 72.0
+hilt_length = 83.0
 hum_pitch = 0.96
 
 [sub_resource type="Resource" id="lance_costume_0"]

@@ -175,7 +175,7 @@ hands = 2
 hilt = 2
 blade_length = 92.0
 blade_width = 1.35
-hilt_length = 13.0
+hilt_length = 19.0
 hum_pitch = 0.86
 
 [sub_resource type="Resource" id="bastion_costume_0"]

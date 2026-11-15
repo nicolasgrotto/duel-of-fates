@@ -23,7 +23,7 @@ func test_every_character_weapon_reads_a_matching_profile() -> void:
 
 
 func test_the_profiles_keep_the_current_hilt_and_hand_values() -> void:
-	assert_almost(WeaponPoseProfile.for_key("single_1h").hilt_behind, 0.5)
+	assert_almost(WeaponPoseProfile.for_key("single_1h").hilt_behind, 0.35)
 	assert_almost(WeaponPoseProfile.for_key("single_2h").hilt_behind, 0.5)
 	assert_almost(WeaponPoseProfile.for_key("lance").hilt_behind, 0.6)
 	assert_almost(WeaponPoseProfile.for_key("staff").hilt_behind, 0.65)

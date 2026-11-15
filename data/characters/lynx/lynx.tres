@@ -194,7 +194,7 @@ hands = 1
 hilt = 4
 blade_length = 90.0
 blade_width = 1.0
-hilt_length = 13.0
+hilt_length = 10.5
 hum_pitch = 0.96
 sidearm = 2
 
