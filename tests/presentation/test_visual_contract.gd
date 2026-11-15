@@ -57,18 +57,15 @@ const KNOWN_METAL_BY_SKIN: Dictionary = {
 	"bastion": {"origin": "A4", "frames": ["attack_2", "attack_3", "dodge_1", "dodge_2", "guard", "walk_1", "walk_3"]},
 	"mirror": {"origin": "A4", "frames": ["walk_3"]},
 	"sovereign": {"origin": "A4", "frames": ["attack_1", "guard", "walk_3"]},
-	"lance": {"origin": "A4", "frames": ["defense", "dodge_2", "hit"]},
+	"lance": {"origin": "A4", "frames": ["hit"]},
 	"echo": {"origin": "A4", "frames": ["attack_1", "attack_2", "dodge_1", "dodge_2", "hit", "walk_3", "walk_4"]},
 	"heron": {"origin": "A4", "frames": ["attack_2"]},
 	"reaper": {"origin": "A4", "frames": ["attack_1", "defense", "dodge_1", "dodge_2"]},
-	"corsair": {"origin": "A4", "frames": ["attack_1"]},
 	"lynx": {"origin": "A4", "frames": ["attack_1", "attack_2", "hit", "walk_4"]},
 }
 const DARK_EYE_RED_MAX: int = 13
 const KNOWN_DULL_EYES: Dictionary = {
-	"sovereign": {"origin": "A13", "texels": 23},
-	"ember": {"origin": "A13", "texels": 47},
-	"reaper": {"origin": "A13", "texels": 50},
+	"reaper": {"origin": "A13", "texels": 10},
 }
 const KNOWN_REFLECTION_ORDER: Dictionary = {
 	"bastion": {"origin": "09: tie of z_index in the reflection", "inverted": ["hand_front:hand>hand_back:hand"]},

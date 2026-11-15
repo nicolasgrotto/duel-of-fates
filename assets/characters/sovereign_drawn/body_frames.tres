@@ -40,6 +40,7 @@ eye = Vector2(33.00, 9.49)
 shoulder_front = Vector2(27.70, 24.50)
 shoulder_back = Vector2(22.30, 24.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_attack_1"]
 script = ExtResource("frame_script")
@@ -54,6 +55,7 @@ eye = Vector2(27.00, 9.50)
 shoulder_front = Vector2(22.70, 24.50)
 shoulder_back = Vector2(17.30, 24.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_attack_2"]
 script = ExtResource("frame_script")
@@ -68,6 +70,7 @@ eye = Vector2(42.17, 10.44)
 shoulder_front = Vector2(36.05, 23.50)
 shoulder_back = Vector2(30.95, 23.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_attack_3"]
 script = ExtResource("frame_script")
@@ -82,6 +85,7 @@ eye = Vector2(31.93, 9.50)
 shoulder_front = Vector2(26.70, 24.50)
 shoulder_back = Vector2(21.30, 24.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_defense"]
 script = ExtResource("frame_script")
@@ -96,6 +100,7 @@ eye = Vector2(30.13, 9.43)
 shoulder_front = Vector2(24.70, 24.50)
 shoulder_back = Vector2(19.30, 24.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_hit"]
 script = ExtResource("frame_script")
@@ -110,6 +115,7 @@ eye = Vector2(13.42, 5.57)
 shoulder_front = Vector2(18.62, 20.43)
 shoulder_back = Vector2(13.55, 22.29)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_walk_1"]
 script = ExtResource("frame_script")
@@ -124,6 +130,7 @@ eye = Vector2(34.20, 9.57)
 shoulder_front = Vector2(28.70, 23.50)
 shoulder_back = Vector2(23.30, 23.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_walk_2"]
 script = ExtResource("frame_script")
@@ -138,6 +145,7 @@ eye = Vector2(32.83, 9.63)
 shoulder_front = Vector2(27.70, 23.50)
 shoulder_back = Vector2(22.30, 23.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_walk_3"]
 script = ExtResource("frame_script")
@@ -152,6 +160,7 @@ eye = Vector2(33.09, 9.60)
 shoulder_front = Vector2(27.70, 24.50)
 shoulder_back = Vector2(22.30, 24.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_walk_4"]
 script = ExtResource("frame_script")
@@ -166,6 +175,7 @@ eye = Vector2(33.02, 9.64)
 shoulder_front = Vector2(27.70, 25.50)
 shoulder_back = Vector2(22.30, 25.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_dodge_1"]
 script = ExtResource("frame_script")
@@ -180,6 +190,7 @@ eye = Vector2(20.91, 9.58)
 shoulder_front = Vector2(18.70, 24.50)
 shoulder_back = Vector2(13.30, 24.50)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_dodge_2"]
 script = ExtResource("frame_script")
@@ -194,6 +205,7 @@ eye = Vector2(20.96, 8.49)
 shoulder_front = Vector2(18.35, 24.50)
 shoulder_back = Vector2(12.65, 24.50)
 eye_visible = true
+eye_glyph = true
 
 [resource]
 script = ExtResource("set_script")
