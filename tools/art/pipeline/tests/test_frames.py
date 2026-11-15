@@ -144,6 +144,33 @@ class FramesTest(unittest.TestCase):
         self.assertEqual(tuple(cleaned[1, 1, :3]), SLOTS["skin"][0])
         self.assertEqual(tuple(cleaned[0, 0, :3]), SLOTS["skin"][0])
 
+    def test_eyes_stay_in_the_head_as_a_dark_non_emissive_eye_slot(self):
+        palette = palettes.Palette("eyes", dict(SLOTS, eyes=[(255, 170, 60)]), (127, 228, 255))
+        color = np.zeros((12, 5, 4), dtype=np.uint8)
+        color[..., :3] = SLOTS["skin"][0]
+        color[..., 3] = 255
+        color[5:7, 0] = 0
+        color[5:7, 4] = 0
+        color[2, 2, :3] = (255, 170, 60)
+        color[10, 2, :3] = (255, 170, 60)
+        kept = frames.eyes_in_head(color, palette, (2.5, 11.0))
+        self.assertEqual(tuple(kept[2, 2, :3]), (255, 170, 60))
+        self.assertEqual(tuple(kept[10, 2, :3]), SLOTS["skin"][0])
+        material = frames.frame_material(kept, palette, False)
+        self.assertEqual(int(material[2, 2, 1]), frames.EYE_SLOT_GREEN)
+        self.assertEqual(int(material[2, 2, 0]), frames.DARK_EYE_RED)
+        self.assertEqual(int(material[2, 2, 2]), 0)
+        self.assertNotEqual(int(material[3, 2, 1]), frames.EYE_SLOT_GREEN)
+
+    def test_eclipse_eyes_keep_the_palette_shade(self):
+        palette = palettes.Palette("eyes", dict(SLOTS, eyes=[(255, 170, 60)]), (127, 228, 255))
+        color = np.zeros((3, 3, 4), dtype=np.uint8)
+        color[..., :3] = SLOTS["skin"][0]
+        color[..., 3] = 255
+        color[1, 1, :3] = (255, 170, 60)
+        plain = steps.material_map(color, palette, palettes.SLOT_INDEX)
+        self.assertTrue(np.array_equal(frames.frame_material(color, palette, True), plain))
+
     def test_armless_frame_preserves_pale_cloth_near_the_blade_color(self):
         slots = dict(SLOTS)
         slots["cloak"] = [(117, 125, 144), (185, 188, 199), (249, 249, 250)]

@@ -8,6 +8,10 @@ Task 21. Aprovada pelo autor, que manteve as cores atuais, gerada do traje Origi
 
 Os trajes alternativos usam os mesmos slots e a mesma regra, e o rig troca as cores por traje, como hoje. Cor da lâmina não pertence à paleta do corpo: é desenhada à parte e não conta nas 16.
 
+### Olho escuro fora do Eclipse (task 63, plano 03 03-F5a, H4)
+
+O âmbar dos olhos (`#ffb22e`, slot Olhos, índice 7) é só do Eclipse (`content/CHARACTERS.md`). Fora do Eclipse o olho é **escuro e não emissivo**: o pipeline guarda os pixels do olho no slot 7, com B = 0, e grava o **tom** escuro fixo no canal R do material (`frames.DARK_EYE_SHADE` = 0,12; na tela, cor do slot 7 × 0,24 ≈ `#3d2a0b`). Olho fora da cabeça (abaixo da linha do pescoço) continua apagado pela cor vizinha, como antes. A cor do slot 7 nos trajes **não muda**: as lentes dos blasters (`assets/blasters/carbine`, `pistol`, `rifle`, `sniper`, 8–9 px no slot 7) são pintadas com a paleta do traje no duelo (Corsária, Coldre) e com as cores da protagonista no Arsenal, e um slot 7 escuro as apagaria; a vista superior não usa o slot 7 nem B > 0. Por isso a codificação "slot 7 escuro no traje" recomendada pelo plano foi trocada pelo tom escuro no quadro. O Eclipse (olho emissivo pela arte base) segue o caminho próprio.
+
 ## Tema dos Caminhos (só interface)
 
 | Token | Aurora | Eclipse |

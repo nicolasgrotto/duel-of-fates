@@ -24,6 +24,9 @@ ANCHOR_CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "a
 ARM_COVERAGE = 0.5
 ARM_THICKNESS_MARGIN = 3
 GRIP_PART = "hand"
+DARK_EYE_SHADE = 0.12
+DARK_EYE_RED = int(round(DARK_EYE_SHADE * 255))
+EYE_SLOT_GREEN = int(round(palette_module.SLOT_INDEX["eyes"] / 7.0 * 255))
 
 
 def reduce_raw(path, palette, block=None, *, strip_blade=True):
@@ -71,12 +74,14 @@ def base_has_eyes(base_art):
     return bool(((material[..., 3] > 0) & (material[..., 1] >= 250)).any())
 
 
-def without_eyes(color, palette):
+def without_eyes(color, palette, keep=None):
     eyes = palette.slots.get("eyes", [])
     alpha = color[..., 3] > 0
     mask = np.zeros(alpha.shape, dtype=bool)
     for tone in eyes:
         mask |= alpha & np.all(color[..., :3] == np.array(tone[:3], dtype=color.dtype), axis=-1)
+    if keep is not None:
+        mask &= ~keep
     result = color.copy()
     height, width = alpha.shape
     for y, x in zip(*np.nonzero(mask)):
@@ -84,6 +89,28 @@ def without_eyes(color, palette):
         if around:
             result[y, x] = Counter(around).most_common(1)[0][0]
     return result
+
+
+def eyes_in_head(color, palette, pivot):
+    alpha = color[..., 3] > 0
+    if not alpha.any():
+        return color
+    head = np.zeros(alpha.shape, dtype=bool)
+    head[:anchors.neck_row(alpha, pivot) + 1] = True
+    return without_eyes(color, palette, head)
+
+
+def dark_eyes(material):
+    eyes = (material[..., 3] > 0) & (material[..., 1] == EYE_SLOT_GREEN)
+    result = material.copy()
+    result[eyes, 0] = DARK_EYE_RED
+    result[eyes, 2] = 0
+    return result
+
+
+def frame_material(color, palette, eyes_from_base):
+    material = steps.material_map(color, palette, palette_module.SLOT_INDEX)
+    return material if eyes_from_base else dark_eyes(material)
 
 
 def arm_part(path, palette, part, block=None, fit=None):
@@ -192,7 +219,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
         mannequin = steps.load_rgba(os.path.join(reference, f"{entry['name']}_body.png"))
         data = body_frame(path, mannequin, entry, palette)
         if not eyes:
-            data["color"] = without_eyes(data["color"], palette)
+            data["color"] = eyes_in_head(data["color"], palette, data["pivot"])
         data["anchors"], issues = find_anchors(path, entry, data, palette, fixes.get(entry["name"]))
         for code in issues:
             report.error(entry["name"], code, f"âncora: {code}")
@@ -202,7 +229,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
         report.stat(entry["name"], "block", data["block"])
         report.stat(entry["name"], "size", f"{data['color'].shape[1]}x{data['color'].shape[0]}")
         steps.save_png(data["color"], os.path.join(processed, f"body_{entry['name']}_color.png"))
-        steps.save_png(steps.material_map(data["color"], palette, palette_module.SLOT_INDEX), os.path.join(frames_folder, f"{entry['name']}.png"))
+        steps.save_png(frame_material(data["color"], palette, eyes), os.path.join(frames_folder, f"{entry['name']}.png"))
         steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{entry['name']}_n.png"))
         frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry), "anchors": data["anchors"]})
     arms = {}
@@ -253,9 +280,9 @@ def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
         mannequin = steps.load_rgba(os.path.join(reference, f"{name}_body.png"))
         data = body_frame(path, mannequin, entry, palette)
         if not eyes:
-            data["color"] = without_eyes(data["color"], palette)
+            data["color"] = eyes_in_head(data["color"], palette, data["pivot"])
         current = steps.load_rgba(os.path.join(target, "frames", f"{name}.png"))
-        material = steps.material_map(data["color"], palette, palette_module.SLOT_INDEX)
+        material = frame_material(data["color"], palette, eyes)
         if current.shape != material.shape or not np.array_equal(current, material):
             mismatched.append(name)
             continue
