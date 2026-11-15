@@ -40,8 +40,8 @@ def reduce_raw(path, palette, block=None, *, strip_blade=True):
     return reduced, period
 
 
-def clean(color, palette):
-    cleaned, _ = steps.remove_orphans(extract.denoise(color, palette))
+def clean(color, palette, protect=None):
+    cleaned, _ = steps.remove_orphans(extract.denoise(color, palette, protect=protect))
     return cleaned
 
 
@@ -64,7 +64,8 @@ def body_frame(path, mannequin, entry, palette, block=None):
     pelvis = entry["anchors"]["pelvis"]
     neck_row = anchors.neck_row(mannequin[..., 3] > 0, (pelvis[0], pelvis[1]))
     rules = extract.body_rules(regions, pelvis[1], neck_row, palette.name in METAL_ON_SKIN)
-    placed = clean(extract.quantize_by_region(aligned, palette, BODY_SLOTS, regions, forbidden=rules), palette)
+    quantized = extract.quantize_by_region(aligned, palette, BODY_SLOTS, regions, forbidden=rules)
+    placed = clean(quantized, palette, extract.face_lines(quantized, palette, neck_row))
     cropped, pivot = extract.crop(placed, (pelvis[0], pelvis[1]))
     return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period}
 

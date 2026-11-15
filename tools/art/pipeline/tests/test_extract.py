@@ -175,6 +175,18 @@ class ExtractTest(unittest.TestCase):
         self.assertEqual(tuple(cleaned[2, 2, :3]), SLOTS["cloak"][1])
         self.assertEqual(tuple(cleaned[0, 2, :3]), SLOTS["skin"][1])
 
+    def test_denoise_keeps_the_dark_skin_lines_of_the_face(self):
+        color = np.zeros((7, 5, 4), np.uint8)
+        color[..., :3] = SLOTS["skin"][1]
+        color[..., 3] = 255
+        color[2, 2, :3] = SLOTS["skin"][0]
+        color[5, 2, :3] = SLOTS["skin"][0]
+        protect = extract.face_lines(color, PALETTE, 3)
+        cleaned = extract.denoise(color, PALETTE, protect=protect)
+        self.assertEqual(tuple(cleaned[2, 2, :3]), SLOTS["skin"][0], "a mouth line in the head survives")
+        self.assertEqual(tuple(cleaned[5, 2, :3]), SLOTS["skin"][1], "a speck below the neck is still cleaned")
+        self.assertEqual(tuple(extract.denoise(color, PALETTE)[2, 2, :3]), SLOTS["skin"][1], "without protection the line goes")
+
     def test_variant_rewrites_only_the_extracted_parts(self):
         art = os.path.join(self.folder, "art.tres")
         with open(art, "w", encoding="utf-8") as handle:

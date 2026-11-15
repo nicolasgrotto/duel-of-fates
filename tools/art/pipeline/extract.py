@@ -344,7 +344,18 @@ def _reassign_foreign(instances, claim, placed, palette, part_slots):
     return result
 
 
-def denoise(color, palette, passes=DENOISE_PASSES):
+def face_lines(color, palette, neck_row):
+    skin = palette.slots.get("skin", [])
+    protect = np.zeros(color.shape[:2], bool)
+    if not skin:
+        return protect
+    darkest = min(skin, key=lambda tone: sum(tone))
+    head = np.zeros(protect.shape, bool)
+    head[:max(int(neck_row) + 1, 0)] = True
+    return head & (color[..., 3] > 0) & np.all(color[..., :3] == np.array(darkest, color.dtype), axis=-1)
+
+
+def denoise(color, palette, passes=DENOISE_PASSES, protect=None):
     table = palette.lookup()
     result = color.copy()
     height, width = color.shape[:2]
@@ -358,6 +369,8 @@ def denoise(color, palette, passes=DENOISE_PASSES):
                     if (dy or dx) and 0 <= y + dy < height and 0 <= x + dx < width and solid[y + dy, x + dx]:
                         neighbors.append(tuple(source[y + dy, x + dx, :3]))
             own = tuple(source[y, x, :3])
+            if protect is not None and protect[y, x]:
+                continue
             if len(neighbors) < 5 or neighbors.count(own) >= DENOISE_KEEP or own not in table:
                 continue
             same_slot = [color for color in neighbors if color in table and table[color][0] == table[own][0]]
