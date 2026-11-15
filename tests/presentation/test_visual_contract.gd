@@ -64,8 +64,8 @@ const KNOWN_METAL_BY_SKIN: Dictionary = {
 	"corsair": {"origin": "A4", "frames": ["attack_1"]},
 	"lynx": {"origin": "A4", "frames": ["attack_1", "attack_2", "hit", "walk_4"]},
 }
+const DARK_EYE_RED_MAX: int = 13
 const KNOWN_DULL_EYES: Dictionary = {
-	"shadow": {"origin": "A13", "texels": 48},
 	"sovereign": {"origin": "A13", "texels": 23},
 	"ember": {"origin": "A13", "texels": 47},
 	"reaper": {"origin": "A13", "texels": 50},
@@ -192,7 +192,7 @@ func _texture_counts(texture: Texture2D) -> Dictionary:
 	var height: int = image.get_height()
 	var data: PackedByteArray = image.get_data()
 	var slots: PackedInt32Array = _texel_slots(image)
-	var counts: Dictionary = {"loose_slot": 0, "partial_alpha": 0, "metal_by_skin": 0, "dull_eye": 0, "stray_emission": 0}
+	var counts: Dictionary = {"loose_slot": 0, "partial_alpha": 0, "metal_by_skin": 0, "dull_eye": 0, "light_eye": 0, "stray_emission": 0}
 	for y in height:
 		for x in width:
 			var index: int = y * width + x
@@ -206,6 +206,8 @@ func _texture_counts(texture: Texture2D) -> Dictionary:
 			var emissive: bool = data[index * 4 + 2] > 0
 			if slots[index] == EYE_SLOT and not emissive:
 				counts["dull_eye"] += 1
+				if data[index * 4] > DARK_EYE_RED_MAX:
+					counts["light_eye"] += 1
 			if slots[index] != EYE_SLOT and emissive:
 				counts["stray_emission"] += 1
 			if slots[index] == METAL_SLOT and _skin_neighbors(slots, width, height, x, y) >= METAL_SKIN_NEIGHBORS:
@@ -220,6 +222,7 @@ func test_frame_textures_keep_slots_metal_and_eyes() -> void:
 		var frames: BodyFrameSet = CharacterRoster.character(StringName(id)).art.body_frames
 		var metal_frames: PackedStringArray = []
 		var dull_eyes: int = 0
+		var eclipse: bool = CharacterRoster.character(StringName(id)).eclipse_eyes
 		for frame in frames.frames:
 			var counts: Dictionary = _texture_counts(frame.texture)
 			assert_eq(counts["loose_slot"], 0, "%s/%s stores whole slots in G" % [id, frame.id])
@@ -227,7 +230,10 @@ func test_frame_textures_keep_slots_metal_and_eyes() -> void:
 			assert_eq(counts["stray_emission"], 0, "%s/%s emits only in the eye slot" % [id, frame.id])
 			if counts["metal_by_skin"] > 0:
 				metal_frames.append(String(frame.id))
-			dull_eyes += counts["dull_eye"]
+			if eclipse:
+				dull_eyes += counts["dull_eye"]
+			else:
+				assert_eq(counts["light_eye"], 0, "%s/%s keeps the eye dark outside the eclipse" % [id, frame.id])
 		metal_frames.sort()
 		if not metal_frames.is_empty():
 			seen_metal[id] = true
