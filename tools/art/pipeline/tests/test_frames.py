@@ -162,6 +162,44 @@ class FramesTest(unittest.TestCase):
         self.assertEqual(int(material[2, 2, 2]), 0)
         self.assertNotEqual(int(material[3, 2, 1]), frames.EYE_SLOT_GREEN)
 
+    def test_glyph_width_is_the_same_for_every_frame(self):
+        self.assertEqual(frames.glyph_width([0, 3, 1, 2, 2, 0], False), 2)
+        self.assertEqual(frames.glyph_width([1, 1, 0, 4], False), 1)
+        self.assertEqual(frames.glyph_width([0, 0, 0], False), 0, "no eye in the source, no new eye")
+        self.assertEqual(frames.glyph_width([0, 5, 1], True), frames.ECLIPSE_GLYPH_WIDTH)
+
+    def test_the_eye_becomes_a_fixed_glyph_at_the_anchor(self):
+        palette = palettes.Palette("eyes", dict(SLOTS, eyes=[(255, 170, 60)]), (127, 228, 255))
+        color = np.zeros((12, 7, 4), dtype=np.uint8)
+        color[..., :3] = SLOTS["skin"][0]
+        color[..., 3] = 255
+        color[5:7, 0] = 0
+        color[5:7, 6] = 0
+        color[1, 1:4, :3] = (255, 170, 60)
+        cleared, glyph = frames.with_eye_glyph(color, palette, (3.5, 11.0), (4.0, 2.5), 2)
+        self.assertEqual(int(glyph.sum()), 2)
+        self.assertTrue(glyph[2, 3] and glyph[2, 4])
+        self.assertEqual(int(frames.eye_tones(cleared, palette).sum()), 2, "only the glyph stays in the eye slot")
+        material = frames.frame_material(cleared, palette, True, glyph)
+        self.assertEqual(int(material[2, 3, 2]), frames.EMISSIVE_EYE_BLUE, "the eclipse glyph is emissive")
+        self.assertEqual(int(material[2, 3, 1]), frames.EYE_SLOT_GREEN)
+        dark = frames.frame_material(cleared, palette, False, glyph)
+        self.assertEqual(int(dark[2, 3, 2]), 0, "outside the eclipse the glyph is dark and not emissive")
+
+    def test_the_frame_set_records_the_emissive_glyph(self):
+        target = os.path.join(self.root, "assets", "characters", "glyph_drawn")
+        os.makedirs(target, exist_ok=True)
+        found = {"neck": (1.0, 2.0), "eye": (2.0, 1.0), "eye_visible": True, "shoulder_front": (3.0, 3.0), "shoulder_back": (1.0, 3.0)}
+        entries = [{"name": "guard", "pivot": (1.0, 1.0), "key": [0.0], "foot_drop": 0.0, "anchors": found, "eye_glyph": True},
+                   {"name": "hit", "pivot": (1.0, 1.0), "key": [0.0], "foot_drop": 0.0, "anchors": found, "eye_glyph": False}]
+        frames._write_frame_set(target, entries, self.root)
+        with open(os.path.join(target, "body_frames.tres"), encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertEqual(text.count("eye_glyph = true"), 1)
+        guard = text.index('id = &"guard"')
+        self.assertLess(guard, text.index("eye_glyph = true"))
+        self.assertLess(text.index("eye_glyph = true"), text.index('id = &"hit"'))
+
     def test_eclipse_eyes_keep_the_palette_shade(self):
         palette = palettes.Palette("eyes", dict(SLOTS, eyes=[(255, 170, 60)]), (127, 228, 255))
         color = np.zeros((3, 3, 4), dtype=np.uint8)

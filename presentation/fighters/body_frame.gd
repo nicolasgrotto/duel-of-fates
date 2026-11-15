@@ -10,6 +10,7 @@ extends Resource
 @export var neck: Vector2 = Vector2.ZERO
 @export var eye: Vector2 = Vector2.ZERO
 @export var eye_visible: bool = false
+@export var eye_glyph: bool = false
 @export var shoulder_front: Vector2 = Vector2.ZERO
 @export var shoulder_back: Vector2 = Vector2.ZERO
 

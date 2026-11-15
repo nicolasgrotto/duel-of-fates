@@ -692,6 +692,10 @@ func eye_position() -> Vector2:
 	return head_base + (EYE_OFFSET * art.dim("head")).rotated(head_rotation)
 
 
+func paints_eye_glyph() -> bool:
+	return drawn_body_shown() and _drawn.frame_set.frames[_drawn.current].eye_glyph
+
+
 func shows_eyes() -> bool:
 	if not character.eclipse_eyes or visible_parts.has("mask") or _missing == MoveData.Limb.HEAD:
 		return false

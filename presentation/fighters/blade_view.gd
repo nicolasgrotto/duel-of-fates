@@ -43,6 +43,7 @@ var flicker: float = 1.0
 var eyes_visible: bool = false
 var eyes_position: Vector2 = Vector2.ZERO
 var eyes_halo: bool = true
+var eyes_painted: bool = false
 var eyes_color: Color = Color("#ffb22e")
 var eyes_core: Color = Color("#e2321e")
 
@@ -111,6 +112,14 @@ func halo_scale() -> float:
 	return flicker * (config.reduced_glow_scale if reduced else 1.0)
 
 
+func draws_eye_halo() -> bool:
+	return eyes_visible and eyes_halo
+
+
+func draws_eye_core() -> bool:
+	return eyes_visible and not eyes_painted
+
+
 func _process(delta: float) -> void:
 	advance_flicker(delta)
 	flare = maxf(flare - delta, 0.0)
@@ -121,9 +130,9 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if eyes_visible:
-		if eyes_halo:
-			draw_circle(eyes_position, EYE_HALO, Color(eyes_color, EYE_HALO_ALPHA))
+	if draws_eye_halo():
+		draw_circle(eyes_position, EYE_HALO, Color(eyes_color, EYE_HALO_ALPHA))
+	if draws_eye_core():
 		draw_circle(eyes_position, EYE_RADIUS, eyes_core.lerp(eyes_color, 0.5))
 	if length_ratio <= 0.0:
 		return

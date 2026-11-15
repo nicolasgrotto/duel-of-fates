@@ -26,6 +26,10 @@ ARM_THICKNESS_MARGIN = 3
 GRIP_PART = "hand"
 DARK_EYE_SHADE = 0.12
 METAL_ON_SKIN = ("echo", "mirror", "awakened_shadow")
+ECLIPSE_GLYPH_WIDTH = 2
+DARK_GLYPH_MAX = 2
+EMISSIVE_EYE_RED = 173
+EMISSIVE_EYE_BLUE = 255
 DARK_EYE_RED = int(round(DARK_EYE_SHADE * 255))
 EYE_SLOT_GREEN = int(round(palette_module.SLOT_INDEX["eyes"] / 7.0 * 255))
 
@@ -104,6 +108,50 @@ def eyes_in_head(color, palette, pivot):
     return without_eyes(color, palette, head)
 
 
+def head_mask(color, pivot):
+    alpha = color[..., 3] > 0
+    head = np.zeros(alpha.shape, dtype=bool)
+    if alpha.any():
+        head[:anchors.neck_row(alpha, pivot) + 1] = True
+    return head
+
+
+def eye_tones(color, palette):
+    mask = np.zeros(color.shape[:2], dtype=bool)
+    for tone in palette.slots.get("eyes", []):
+        mask |= (color[..., 3] > 0) & np.all(color[..., :3] == np.array(tone[:3], dtype=color.dtype), axis=-1)
+    return mask
+
+
+def head_eye_count(color, palette, pivot):
+    return int((eye_tones(color, palette) & head_mask(color, pivot)).sum())
+
+
+def glyph_width(counts, eclipse):
+    if eclipse:
+        return ECLIPSE_GLYPH_WIDTH
+    seen = sorted(count for count in counts if count > 0)
+    if not seen:
+        return 0
+    return int(np.clip(seen[len(seen) // 2], 1, DARK_GLYPH_MAX))
+
+
+def with_eye_glyph(color, palette, pivot, eye, width):
+    head = head_mask(color, pivot)
+    cleared = without_eyes(color, palette, ~head)
+    glyph = np.zeros(head.shape, dtype=bool)
+    tones = palette.slots.get("eyes", [])
+    if width <= 0 or not tones:
+        return cleared, glyph
+    y = int(np.floor(eye[1]))
+    start = int(round(eye[0] - width * 0.5))
+    for x in range(start, start + width):
+        if 0 <= y < color.shape[0] and 0 <= x < color.shape[1] and head[y, x] and cleared[y, x, 3] > 0:
+            cleared[y, x, :3] = tones[0][:3]
+            glyph[y, x] = True
+    return cleared, glyph
+
+
 def dark_eyes(material):
     eyes = (material[..., 3] > 0) & (material[..., 1] == EYE_SLOT_GREEN)
     result = material.copy()
@@ -112,9 +160,14 @@ def dark_eyes(material):
     return result
 
 
-def frame_material(color, palette, eyes_from_base):
+def frame_material(color, palette, eyes_from_base, glyph=None):
     material = steps.material_map(color, palette, palette_module.SLOT_INDEX)
-    return material if eyes_from_base else dark_eyes(material)
+    if not eyes_from_base:
+        return dark_eyes(material)
+    if glyph is not None:
+        material[glyph, 0] = EMISSIVE_EYE_RED
+        material[glyph, 2] = EMISSIVE_EYE_BLUE
+    return material
 
 
 def arm_part(path, palette, part, block=None, fit=None):
@@ -215,27 +268,28 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     base_art = variant.base_art_path(root, identifier)
     eyes = base_has_eyes(base_art)
     fixes = anchor_corrections(identifier)
+    present = []
     for entry in manifest["frames"]:
         path = os.path.join(source, f"body_{entry['name']}.png")
         if not os.path.exists(path):
             report.error(entry["name"], "missing_image", f"falta {os.path.basename(path)}")
             continue
-        mannequin = steps.load_rgba(os.path.join(reference, f"{entry['name']}_body.png"))
-        data = body_frame(path, mannequin, entry, palette)
-        if not eyes:
-            data["color"] = eyes_in_head(data["color"], palette, data["pivot"])
-        data["anchors"], issues = find_anchors(path, entry, data, palette, fixes.get(entry["name"]))
-        for code in issues:
+        present.append(entry)
+    prepared = prepared_frames(present, reference, source, palette, eyes, fixes)
+    for entry in present:
+        data = prepared[entry["name"]]
+        for code in data["issues"]:
             report.error(entry["name"], code, f"âncora: {code}")
         for code, message, x, y in extract.check_part(data["color"], palette):
             report.error(entry["name"], code, message, x, y)
         report.stat(entry["name"], "iou", data["iou"])
         report.stat(entry["name"], "block", data["block"])
         report.stat(entry["name"], "size", f"{data['color'].shape[1]}x{data['color'].shape[0]}")
+        report.stat(entry["name"], "eye_glyph", data["glyph"])
         steps.save_png(data["color"], os.path.join(processed, f"body_{entry['name']}_color.png"))
-        steps.save_png(frame_material(data["color"], palette, eyes), os.path.join(frames_folder, f"{entry['name']}.png"))
+        steps.save_png(data["material"], os.path.join(frames_folder, f"{entry['name']}.png"))
         steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{entry['name']}_n.png"))
-        frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry), "anchors": data["anchors"]})
+        frames.append({"name": entry["name"], "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry), "anchors": data["anchors"], "eye_glyph": eyes and data["glyph"] > 0})
     arms = {}
     fits = arm_fits(os.path.dirname(base_art), base_art) if os.path.exists(base_art) else {}
     for part in ARM_PARTS:
@@ -247,6 +301,27 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     _write_frame_set(target, frames, root, baked_parts(base_art), declared_parts(identifier), declared_cloth(identifier))
     _link_frames(os.path.join(target, "art.tres"), target, root)
     return frames
+
+
+def prepared_frames(entries, reference, source, palette, eyes_from_base, fixes):
+    prepared = {}
+    for entry in entries:
+        name = entry["name"]
+        path = os.path.join(source, f"body_{name}.png")
+        mannequin = steps.load_rgba(os.path.join(reference, f"{name}_body.png"))
+        data = body_frame(path, mannequin, entry, palette)
+        if not eyes_from_base:
+            data["color"] = eyes_in_head(data["color"], palette, data["pivot"])
+        data["anchors"], data["issues"] = find_anchors(path, entry, data, palette, fixes.get(name))
+        data["source_eyes"] = head_eye_count(data["color"], palette, data["pivot"])
+        prepared[name] = data
+    width = glyph_width([data["source_eyes"] for data in prepared.values()], eyes_from_base)
+    for data in prepared.values():
+        visible = data["anchors"]["eye_visible"]
+        data["color"], glyph = with_eye_glyph(data["color"], palette, data["pivot"], data["anchors"]["eye"], width if visible else 0)
+        data["glyph"] = int(glyph.sum())
+        data["material"] = frame_material(data["color"], palette, eyes_from_base, glyph)
+    return prepared
 
 
 def find_anchors(path, entry, data, palette, correction=None):
@@ -277,20 +352,17 @@ def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
     found_by_name = {}
     issues_by_name = {}
     mismatched = []
-    for name, entry in entries.items():
-        if f'id = &"{name}"' not in text:
+    present = [dict(entry, name=name) for name, entry in entries.items() if os.path.exists(os.path.join(source, f"body_{name}.png"))]
+    prepared = prepared_frames(present, reference, source, palette, eyes, fixes)
+    for name in entries:
+        if f'id = &"{name}"' not in text or name not in prepared:
             continue
-        path = os.path.join(source, f"body_{name}.png")
-        mannequin = steps.load_rgba(os.path.join(reference, f"{name}_body.png"))
-        data = body_frame(path, mannequin, entry, palette)
-        if not eyes:
-            data["color"] = eyes_in_head(data["color"], palette, data["pivot"])
+        data = prepared[name]
         current = steps.load_rgba(os.path.join(target, "frames", f"{name}.png"))
-        material = frame_material(data["color"], palette, eyes)
-        if current.shape != material.shape or not np.array_equal(current, material):
+        if current.shape != data["material"].shape or not np.array_equal(current, data["material"]):
             mismatched.append(name)
             continue
-        found_by_name[name], issues_by_name[name] = find_anchors(path, entry, data, palette, fixes.get(name))
+        found_by_name[name], issues_by_name[name] = data["anchors"], data["issues"]
     with open(tres, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(with_anchor_lines(text, found_by_name))
     return found_by_name, issues_by_name, mismatched
@@ -359,6 +431,8 @@ def _write_frame_set(target, frames, root, baked=(), declared=(), cloth=None):
         lines += ["", f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})", f'foot_drop = {frame.get("foot_drop", 0.0)}']
         if "anchors" in frame:
             lines += anchors.line(frame["anchors"])
+        if frame.get("eye_glyph"):
+            lines.append("eye_glyph = true")
     items = ", ".join(f'SubResource("f_{frame["name"]}")' for frame in frames)
     lines += ["", "[resource]", 'script = ExtResource("set_script")', f'frames = Array[ExtResource("frame_script")]([{items}])']
     lines.append(f"painted_parts = PackedStringArray({painted_list(baked, declared)})")

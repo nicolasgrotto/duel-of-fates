@@ -58,3 +58,4 @@ func _process(delta: float) -> void:
 	_blade.set_blades(_geometry, false, false)
 	_blade.eyes_visible = _rig.shows_eyes()
 	_blade.eyes_position = _rig.to_global(_rig.eye_position())
+	_blade.eyes_painted = _rig.paints_eye_glyph()

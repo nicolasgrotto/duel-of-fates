@@ -705,6 +705,7 @@ func _update_blade() -> void:
 	blade.set_blades(_geometry, _pose.trail, _pose.off_trail or (_pose.trail and fighter.character.weapon.kind == WeaponData.Kind.STAFF))
 	blade.eyes_visible = rig.shows_eyes() and _death_time < 0.0
 	blade.eyes_position = rig.to_global(rig.eye_position())
+	blade.eyes_painted = rig.paints_eye_glyph()
 	var energy: float = effects.blade_light_energy * blade.length_ratio * (1.0 + blade.flare * effects.blade_light_flare) * blade.light_flicker()
 	_light.global_position = blade.center()
 	var thrown: Projectile = _thrown_blade() if fighter.blade_out and not _lost_blade else null

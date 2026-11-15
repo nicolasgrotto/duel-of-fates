@@ -139,3 +139,40 @@ func test_frame_stats_report_the_window() -> void:
 	stats.reset()
 	assert_eq(stats.frames, 0)
 	assert_eq(stats.worst_ms, 0.0)
+
+
+func test_a_painted_eclipse_glyph_keeps_only_the_halo() -> void:
+	var blade: BladeView = BladeView.new()
+	blade.eyes_visible = true
+	assert_true(blade.draws_eye_core(), "the anchored circle draws the eye while the frame has no glyph")
+	assert_true(blade.draws_eye_halo())
+	blade.eyes_painted = true
+	assert_false(blade.draws_eye_core(), "a painted glyph replaces the circle core")
+	assert_true(blade.draws_eye_halo(), "the halo stays around the painted glyph")
+	blade.eyes_halo = false
+	assert_false(blade.draws_eye_halo())
+	blade.eyes_visible = false
+	blade.eyes_painted = false
+	assert_false(blade.draws_eye_core())
+	blade.free()
+
+
+func test_the_rig_reads_the_glyph_from_the_current_frame() -> void:
+	var data: CharacterData = CharacterRoster.character(&"shadow")
+	var rig: FighterRig = FighterRig.new()
+	rig.build(data, data.costumes[0])
+	var fighter: FighterState = FighterState.new()
+	fighter.setup(0, data, DuelFixture.CONFIG)
+	var solver: PoseSolver = PoseSolver.new()
+	solver.setup(data, data.art)
+	var pose: RigPose = RigPose.new()
+	solver.solve(fighter, fighter, pose)
+	rig.apply(pose, 1, 0.0)
+	assert_true(rig.drawn_body_shown())
+	var frame: BodyFrame = rig._drawn.frame_set.frames[rig._drawn.current]
+	var stored: bool = frame.eye_glyph
+	assert_eq(rig.paints_eye_glyph(), stored)
+	frame.eye_glyph = not stored
+	assert_eq(rig.paints_eye_glyph(), not stored)
+	frame.eye_glyph = stored
+	rig.free()
