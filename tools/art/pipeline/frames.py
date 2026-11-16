@@ -21,6 +21,8 @@ PAINTED_PARTS = ("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 DECLARED_PAINTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "painted_parts.json")
 DECLARED_CLOTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "painted_cloth.json")
 ANCHOR_CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anchor_corrections.json")
+RETOUCHED_SOURCES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "retouched_sources.json")
+SOURCE_FOLDER = "pilot_b"
 ARM_COVERAGE = 0.5
 ARM_THICKNESS_MARGIN = 3
 GRIP_PART = "hand"
@@ -99,20 +101,19 @@ def without_eyes(color, palette, keep=None):
     return result
 
 
-def eyes_in_head(color, palette, pivot):
+def eyes_in_head(color, palette, pivot, neck_row=None):
     alpha = color[..., 3] > 0
     if not alpha.any():
         return color
-    head = np.zeros(alpha.shape, dtype=bool)
-    head[:anchors.neck_row(alpha, pivot) + 1] = True
-    return without_eyes(color, palette, head)
+    return without_eyes(color, palette, head_mask(color, pivot, neck_row))
 
 
-def head_mask(color, pivot):
+def head_mask(color, pivot, neck_row=None):
     alpha = color[..., 3] > 0
     head = np.zeros(alpha.shape, dtype=bool)
     if alpha.any():
-        head[:anchors.neck_row(alpha, pivot) + 1] = True
+        row = anchors.neck_row(alpha, pivot) if neck_row is None else neck_row
+        head[:row + 1] = True
     return head
 
 
@@ -123,8 +124,8 @@ def eye_tones(color, palette):
     return mask
 
 
-def head_eye_count(color, palette, pivot):
-    return int((eye_tones(color, palette) & head_mask(color, pivot)).sum())
+def head_eye_count(color, palette, pivot, neck_row=None):
+    return int((eye_tones(color, palette) & head_mask(color, pivot, neck_row)).sum())
 
 
 def glyph_width(counts, eclipse):
@@ -136,8 +137,8 @@ def glyph_width(counts, eclipse):
     return int(np.clip(seen[len(seen) // 2], 1, DARK_GLYPH_MAX))
 
 
-def with_eye_glyph(color, palette, pivot, eye, width):
-    head = head_mask(color, pivot)
+def with_eye_glyph(color, palette, pivot, eye, width, neck_row=None):
+    head = head_mask(color, pivot, neck_row)
     cleared = without_eyes(color, palette, ~head)
     glyph = np.zeros(head.shape, dtype=bool)
     tones = palette.slots.get("eyes", [])
@@ -310,15 +311,16 @@ def prepared_frames(entries, reference, source, palette, eyes_from_base, fixes):
         path = os.path.join(source, f"body_{name}.png")
         mannequin = steps.load_rgba(os.path.join(reference, f"{name}_body.png"))
         data = body_frame(path, mannequin, entry, palette)
-        if not eyes_from_base:
-            data["color"] = eyes_in_head(data["color"], palette, data["pivot"])
         data["anchors"], data["issues"] = find_anchors(path, entry, data, palette, fixes.get(name))
-        data["source_eyes"] = head_eye_count(data["color"], palette, data["pivot"])
+        data["neck_row"] = int(np.floor(data["anchors"]["neck"][1]))
+        if not eyes_from_base:
+            data["color"] = eyes_in_head(data["color"], palette, data["pivot"], data["neck_row"])
+        data["source_eyes"] = head_eye_count(data["color"], palette, data["pivot"], data["neck_row"])
         prepared[name] = data
     width = glyph_width([data["source_eyes"] for data in prepared.values()], eyes_from_base)
     for data in prepared.values():
         visible = data["anchors"]["eye_visible"]
-        data["color"], glyph = with_eye_glyph(data["color"], palette, data["pivot"], data["anchors"]["eye"], width if visible else 0)
+        data["color"], glyph = with_eye_glyph(data["color"], palette, data["pivot"], data["anchors"]["eye"], width if visible else 0, data["neck_row"])
         data["glyph"] = int(glyph.sum())
         data["material"] = frame_material(data["color"], palette, eyes_from_base, glyph)
     return prepared
@@ -328,10 +330,18 @@ def find_anchors(path, entry, data, palette, correction=None):
     material = steps.material_map(data["color"], palette, palette_module.SLOT_INDEX)
     keyed, _ = steps.remove_chroma(steps.load_rgba(path))
     origin = anchors.frame_origin(entry, data["pivot"])
-    neck_point = anchors.neck(anchors.opaque(material), data["pivot"])
+    neck_point = tuple((correction or {}).get("neck") or anchors.neck(anchors.opaque(material), data["pivot"]))
     eye = anchors.source_eye(keyed, palette.slots.get("eyes", []), anchors.grid_of(keyed), data["offset"], origin, neck_point)
     found = anchors.corrected(anchors.detect(material, data["pivot"], eye), correction or {})
     return found, anchors.problems(material, found, entry["anchors"].get("torso_angle", 0.0))
+
+
+def source_folder(root, identifier, suffix="", path=RETOUCHED_SOURCES):
+    folder = SOURCE_FOLDER
+    if not suffix and os.path.exists(path):
+        with open(path, encoding="utf-8") as handle:
+            folder = json.load(handle).get(identifier, SOURCE_FOLDER)
+    return os.path.join(root, "art", "source", identifier, folder + suffix)
 
 
 def anchor_corrections(identifier, path=ANCHOR_CORRECTIONS):

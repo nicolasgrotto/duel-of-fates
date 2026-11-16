@@ -162,7 +162,7 @@ def run_poses(args):
 def run_anchors(args):
     palette = palettes.load(args.palette or args.id)
     reference = args.reference or os.path.join(ROOT, "art", "reference", args.id, "poses")
-    source = args.source or os.path.join(ROOT, "art", "source", args.id, "pilot_b")
+    source = args.source or frames.source_folder(ROOT, args.id)
     report = Report()
     found, issues, mismatched = frames.refresh_anchors(args.id, reference, source, ROOT, palette)
     for name in mismatched:
@@ -178,7 +178,7 @@ def run_frames(args):
     palette = palettes.load(args.palette or args.id)
     suffix = f"_c{args.costume}" if args.costume else ""
     reference = args.reference or os.path.join(ROOT, "art", "reference", args.id, "poses" + suffix)
-    source = args.source or os.path.join(ROOT, "art", "source", args.id, "pilot_b" + suffix)
+    source = args.source or frames.source_folder(ROOT, args.id, suffix)
     report = Report()
     frames.build(args.id, reference, source, ROOT, palette, report, suffix)
     return report, os.path.join(ROOT, "art", "processed", args.id, "drawn" + suffix)

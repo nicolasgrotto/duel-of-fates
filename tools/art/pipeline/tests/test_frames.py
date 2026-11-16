@@ -200,6 +200,14 @@ class FramesTest(unittest.TestCase):
         self.assertLess(guard, text.index("eye_glyph = true"))
         self.assertLess(text.index("eye_glyph = true"), text.index('id = &"hit"'))
 
+    def test_a_retouched_copy_becomes_the_default_source(self):
+        declared = os.path.join(self.root, "retouched.json")
+        with open(declared, "w", encoding="utf-8") as handle:
+            json.dump({"elder": "pilot_b_d1"}, handle)
+        self.assertTrue(frames.source_folder("R", "elder", path=declared).endswith(os.path.join("elder", "pilot_b_d1")))
+        self.assertTrue(frames.source_folder("R", "guardian", path=declared).endswith(os.path.join("guardian", "pilot_b")))
+        self.assertTrue(frames.source_folder("R", "elder", "_c1", path=declared).endswith(os.path.join("elder", "pilot_b_c1")))
+
     def test_eclipse_eyes_keep_the_palette_shade(self):
         palette = palettes.Palette("eyes", dict(SLOTS, eyes=[(255, 170, 60)]), (127, 228, 255))
         color = np.zeros((3, 3, 4), dtype=np.uint8)
