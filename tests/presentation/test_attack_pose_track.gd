@@ -1,6 +1,7 @@
 extends TestCase
 
 const TRACKED_MOVES: Dictionary = {
+	"heron": ["heron_forward_heavy"],
 	"wasp": ["wasp_light_5"],
 }
 

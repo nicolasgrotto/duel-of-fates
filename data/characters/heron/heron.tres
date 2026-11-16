@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_leap.png" id="blade_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/heron.png" id="portrait"]
 [ext_resource type="Resource" path="res://data/styles/acrobatic.tres" id="combat_style"]
+[ext_resource type="Resource" path="res://data/pose_tracks/heron_whirl.tres" id="whirl_track"]
 
 [sub_resource type="Resource" id="heron_light_1"]
 script = ExtResource("2_move")
@@ -158,6 +159,7 @@ blade_angle_windup = -160.0
 blade_angle_strike = 60.0
 cut = 1
 cinematic_finisher = 15
+pose_track = ExtResource("whirl_track")
 
 [sub_resource type="Resource" id="heron_aerial_heavy"]
 script = ExtResource("2_move")

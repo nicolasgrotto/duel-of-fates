@@ -871,3 +871,12 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 45.2 | Recuperação da tesoura | O X segura um instante e as lâminas voltam à guarda sem salto; o giro de enfeite do último rápido saiu deste golpe |
 | 45.3 | Os outros golpes da Vespa e de todo o elenco | Iguais aos de antes |
 | 45.4 | Aprovar, pedir ajuste ou recusar a trilha | Recusa: a trilha sai do golpe (uma linha em `wasp.tres`) e o mecanismo fica sem uso |
+
+## 46. Giro da Garça com trilha própria (task 84, 18/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 46.1 | Jogar com a Garça e usar o forte de avanço | Na preparação ela recolhe a lâmina, faz a lâmina dar uma volta inteira no alto (o corpo não gira: a pirueta trocava o corpo desenhado pelo manequim), ergue e desce o corte na frente; o corpo desenhado fica em todos os ticks |
+| 46.2 | O mesmo golpe com a protagonista no estilo da Garça (História) | Mesma trilha |
+| 46.3 | Recuperação | Segura o fim do corte baixo e volta à guarda sem salto |
+| 46.4 | Confirmar se o caso entra e aprovar, pedir ajuste ou recusar | Recusa: a task fica `retirada` e a trilha sai do golpe (uma linha em `heron.tres`) |
