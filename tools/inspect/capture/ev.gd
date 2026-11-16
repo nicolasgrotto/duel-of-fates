@@ -19,11 +19,13 @@ const LONG_HOLD: int = 150
 const LOCK_PRESS_START: int = 4
 const LOCK_PRESS_EVERY: int = 5
 const LOCK_PRESSES: int = 20
+const DISENGAGE_MARGIN: int = 12
+const COMBAT: CombatConfig = preload("res://data/balance/combat_config.tres")
 const STATES: PackedStringArray = [
 	"guard_idle", "walk_forward", "walk_back", "heavy", "heavy_forward", "heavy_chain", "dash_slash",
 	"aerial_light", "aerial_heavy", "plunge", "jump", "double_jump", "block_light", "block_heavy",
 	"parry", "perfect_parry", "hit_light", "hit_heavy", "staggered", "stunned", "dodge_ground", "dodge_air",
-	"dodge_spin", "evade", "evade_hold", "blade_lock", "cast_power", "acrobatic_recovery",
+	"dodge_spin", "evade", "evade_hold", "blade_lock", "disengage", "cast_power", "acrobatic_recovery",
 	"finisher_victim", "finisher_executor",
 ]
 
@@ -85,6 +87,7 @@ func scenarios(hero: CharacterData, rival: CharacterData) -> Array[Dictionary]:
 		_scenario("dodge_spin", 40.0, 50, [_cue(HERO, 0, Intent.Command.DODGE, 1, 2)], {"dodge_spin": _dodge("SPIN")}),
 		_scenario("evade", 70.0, 70, [_cue(RIVAL, LEAD_IN, Intent.Command.LIGHT), _cue(HERO, LEAD_IN + rival_light - EVADE_LEAD, Intent.Command.EVADE)], {"evade": _dodge("EVADE"), "evade_hold": func(row: Dictionary) -> bool: return row["evade_hold"]}),
 		_scenario("blade_lock", 30.0, 240, _blade_lock_cues(rival_heavy, hero_heavy), {"blade_lock": _state("BLADE_LOCK"), "acrobatic_recovery": func(row: Dictionary) -> bool: return row["tumble"]}),
+		_scenario("disengage", 30.0, 160, _disengage_cues(rival_heavy, hero_heavy), {"disengage": _move(BladeLockConfig.DISENGAGE_MOVE)}),
 		_scenario("cast_power", 150.0, 90, [_cue(HERO, 0, Intent.Command.POWER)], {"cast_power": func(row: Dictionary) -> bool: return row["state"] == "CASTING" or row["state"] == "CHANNELING"}, func(sim: MatchSimulation) -> void: sim.fighters[HERO].flow = 100.0),
 		_finisher("finisher_executor", [_cue(HERO, LEAD_IN, Intent.Command.HEAVY)], RIVAL, func(row: Dictionary) -> bool: return row["rival"] == "DEAD" and row["rival_finisher"] != "NONE"),
 		_finisher("finisher_victim", [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], HERO, func(row: Dictionary) -> bool: return row["state"] == "DEAD" and row["finisher"] != "NONE"),
@@ -130,6 +133,11 @@ func _blade_lock_cues(rival_heavy: int, hero_heavy: int) -> Array[ExhibitionCue]
 	for press in LOCK_PRESSES:
 		cues.append(_cue(RIVAL, LEAD_IN + rival_heavy + LOCK_PRESS_START + press * LOCK_PRESS_EVERY, Intent.Command.LIGHT))
 	return cues
+
+
+func _disengage_cues(rival_heavy: int, hero_heavy: int) -> Array[ExhibitionCue]:
+	var lock_at: int = LEAD_IN + rival_heavy + DISENGAGE_MARGIN + Ticks.from_seconds(COMBAT.blade_lock.disengage_after)
+	return [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY), _cue(HERO, LEAD_IN + rival_heavy - hero_heavy, Intent.Command.HEAVY), _cue(HERO, lock_at, Intent.Command.HEAVY)]
 
 
 func _heavy_chain(hero: CharacterData) -> Dictionary:

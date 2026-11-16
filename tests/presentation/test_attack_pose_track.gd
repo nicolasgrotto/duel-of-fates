@@ -42,6 +42,10 @@ func test_only_approved_signature_moves_carry_a_track() -> void:
 		assert_eq(tracked, TRACKED_MOVES.get(String(id), []), String(id))
 
 
+func test_the_shared_disengage_carries_its_track() -> void:
+	assert_true(BladeLockConfig.DISENGAGE_MOVE.pose_track != null)
+
+
 func test_phase_time_counts_whole_phases() -> void:
 	assert_almost(PoseSolver.phase_time(_scissor_fighter(FighterState.Phase.STARTUP, 0), _scissor_fighter(FighterState.Phase.STARTUP, 0).move), 0.0, 0.0001)
 	var active: FighterState = _scissor_fighter(FighterState.Phase.ACTIVE, 0)

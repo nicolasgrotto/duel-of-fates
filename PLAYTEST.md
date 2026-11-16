@@ -880,3 +880,11 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 46.2 | O mesmo golpe com a protagonista no estilo da Garça (História) | Mesma trilha |
 | 46.3 | Recuperação | Segura o fim do corte baixo e volta à guarda sem salto |
 | 46.4 | Confirmar se o caso entra e aprovar, pedir ajuste ou recusar | Recusa: a task fica `retirada` e a trilha sai do golpe (uma linha em `heron.tres`) |
+
+## 47. Desengajamento com trilha própria (task 85, 19/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 47.1 | Entrar numa disputa de lâminas e apertar o forte depois de meio segundo | Quem desengaja recua meio passo baixando a lâmina e sobe num corte ascendente que termina alto; o rival leva o golpe |
+| 47.2 | Repetir com uma mão, duas mãos, duas lâminas, bastão e lança (Espelho, Guardião, Vespa, Ceifador, Haste) | Mesmo movimento em todas as armas; a segunda lâmina e a mão livre seguem a regra de cada arma |
+| 47.3 | Confirmar se o caso entra e aprovar, pedir ajuste ou recusar | Recusa: a task fica `retirada` e a trilha sai de `common/disengage.tres` |

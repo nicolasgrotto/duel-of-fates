@@ -25,6 +25,7 @@ func _blade_moves(data: CharacterData) -> Array[MoveData]:
 			moves.append(move)
 	if data.heavy.heavy_chain != null:
 		moves.append(data.heavy.heavy_chain)
+	moves.append(BladeLockConfig.DISENGAGE_MOVE)
 	if data.ability != null and data.ability.move != null and data.ability.kind != AbilityData.Kind.STANCE:
 		moves.append(data.ability.move)
 	for technique in [data.technique_forward, data.technique_back, data.technique_air]:
