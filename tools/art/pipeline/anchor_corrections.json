@@ -554,13 +554,6 @@
     }
   },
   "holster": {
-    "guard": {
-      "eye": [
-        19.99,
-        6.07
-      ],
-      "eye_visible": false
-    },
     "hit": {
       "neck": [
         12.2,
