@@ -102,9 +102,9 @@ func test_visual_progress_ends_with_the_recovery_cut_on_contact() -> void:
 		fighter.move_phase = FighterState.Phase.RECOVERY
 		fighter.recovery_cut = Ticks.from_seconds(move.recovery_on_hit)
 		fighter.phase_ticks = fighter.recovery_cut
-		assert_almost(PoseSolver._progress(fighter, move), 1.0, 0.0001, "%s ends its recovery on the last tick of the attack" % path)
+		assert_almost(PoseSolver.move_progress(fighter, move), 1.0, 0.0001, "%s ends its recovery on the last tick of the attack" % path)
 		fighter.recovery_cut = -1
-		assert_lt(PoseSolver._progress(fighter, move), 1.0, "%s without contact keeps the whole recovery" % path)
+		assert_lt(PoseSolver.move_progress(fighter, move), 1.0, "%s without contact keeps the whole recovery" % path)
 
 
 func test_visual_progress_counts_the_sidearm_draw() -> void:
@@ -115,9 +115,9 @@ func test_visual_progress_counts_the_sidearm_draw() -> void:
 	assert_true(fighter.draws_sidearm())
 	fighter.move_phase = FighterState.Phase.STARTUP
 	fighter.phase_ticks = fighter.move.startup_ticks()
-	assert_lt(PoseSolver._progress(fighter, fighter.move), 1.0, "the draw is still under way")
+	assert_lt(PoseSolver.move_progress(fighter, fighter.move), 1.0, "the draw is still under way")
 	fighter.phase_ticks = fighter.move_startup_ticks()
-	assert_almost(PoseSolver._progress(fighter, fighter.move), 1.0, 0.0001)
+	assert_almost(PoseSolver.move_progress(fighter, fighter.move), 1.0, 0.0001)
 	fighter.move_phase = FighterState.Phase.RECOVERY
 	fighter.phase_ticks = fighter.move_recovery_ticks()
-	assert_almost(PoseSolver._progress(fighter, fighter.move), 1.0, 0.0001)
+	assert_almost(PoseSolver.move_progress(fighter, fighter.move), 1.0, 0.0001)

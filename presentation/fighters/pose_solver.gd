@@ -86,8 +86,6 @@ const CUT_STRIKE: Dictionary = {
 const HEAVY_CUT_LIFT: float = 8.0
 const HORIZONTAL_TWIST: float = 2.5
 const THRUST_SHIFT: float = 8.0
-const OFF_SWAY: float = 6.0
-const OFF_SWING: float = 40.0
 const ARC_CENTER: Vector2 = Vector2(-2.0, -34.0)
 const MAX_FROM_REACH: float = 60.0
 const HIT_DECAY: float = 9.0
@@ -108,7 +106,6 @@ const DASH_TWIRL_TURNS: float = 2.0
 const THROW_WINDUP_GRIP: Vector2 = Vector2(-14.0, -44.0)
 const THROW_RELEASE_GRIP: Vector2 = Vector2(40.0, -42.0)
 const THROW_CATCH_HAND: Vector2 = Vector2(30.0, -44.0)
-const DUAL_THROW_OFFSET: Vector2 = Vector2(-4.0, 12.0)
 const CATCH_REACH: float = 0.6
 const THRUST_CHAMBER_GRIP: Vector2 = Vector2(2.0, -36.0)
 const THRUST_EXTEND_GRIP: Vector2 = Vector2(46.0, -34.0)
@@ -164,7 +161,6 @@ const EVADE_POSES: Array[Vector3] = [Vector3(12.0, -24.0, -8.0), Vector3(30.0, 6
 const SKID_CROUCH: float = 22.0
 const SKID_LEAN: float = -20.0
 const SKID_HAND: Vector2 = Vector2(-22.0, -2.0)
-const GUARD_BLEND_FLOOR: float = 0.01
 
 var character: CharacterData
 var family: MotionFamily
@@ -185,10 +181,14 @@ var _stage_to: PoseKey
 var _stage_weight: float = 0.0
 var _stage_keep: float = 1.0
 var landing_left: float = 0.0
+var rest_angle: float = 0.0
+var rest_grip: Vector2 = Vector2.ZERO
+var guard_threat_id: int = 0
+var guard_blows: int = 0
+var guard_off_weight: float = 0.0
+var guard_cross_weight: float = 0.0
 
 var _attack_key: int = -1
-var _guard_angle: float = 0.0
-var _guard_grip: Vector2 = Vector2.ZERO
 var _from_angle: float = 0.0
 var _from_grip: Vector2 = Vector2.ZERO
 var _body_shift: float = 0.0
@@ -210,15 +210,13 @@ var _guard_prediction: RigPose = RigPose.new()
 var _guard_weapon: WeaponPose = WeaponPose.new()
 var _guard_heavy: bool = false
 var guard_hand: GuardHand = GuardHand.MAIN
-var _guard_threat_id: int = 0
-var _guard_blows: int = 0
-var _guard_off_weight: float = 0.0
-var _guard_cross_weight: float = 0.0
+var _weapon_pose: WeaponPoseStrategy
 
 
 func setup(data: CharacterData, art: FighterArt) -> void:
 	character = data
 	family = data.family
+	_weapon_pose = WeaponPoseStrategies.for_weapon(data.weapon)
 	guard.configure(family)
 	guard.reverse = family.block_reverse and cos(deg_to_rad(data.guard_angle)) < 0.0
 	if art != null:
@@ -258,8 +256,8 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		guard_angle += WOUNDED_ARM_DROP
 		guard_grip += Vector2(-3.0, WOUNDED_ARM_DROP * 0.45)
 	_track_attack(fighter, pose, guard_angle, guard_grip)
-	_guard_angle = guard_angle
-	_guard_grip = guard_grip
+	rest_angle = guard_angle
+	rest_grip = guard_grip
 	if fighter.state != FighterState.State.HIT and clash_left == 0.0:
 		rebounding = false
 	_body_shift = 0.0
@@ -417,8 +415,7 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 	if fighter.blade_out and (fighter.is_free() or fighter.state == FighterState.State.BLOCKING):
 		pose.grip = pose.grip.lerp(THROW_CATCH_HAND, CATCH_REACH)
 		pose.open_hand = true
-		if _holds_two_blades():
-			pose.off_hand = THROW_CATCH_HAND + DUAL_THROW_OFFSET
+		_weapon_pose.catch_throw(pose)
 	if fighter.is_airborne() and fighter.state != FighterState.State.JUMPING:
 		_tuck(pose, 0.7)
 	if tumble_left > 0.0 and fighter.on_ground:
@@ -444,8 +441,7 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		_place_off_hand(fighter, pose)
 	else:
 		pose.off_hand += pose.pelvis
-	if _holds_two_blades():
-		_place_second_blade(fighter, pose, off_free)
+	_weapon_pose.place_second_blade(self, fighter, pose, off_free)
 	if staged_track != null and _stage_keep < 1.0:
 		_stage_off_hand(pose)
 	pose.grip = pose.pelvis + (pose.grip - pose.pelvis).rotated(pose.torso_angle)
@@ -473,7 +469,7 @@ func stop_motion() -> void:
 func _set_arm_intent(fighter: FighterState, pose: RigPose) -> void:
 	if fighter.is_attacking() and fighter.move != null:
 		var move: MoveData = fighter.move
-		var progress: float = _progress(fighter, move)
+		var progress: float = move_progress(fighter, move)
 		if fighter.move_phase == FighterState.Phase.STARTUP:
 			pose.front_elbow_hint = family.front_elbow.lerp(family.windup_elbow, progress)
 		if fighter.move_phase == FighterState.Phase.ACTIVE:
@@ -532,7 +528,7 @@ func _stage_off_hand(pose: RigPose) -> void:
 		var free: float = lerpf(float(from.places_off_hand), float(to.places_off_hand), _stage_weight) * (1.0 - _stage_keep)
 		if free > 0.0:
 			pose.hand_spacing = 0.0
-	if _holds_two_blades() or placed:
+	if _weapon_pose.holds_two_blades() or placed:
 		var angle: float = lerpf(from.off_blade_angle, to.off_blade_angle + 360.0 * to.off_twirl, _stage_weight)
 		pose.off_blade_angle = rad_to_deg(lerp_angle(deg_to_rad(angle), deg_to_rad(pose.off_blade_angle), _stage_keep))
 
@@ -540,8 +536,8 @@ func _stage_off_hand(pose: RigPose) -> void:
 func _block(fighter: FighterState, opponent: FighterState, pose: RigPose, crouch: float, lean: float) -> void:
 	if opponent.is_attacking() and opponent.move != null and opponent.move.is_blade():
 		block_line = threat_line(opponent.move)
-	var rest: Vector2 = _guard_grip + family.block_grip_offset
-	var rest_angle: float = _guard_angle + family.block_angle_offset + sin(time * 1.3) * family.sway
+	var rest: Vector2 = rest_grip + family.block_grip_offset
+	var block_angle: float = rest_angle + family.block_angle_offset + sin(time * 1.3) * family.sway
 	var threatened: bool = opponent.is_attacking() and opponent.move != null and opponent.move.can_clash() and opponent.move_phase != FighterState.Phase.RECOVERY
 	var contact: float = 0.0
 	if bolt_contact >= 0.0:
@@ -559,9 +555,9 @@ func _block(fighter: FighterState, opponent: FighterState, pose: RigPose, crouch
 	elif fighter.stun_ticks <= 0:
 		_guard_heavy = false
 		guard_hand = GuardHand.MAIN
-		_guard_threat_id = 0
+		guard_threat_id = 0
 	var pelvis: Vector2 = Vector2(0.0, -hip_height + crouch)
-	guard.follow(rest, rest_angle, pelvis, deg_to_rad(lean), character.art.dim("scale"), character.weapon, threatened, fighter.stun_ticks > 0, contact)
+	guard.follow(rest, block_angle, pelvis, deg_to_rad(lean), character.art.dim("scale"), character.weapon, threatened, fighter.stun_ticks > 0, contact)
 	_guard_prediction.pelvis = pelvis
 	_guard_prediction.torso_angle = deg_to_rad(lean)
 	_guard_prediction.grip = pelvis + guard.target_position.rotated(_guard_prediction.torso_angle)
@@ -570,8 +566,7 @@ func _block(fighter: FighterState, opponent: FighterState, pose: RigPose, crouch
 	_guard_prediction.off_hand = RELAXED_HAND
 	_place_off_hand(fighter, _guard_prediction)
 	ArmGeometry.constrain(_guard_prediction, character)
-	var haft: bool = character.weapon.kind == WeaponData.Kind.STAFF or character.weapon.kind == WeaponData.Kind.LANCE
-	guard.fit_grip(ArmGeometry.to_body(_guard_prediction.grip, _guard_prediction), _guard_prediction.torso_angle, threatened and guard.has_live and not haft)
+	guard.fit_grip(ArmGeometry.to_body(_guard_prediction.grip, _guard_prediction), _guard_prediction.torso_angle, threatened and guard.has_live and _weapon_pose.fits_guard_grip())
 	guard.integrate()
 	if not guard.has_live and opponent.is_attacking() and opponent.move != null:
 		var fallback: Vector2 = rest
@@ -627,7 +622,7 @@ func _forecast_guard(fighter: FighterState, opponent: FighterState) -> void:
 
 func guard_recoiled(heavy: bool, parry: bool) -> void:
 	guard.recoil(heavy, parry)
-	_guard_blows += 1
+	guard_blows += 1
 
 
 func guard_debug_lines() -> PackedStringArray:
@@ -791,12 +786,12 @@ func _attack(fighter: FighterState, pose: RigPose, guard_angle: float, guard_gri
 	if move == null:
 		return Vector2.ZERO
 	if move.kind == MoveData.Kind.STANCE:
-		var ready: float = 1.0 if fighter.move_phase == FighterState.Phase.ACTIVE else 1.0 - _progress(fighter, move)
+		var ready: float = 1.0 if fighter.move_phase == FighterState.Phase.ACTIVE else 1.0 - move_progress(fighter, move)
 		pose.grip = guard_grip.lerp(STANCE_GRIP, ready)
 		pose.blade_angle = lerpf(guard_angle, STANCE_ANGLE, ready)
 		return Vector2(8.0 * ready, -4.0 * ready)
 	if move.kind == MoveData.Kind.SHOVE:
-		var push: float = _progress(fighter, move)
+		var push: float = move_progress(fighter, move)
 		var amount: float = ease(push, 0.5) if fighter.move_phase != FighterState.Phase.RECOVERY else 1.0 - push
 		if fighter.move_phase == FighterState.Phase.ACTIVE:
 			amount = 1.0
@@ -981,9 +976,7 @@ func _technique(fighter: FighterState, pose: RigPose, move: MoveData, guard_angl
 			windup_grip = THROW_WINDUP_GRIP
 			strike_grip = THROW_RELEASE_GRIP
 			angle = lerpf(move.blade_angle_windup, move.blade_angle_strike, swing)
-			pose.off_hand = RELAXED_HAND.lerp(THROW_CATCH_HAND, ramp * swing)
-			if _holds_two_blades():
-				pose.off_hand = THROW_WINDUP_GRIP.lerp(THROW_RELEASE_GRIP, swing).lerp(RELAXED_HAND, 1.0 - ramp) + DUAL_THROW_OFFSET
+			pose.off_hand = _weapon_pose.throw_off_hand(ramp, swing)
 			pose.open_hand = swing > 0.0
 			lean = lerpf(-8.0, 16.0, swing) * ramp
 			pose.front_foot.x += 10.0 * swing * ramp
@@ -1312,193 +1305,31 @@ func _place_off_hand(fighter: FighterState, pose: RigPose) -> void:
 		var returning: float = 1.0 - float(fighter.sidearm_guard_ticks) / blaster.holster_ticks()
 		pose.off_hand = pose.pelvis + blaster.carry_anchor.lerp(pose.grip - pose.pelvis - direction * family.back_hand_spacing, smoothstep(0.0, 1.0, returning))
 		return
-	if character.weapon.kind == WeaponData.Kind.LANCE:
-		pose.hand_spacing = WeaponPoseProfile.for_weapon(character.weapon).hand_spacing
-		pose.off_hand = pose.grip - direction * pose.hand_spacing
-		return
-	if _holds_two_blades():
-		pose.off_hand = family.off_guard_hand + pose.pelvis
-		return
-	if character.weapon.kind == WeaponData.Kind.STAFF:
-		pose.hand_spacing = WeaponPoseProfile.for_weapon(character.weapon).hand_spacing
-		pose.off_hand = pose.grip - direction * pose.hand_spacing
-	elif character.weapon.hands >= 2:
-		pose.hand_spacing = minf(family.back_hand_spacing, character.weapon.hilt_length * 0.5)
-		pose.off_hand = pose.grip - direction * family.back_hand_spacing
-	else:
-		var armed: bool = character.weapon.sidearm == WeaponData.Sidearm.BLASTER
-		pose.off_hand = (family.sidearm_hand if armed else family.free_hand) + pose.pelvis + Vector2(sin(time * 1.1) * 1.5, 0.0)
-		if fighter.state == FighterState.State.WALKING:
-			pose.off_hand = (family.walk_sidearm_hand if armed else family.walk_free_hand) + pose.pelvis + Vector2(sin(walk_phase) * family.sway, 0.0)
-
-
-func _holds_two_blades() -> bool:
-	return character.weapon.kind == WeaponData.Kind.DUAL
-
-
-func _place_second_blade(fighter: FighterState, pose: RigPose, off_free: bool) -> void:
-	var sway: float = sin(time * 1.7 + 1.3) * family.sway * 2.0
-	pose.off_blade_angle = family.off_guard_angle + sway
-	if fighter.state == FighterState.State.BLOCKING and guard.active:
-		_place_guard_blades(pose)
-		return
-	if not fighter.is_attacking() or fighter.move == null or off_free:
-		return
-	var move: MoveData = fighter.move
-	match move.blade_hand:
-		MoveData.BladeHand.OFF:
-			_strike_with_off(pose)
-		MoveData.BladeHand.BOTH:
-			_strike_with_both(fighter, pose, move)
-		MoveData.BladeHand.CROSS:
-			_strike_crossed(fighter, pose, move)
-		MoveData.BladeHand.FOLLOW:
-			_strike_then_follow(fighter, pose, move)
-		_:
-			_sway_off_blade(fighter, pose, move)
-
-
-func _sway_off_blade(fighter: FighterState, pose: RigPose, move: MoveData) -> void:
-	var swing: float = _progress(fighter, move) if fighter.move_phase == FighterState.Phase.ACTIVE else 0.0
-	pose.off_hand += Vector2(-OFF_SWAY * swing, OFF_SWAY * 0.5 * swing)
-	pose.off_blade_angle = family.off_guard_angle + OFF_SWING * swing
-
-
-func _strike_with_off(pose: RigPose) -> void:
-	pose.off_hand = pose.grip + Vector2(-2.0, 4.0)
-	pose.off_blade_angle = pose.blade_angle
-	pose.off_trail = pose.trail
-	pose.grip = _guard_grip + pose.pelvis + Vector2(-OFF_SWAY, -OFF_SWAY)
-	pose.blade_angle = _guard_angle - OFF_SWING * 0.5
-	pose.trail = false
-
-
-func _strike_with_both(fighter: FighterState, pose: RigPose, move: MoveData) -> void:
-	var weight: float = _strike_weight(fighter, move)
-	var sweep: float = signf(move.blade_angle_strike - move.blade_angle_windup)
-	pose.off_hand = pose.off_hand.lerp(pose.grip + family.both_hand_offset, weight)
-	pose.off_blade_angle = _blend_angle(pose.off_blade_angle, pose.blade_angle - sweep * family.both_blade_lag, weight)
-	pose.off_trail = pose.trail
-
-
-func _strike_crossed(fighter: FighterState, pose: RigPose, move: MoveData) -> void:
-	var weight: float = _strike_weight(fighter, move)
-	var mirrored_height: float = 2.0 * (pose.pelvis.y + family.cross_height) - pose.grip.y
-	pose.off_hand = pose.off_hand.lerp(Vector2(pose.grip.x + family.both_hand_offset.x, mirrored_height), weight)
-	pose.off_blade_angle = _blend_angle(pose.off_blade_angle, -pose.blade_angle, weight)
-	pose.off_trail = pose.trail
-
-
-func _strike_then_follow(fighter: FighterState, pose: RigPose, move: MoveData) -> void:
-	if fighter.move_phase != FighterState.Phase.RECOVERY:
-		_sway_off_blade(fighter, pose, move)
-		return
-	var beat: float = _progress(fighter, move) / family.off_follow_share
-	if beat >= 1.0:
-		return
-	var reach: float = sin(beat * PI)
-	pose.off_hand = pose.off_hand.lerp(pose.pelvis + family.off_follow_hand, reach)
-	var cut: float = lerpf(family.off_follow_angles.x, family.off_follow_angles.y, beat)
-	pose.off_blade_angle = _blend_angle(pose.off_blade_angle, cut, reach)
-	pose.off_trail = reach > 0.25
-
-
-func _strike_weight(fighter: FighterState, move: MoveData) -> float:
-	match fighter.move_phase:
-		FighterState.Phase.STARTUP:
-			return smoothstep(0.0, 0.7, _progress(fighter, move))
-		FighterState.Phase.RECOVERY:
-			return 1.0 - smoothstep(family.recover_share * 0.6, 1.0, _progress(fighter, move))
-	return 1.0
-
-
-func _blend_angle(from: float, to: float, weight: float) -> float:
-	return rad_to_deg(lerp_angle(deg_to_rad(from), deg_to_rad(to), weight))
+	_weapon_pose.place_off_hand(self, fighter, pose, direction)
 
 
 func _reset_guard_hand() -> void:
 	guard_hand = GuardHand.MAIN
-	_guard_threat_id = 0
-	_guard_blows = 0
-	_guard_off_weight = 0.0
-	_guard_cross_weight = 0.0
+	guard_threat_id = 0
+	guard_blows = 0
+	guard_off_weight = 0.0
+	guard_cross_weight = 0.0
 
 
 func _choose_guard_hand(move: MoveData) -> void:
-	if not _holds_two_blades() or move.get_instance_id() == _guard_threat_id:
-		return
-	_guard_threat_id = move.get_instance_id()
-	guard_hand = _guard_hand_for(move)
-
-
-func _guard_hand_for(move: MoveData) -> GuardHand:
-	if move.is_heavy():
-		return GuardHand.BOTH
-	match family.block_light_guard:
-		MotionFamily.LightGuard.OFF:
-			return GuardHand.OFF
-		MotionFamily.LightGuard.ALTERNATE:
-			return GuardHand.OFF if block_line == MoveData.Cut.RISING or _guard_blows % 2 == 1 else GuardHand.MAIN
-	return GuardHand.MAIN
-
-
-func _place_guard_blades(pose: RigPose) -> void:
-	var step: float = 1.0 - exp(-family.block_frequency * guard.delta)
-	var aimed: bool = guard.has_live
-	_guard_off_weight = lerpf(_guard_off_weight, 1.0 if guard_hand == GuardHand.OFF and aimed else 0.0, step)
-	_guard_cross_weight = lerpf(_guard_cross_weight, 1.0 if guard_hand == GuardHand.BOTH else 0.0, step)
-	var recoil: Vector2 = guard.spring_offset()
-	if _guard_cross_weight > GUARD_BLEND_FLOOR:
-		_cross_guard_blades(pose, _guard_cross_weight)
-	if _guard_off_weight > GUARD_BLEND_FLOOR:
-		_guard_with_off(pose, _guard_off_weight, recoil)
-
-
-func _cross_guard_blades(pose: RigPose, weight: float) -> void:
-	var torso: float = pose.torso_angle
-	var main: Vector2 = Vector2.from_angle(deg_to_rad(pose.blade_angle) - torso)
-	var weapon: WeaponData = character.weapon
-	var cross_point: Vector2 = (pose.grip - pose.pelvis) + main * (weapon.blade_length * family.block_blade_share + weapon.hilt_length * 0.5)
-	var depth: float = _off_blade_depth()
-	var spread: float = deg_to_rad(family.block_cross_angle)
-	var first: Vector2 = cross_point - main.rotated(spread) * depth
-	var second: Vector2 = cross_point - main.rotated(-spread) * depth
-	var hand: Vector2 = _within_off_reach(first if first.x < second.x else second)
-	pose.off_hand = pose.off_hand.lerp(pose.pelvis + hand, weight)
-	pose.off_blade_angle = _blend_angle(pose.off_blade_angle, rad_to_deg((cross_point - hand).angle() + torso), weight)
-
-
-func _guard_with_off(pose: RigPose, weight: float, recoil: Vector2) -> void:
-	var hand: Vector2 = _within_off_reach(guard.in_envelope(guard.intercept - guard.upright * _off_blade_depth()))
-	pose.off_hand = pose.off_hand.lerp(pose.pelvis + hand + recoil, weight)
-	var angle: float = (guard.intercept - hand).angle() + pose.torso_angle
-	pose.off_blade_angle = _blend_angle(pose.off_blade_angle, rad_to_deg(angle), weight)
-	var rest: Vector2 = pose.pelvis + _guard_grip + family.block_grip_offset + recoil
-	pose.grip = pose.grip.lerp(rest, weight)
-	pose.blade_angle = _blend_angle(pose.blade_angle, _guard_angle + family.block_angle_offset, weight)
-
-
-func _off_blade_depth() -> float:
-	return character.weapon.second_blade_length * family.block_blade_share + WeaponPoseProfile.dual().second_hilt * 0.5
-
-
-func _within_off_reach(hand: Vector2) -> Vector2:
-	var art: FighterArt = character.art
-	var shoulder: Vector2 = Vector2.UP * art.dim("torso_length") + FighterAnatomy.of(character.anatomy).shoulder_back_fallback
-	var radius: float = (art.dim("upper_arm") + art.dim("forearm")) * family.arm_reach
-	return shoulder + (hand - shoulder).limit_length(radius)
+	_weapon_pose.choose_guard_hand(self, move)
 
 
 func _visual_phase(fighter: FighterState, move: MoveData) -> FighterState.Phase:
 	if move.technique_style == MoveData.TechniqueStyle.THROW:
 		return fighter.move_phase
-	if fighter.move_phase == FighterState.Phase.STARTUP and _progress(fighter, move) >= family.release_start:
+	if fighter.move_phase == FighterState.Phase.STARTUP and move_progress(fighter, move) >= family.release_start:
 		return FighterState.Phase.ACTIVE
 	return fighter.move_phase
 
 
 func _visual_progress(fighter: FighterState, move: MoveData) -> float:
-	var progress: float = _progress(fighter, move)
+	var progress: float = move_progress(fighter, move)
 	if move.technique_style == MoveData.TechniqueStyle.THROW:
 		return progress
 	if fighter.move_phase == FighterState.Phase.STARTUP:
@@ -1510,7 +1341,7 @@ func _visual_progress(fighter: FighterState, move: MoveData) -> float:
 	return progress
 
 
-static func _progress(fighter: FighterState, move: MoveData) -> float:
+static func move_progress(fighter: FighterState, move: MoveData) -> float:
 	var length: int = 1
 	var own: bool = move == fighter.move
 	match fighter.move_phase:
