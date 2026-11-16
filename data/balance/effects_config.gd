@@ -183,5 +183,4 @@ extends Resource
 @export var emitter_flash: float = 0.25
 @export var finisher_shot_time: float = 0.12
 @export var finisher_shot_width: float = 5.0
-@export var face_light_steps: int = 0
-@export var face_light_ceiling: float = 0.0
+@export var skin_light_ceiling: float = 0.0

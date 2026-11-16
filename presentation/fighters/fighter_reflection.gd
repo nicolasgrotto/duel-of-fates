@@ -19,6 +19,6 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if view == null or view.rig == null:
 		return
-	if material != view.rig.shader_material:
-		material = view.rig.shader_material
+	if material != view.rig.reflection_material:
+		material = view.rig.reflection_material
 	view.rig.draw_reflection(self, FLIP, tint)

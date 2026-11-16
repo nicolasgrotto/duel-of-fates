@@ -4,7 +4,7 @@ extends Node2D
 const SEVERED: StringName = &"severed"
 const BACK_HAND_DEPTH: int = -8
 const MATERIAL_SHADER: Shader = preload("res://presentation/fighters/fighter_material.gdshader")
-const FACE_LIGHT_SHADER: Shader = preload("res://presentation/fighters/fighter_material_d7.gdshader")
+const FACE_LIGHT_SHADER: Shader = preload("res://presentation/fighters/fighter_material_face_light.gdshader")
 const EFFECTS: EffectsConfig = preload("res://data/balance/effects_config.tres")
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const HILTS: HiltCatalog = preload("res://data/hilts/hilt_catalog.tres")
@@ -31,6 +31,7 @@ var character: CharacterData
 var costume: CostumeData
 var shader_material: ShaderMaterial
 var prosthetic_material: ShaderMaterial
+var reflection_material: ShaderMaterial
 var pelvis_point: Vector2 = Vector2.ZERO
 var front_foot: Vector2 = Vector2.ZERO
 var back_foot: Vector2 = Vector2.ZERO
@@ -81,6 +82,7 @@ func build(data: CharacterData, look: CostumeData) -> void:
 	visible_parts = costume.parts_for(art)
 	shader_material = _body_material(false)
 	prosthetic_material = _body_material(true)
+	reflection_material = _body_material(false, MATERIAL_SHADER)
 	scale = Vector2.ONE * art.dim("scale")
 	z_index = BODY_DEPTH
 	_skeleton = Skeleton2D.new()
@@ -474,13 +476,12 @@ func costume_ramp() -> PackedColorArray:
 	return PackedColorArray()
 
 
-func _body_material(prosthetic: bool) -> ShaderMaterial:
+func _body_material(prosthetic: bool, shader: Shader = null) -> ShaderMaterial:
 	var body: ShaderMaterial = ShaderMaterial.new()
-	var face_light: bool = EFFECTS.face_light_steps > 0 or EFFECTS.face_light_ceiling > 0.0
-	body.shader = FACE_LIGHT_SHADER if face_light else MATERIAL_SHADER
+	var face_light: bool = shader == null and EFFECTS.skin_light_ceiling > 0.0
+	body.shader = shader if shader != null else (FACE_LIGHT_SHADER if face_light else MATERIAL_SHADER)
 	if face_light:
-		body.set_shader_parameter(&"light_steps", EFFECTS.face_light_steps)
-		body.set_shader_parameter(&"skin_light_ceiling", EFFECTS.face_light_ceiling)
+		body.set_shader_parameter(&"skin_light_ceiling", EFFECTS.skin_light_ceiling)
 	body.set_shader_parameter(&"palette", costume.colors)
 	var ramp: PackedColorArray = costume_ramp()
 	body.set_shader_parameter(&"ramp", PaletteRamp.knots(costume.colors, ramp))
@@ -544,6 +545,7 @@ func skeleton_lines() -> PackedVector2Array:
 func _set_parameter(parameter: StringName, value: Variant) -> void:
 	shader_material.set_shader_parameter(parameter, value)
 	prosthetic_material.set_shader_parameter(parameter, value)
+	reflection_material.set_shader_parameter(parameter, value)
 	if _drawn_material != null and _drawn_material != shader_material and not String(parameter).begins_with("clip2"):
 		_drawn_material.set_shader_parameter(parameter, value)
 

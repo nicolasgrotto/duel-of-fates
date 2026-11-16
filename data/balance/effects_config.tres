@@ -305,3 +305,4 @@ bolt_hit = SubResource("bolt_hit")
 bolt_blocked = SubResource("bolt_blocked")
 bolt_reflected = SubResource("bolt_reflected")
 bolt_perfect_reflected = SubResource("bolt_perfect_reflected")
+skin_light_ceiling = 0.6
