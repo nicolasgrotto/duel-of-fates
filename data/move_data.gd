@@ -78,6 +78,7 @@ enum TechniqueStyle { ARC, DASH, THROW, THRUST, RISING, FLURRY, LUNGE, PLUNGE, W
 @export var technique_style: TechniqueStyle = TechniqueStyle.ARC
 @export var cut: Cut = Cut.ARC
 @export var blade_hand: BladeHand = BladeHand.MAIN
+@export var pose_track: PoseTrack
 
 
 func projectile_scale(tier: int) -> float:

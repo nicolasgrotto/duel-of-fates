@@ -1,0 +1,63 @@
+extends TestCase
+
+const TRACKED_MOVES: Dictionary = {
+	"wasp": ["wasp_light_5"],
+}
+
+
+func _scissor_fighter(phase: FighterState.Phase, tick: int) -> FighterState:
+	var data: CharacterData = CharacterRoster.character(&"wasp")
+	var move: MoveData = data.light_chain[data.light_chain.size() - 1]
+	var fighter: FighterState = FighterState.new()
+	fighter.setup(0, data, DuelFixture.CONFIG)
+	fighter.state = FighterState.State.ATTACKING
+	fighter.move = move
+	fighter.chain_index = data.light_chain.size() - 1
+	fighter.move_phase = phase
+	fighter.phase_ticks = tick
+	return fighter
+
+
+func _solve(fighter: FighterState) -> RigPose:
+	var solver: PoseSolver = PoseSolver.new()
+	solver.setup(fighter.character, fighter.character.art)
+	var pose: RigPose = RigPose.new()
+	solver.solve(fighter, fighter, pose)
+	return pose
+
+
+func test_only_approved_signature_moves_carry_a_track() -> void:
+	for id in CharacterRoster.IDS + CharacterRoster.VARIANTS:
+		var data: CharacterData = CharacterRoster.character(id)
+		var moves: Array[MoveData] = []
+		moves.append_array(data.light_chain)
+		for move in [data.heavy, data.forward_heavy, data.counter, data.technique_forward, data.technique_back, data.technique_air]:
+			if move != null:
+				moves.append(move)
+		var tracked: Array = []
+		for move in moves:
+			if move.pose_track != null and not tracked.has(String(move.id)):
+				tracked.append(String(move.id))
+		assert_eq(tracked, TRACKED_MOVES.get(String(id), []), String(id))
+
+
+func test_phase_time_counts_whole_phases() -> void:
+	assert_almost(PoseSolver.phase_time(_scissor_fighter(FighterState.Phase.STARTUP, 0), _scissor_fighter(FighterState.Phase.STARTUP, 0).move), 0.0, 0.0001)
+	var active: FighterState = _scissor_fighter(FighterState.Phase.ACTIVE, 0)
+	assert_almost(PoseSolver.phase_time(active, active.move), 1.0, 0.0001)
+	var recovery: FighterState = _scissor_fighter(FighterState.Phase.RECOVERY, 0)
+	assert_almost(PoseSolver.phase_time(recovery, recovery.move), 2.0, 0.0001)
+
+
+func test_scissor_reaches_its_crossed_key_at_the_end_of_active() -> void:
+	var fighter: FighterState = _scissor_fighter(FighterState.Phase.RECOVERY, 0)
+	var shut: PoseKey = fighter.move.pose_track.keys[3]
+	var pose: RigPose = _solve(fighter)
+	assert_almost(pose.blade_angle, shut.blade_angle, 0.01)
+	assert_almost(wrapf(pose.off_blade_angle - shut.off_blade_angle, -180.0, 180.0), 0.0, 0.01)
+
+
+func test_scissor_trails_only_while_active() -> void:
+	assert_false(_solve(_scissor_fighter(FighterState.Phase.STARTUP, 3)).trail)
+	assert_true(_solve(_scissor_fighter(FighterState.Phase.ACTIVE, 2)).trail)
+	assert_false(_solve(_scissor_fighter(FighterState.Phase.RECOVERY, 3)).trail)

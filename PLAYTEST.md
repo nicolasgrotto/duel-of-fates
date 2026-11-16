@@ -862,3 +862,12 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 44.3 | Névoa baixa atrás da plataforma | Faixas suaves em degraus, sem cobrir os lutadores; paradas com efeitos reduzidos |
 | 44.4 | HUD | Cantos discretos em volta das barras, mesma altura de antes, legível em 720p |
 | 44.5 | Aprovar ou pedir ajuste do piloto | Só depois disso as outras onze arenas mudam |
+
+## 45. Tesoura da Vespa com trilha própria (task 83, 18/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 45.1 | Jogar com a Vespa e fechar a sequência de rápidos (quarto golpe) | As duas lâminas abrem em V na preparação (a principal no alto, a segunda embaixo) e fecham cruzando em X na frente do peito no ativo; a principal vem de cima e a segunda de baixo |
+| 45.2 | Recuperação da tesoura | O X segura um instante e as lâminas voltam à guarda sem salto; o giro de enfeite do último rápido saiu deste golpe |
+| 45.3 | Os outros golpes da Vespa e de todo o elenco | Iguais aos de antes |
+| 45.4 | Aprovar, pedir ajuste ou recusar a trilha | Recusa: a trilha sai do golpe (uma linha em `wasp.tres`) e o mecanismo fica sem uso |

@@ -180,6 +180,7 @@ var _stage_from: PoseKey
 var _stage_to: PoseKey
 var _stage_weight: float = 0.0
 var _stage_keep: float = 1.0
+var _attack_track: PoseTrack
 var landing_left: float = 0.0
 var rest_angle: float = 0.0
 var rest_grip: Vector2 = Vector2.ZERO
@@ -263,6 +264,7 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 	_body_shift = 0.0
 	_head_snap = 0.0
 	afterimage = false
+	_attack_track = null
 	var breath: float = sin(time * 2.2) * family.breath * (2.0 if fighter.exhausted else 1.0)
 	var crouch: float = family.crouch + breath + LANDING_CROUCH * clampf(landing_left / LANDING_TIME, 0.0, 1.0)
 	var lean: float = family.lean + (6.0 if fighter.exhausted else 0.0)
@@ -393,7 +395,7 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		var evade: Vector2 = _instinct_evade(pose)
 		crouch += evade.x
 		lean += evade.y
-	var staged_track: PoseTrack = null
+	var staged_track: PoseTrack = _attack_track
 	if intro != null and intro_time >= 0.0 and not intro.keys.is_empty():
 		staged_track = intro
 		var staged: Vector2 = _stage(intro, intro_time, pose, crouch, lean)
@@ -785,6 +787,8 @@ func _attack(fighter: FighterState, pose: RigPose, guard_angle: float, guard_gri
 	var move: MoveData = fighter.move
 	if move == null:
 		return Vector2.ZERO
+	if move.pose_track != null:
+		return _tracked_attack(fighter, pose, move, guard_angle, guard_grip)
 	if move.kind == MoveData.Kind.STANCE:
 		var ready: float = 1.0 if fighter.move_phase == FighterState.Phase.ACTIVE else 1.0 - move_progress(fighter, move)
 		pose.grip = guard_grip.lerp(STANCE_GRIP, ready)
@@ -871,6 +875,26 @@ func _attack(fighter: FighterState, pose: RigPose, guard_angle: float, guard_gri
 		_tuck(pose, 0.8)
 		_body_shift = 0.0
 	return Vector2(crouch, lean)
+
+
+func _tracked_attack(fighter: FighterState, pose: RigPose, move: MoveData, guard_angle: float, guard_grip: Vector2) -> Vector2:
+	var track: PoseTrack = move.pose_track
+	var at: float = phase_time(fighter, move)
+	var entering: bool = at < track.keys[0].time
+	pose.grip = _from_grip if entering else guard_grip
+	pose.blade_angle = _from_angle if entering else guard_angle
+	_attack_track = track
+	return _stage(track, at, pose, 0.0, 0.0)
+
+
+static func phase_time(fighter: FighterState, move: MoveData) -> float:
+	var elapsed: float = 0.0
+	match fighter.move_phase:
+		FighterState.Phase.ACTIVE:
+			elapsed = 1.0
+		FighterState.Phase.RECOVERY:
+			elapsed = 2.0
+	return elapsed + move_progress(fighter, move)
 
 
 func _dash_slash(fighter: FighterState, pose: RigPose, move: MoveData, guard_angle: float, guard_grip: Vector2) -> Vector2:
