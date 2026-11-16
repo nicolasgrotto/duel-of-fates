@@ -290,6 +290,7 @@ costumes.0.hide_parts.5 = "beard"
 costumes.0.id = "story_wanderer"
 costumes.0.name_key = "LOOK_WANDERER"
 costumes.0.prosthetic_arm = false
+costumes.0.ramp = []
 costumes.0.requirement_key = ""
 costumes.0.show_parts.0 = "cape"
 costumes.0.show_parts.1 = "neckerchief"
