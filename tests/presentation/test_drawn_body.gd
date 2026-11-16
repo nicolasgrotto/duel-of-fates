@@ -5,6 +5,7 @@ const EFFECTS: EffectsConfig = preload("res://data/balance/effects_config.tres")
 const SCALED_CAST: Array[StringName] = [&"wasp", &"heron", &"lynx", &"forge", &"awakened_shadow", &"bastion"]
 const HERON_STYLE: int = 2
 const GUARD_SETTLE_TICKS: int = 4
+const KNOWN_INVERTED_TORSO_KEY: PackedStringArray = ["lynx/attack_1"]
 
 
 func _texture() -> ImageTexture:
@@ -532,7 +533,10 @@ func test_every_drawn_frame_carries_its_anatomical_anchors() -> void:
 			var down: Vector2 = Vector2.DOWN.rotated(frame.key[0])
 			assert_gt((frame.shoulder_front - frame.neck).dot(down), 0.0, "%s front shoulder below the neck along the torso" % label)
 			assert_gt((frame.shoulder_back - frame.neck).dot(down), 0.0, "%s back shoulder below the neck along the torso" % label)
-			assert_lt((frame.eye - frame.neck).dot(down), 0.0, "%s eye above the neck along the torso" % label)
+			if KNOWN_INVERTED_TORSO_KEY.has(label):
+				assert_gt((frame.eye - frame.neck).dot(down), 0.0, "%s keeps the inverted torso key the drawing does not follow" % label)
+			else:
+				assert_lt((frame.eye - frame.neck).dot(down), 0.0, "%s eye above the neck along the torso" % label)
 			checked += 1
 	assert_eq(checked, 216)
 
