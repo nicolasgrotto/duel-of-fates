@@ -237,10 +237,17 @@ func on_event(event: CombatEvent) -> void:
 		CombatEvent.Type.HIT, CombatEvent.Type.GUARD_BREAK, CombatEvent.Type.BLADE_LOCK_ENDED, CombatEvent.Type.BLADE_PRESS_ENDED, CombatEvent.Type.BOLT_HIT:
 			if event.type == CombatEvent.Type.HIT:
 				_start_recoil(event)
+			if event.target == fighter.index and (event.type == CombatEvent.Type.HIT or event.type == CombatEvent.Type.BOLT_HIT):
+				_solver.take_hit(event.heavy, event.move, _struck_from_behind(event))
+			if event.target == fighter.index and event.type == CombatEvent.Type.GUARD_BREAK:
+				_solver.guard_broken()
 			if event.target == fighter.index and not reduced_effects:
 				_flash_left = effects.hit_flash_duration
 			if event.type != CombatEvent.Type.HIT and event.type != CombatEvent.Type.GUARD_BREAK and event.type != CombatEvent.Type.BOLT_HIT and event.target == fighter.index:
 				_solver.start_tumble()
+		CombatEvent.Type.DISENGAGE:
+			if event.target == fighter.index:
+				_solver.take_hit(false, event.move, false)
 		CombatEvent.Type.POWER_HIT:
 			if event.target == fighter.index and event.power != null and (event.power.kind == PowerData.Kind.REPULSE or event.power.kind == PowerData.Kind.SUPREME_PUSH):
 				_solver.start_tumble()
@@ -259,6 +266,13 @@ func on_event(event: CombatEvent) -> void:
 				_start_death(event)
 			elif event.source == fighter.index and show_finishers:
 				_start_cutter_pose(event)
+
+
+func _struck_from_behind(event: CombatEvent) -> bool:
+	if runner == null or runner.sim == null or event.source < 0 or event.source >= runner.sim.fighters.size():
+		return false
+	var offset: float = runner.sim.fighters[event.source].x - fighter.x
+	return offset != 0.0 and signf(offset) != float(fighter.facing)
 
 
 func _start_death(event: CombatEvent) -> void:

@@ -212,12 +212,18 @@ var _guard_weapon: WeaponPose = WeaponPose.new()
 var _guard_heavy: bool = false
 var guard_hand: GuardHand = GuardHand.MAIN
 var _weapon_pose: WeaponPoseStrategy
+var _reaction: ReactionProfile
+var hit_heavy: bool = false
+var hit_line: MoveData.Cut = MoveData.Cut.HORIZONTAL
+var hit_behind: bool = false
+var break_left: float = 0.0
 
 
 func setup(data: CharacterData, art: FighterArt) -> void:
 	character = data
 	family = data.family
 	_weapon_pose = WeaponPoseStrategies.for_weapon(data.weapon)
+	_reaction = family.reactions if family.reactions != null else ReactionProfile.new()
 	guard.configure(family)
 	guard.reverse = family.block_reverse and cos(deg_to_rad(data.guard_angle)) < 0.0
 	if art != null:
@@ -233,6 +239,7 @@ func advance(delta: float) -> void:
 	instinct_hold_left = maxf(instinct_hold_left - delta, 0.0)
 	tumble_left = maxf(tumble_left - delta, 0.0)
 	finish_hold_left = maxf(finish_hold_left - delta, 0.0)
+	break_left = maxf(break_left - delta, 0.0)
 	if motion_time >= 0.0:
 		motion_time += delta
 		if motion_time > motion.end_time():
@@ -319,23 +326,13 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 			crouch += lock.x
 			lean = lock.y
 		FighterState.State.HIT:
-			var jolt: float = exp(-Ticks.to_seconds(fighter.state_ticks) * HIT_DECAY)
-			lean = HIT_LEAN * (0.4 + 0.6 * jolt)
-			crouch += 6.0 * jolt
-			if rebounding:
-				pose.grip = guard_grip.lerp(REBOUND_GRIP, jolt)
-				pose.blade_angle = lerpf(guard_angle, REBOUND_ANGLE, jolt)
-			else:
-				pose.grip = guard_grip.lerp(HIT_GRIP, 0.4 + 0.6 * jolt)
-				pose.blade_angle = lerpf(guard_angle, HIT_ANGLE, 0.5 + 0.5 * jolt)
-			pose.back_foot.x -= 8.0 * jolt
-			pose.front_foot.y = -4.0 * jolt
-			_head_snap = -0.5 * jolt
-			_body_shift = -6.0 * jolt
+			var hit: Vector2 = _hit(fighter, pose, guard_angle, guard_grip)
+			crouch += hit.x
+			lean = hit.y
 			off_free = true
 		FighterState.State.STAGGERED:
-			var wobble: float = sin(time * 7.0)
-			lean = -14.0 + wobble * 5.0
+			var wobble: float = sin(time * 7.0 * _reaction.stagger_rate) * _reaction.stagger_wobble
+			lean = -14.0 + wobble * 5.0 + _reaction.stagger_lean
 			pose.grip = guard_grip + Vector2(-14.0, 12.0 + wobble * 3.0)
 			pose.blade_angle = guard_angle + 40.0 + wobble * 8.0
 			pose.front_foot.x += 4.0
@@ -345,10 +342,10 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 			pose.tremble = true
 			off_free = true
 		FighterState.State.STUNNED:
-			lean = 30.0
-			crouch += 12.0
+			lean = 30.0 + _reaction.stun_lean + _break_accent()
+			crouch += 12.0 + _reaction.stun_crouch
 			pose.grip = STUN_GRIP
-			pose.blade_angle = STUN_ANGLE + sin(time * 1.6) * 5.0
+			pose.blade_angle = STUN_ANGLE + sin(time * 1.6) * 5.0 * _reaction.stun_sway
 			off_free = true
 		FighterState.State.DEAD:
 			pose.grip = HIT_GRIP
@@ -456,6 +453,56 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 	pose.grip += adjust
 	pose.off_hand += adjust
 	ArmGeometry.constrain(pose, character)
+
+
+func take_hit(heavy: bool, move: MoveData, behind: bool) -> void:
+	hit_heavy = heavy
+	hit_line = threat_line(move) if move != null else MoveData.Cut.HORIZONTAL
+	hit_behind = behind
+
+
+func guard_broken() -> void:
+	break_left = _reaction.break_time
+
+
+func _break_accent() -> float:
+	if break_left <= 0.0 or _reaction.break_time <= 0.0:
+		return 0.0
+	return _reaction.break_lean * break_left / _reaction.break_time
+
+
+func _hit(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
+	var jolt: float = exp(-Ticks.to_seconds(fighter.state_ticks) * HIT_DECAY / _reaction.hold(hit_heavy))
+	var power: float = jolt * _reaction.jolt_scale(hit_heavy)
+	var lean: float = HIT_LEAN * (0.4 + 0.6 * power)
+	var crouch: float = 6.0 * power
+	if rebounding:
+		pose.grip = guard_grip.lerp(REBOUND_GRIP, jolt)
+		pose.blade_angle = lerpf(guard_angle, REBOUND_ANGLE, jolt)
+	else:
+		pose.grip = guard_grip.lerp(HIT_GRIP, 0.4 + 0.6 * jolt)
+		pose.blade_angle = lerpf(guard_angle, HIT_ANGLE, 0.5 + 0.5 * jolt)
+	pose.back_foot.x -= 8.0 * power
+	pose.front_foot.y = -4.0 * power
+	_head_snap = -0.5 * power
+	_body_shift = -6.0 * power
+	if family.reactions == null:
+		return Vector2(crouch, lean)
+	match hit_line:
+		MoveData.Cut.DESCENDING:
+			crouch += _reaction.descending_crouch * power
+			_head_snap += deg_to_rad(_reaction.descending_head) * power
+		MoveData.Cut.RISING:
+			lean += _reaction.rising_lean * power
+			_head_snap += deg_to_rad(_reaction.rising_head) * power
+		MoveData.Cut.THRUST:
+			_body_shift -= _reaction.thrust_shift * power
+			pose.back_foot.x -= _reaction.thrust_shift * power
+	if hit_behind:
+		lean = -lean * _reaction.behind_share
+		_head_snap = -_head_snap
+		_body_shift = -_body_shift * _reaction.behind_share
+	return Vector2(crouch, lean)
 
 
 func start_motion(finisher: FinisherMotion) -> void:

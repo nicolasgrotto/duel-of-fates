@@ -108,3 +108,6 @@ enum LightGuard { MAIN, OFF, ALTERNATE }
 @export_group("Blade lock")
 @export var lock_lean: float = 18.0
 @export var lock_crouch: float = 10.0
+
+@export_group("Reactions")
+@export var reactions: ReactionProfile

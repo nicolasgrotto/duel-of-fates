@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="MotionFamily" format=3]
 
 [ext_resource type="Script" path="res://data/motion_family.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/reactions/agile.tres" id="2_reactions"]
 
 [resource]
 script = ExtResource("1_script")
@@ -43,3 +44,4 @@ block_angle_offset = 82.0
 block_anticipation = 8.0
 block_recoil = 7.0
 block_stance = 1.25
+reactions = ExtResource("2_reactions")

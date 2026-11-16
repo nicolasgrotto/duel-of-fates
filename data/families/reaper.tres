@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="MotionFamily" format=3]
 
 [ext_resource type="Script" path="res://data/motion_family.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/reactions/standard.tres" id="2_reactions"]
 
 [resource]
 script = ExtResource("1_script")
@@ -39,3 +40,4 @@ block_anticipation = 5.0
 block_recoil = 6.0
 block_stance = 1.25
 block_plane = 22.0
+reactions = ExtResource("2_reactions")

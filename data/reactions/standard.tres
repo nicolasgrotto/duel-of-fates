@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ReactionProfile" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_profile.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+light_jolt = 0.8
+heavy_jolt = 1.5
+heavy_hold = 1.5
+descending_crouch = 6.0
+descending_head = -10.0
+rising_lean = -6.0
+rising_head = 8.0
+thrust_shift = 5.0
+behind_share = 0.6
+stagger_wobble = 1.0
+stagger_rate = 1.0
+stagger_lean = 0.0
+stun_lean = 0.0
+stun_crouch = 0.0
+stun_sway = 1.0
+break_lean = 10.0
+break_time = 0.3

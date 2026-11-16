@@ -888,3 +888,14 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 47.1 | Entrar numa disputa de lâminas e apertar o forte depois de meio segundo | Quem desengaja recua meio passo baixando a lâmina e sobe num corte ascendente que termina alto; o rival leva o golpe |
 | 47.2 | Repetir com uma mão, duas mãos, duas lâminas, bastão e lança (Espelho, Guardião, Vespa, Ceifador, Haste) | Mesmo movimento em todas as armas; a segunda lâmina e a mão livre seguem a regra de cada arma |
 | 47.3 | Confirmar se o caso entra e aprovar, pedir ajuste ou recusar | Recusa: a task fica `retirada` e a trilha sai de `common/disengage.tres` |
+
+## 48. Reações por força e direção (task 86, 19/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 48.1 | Levar um rápido e um forte, sem som | O forte joga o corpo mais longe e mais demorado que o rápido; dá para distinguir só olhando |
+| 48.2 | Levar um corte de cima, um de baixo e uma estocada | De cima afunda o corpo, de baixo joga o tronco para trás, a estocada empurra o corpo para trás |
+| 48.3 | Levar um golpe pelas costas (avanço que atravessa, golpe por trás) | O corpo dobra para a frente em vez de para trás |
+| 48.4 | Cambalear e ficar atordoado (quebra de guarda) com Bastião ou Forja, com a Vespa ou a Garça e com o Guardião | O Colosso balança menos e firme; Vespa e Garça balançam mais; a quebra de guarda tem um tranco a mais no começo |
+| 48.5 | Corpo desenhado nas reações | Sem troca para o manequim nas reações |
+| 48.6 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `reactions` das famílias volta à reação de antes |
