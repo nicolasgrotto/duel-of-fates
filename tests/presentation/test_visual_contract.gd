@@ -53,14 +53,14 @@ const KNOWN_METAL_BY_SKIN: Dictionary = {
 	"elder": {"origin": "A4", "frames": ["attack_1", "attack_2", "attack_3", "defense", "dodge_1", "dodge_2", "guard", "hit", "walk_1", "walk_2", "walk_3", "walk_4"]},
 	"foretold": {"origin": "A4", "frames": ["attack_1", "attack_2", "defense", "guard", "walk_2", "walk_3"]},
 	"shadow": {"origin": "A4", "frames": ["attack_1", "attack_2", "defense", "dodge_1", "dodge_2", "guard"]},
-	"awakened_shadow": {"origin": "A4", "frames": ["attack_1", "dodge_1", "hit", "walk_2"]},
+	"awakened_shadow": {"origin": "A4", "frames": ["attack_1", "hit", "walk_2"]},
 	"bastion": {"origin": "A4", "frames": ["attack_2", "attack_3", "dodge_1", "dodge_2", "guard", "walk_1", "walk_3"]},
 	"mirror": {"origin": "A4", "frames": ["walk_3"]},
-	"sovereign": {"origin": "A4", "frames": ["attack_1", "guard", "walk_3"]},
+	"sovereign": {"origin": "A4", "frames": ["attack_3", "defense", "guard", "hit", "walk_3", "walk_4"]},
 	"lance": {"origin": "A4", "frames": ["hit"]},
 	"echo": {"origin": "A4", "frames": ["attack_1", "attack_2", "dodge_1", "dodge_2", "hit", "walk_3", "walk_4"]},
 	"heron": {"origin": "A4", "frames": ["attack_2"]},
-	"reaper": {"origin": "A4", "frames": ["attack_1", "defense", "dodge_1", "dodge_2"]},
+	"reaper": {"origin": "A4", "frames": ["defense", "dodge_1", "dodge_2"]},
 	"lynx": {"origin": "A4", "frames": ["attack_1", "attack_2", "hit", "walk_4"]},
 }
 const DARK_EYE_RED_MAX: int = 13
