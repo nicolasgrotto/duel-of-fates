@@ -145,6 +145,8 @@ Na grade de pixels, céus e fossos são **faixas** de cor (sem degradê contínu
 
 Roupas em tons dessaturados (terrosos, cinzas, oliva, vinho, ardósia) para a lâmina manter o contraste. Só o Espelho é claro. Cores por personagem em CHARACTERS.
 
+**Tons e rampa (D6, aprovada pelo autor em 17/11/2026; tasks 73 e 74).** Cada slot tem 1 a 3 tons tirados da fonte (`docs/art-briefs/_palettes.md`). Pele e cabelo ganham um terceiro tom **só onde a fonte tem massa tonal correspondente** (≥ 3% dos pixels do slot, com a matiz do tom-base; cabelo com mais de ~30 px por quadro); nunca se inventa um tom. O terceiro tom entra no fim da lista do slot, e o tom-base continua o 2º, então a cor-base dos trajes não muda. No jogo, cada slot é pintado por uma **rampa** (sombra, base, luz) que guarda a matiz de cada tom da fonte em vez de escurecer a cor-base por um número só: a sombra de uma pele quente continua quente, e o acabamento azul do Predestinado continua azul. A rampa é relativa (razões por canal contra o tom-base), então serve a todos os trajes do personagem e aos tons de pele da protagonista; traje sem rampa renderiza como antes. Critério de cor: ΔE médio ≤ 5 contra a fonte na luz neutra (5–6 tolerável com justificativa de luz, relevo ou quadro e aprovação visual; acima de 6, investigar). A prioridade é a fidelidade visual à fonte.
+
 ### Lâminas
 
 Uma cor por personagem, espaçada no círculo cromático. **Sem moral**: nenhuma cor significa herói ou vilão.
@@ -251,6 +253,7 @@ A lâmina é a protagonista visual e a principal fonte de luz.
 ## Luz
 
 - O cenário tem luz-base fraca; as lâminas iluminam os corpos de verdade (mapas de normal ou luz 3D, conforme a técnica).
+- **Luz no rosto (D7 (c), aprovada pelo autor em 17/11/2026; task 80):** a intensidade da luz que chega à pele e aos olhos tem um teto; a luz da lâmina continua perceptível no rosto, mas sem lavar as cores nem apagar olho e boca. Traje, cabelo e o resto do corpo recebem a luz como antes.
 - Luzes do cenário (lua, sol, neon, faróis) são fracas, frias e nunca mais fortes que uma lâmina.
 - **Arenas de sombra**: o eclipse da Cidadela e a escuridão da Tempestade escurecem arena e corpos; lâminas, a luz delas e os efeitos continuam com cor total.
 - Reflexos: água do Santuário, laje do Telhado, sal das Salinas e metal da Plataforma refletem lâminas (e, na água, os lutadores).
