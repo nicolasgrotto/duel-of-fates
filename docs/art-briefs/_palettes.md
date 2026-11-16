@@ -12,6 +12,21 @@ Os trajes alternativos usam os mesmos slots e a mesma regra, e o rig troca as co
 
 O âmbar dos olhos (`#ffb22e`, slot Olhos, índice 7) é só do Eclipse (`content/CHARACTERS.md`). Fora do Eclipse o olho é **escuro e não emissivo**: o pipeline guarda os pixels do olho no slot 7, com B = 0, e grava o **tom** escuro fixo no canal R do material (`frames.DARK_EYE_SHADE` = 0,05; na tela, cor do slot 7 × 0,1 ≈ `#1a1205`; era 0,12 na task 63 e baixou na 67 porque a pele escura do Bastião dava ΔL* 18 < 25). Olho fora da cabeça (abaixo da linha do pescoço) continua apagado pela cor vizinha, como antes. A cor do slot 7 nos trajes **não muda**: as lentes dos blasters (`assets/blasters/carbine`, `pistol`, `rifle`, `sniper`, 8–9 px no slot 7) são pintadas com a paleta do traje no duelo (Corsária, Coldre) e com as cores da protagonista no Arsenal, e um slot 7 escuro as apagaria; a vista superior não usa o slot 7 nem B > 0. Por isso a codificação "slot 7 escuro no traje" recomendada pelo plano foi trocada pelo tom escuro no quadro. O Eclipse (olho emissivo pela arte base) segue o caminho próprio.
 
+### Proposta D6: terceiro tom de pele e cabelo (protótipo, task 70, ramo `proto/d6`)
+
+Só no subconjunto do protótipo (Garça, Vespa, Ancião, Predestinado, Sombra; a protagonista herda dos estilos). O terceiro tom entra **no fim da lista** do slot: o tom-base continua o 2º (`palettes.base_color`), então a cor-base dos trajes não muda e o traje alternativo escala o tom novo como os outros. O tom vem da própria fonte reduzida (`build/t70_tones.py`): mediana dos pixels da região de pele ou cabelo do manequim com a matiz do tom-base (cosseno ≥ 0,995), mais claros que o tom-base (luz) ou entre os dois tons (meio-tom), o lado com mais massa; só entra com ≥ 3% dos pixels do slot e, no cabelo, com mais de ~30 px por quadro.
+
+| Lutador | Slot | Tom novo | Massa na fonte |
+| --- | --- | --- | --- |
+| Ancião | Pele | `#c6b39b` (luz) | 16,8% |
+| Ancião | Cabelo | `#c8b9a5` (meio-tom) | 6,8% |
+| Predestinado | Pele | `#c59775` (luz) | 40,6% |
+| Predestinado | Cabelo | `#523426` (luz) | 29,3% |
+| Garça | Cabelo | `#271e18` (meio-tom) | 10,8% |
+| Vespa | Cabelo | `#815934` (meio-tom) | 11,0% |
+
+**Sem tom novo:** pele de Garça (0,8%), Vespa (2,9%) e Sombra (2,3%), porque as fontes já vêm em dois tons; cabelo da Sombra (6,7 px por quadro). Total por lutador: 16 a 18 cores.
+
 ## Tema dos Caminhos (só interface)
 
 | Token | Aurora | Eclipse |
@@ -100,7 +115,7 @@ Caminho: Aurora. Lâmina padrão: `#ffd23f`. Menor contraste entre a lâmina e o
 | Corpo | `#1d1611` `#2a2219` `#372e20` |
 | Acabamento | `#a7814d` `#c9b48a` |
 | Pele | `#9e6545` `#c49a78` |
-| Cabelo | `#634831` `#8a6a44` |
+| Cabelo | `#634831` `#8a6a44` `#815934` |
 | Metal | `#697782` `#9aa3ad` |
 | Couro | `#3a2c20` |
 | Olhos | `#ffb22e` |
@@ -175,7 +190,7 @@ Caminho: Aurora. Lâmina padrão: `#5fffc0`. Menor contraste entre a lâmina e o
 | Corpo | `#0f191d` `#16232a` `#1d2c37` |
 | Acabamento | `#659197` `#9fb8bf` |
 | Pele | `#a5664c` `#c8a088` |
-| Cabelo | `#211917` `#2e2420` |
+| Cabelo | `#211917` `#2e2420` `#271e18` |
 | Metal | `#697782` `#9aa3ad` |
 | Couro | `#1e262b` |
 | Olhos | `#ffb22e` |
@@ -264,8 +279,8 @@ Caminho: Aurora. Lâmina padrão: `#3fd07a`. Menor contraste entre a lâmina e o
 | Manto | `#5e523f` `#8a7c5c` `#aba080` |
 | Corpo | `#29261e` `#3c3a2c` `#4e4d39` |
 | Acabamento | `#a7884d` `#c9b98a` |
-| Pele | `#8f674b` `#b89878` |
-| Cabelo | `#b3a995` `#e8e6df` |
+| Pele | `#8f674b` `#b89878` `#c6b39b` |
+| Cabelo | `#b3a995` `#e8e6df` `#c8b9a5` |
 | Metal | `#7b6d53` `#a59a7a` |
 | Couro | `#3a3428` |
 | Olhos | `#ffb22e` |
@@ -279,8 +294,8 @@ Caminho: Aurora. Lâmina padrão: `#6fb2ff`. Menor contraste entre a lâmina e o
 | Manto | `#95866e` `#c9c3b5` `#f9f9f7` |
 | Corpo | `#1d2127` `#2a2f3a` `#373c4b` |
 | Acabamento | `#0991ff` `#6fb2ff` |
-| Pele | `#855d49` `#b08a6e` |
-| Cabelo | `#2a1d17` `#3a2a20` |
+| Pele | `#855d49` `#b08a6e` `#c59775` |
+| Cabelo | `#2a1d17` `#3a2a20` `#523426` |
 | Metal | `#697782` `#9aa3ad` |
 | Couro | `#2a2622` |
 | Olhos | `#ffb22e` |
