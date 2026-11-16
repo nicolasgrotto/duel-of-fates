@@ -16,7 +16,10 @@ static func create(data: CharacterData, costume_index: int, blade_index: int) ->
 	var look: InfiltrationLook = InfiltrationLook.new()
 	var colors: PackedColorArray = data.costumes[clampi(costume_index, 0, data.costumes.size() - 1)].colors
 	look.character_id = data.id
-	look.texture = bake(load(SPRITE_PATH % data.id), colors)
+	var ramp: PackedColorArray = data.costumes[clampi(costume_index, 0, data.costumes.size() - 1)].ramp
+	if not PaletteRamp.valid(ramp):
+		ramp = data.costumes[0].ramp
+	look.texture = bake(load(SPRITE_PATH % data.id), colors, ramp)
 	look.blade_color = data.blade_colors[clampi(blade_index, 0, data.blade_colors.size() - 1)]
 	look.hilt_color = colors[CostumeData.Slot.METAL]
 	look.skin_color = colors[CostumeData.Slot.SKIN]
@@ -25,5 +28,5 @@ static func create(data: CharacterData, costume_index: int, blade_index: int) ->
 	return look
 
 
-static func bake(source: Texture2D, colors: PackedColorArray) -> ImageTexture:
-	return PaletteBake.texture(source, colors)
+static func bake(source: Texture2D, colors: PackedColorArray, ramp: PackedColorArray = PackedColorArray()) -> ImageTexture:
+	return PaletteBake.texture(source, colors, ramp)

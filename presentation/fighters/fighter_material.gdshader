@@ -15,6 +15,27 @@ uniform float xray : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 xray_color = vec4(0.07, 0.08, 0.12, 1.0);
 uniform bool prosthetic = false;
 uniform vec4 prosthetic_color = vec4(0.55, 0.58, 0.62, 1.0);
+uniform vec4 ramp[24];
+uniform int ramp_slots = 0;
+
+vec3 slot_shade(int slot, float red, vec3 base) {
+	if ((ramp_slots & (1 << slot)) == 0) {
+		return base * red * 2.0;
+	}
+	vec4 low = ramp[slot * 3];
+	vec4 middle = ramp[slot * 3 + 1];
+	vec4 high = ramp[slot * 3 + 2];
+	if (red <= low.a) {
+		return low.rgb * (red / max(low.a, 0.001));
+	}
+	if (red <= middle.a) {
+		return mix(low.rgb, middle.rgb, (red - low.a) / max(middle.a - low.a, 0.001));
+	}
+	if (red <= high.a) {
+		return mix(middle.rgb, high.rgb, (red - middle.a) / max(high.a - middle.a, 0.001));
+	}
+	return high.rgb * (red / max(high.a, 0.001));
+}
 
 varying vec4 modulate;
 varying vec2 world_position;
@@ -33,8 +54,8 @@ void fragment() {
 	}
 	vec4 data = texture(TEXTURE, UV);
 	int slot = clamp(int(round(data.g * 7.0)), 0, 7);
-	vec3 base = prosthetic && slot != 7 ? prosthetic_color.rgb : palette[slot].rgb;
-	vec3 color = base * data.r * 2.0 + palette[7].rgb * data.b;
+	vec3 shaded = prosthetic && slot != 7 ? prosthetic_color.rgb * data.r * 2.0 : slot_shade(slot, data.r, palette[slot].rgb);
+	vec3 color = shaded + palette[7].rgb * data.b;
 	color = mix(color, charred_color.rgb * (0.6 + data.r * 0.8), charred);
 	color = mix(color, xray_color.rgb, xray);
 	color = mix(color, flash_color.rgb, flash);

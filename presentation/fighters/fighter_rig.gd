@@ -4,6 +4,8 @@ extends Node2D
 const SEVERED: StringName = &"severed"
 const BACK_HAND_DEPTH: int = -8
 const MATERIAL_SHADER: Shader = preload("res://presentation/fighters/fighter_material.gdshader")
+const FACE_LIGHT_SHADER: Shader = preload("res://presentation/fighters/fighter_material_d7.gdshader")
+const EFFECTS: EffectsConfig = preload("res://data/balance/effects_config.tres")
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const HILTS: HiltCatalog = preload("res://data/hilts/hilt_catalog.tres")
 const PAINTED_HILT: String = "hilt"
@@ -464,10 +466,25 @@ func set_flash(amount: float) -> void:
 	_set_parameter(&"flash", amount)
 
 
+func costume_ramp() -> PackedColorArray:
+	if PaletteRamp.valid(costume.ramp):
+		return costume.ramp
+	if character != null and not character.costumes.is_empty() and PaletteRamp.valid(character.costumes[0].ramp):
+		return character.costumes[0].ramp
+	return PackedColorArray()
+
+
 func _body_material(prosthetic: bool) -> ShaderMaterial:
 	var body: ShaderMaterial = ShaderMaterial.new()
-	body.shader = MATERIAL_SHADER
+	var face_light: bool = EFFECTS.face_light_steps > 0 or EFFECTS.face_light_ceiling > 0.0
+	body.shader = FACE_LIGHT_SHADER if face_light else MATERIAL_SHADER
+	if face_light:
+		body.set_shader_parameter(&"light_steps", EFFECTS.face_light_steps)
+		body.set_shader_parameter(&"skin_light_ceiling", EFFECTS.face_light_ceiling)
 	body.set_shader_parameter(&"palette", costume.colors)
+	var ramp: PackedColorArray = costume_ramp()
+	body.set_shader_parameter(&"ramp", PaletteRamp.knots(costume.colors, ramp))
+	body.set_shader_parameter(&"ramp_slots", PaletteRamp.mask(ramp))
 	body.set_shader_parameter(&"charred_color", PALETTE.charred_body)
 	body.set_shader_parameter(&"xray_color", PALETTE.xray_body)
 	body.set_shader_parameter(&"prosthetic", prosthetic)

@@ -12,6 +12,7 @@ enum Slot { CLOAK, BODY, TRIM, SKIN, HAIR, METAL, LEATHER, EYES }
 @export var name_key: String
 @export var requirement_key: String
 @export var colors: PackedColorArray = DEFAULT_COLORS
+@export var ramp: PackedColorArray = PackedColorArray()
 @export var show_parts: PackedStringArray
 @export var hide_parts: PackedStringArray
 @export var prosthetic_arm: bool = false
