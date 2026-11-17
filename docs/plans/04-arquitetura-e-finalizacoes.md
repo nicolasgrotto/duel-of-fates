@@ -77,7 +77,7 @@ Cada regra é medida pela ferramenta e conferida por teste ou relatório:
 
 ### P4-F5 — Arquitetura sem mudar pixel
 
-- **Solver:** extrair do `PoseSolver`, como na task 82, os blocos com estado próprio em módulos sem estado de simulação: reações (`_hit`, cambaleio, atordoamento), poderes (`_cast`, `_repulse`, `_pull`), técnicas (`_technique`, `_dash_slash`, `_plunge`, `_projected_cut`) e acrobacias. Cada extração é um commit com P18 × EV, `ghost` e finalizações pixel a pixel iguais.
+- **Solver:** extrair do `PoseSolver`, como na task 82, os blocos com estado próprio em módulos sem estado de simulação: reações (`_hit`, cambaleio, atordoamento; **passaram ao plano 05, task 111, em 20/11/2026**), poderes (`_cast`, `_repulse`, `_pull`), técnicas (`_technique`, `_dash_slash`, `_plunge`, `_projected_cut`) e acrobacias. Cada extração é um commit com P18 × EV, `ghost` e finalizações pixel a pixel iguais.
 - **K.O.:** tirar do `FighterView` a morte, a pose do matador e o `FinisherPlayer` para uma encenação de K.O. própria (`KoStaging`), que o `FighterView` só alimenta com eventos; mesmo critério de pixel.
 - **Catraca de tamanho:** teste que avisa quando um script de `presentation/` passa de 800 linhas (exceções catalogadas, como as outras catracas), para o solver não voltar a crescer.
 - **Critério:** capturas iguais; suíte e matriz idênticas; ARCHITECTURE atualizado a cada passo.
