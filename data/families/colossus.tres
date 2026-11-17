@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 id = &"colossus"
-grip = 0
 stance_width = 40.0
 crouch = 12.0
 lean = 2.0

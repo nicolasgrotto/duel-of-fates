@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 id = &"guardian"
-grip = 0
 stance_width = 30.0
 crouch = 7.0
 lean = 4.0

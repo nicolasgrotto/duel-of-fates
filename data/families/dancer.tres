@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 id = &"dancer"
-grip = 0
 stance_width = 26.0
 crouch = 2.0
 lean = 8.0

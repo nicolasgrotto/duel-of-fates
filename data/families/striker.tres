@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 id = &"striker"
-grip = 1
 stance_width = 32.0
 crouch = 12.0
 lean = 12.0

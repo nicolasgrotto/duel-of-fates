@@ -1,11 +1,9 @@
 class_name MotionFamily
 extends Resource
 
-enum Grip { TWO_HANDED, ONE_HANDED, DUAL, STAFF }
 enum LightGuard { MAIN, OFF, ALTERNATE }
 
 @export var id: StringName
-@export var grip: Grip = Grip.TWO_HANDED
 
 @export_group("Stance")
 @export var stance_width: float = 30.0

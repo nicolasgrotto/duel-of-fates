@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 id = &"reaper"
-grip = 3
 stance_width = 32.0
 crouch = 9.0
 lean = 10.0

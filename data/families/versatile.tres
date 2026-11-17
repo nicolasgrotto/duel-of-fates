@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 id = &"versatile"
-grip = 1
 stance_width = 30.0
 crouch = 6.0
 lean = 4.0

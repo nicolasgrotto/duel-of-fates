@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 id = &"wasp"
-grip = 2
 stance_width = 30.0
 crouch = 10.0
 lean = 18.0
