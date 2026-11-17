@@ -899,3 +899,10 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 48.4 | Cambalear e ficar atordoado (quebra de guarda) com Bastião ou Forja, com a Vespa ou a Garça e com o Guardião | O Colosso balança menos e firme; Vespa e Garça balançam mais; a quebra de guarda tem um tranco a mais no começo |
 | 48.5 | Corpo desenhado nas reações | Sem troca para o manequim nas reações |
 | 48.6 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `reactions` das famílias volta à reação de antes |
+
+## 49. Forte de avanço da Haste como estocada (protótipo da task 90, 19/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 49.1 | Jogar com a Haste e usar o forte de avanço | A lança recolhe baixa e estende reta na linha do rival, em vez de subir por cima da cabeça e descer |
+| 49.2 | Aprovar o protótipo e escolher quais fortes ganham pose própria | Cada escolhido vira uma task no fim da fila; recusa: a trilha sai de `lance.tres` |
