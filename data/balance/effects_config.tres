@@ -11,7 +11,6 @@ spark_speed = 640.0
 shake = 6.0
 shake_duration = 0.18
 flash = 0.12
-hit_flash = true
 rumble_weak = 0.4
 rumble_strong = 0.6
 rumble_duration = 0.15
@@ -99,14 +98,12 @@ shake = 5.0
 shake_duration = 0.18
 flash = 0.12
 punch_in = 0.03
-hit_flash = true
 rumble_weak = 0.3
 rumble_strong = 0.5
 rumble_duration = 0.15
 
 [sub_resource type="Resource" id="hit_light"]
 script = ExtResource("2_recipe")
-hit_flash = true
 
 [sub_resource type="Resource" id="knockout"]
 script = ExtResource("2_recipe")
@@ -117,7 +114,6 @@ shake = 12.0
 shake_duration = 0.3
 flash = 0.35
 punch_in = 0.06
-hit_flash = true
 rumble_weak = 0.8
 rumble_strong = 1.0
 rumble_duration = 0.4
@@ -185,7 +181,6 @@ sparks_max = 12
 spark_speed = 560.0
 shake = 4.0
 shake_duration = 0.12
-hit_flash = true
 rumble_weak = 0.3
 rumble_strong = 0.4
 rumble_duration = 0.1
@@ -209,7 +204,6 @@ spread_degrees = 110.0
 shake = 4.0
 shake_duration = 0.16
 punch_in = 0.02
-hit_flash = true
 
 [sub_resource type="Resource" id="power_blocked"]
 script = ExtResource("2_recipe")
@@ -249,7 +243,6 @@ script = ExtResource("2_recipe")
 sparks_min = 3
 sparks_max = 5
 spark_speed = 300.0
-hit_flash = true
 
 [sub_resource type="Resource" id="bolt_blocked"]
 script = ExtResource("2_recipe")
