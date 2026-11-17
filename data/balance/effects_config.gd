@@ -15,7 +15,6 @@ extends Resource
 @export var blade_lock_press: EffectRecipe
 @export var blade_lock_end: EffectRecipe
 @export var knockout: EffectRecipe
-@export var evade: EffectRecipe
 @export var power_hit: EffectRecipe
 @export var power_blocked: EffectRecipe
 @export var hazard: EffectRecipe
