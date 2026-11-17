@@ -417,6 +417,13 @@ Uma **rota** liga um golpe a outro por um botão: o forte em sequência (Vespa, 
 - **Medido** pelo §10.4 (200 duelos por par, metade em cada lado, semente 92000): **Vespa** no Difícil 61,5% → 45,7% (dentro), no Normal 68,3% → 61,8% (amostra dobrada, 5.200 duelos, IC 60,4–63,1%: um pouco acima); golpes limpos até o K.O. 11,1 → 9,6 no Difícil. **Sombra** quase igual: 27,4% → 27,8% no Difícil e 45,9% → 48,2% no Normal; a fraqueza dela no Difícil é do personagem (task 108), não do fecho. No Normal, mexer na taxa de uso (0,2 a 0,4) não muda a Vespa; o resto do desequilíbrio dela no Normal também vai para a task 108.
 - Técnico, Defensivo, Acrobático e Pesado seguem sem fecho até a aprovação do Agressivo.
 
+### Cancelamento em acerto (02-F9.3, task 94): avaliado e retirado por ora
+
+A decisão 19 do plano 02 deixava o cancelamento da recuperação em acerto, só para estilos ágeis, "avaliado na 02-F9". Avaliado no Acrobático (Garça, Ceifador) em 20/11/2026: trocar o resto da recuperação de um rápido que acertou limpo por uma esquiva curta, nunca em golpe no vazio, bloqueado ou aparado.
+
+- **Resultado** (Garça, Difícil, 520 duelos por variante): sem cancelamento 63,7%; nos rápidos com a IA usando em 25% das sequências 66,0%, em 50% 67,9%, sempre 70,4%; só no último rápido, sempre, 71,9%. Qualquer forma fortalece o estilo que já fica acima da faixa no Difícil desde a cadência (Garça 61,0%, Ceifador 63,5%), e baixar o uso da IA só esconde a força, porque um jogador humano usaria sempre.
+- **Decisão do autor (20/11/2026):** retirado por ora; volta a ser avaliado depois do equilíbrio do elenco (task 108). A implementação avaliada fica guardada fora do jogo (`build/t94_cancel.patch`).
+
 ## 13. Sensação de impacto
 
 Valores que fazem parte da regra porque mudam o tempo do duelo:
