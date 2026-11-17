@@ -924,6 +924,8 @@ Os contratos estão em PC.3. Pontos de contato deste plano:
 
 - **Escopo:** remover `Finisher.Kind` e as listas estáticas (depois de galeria, `FinisherPlayer`, `FinisherMotion.for_kind` e testes migrados), `MotionFamily.finisher_pool` e `grip`, campos de personagem que viraram do estilo e os adaptadores de `parts`/`baked_parts` (plano 03).
 - **Critério:** busca zerada para cada item removido; ouros iguais; suíte verde.
+- **Registro (task 97, 20/11/2026):** removidos, um por commit e com busca zerada, `MotionFamily.grip` (campo, enum e valores das nove famílias), o adaptador `parts`/`baked_parts` do `BodyFrameSet` (só vale a lista gravada em `painted_parts`), `EffectRecipe.hit_flash` e a receita `evade` do `EffectsConfig`. Ouros iguais a cada passo; matriz igual à base da task 95. Já resolvidos antes: as listas estáticas de encenação (o `Finisher` lê tudo do catálogo desde as tasks 35 e 36) e o `finisher_pool` da família (task 26). Campos do personagem que viraram do estilo: nenhum; desde a task 38 os golpes, o pool e o perfil de IA do personagem são sobrescritas lidas pelo resolvedor antes do estilo, com leitores vivos.
+- **`Finisher.Kind` fica** como identificador numérico do evento e do estado (`CombatEvent.finisher`, `FighterState.finisher_kind`, snapshot; PC.7, conflito K-07). **Proposta para o autor, fora deste programa:** migrar o evento e o estado para ids estáveis (`StringName` do catálogo), o que tiraria o enum; exige nova versão do snapshot e regravar os ouros, por isso é decisão nova.
 
 ## 7. Dependências
 
