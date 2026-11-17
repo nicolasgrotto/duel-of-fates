@@ -155,6 +155,8 @@ func _try_chain(sim: MatchSimulation, fighter: FighterState) -> bool:
 	var move: MoveData = fighter.move
 	if _try_routes(sim, fighter, move.routes):
 		return true
+	if move.kind == MoveData.Kind.LIGHT and _try_routes(sim, fighter, fighter.character.light_routes()):
+		return true
 	if move.kind != MoveData.Kind.LIGHT or not fighter.move_connected:
 		return false
 	if fighter.buffered_action != FighterState.Action.LIGHT:
@@ -177,10 +179,10 @@ func _try_routes(sim: MatchSimulation, fighter: FighterState, routes: Array[Chai
 
 func _try_route(sim: MatchSimulation, fighter: FighterState, route: ChainRoute) -> bool:
 	var next: MoveData = route.target(fighter.character)
-	if next == null or not route.opens_after(fighter):
+	if next == null or not route_opens(route, fighter):
 		return false
 	if route.trigger != ChainRoute.Trigger.AUTO:
-		if fighter.buffered_action == route.action():
+		if fighter.buffered_action == _action_of(route):
 			ActionStarter.consume(fighter)
 			fighter.queued_route = route
 		elif fighter.queued_route != route:
@@ -189,6 +191,19 @@ func _try_route(sim: MatchSimulation, fighter: FighterState, route: ChainRoute) 
 		return false
 	fighter.queued_route = null
 	return ActionStarter.start_attack(sim, fighter, next, fighter.chain_index + 1) == ActionStarter.Result.STARTED
+
+
+static func route_opens(route: ChainRoute, fighter: FighterState) -> bool:
+	return route.opens_at(fighter.chain_index) and (fighter.move_landed or not route.needs_contact)
+
+
+static func _action_of(route: ChainRoute) -> FighterState.Action:
+	match route.trigger:
+		ChainRoute.Trigger.LIGHT:
+			return FighterState.Action.LIGHT
+		ChainRoute.Trigger.HEAVY:
+			return FighterState.Action.HEAVY
+	return FighterState.Action.SPECIAL
 
 
 func _rival_still_reeling(sim: MatchSimulation, fighter: FighterState, next: MoveData) -> bool:

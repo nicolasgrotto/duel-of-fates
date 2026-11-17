@@ -7,6 +7,13 @@
 [ext_resource type="Resource" path="res://data/characters/common/aerial_heavy.tres" id="5_aerial_heavy"]
 [ext_resource type="Resource" path="res://data/finisher_pools/aggressor.tres" id="6_pool"]
 [ext_resource type="Resource" path="res://data/characters/shadow/shadow_ai.tres" id="7_ai"]
+[ext_resource type="Script" path="res://data/chain_route.gd" id="route_script"]
+
+[sub_resource type="Resource" id="closer"]
+script = ExtResource("route_script")
+own_heavy = true
+from_link = 1
+to_link = 1
 
 [resource]
 script = ExtResource("1_script")
@@ -18,3 +25,4 @@ finisher_pool = ExtResource("6_pool")
 ai_profile = ExtResource("7_ai")
 id = &"aggressive"
 compatibility = Array[int]([1, 0, 0, 1, 0, 0])
+light_routes = Array[ExtResource("route_script")]([SubResource("closer")])

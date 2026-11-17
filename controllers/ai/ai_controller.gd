@@ -30,6 +30,7 @@ var _after_press_ticks: int = 0
 var _chain_left: int = 0
 var _wants_follow_up: bool = false
 var _wants_heavy_chain: bool = false
+var _wants_closer: bool = false
 var _lock_press_ticks: int = 0
 var _hold_command: int = 0
 var _hold_until_gap: float = 0.0
@@ -84,6 +85,7 @@ func _reset_plan() -> void:
 	_press_command = 0
 	_chain_left = 0
 	_wants_follow_up = false
+	_wants_closer = false
 	_lock_press_ticks = 0
 	_hold_command = 0
 	_followup_command = 0
@@ -406,6 +408,7 @@ func _try_punish(sim: MatchSimulation, me: FighterState, opponent: FighterState,
 	else:
 		_schedule(Intent.Command.LIGHT, 0, 0, Plan.WAIT, 0, "punish")
 		_chain_left = me.character.light_chain.size() - 1
+		_plan_closer(me)
 	return true
 
 
@@ -468,6 +471,7 @@ func _try_attack(me: FighterState, gap: float) -> bool:
 	elif me.vigor >= light.vigor_cost:
 		_schedule(Intent.Command.LIGHT, warning, 0, Plan.WAIT, 0, "light")
 		_chain_left = rng.randi_range(0, me.character.light_chain.size() - 1)
+		_plan_closer(me)
 	else:
 		_set_plan(Plan.GUARD, Ticks.from_seconds(difficulty.reaction_time), "guard, no vigor")
 	return true
@@ -530,7 +534,7 @@ func _execute(me: FighterState, opponent: FighterState, sim: MatchSimulation, in
 	if _press_command != 0:
 		if _press_delay > 0:
 			_press_delay -= 1
-		else:
+		elif not _holds_for_closer(me):
 			intent.pressed |= _press_command
 			intent.held |= _press_command | _press_hold
 			if _press_direction != 0:
@@ -582,8 +586,42 @@ func _plan_heavy_chain(heavy: MoveData) -> void:
 	_wants_heavy_chain = heavy.chained(ChainRoute.Trigger.HEAVY) != null and rng.randf() < profile.heavy_chain_ratio
 
 
+func _plan_closer(me: FighterState) -> void:
+	var closer: ChainRoute = _closer(me.character)
+	_wants_closer = closer != null and rng.randf() < profile.closer_ratio
+	if _wants_closer:
+		_chain_left = maxi(_chain_left, closer.from_link)
+
+
+func _closer(character: CharacterData) -> ChainRoute:
+	for route in character.light_routes():
+		if route.trigger == ChainRoute.Trigger.HEAVY:
+			return route
+	return null
+
+
+func _holds_for_closer(me: FighterState) -> bool:
+	if _wants_closer or _press_command & Intent.Command.HEAVY == 0 or me.move == null or me.move.kind != MoveData.Kind.LIGHT:
+		return false
+	var closer: ChainRoute = _closer(me.character)
+	return closer != null and closer.opens_at(me.chain_index)
+
+
+func _closes_now(me: FighterState) -> bool:
+	if me.move.kind != MoveData.Kind.LIGHT or not me.move_landed or me.move_phase != FighterState.Phase.RECOVERY:
+		return false
+	var closer: ChainRoute = _closer(me.character)
+	return closer != null and closer.opens_at(me.chain_index) and me.vigor >= me.character.heavy.vigor_cost
+
+
 func _continue_chain(me: FighterState, intent: Intent) -> void:
 	if me.move == null:
+		return
+	if _wants_closer and _closes_now(me):
+		intent.press(Intent.Command.HEAVY)
+		_wants_closer = false
+		_chain_left = 0
+		decision = "closer"
 		return
 	if _wants_heavy_chain and me.move.chained(ChainRoute.Trigger.HEAVY) != null and me.move_landed and me.move_phase == FighterState.Phase.RECOVERY:
 		intent.press(Intent.Command.HEAVY)

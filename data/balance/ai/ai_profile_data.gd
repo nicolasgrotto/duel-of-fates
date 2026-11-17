@@ -5,6 +5,7 @@ extends Resource
 @export_range(0.0, 1.0) var aggression: float = 0.5
 @export_range(0.0, 1.0) var defense: float = 0.5
 @export_range(0.0, 1.0) var heavy_chain_ratio: float = 0.7
+@export_range(0.0, 1.0) var closer_ratio: float = 0.5
 @export_range(0.0, 1.0) var heavy_ratio: float = 0.3
 @export_range(0.0, 1.0) var shove_bias: float = 0.5
 @export_range(0.0, 1.0) var parry_bias: float = 0.5

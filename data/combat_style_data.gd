@@ -8,6 +8,7 @@ enum Compatibility { UNRATED, COMPATIBLE, SPECIFIC, INCOMPATIBLE }
 @export var compatibility: Array[Compatibility] = []
 @export var variants: Array[StyleVariant] = []
 @export var cadence: StyleCadence
+@export var light_routes: Array[ChainRoute] = []
 
 
 static func row_of(weapon: WeaponData) -> WeaponRow:

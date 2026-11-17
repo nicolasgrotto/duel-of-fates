@@ -2,6 +2,7 @@ class_name CharacterData
 extends Resource
 
 const DEFAULT_BLADE_COLORS: PackedColorArray = [Color("#7fe4ff")]
+const NO_ROUTES: Array[ChainRoute] = []
 
 enum Path { AURORA, ECLIPSE }
 enum LockStyle { BLADE, FLOW_HOLD }
@@ -98,3 +99,7 @@ enum LockStyle { BLADE, FLOW_HOLD }
 @export var finisher_style: FinisherStyle
 @export var variant: CharacterData
 @export var variant_key: String
+
+
+func light_routes() -> Array[ChainRoute]:
+	return combat_style.light_routes if combat_style != null else NO_ROUTES

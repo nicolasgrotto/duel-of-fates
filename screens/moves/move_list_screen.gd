@@ -82,6 +82,12 @@ func rows() -> Array:
 	]
 	if _character.heavy.chained(ChainRoute.Trigger.HEAVY) != null:
 		list.insert(2, [tr("MOVES_HEAVY_CHAIN"), "%s %s" % [heavy, heavy]])
+	for route in _character.light_routes():
+		if route.trigger == ChainRoute.Trigger.HEAVY:
+			var lead: PackedStringArray = []
+			for link in route.from_link + 1:
+				lead.append(light)
+			list.insert(1, [tr("MOVES_CLOSER"), "%s %s" % [" ".join(lead), heavy]])
 	if not _show_powers:
 		return list
 	var techniques: Array = [[_character.technique_forward, _forward(special)], [_character.technique_back, _back(special)], [_character.technique_air, tr("MOVES_IN_AIR").format({"key": special})]]
