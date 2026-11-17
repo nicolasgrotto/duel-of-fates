@@ -1,0 +1,14 @@
+class_name SideEnemyData
+extends Resource
+
+enum Tactic { BLADE, SHOOTER, SHIELD, TURRET, HEAVY }
+
+@export var character: CharacterData
+@export var tactic: Tactic
+@export var spawn: Vector2
+@export var facing: int = -1
+@export var health_ratio: float = 0.3
+@export var attack_range: float = 100.0
+@export var sight_range: float = 420.0
+@export var vertical_range: float = 90.0
+@export var attack_interval: float = 1.5

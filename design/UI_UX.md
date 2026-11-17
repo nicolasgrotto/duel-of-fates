@@ -255,6 +255,10 @@ Task 15: a criação inclui **Coldre / Holster** como quarta linha do estilo, co
 - **Diálogo**: arena do encontro ao fundo, escurecida, com os dois duelistas; título do capítulo no alto; faixa escura embaixo com o nome de quem fala (destaque, espaçado) e a fala, com fade a cada linha. Narração sem nome.
 - **Final**: barras de letterbox, título do final em destaque e as falas do narrador surgindo uma a uma (1,6 s); confirmar adianta e depois volta ao hub.
 
+### Ação lateral (tasks 53–54)
+
+A visão lateral segue o protagonista, com a área à sua frente aberta e uma faixa legível para o piso seguinte. O cenário segue a grade do duelo. O HUD apresenta vida, Vigor e Fluxo no topo e a instrução atual do tutorial abaixo das barras, com as teclas e botões de `ControlHints`. A bancada da task 53 abre Tutorial antes de Campo de teste. A task 54 faz a entrada pública em Jogar › Modos especiais e mantém o tutorial primeiro. F3 desenha caixas de combate, plataformas, raio de alvo e estado dos atores. O desvio de costas usa o rig e o efeito de contato existentes.
+
 ### Saga (proposta, task 52)
 
 Quando a campanha estiver jogável, **Jogar › História** abre um submenu com **História** e **Saga** na mesma composição de lista. Voltar devolve o foco a História em Jogar. A Saga volta a esse submenu com Saga em foco.

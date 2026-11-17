@@ -1,6 +1,8 @@
 extends Node
 
 const SCREENS: Dictionary = {
+	&"side_lab": "res://screens/side/side_lab.tscn",
+	&"side_screen": "res://screens/side/side_screen.tscn",
 	&"endless_operations": "res://screens/blaster_ops/endless_ops_screen.tscn",
 	&"endless_room": "res://screens/infiltration/infiltration_screen.tscn",
 	&"opening": "res://screens/opening/opening_screen.tscn",

@@ -40,6 +40,23 @@ HUD_KO,K.O.,K.O.
 HUD_WOUND_ARM,Braço ferido,Wounded arm
 HUD_WOUND_LEG,Perna ferida,Wounded leg
 HINT_PAUSE,pausar,pause
+SIDE_ACTION,Ação lateral,Side Action
+SIDE_TUTORIAL,Tutorial,Tutorial
+SIDE_TUTORIAL_BRIEF,Aprenda a atravessar plataformas e enfrentar o fogo cruzado.,Learn to cross platforms and face incoming fire.
+SIDE_TEST_LEVEL,Campo de teste,Proving Ground
+SIDE_TEST_BRIEF,Atravesse o refino e vença os guardas.,Cross the refinery and defeat the guards.
+SIDE_CLEAR,Fase concluída,Level cleared
+SIDE_FAILED,Tentativa encerrada,Attempt ended
+SIDE_LEARN_MOVE,{key} · Avance.,{key} · Move ahead.
+SIDE_LEARN_JUMP,{key} · Pule de novo no ar.,{key} · Jump again in midair.
+SIDE_LEARN_DROP,{down} + {key} · Desça pela plataforma tracejada.,{down} + {key} · Drop through the dashed platform.
+SIDE_LEARN_WALL,{key} · Pule encostado na parede.,{key} · Jump against the wall.
+SIDE_LEARN_DASH,{key} · Faça um dash no ar.,{key} · Dash in the air.
+SIDE_LEARN_HIT,{key} · Acerte o lutador.,{key} · Hit the fighter.
+SIDE_LEARN_GUARD,{key} · Entre em guarda.,{key} · Take guard.
+SIDE_LEARN_RETURN,{key} · Apare um disparo vindo de trás.,{key} · Parry a bolt from behind.
+SIDE_LEARN_EVADE,{key} · Esquive na hora do disparo.,{key} · Evade as the bolt arrives.
+SIDE_LEARN_EXIT,{key} · Alcance a saída.,{key} · Reach the exit.
 HINT_SKIP,pular,skip
 HINT_CONFIRM,confirmar,confirm
 HINT_BACK,voltar,back

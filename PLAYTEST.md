@@ -906,3 +906,16 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | --- | --- | --- |
 | 49.1 | Jogar com a Haste e usar o forte de avanço | A lança recolhe baixa e estende reta na linha do rival, em vez de subir por cima da cabeça e descer |
 | 49.2 | Aprovar o protótipo e escolher quais fortes ganham pose própria | Cada escolhido vira uma task no fim da fila; recusa: a trilha sai de `lance.tres` |
+
+## 50. Bancada de Ação lateral (task 53)
+
+Abra `screens/side/side_lab.tscn` e execute a cena. A primeira opção inicia o tutorial, e Campo de teste entra na fase com dois lutadores e uma atiradora.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 50.1 | Pule duas vezes, atravesse a plataforma tracejada por baixo e depois desça pelo comando indicado | A altura da plataforma determina o pouso. A descida não consome o dash aéreo |
+| 50.2 | Pule encostado à parede com Garça e atravesse o abismo | O pulo lança na direção oposta à parede. A câmera deixa espaço para ver a próxima borda |
+| 50.3 | Avance contra os dois lutadores e depois recue segurando a direção | A trava suave orienta o ataque perto deles. Recuar conserva a direção pedida e cada rival recebe só um contato pelo mesmo golpe |
+| 50.4 | Passe por cima da atiradora, mantenha a frente e apare seu disparo pelas costas | A lâmina alcança as costas. O desvio comum inverte a linha e o perfeito mira a atiradora. Guarda fora da janela recebe o disparo |
+| 50.5 | Caia depois de marcar o checkpoint | Volta ao checkpoint e perde vida. Passe por todos os passos do tutorial para habilitar a saída |
+| 50.6 | Repita as instruções com controle e teclado remapeado e ative F3 | As dicas mostram os bindings atuais. F3 indica plataformas, raio, estados e alvos |

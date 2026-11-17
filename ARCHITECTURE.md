@@ -202,6 +202,12 @@ Os recursos de treino e SpaceDroneController da task 13 permanecem como fixtures
 
 Rotas `space` (seleção/briefing), `space_mission`, `space_result`, `space_upgrades` e `space_ships` usam telas em `screens/space/`; `space_training` sai do roteador. A tela superior compartilhada passa a `space_screen.tscn`. A oficina e o resultado usam a mesma composição de lista/detalhe da seleção. Recursos de treino da task 13 continuam como fixtures de fundação; nenhum menu temporário permanece. Arte e áudio são extensões das ferramentas, registrados em ASSETS. `tools/space/make_missions.py` regenera os cinco layouts e os dados de naves/armas; números da oficina ficam em `upgrades.tres`.
 
+### Ação lateral (task 53)
+
+A restrição X-5 mantém os scripts do duelo fora desta mudança. `SideSimulation`, em `side_action/`, deriva de `MatchSimulation` para usar estados, buffer, Vigor, Fluxo, eventos e resolvedores por par. O tick de fase recebe intenções externas, usa pools de capacidade fixa e trabalha com a geometria em `SideLevelData`. `SideSimulation.target_of` é o provedor do modo, com retorno nulo na ausência de inimigos. A chamada antiga `opponent_of` serve à compatibilidade dos estados do duelo e usa um alvo inativo fora do mundo quando não há inimigos. O núcleo do duelo conserva sua API e seu provedor atuais.
+
+`SideBodyResolver` usa caixas e coordenadas de mundo em u com Y positivo para cima. Identidades dos atores e as máscaras de contato por ataque ficam fixas durante a tentativa. O snapshot inclui avanço de fase, seleção de alvo, memória de contato, plataformas ignoradas e checkpoints. Combate e apresentação usam a faixa de índices dos atores para manter as fontes dos eventos estáveis. A tela monta os controladores e rig por lutador e lê os eventos do tick. Dados de calibração e fase em `data/side/`.
+
 ### Duelo
 
 - **`MatchSimulation`**: dono do tick. `step(intents)` avança 1/60 s: aplica intenções, máquina de estados dos lutadores, movimento, colisão de corpos, fases dos golpes, choques, acertos, poderes, projéteis, consequências, regeneração, fim de round. Acumula `CombatEvent` do tick.
