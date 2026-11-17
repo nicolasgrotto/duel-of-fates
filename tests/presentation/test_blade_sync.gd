@@ -23,8 +23,8 @@ func _blade_moves(data: CharacterData) -> Array[MoveData]:
 	for move in [data.heavy, data.forward_heavy, data.counter, data.aerial_light, data.aerial_heavy]:
 		if move != null:
 			moves.append(move)
-	if data.heavy.heavy_chain != null:
-		moves.append(data.heavy.heavy_chain)
+	if data.heavy.chained(ChainRoute.Trigger.HEAVY) != null:
+		moves.append(data.heavy.chained(ChainRoute.Trigger.HEAVY))
 	moves.append(BladeLockConfig.DISENGAGE_MOVE)
 	if data.ability != null and data.ability.move != null and data.ability.kind != AbilityData.Kind.STANCE:
 		moves.append(data.ability.move)

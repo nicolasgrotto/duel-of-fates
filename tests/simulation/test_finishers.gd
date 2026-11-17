@@ -317,8 +317,8 @@ func test_requirements_match_the_current_rule_on_every_pair() -> void:
 	for killer in fighters:
 		var moves: Array[MoveData] = [killer.heavy, killer.forward_heavy]
 		for move in [killer.heavy, killer.forward_heavy]:
-			if move != null and move.heavy_chain != null:
-				moves.append(move.heavy_chain)
+			if move != null and move.chained(ChainRoute.Trigger.HEAVY) != null:
+				moves.append(move.chained(ChainRoute.Trigger.HEAVY))
 		for move in moves:
 			if move == null or move.cinematic_finisher == Finisher.Kind.NONE:
 				continue

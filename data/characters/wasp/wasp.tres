@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/wasp.png" id="portrait"]
 [ext_resource type="Resource" path="res://data/styles/aggressive.tres" id="combat_style"]
 [ext_resource type="Resource" path="res://data/pose_tracks/wasp_scissor.tres" id="scissor_track"]
+[ext_resource type="Script" path="res://data/chain_route.gd" id="route_script"]
 
 [sub_resource type="Resource" id="wasp_light_1"]
 script = ExtResource("2_move")
@@ -162,6 +163,10 @@ cut = 2
 blade_hand = 2
 cinematic_finisher = 10
 
+[sub_resource type="Resource" id="wasp_heavy_chain_route"]
+script = ExtResource("route_script")
+move = SubResource("wasp_heavy_chain")
+
 [sub_resource type="Resource" id="wasp_heavy"]
 script = ExtResource("2_move")
 id = &"wasp_heavy"
@@ -187,7 +192,7 @@ finisher_limb = 1
 blade_angle_windup = -170.0
 blade_angle_strike = 40.0
 cut = 1
-heavy_chain = SubResource("wasp_heavy_chain")
+routes = Array[ExtResource("route_script")]([SubResource("wasp_heavy_chain_route")])
 blade_hand = 2
 cinematic_finisher = 10
 
@@ -216,7 +221,7 @@ finisher_limb = 2
 blade_angle_windup = -160.0
 blade_angle_strike = 60.0
 cut = 1
-heavy_chain = SubResource("wasp_heavy_chain")
+routes = Array[ExtResource("route_script")]([SubResource("wasp_heavy_chain_route")])
 blade_hand = 2
 cinematic_finisher = 10
 

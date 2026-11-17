@@ -80,7 +80,7 @@ func rows() -> Array:
 		[tr(_character.ability_key), special],
 		[tr(_character.trait_key), tr("MOVES_PASSIVE")],
 	]
-	if _character.heavy.heavy_chain != null:
+	if _character.heavy.chained(ChainRoute.Trigger.HEAVY) != null:
 		list.insert(2, [tr("MOVES_HEAVY_CHAIN"), "%s %s" % [heavy, heavy]])
 	if not _show_powers:
 		return list

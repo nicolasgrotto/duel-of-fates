@@ -354,8 +354,9 @@ func _try_technique(sim: MatchSimulation, me: FighterState, gap: float) -> bool:
 		return false
 	_schedule(Intent.Command.SPECIAL, Ticks.from_seconds(difficulty.attack_warning), 0, Plan.WAIT, 0, "technique " + String(technique.id))
 	_press_direction = 1 if pick == 0 else -1
-	if technique.follow_up != null:
-		_wants_follow_up = me.vigor >= technique.vigor_cost + technique.follow_up.vigor_cost and rng.randf() < profile.technique_bias
+	var follow_up: MoveData = technique.follow_up()
+	if follow_up != null:
+		_wants_follow_up = me.vigor >= technique.vigor_cost + follow_up.vigor_cost and rng.randf() < profile.technique_bias
 	return true
 
 
@@ -578,18 +579,18 @@ func _try_disengage(sim: MatchSimulation, me: FighterState, intent: Intent) -> b
 
 
 func _plan_heavy_chain(heavy: MoveData) -> void:
-	_wants_heavy_chain = heavy.heavy_chain != null and rng.randf() < profile.heavy_chain_ratio
+	_wants_heavy_chain = heavy.chained(ChainRoute.Trigger.HEAVY) != null and rng.randf() < profile.heavy_chain_ratio
 
 
 func _continue_chain(me: FighterState, intent: Intent) -> void:
 	if me.move == null:
 		return
-	if _wants_heavy_chain and me.move.heavy_chain != null and me.move_landed and me.move_phase == FighterState.Phase.RECOVERY:
+	if _wants_heavy_chain and me.move.chained(ChainRoute.Trigger.HEAVY) != null and me.move_landed and me.move_phase == FighterState.Phase.RECOVERY:
 		intent.press(Intent.Command.HEAVY)
 		_wants_heavy_chain = false
 		decision = "heavy sequence"
 		return
-	if _wants_follow_up and me.move.follow_up != null and me.move_phase == FighterState.Phase.RECOVERY:
+	if _wants_follow_up and me.move.follow_up() != null and me.move_phase == FighterState.Phase.RECOVERY:
 		intent.press(Intent.Command.SPECIAL)
 		_wants_follow_up = false
 		return

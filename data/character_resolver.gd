@@ -25,14 +25,24 @@ static func _pace(data: CharacterData, cadence: StyleCadence) -> void:
 	for move in data.light_chain:
 		chain.append(cadence.scaled(move, false))
 	data.light_chain = chain
-	var heavy: MoveData = cadence.scaled(data.heavy, true)
-	if heavy != null and heavy.heavy_chain != null:
-		if heavy == data.heavy:
-			heavy = heavy.duplicate() as MoveData
-		heavy.heavy_chain = cadence.scaled(heavy.heavy_chain, true)
-	data.heavy = heavy
-	data.forward_heavy = cadence.scaled(data.forward_heavy, true)
+	data.heavy = _paced_heavy(data.heavy, cadence)
+	data.forward_heavy = _paced_heavy(data.forward_heavy, cadence)
 	data.set_meta(PACED_META, true)
+
+
+static func _paced_heavy(move: MoveData, cadence: StyleCadence) -> MoveData:
+	var paced: MoveData = cadence.scaled(move, true)
+	if paced == null or paced.routes.is_empty():
+		return paced
+	if paced == move:
+		paced = move.duplicate() as MoveData
+	var routes: Array[ChainRoute] = []
+	for route in paced.routes:
+		var copy: ChainRoute = route.duplicate() as ChainRoute
+		copy.move = cadence.scaled(route.move, true)
+		routes.append(copy)
+	paced.routes = routes
+	return paced
 
 
 static func _layers(data: CharacterData) -> Array[StyleMoves]:

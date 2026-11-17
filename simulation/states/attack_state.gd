@@ -153,9 +153,7 @@ func _try_feint(sim: MatchSimulation, fighter: FighterState, move: MoveData) -> 
 
 func _try_chain(sim: MatchSimulation, fighter: FighterState) -> bool:
 	var move: MoveData = fighter.move
-	if _try_follow_up(sim, fighter, move):
-		return true
-	if _try_heavy_chain(sim, fighter, move):
+	if _try_routes(sim, fighter, move.routes):
 		return true
 	if move.kind != MoveData.Kind.LIGHT or not fighter.move_connected:
 		return false
@@ -170,29 +168,32 @@ func _try_chain(sim: MatchSimulation, fighter: FighterState) -> bool:
 	return true
 
 
-func _try_heavy_chain(sim: MatchSimulation, fighter: FighterState, move: MoveData) -> bool:
-	if move.heavy_chain == null or not fighter.move_landed:
-		return false
-	if fighter.buffered_action == FighterState.Action.HEAVY:
-		ActionStarter.consume(fighter)
-		fighter.heavy_chain_queued = true
-	if not fighter.heavy_chain_queued:
-		return false
-	var rival: FighterState = sim.opponent_of(fighter)
-	if not rival.is_alive() or rival.stun_ticks + Ticks.from_seconds(sim.config.heavy_chain_gap) > move.heavy_chain.startup_ticks():
-		return false
-	fighter.heavy_chain_queued = false
-	return ActionStarter.start_attack(sim, fighter, move.heavy_chain, fighter.chain_index + 1) == ActionStarter.Result.STARTED
+func _try_routes(sim: MatchSimulation, fighter: FighterState, routes: Array[ChainRoute]) -> bool:
+	for route in routes:
+		if _try_route(sim, fighter, route):
+			return true
+	return false
 
 
-func _try_follow_up(sim: MatchSimulation, fighter: FighterState, move: MoveData) -> bool:
-	if move.follow_up == null:
+func _try_route(sim: MatchSimulation, fighter: FighterState, route: ChainRoute) -> bool:
+	var next: MoveData = route.target(fighter.character)
+	if next == null or not route.opens_after(fighter):
 		return false
-	if not move.follow_up_auto:
-		if fighter.buffered_action != FighterState.Action.SPECIAL:
+	if route.trigger != ChainRoute.Trigger.AUTO:
+		if fighter.buffered_action == route.action():
+			ActionStarter.consume(fighter)
+			fighter.queued_route = route
+		elif fighter.queued_route != route:
 			return false
-		ActionStarter.consume(fighter)
-	return ActionStarter.start_attack(sim, fighter, move.follow_up, fighter.chain_index + 1) == ActionStarter.Result.STARTED
+	if route.leaves_gap and _rival_still_reeling(sim, fighter, next):
+		return false
+	fighter.queued_route = null
+	return ActionStarter.start_attack(sim, fighter, next, fighter.chain_index + 1) == ActionStarter.Result.STARTED
+
+
+func _rival_still_reeling(sim: MatchSimulation, fighter: FighterState, next: MoveData) -> bool:
+	var rival: FighterState = sim.opponent_of(fighter)
+	return not rival.is_alive() or rival.stun_ticks + Ticks.from_seconds(sim.config.heavy_chain_gap) > next.startup_ticks()
 
 
 func debug_lines(_sim: MatchSimulation, fighter: FighterState) -> PackedStringArray:

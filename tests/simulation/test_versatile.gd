@@ -132,7 +132,7 @@ func test_barrage_costs_vigor_fires_five_bolts_then_dashes_in() -> void:
 	_special(duel, 1)
 	assert_eq(duel.fighter(0).move, BARRAGE)
 	assert_almost(duel.fighter(0).vigor, vigor - BARRAGE.vigor_cost, 1.0)
-	assert_true(duel.step_until(func() -> bool: return duel.fighter(0).move == BARRAGE.follow_up, 60), "the dash follows on its own")
+	assert_true(duel.step_until(func() -> bool: return duel.fighter(0).move == BARRAGE.follow_up(), 60), "the dash follows on its own")
 	assert_eq(_bolt_ticks(duel).size(), BARRAGE.bolt.count)
 	assert_gt(duel.fighter(0).flow + 0.01, flow, "no flow is spent")
 	duel.step(40)

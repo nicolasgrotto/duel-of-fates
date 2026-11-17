@@ -141,12 +141,12 @@ func _disengage_cues(rival_heavy: int, hero_heavy: int) -> Array[ExhibitionCue]:
 
 
 func _heavy_chain(hero: CharacterData) -> Dictionary:
-	if hero.heavy.heavy_chain == null:
-		return _unavailable("heavy_chain", ["heavy_chain"], "no heavy chain (MoveData.heavy_chain)")
+	if hero.heavy.chained(ChainRoute.Trigger.HEAVY) == null:
+		return _unavailable("heavy_chain", ["heavy_chain"], "no heavy chain (heavy route in MoveData.routes)")
 	var cues: Array[ExhibitionCue] = [_cue(RIVAL, 0, Intent.Command.BLOCK, 0, LONG_HOLD), _cue(HERO, LEAD_IN, Intent.Command.HEAVY)]
 	for press in HEAVY_CHAIN_PRESSES:
 		cues.append(_cue(HERO, 2 * LEAD_IN + press * HEAVY_CHAIN_EVERY, Intent.Command.HEAVY))
-	return _scenario("heavy_chain", 70.0, LONG_HOLD, cues, {"heavy_chain": _move(hero.heavy.heavy_chain)})
+	return _scenario("heavy_chain", 70.0, LONG_HOLD, cues, {"heavy_chain": _move(hero.heavy.chained(ChainRoute.Trigger.HEAVY))})
 
 
 func _technique(state: String, hero: CharacterData, style: MoveData.TechniqueStyle) -> Dictionary:

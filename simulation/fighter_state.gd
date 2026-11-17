@@ -68,7 +68,7 @@ var phase_ticks: int = 0
 var move_hit_done: bool = false
 var move_connected: bool = false
 var move_landed: bool = false
-var heavy_chain_queued: bool = false
+var queued_route: ChainRoute
 var chain_index: int = 0
 var bolts_left: int = 0
 var bolt_ticks: int = 0
@@ -404,7 +404,7 @@ func clear_move() -> void:
 	move_hit_done = false
 	move_connected = false
 	move_landed = false
-	heavy_chain_queued = false
+	queued_route = null
 	armor_used = 0
 	charge_ticks = 0
 	charge_level = 0

@@ -117,7 +117,7 @@ Bloquear um rápido custa ~8 de Vigor ao defensor; um forte, ~30.
 
 - **Forte**: caro, lento, muito dano e knockback. Pode ser aparado por reação.
 - **Forte de avanço** (frente + forte): lunge maior, mais custo e mais recovery.
-- **Forte em sequência** (só personagens de pouco dano por golpe: Vespa e Haste; `MoveData.heavy_chain`): apertar forte de novo depois que o forte **acertou ou foi bloqueado** solta um segundo forte, uma única vez. Não abre em golpe no vazio, aparado ou cortado por choque. O segundo causa cerca de 60% do dano, custa cerca de 60% do Vigor e prepara bem mais rápido que o primeiro (0,18 a 0,2 s contra 0,32 s). **Não é combo garantido**: ele só sai quando o rival vai recuperar o controle pelo menos `CombatConfig.heavy_chain_gap` (0,1 s) antes da lâmina chegar, então dá para aparar, esquivar ou segurar a guarda. O forte de avanço também abre a sequência. Quem bloqueia os dois perde bastante Vigor; quem apara o segundo pune a recovery.
+- **Forte em sequência** (só personagens de pouco dano por golpe: Vespa e Haste; rota de forte em `MoveData.routes`): apertar forte de novo depois que o forte **acertou ou foi bloqueado** solta um segundo forte, uma única vez. Não abre em golpe no vazio, aparado ou cortado por choque. O segundo causa cerca de 60% do dano, custa cerca de 60% do Vigor e prepara bem mais rápido que o primeiro (0,18 a 0,2 s contra 0,32 s). **Não é combo garantido**: ele só sai quando o rival vai recuperar o controle pelo menos `CombatConfig.heavy_chain_gap` (0,1 s) antes da lâmina chegar, então dá para aparar, esquivar ou segurar a guarda. O forte de avanço também abre a sequência. Quem bloqueia os dois perde bastante Vigor; quem apara o segundo pune a recovery.
 - **Golpe aéreo**: rápido ou forte no ar, um por pulo, mantendo a trajetória. Não altera a velocidade vertical do alvo (sem juggle).
 
 ### Guarda
@@ -288,7 +288,7 @@ Os disparos da família vêm de golpes comuns com `MoveData.bolt` e seguem todas
 - **Recuo com disparo**: o golpe tem impulso negativo (`lunge` −110), então o corpo recua durante o ativo enquanto o disparo sai para a frente. É o "recuo que atira" da família, sem gancho novo na esquiva.
 - **Tiro de guarda** (`MoveData.from_guard`): com a guarda segura, Direção para frente + Habilidade dispara sem soltar a guarda antes. Bom contra avanços: o disparo cancela o avanço com corte ainda no startup, mas não um já no ativo.
 - **Prioridade da regra**: nenhum disparo da família interrompe o ativo de um golpe ou um golpe com armadura; o startup desarmado pode ser cancelado, uma vez a cada 0,6 s. A distância força o rival a fechar, e o fechar é que expõe.
-- **Técnicas de disparo comuns** (`MoveData.required_sidearm`): Rajada Desestabilizadora, Disparo duplo e Recuo com disparo exigem blaster; o editor de técnicas e a Galeria só as dão a quem tem um. A Rajada encadeia o avanço sozinha (`MoveData.follow_up_auto`). Nenhuma desequilibra além do tranco comum, com a mesma imunidade.
+- **Técnicas de disparo comuns** (`MoveData.required_sidearm`): Rajada Desestabilizadora, Disparo duplo e Recuo com disparo exigem blaster; o editor de técnicas e a Galeria só as dão a quem tem um. A Rajada encadeia o avanço sozinha (rota automática em `MoveData.routes`). Nenhuma desequilibra além do tranco comum, com a mesma imunidade.
 
 ### Ser atingido
 

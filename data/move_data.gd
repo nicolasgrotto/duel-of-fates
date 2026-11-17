@@ -53,9 +53,7 @@ enum TechniqueStyle { ARC, DASH, THROW, THRUST, RISING, FLURRY, LUNGE, PLUNGE, W
 @export var projectile_range: float = 0.0
 @export var projectile_size: float = 0.0
 @export var projectile_tier_scales: PackedFloat32Array = DEFAULT_PROJECTILE_TIER_SCALES
-@export var follow_up: MoveData
-@export var follow_up_auto: bool = false
-@export var heavy_chain: MoveData
+@export var routes: Array[ChainRoute] = []
 @export var from_guard: bool = false
 @export var required_sidearm: WeaponData.Sidearm = WeaponData.Sidearm.NONE
 @export var bolt: BoltData
@@ -125,3 +123,15 @@ func is_blade() -> bool:
 
 func can_clash() -> bool:
 	return is_blade() and not throws_blade and technique_style != TechniqueStyle.WAVE and technique_style != TechniqueStyle.SHOT
+
+
+func chained(trigger: ChainRoute.Trigger) -> MoveData:
+	for route in routes:
+		if route.trigger == trigger and route.move != null:
+			return route.move
+	return null
+
+
+func follow_up() -> MoveData:
+	var pressed: MoveData = chained(ChainRoute.Trigger.SPECIAL)
+	return pressed if pressed != null else chained(ChainRoute.Trigger.AUTO)
