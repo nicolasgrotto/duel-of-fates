@@ -41,4 +41,9 @@ A conversão está em `tools/art/pipeline/` (task 25). Ela tolera o que o gerado
 - **Paleta para o Pixelorama:** `python tools/art/pipeline/run.py gpl <id>` grava `art/palettes/<id>.gpl`.
 - **Referência:** `python tools/art/pipeline/run.py reference <id>` grava a pose atual em `art/reference/<id>/`.
 
+
+## Conferência de entrega (task 88)
+
+Depois do `run.py frames <id>`, o personagem passa pelo comando `standard` da ferramenta de inspeção (ART_DIRECTION, "Padrão de personagem novo"): altura e cabeça no quadro `guard` (a regra da cabeça espera a D2), olho de 1–2 px na âncora em todos os quadros com rosto, rosto sem Metal e com boca ou queixo escuro, rampa no traje, e as medidas das capturas (escala, sobras, ΔE, braços, empunhadura e representação). Um item reprovado volta para a fonte ou para o pipeline antes da integração.
+
 Revisar este arquivo a partir das lições do piloto.

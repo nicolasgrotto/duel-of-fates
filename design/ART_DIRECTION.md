@@ -133,6 +133,26 @@ Cada lutador tem um perfil anatômico (`FighterAnatomy`, `data/anatomy/<id>.tres
 - Os valores de hoje (braço 11 px e antebraço 10 px; Bastião e Forja 13 e 12) estão no perfil como estado atual, sem mudança visual; o alvo da tabela entra na correção dos braços (plano 01, 01-F2b).
 - Descrição de cada personagem em [content/CHARACTERS.md](../content/CHARACTERS.md).
 
+### Padrão de personagem novo (task 88, plano 03 §5.4)
+
+Todo personagem novo entra no duelo só depois de passar nestes itens pela ferramenta (`python tools/inspect/run.py standard id=<id> leftovers=<execução> arms=<execução> ghost=<execução> live=<execução>`, relatório em `build/inspect/standard/<id>.md`). A régua são as fontes do Codex: grade uniforme (bloco de 14,6–18,7 px, IoU ≥ 0,85 contra o manequim), olho legível, nariz e queixo em degraus de um bloco, boca de um bloco escuro e contorno de um bloco.
+
+| Item | Critério |
+| --- | --- |
+| Escala | 1 texel = 1 px da grade, sem reamostragem |
+| Altura | quadro `guard` de 85 a 108 px (em pé, 90–100; o Colosso chega a 108) |
+| Cabeça | **pendente da D2.** Medido do topo do cabelo à âncora `neck` no quadro `guard` (task 88): rostos descobertos do P18 de 13,5 a 18,5 px, mediana 15; o Colosso (Bastião 18,5, Forja 17,5) fica fora de 14–16 ±1. O texto de "~11 px" acima vale até a resposta |
+| Olho | 1×1 ou 2×1 px, ΔL* ≥ 25 contra a pele, não emissivo; no Eclipse, glifo fixo 2×1 emissivo |
+| Consistência do olho | mesma contagem em todos os quadros que mostram o rosto; ±1 px da âncora `eye` |
+| Pele e cabelo | rampa de três tons por slot no traje (D6) |
+| Rosto limpo | 0 px de Metal no rosto sem máscara declarada; boca ou queixo com ≥ 1 px escuro |
+| Matiz | ΔE (paleta × renderizado) ≤ 3 na luz neutra, sem o quadro `hit` |
+| Proporção | espessura do braço pelo perfil anatômico |
+| Ombro | ombro vivo × âncora ≤ 1 px; braço nunca acima da manga |
+| Empunhadura | mão-cabo 0 px (±1) |
+| Camadas | o que está pintado está em `painted_parts`; 0 sobras |
+| Representação | 0 ticks com duas representações no EV; % de corpo desenhado coerente ≥ 69,1% (D9) |
+
 ## Paleta
 
 ### Ambiente

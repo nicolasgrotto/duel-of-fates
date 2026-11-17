@@ -41,6 +41,10 @@ O terceiro tom entra **no fim da lista** do slot: o tom-base continua o 2º (`pa
 
 **Sem tom novo:** pele de Garça (0,8%), Vespa (2,9%), Sombra (2,3%) e Espelho (máscara), cabelo do Ancião (0%) e os cabelos com menos de ~30 px por quadro (Sombra, Brasa, Eco, Sombra Desperta) ou sem cabelo à mostra (Bastião, Espelho, Ceifador, Soberano); o Guardião já tinha 3 tons; o Predestinado Eclipse usa a arte original e fica como está. Total por lutador: 16 a 18 cores.
 
+### Personagem novo (task 88, plano 03 §5.4)
+
+A paleta de um personagem novo segue a regra acima (8 slots, até 16 cores) e entra com: rampa de três tons por slot no traje padrão e nos alternativos (D6; terceiro tom só onde a fonte tem massa tonal); olho no slot 7, escuro e não emissivo fora do Eclipse, glifo emissivo 2×1 no Eclipse; Metal nunca na pele do rosto, salvo máscara metálica declarada no pipeline (`frames.METAL_ON_SKIN`); ΔE ≤ 3 entre paleta e render na luz neutra. A conferência é o comando `standard` da ferramenta (ART_DIRECTION, "Padrão de personagem novo").
+
 ## Tema dos Caminhos (só interface)
 
 | Token | Aurora | Eclipse |

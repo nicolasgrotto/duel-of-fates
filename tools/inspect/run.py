@@ -11,6 +11,7 @@
   python tools/inspect/run.py live out=t01 [ids=P6]
   python tools/inspect/run.py ghost out=t01 [ids=P18]
   python tools/inspect/run.py arms out=t01 [ids=P18] [live=<execução com set=live>]
+  python tools/inspect/run.py standard id=guardian [leftovers=<execução>] [arms=<execução>] [ghost=<execução>] [live=<execução>]
 
 A captura roda a Godot com janela, passo fixo de 60 Hz e APPDATA numa pasta
 temporária, e confere que os saves do autor saem iguais. Saída em build/inspect/<out>/.
@@ -34,6 +35,7 @@ import live  # noqa: E402
 import ghost  # noqa: E402
 import arms  # noqa: E402
 import anchor_edit  # noqa: E402
+import standard  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "compare"))
 import compare  # noqa: E402
@@ -256,6 +258,15 @@ def run_anchor(args):
     return subprocess.call([sys.executable, PIPELINE, "anchors", identifier])
 
 
+def run_standard(args):
+    identifier = option(args.options, "id")
+    if not identifier:
+        print("give id=<character>", file=sys.stderr)
+        return 1
+    runs = {f"{key}_run": option(args.options, key) for key in ("leftovers", "arms", "ghost", "live")}
+    return report(standard.write(OUTPUT, identifier, runs))
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -293,6 +304,9 @@ def build_parser():
     limbs = commands.add_parser("arms", help="Rodada 1: braços, juntas, empunhaduras e tronco por personagem, JSON e resumo (captura com set=arms; live= acrescenta o IA20)")
     limbs.add_argument("options", nargs="*", help="out=, ids=, live=")
     limbs.set_defaults(handler=run_arms)
+    norm = commands.add_parser("standard", help="padrão de personagem novo (plano 03 §5.4): itens do quadro e da paleta, mais leftovers/measure, arms, ghost e live das execuções dadas")
+    norm.add_argument("options", nargs="*", help="id=, leftovers=, arms=, ghost=, live=")
+    norm.set_defaults(handler=run_standard)
     anchor = commands.add_parser("anchor", help="corrige uma âncora do quadro (tools/art/pipeline/anchor_corrections.json) e regrava o body_frames.tres pelo pipeline")
     anchor.add_argument("options", nargs="*", help="id=, frame=, neck=x,y, eye=x,y, shoulder_front=x,y, shoulder_back=x,y, eye_visible=0|1")
     anchor.set_defaults(handler=run_anchor)
