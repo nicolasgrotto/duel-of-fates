@@ -255,6 +255,15 @@ Task 15: a criação inclui **Coldre / Holster** como quarta linha do estilo, co
 - **Diálogo**: arena do encontro ao fundo, escurecida, com os dois duelistas; título do capítulo no alto; faixa escura embaixo com o nome de quem fala (destaque, espaçado) e a fala, com fade a cada linha. Narração sem nome.
 - **Final**: barras de letterbox, título do final em destaque e as falas do narrador surgindo uma a uma (1,6 s); confirmar adianta e depois volta ao hub.
 
+### Saga (proposta, task 52)
+
+Quando a campanha estiver jogável, **Jogar › História** abre um submenu com **História** e **Saga** na mesma composição de lista. Voltar devolve o foco a História em Jogar. A Saga volta a esse submenu com Saga em foco.
+
+- **Hub:** lista à esquerda, prévia e equipamento do protagonista à direita, com capítulo e próxima batida na linha de status. **Tutorial da Saga** vem primeiro, com **Continuar**, as telas de criação e progressão pertinentes, e **Voltar**. O tutorial usa uma partida de demonstração, com uma ação por passo e os comandos atuais de `ControlHints`.
+- **Briefing:** tipo de missão, objetivo obrigatório, equipamento disponível e condição de vitória. Na primeira entrada num modo ainda não experimentado, oferece o tutorial desse modo e a entrada direta na batida. O HUD de cada modo mantém a mesma composição da missão avulsa.
+- **Resultado:** objetivo cumprido ou motivo da falha. Ao vencer, **Continuar** avança. Ao falhar, aparecem **Tentar de novo** e **Voltar à Saga**. A retomada no hub identifica a batida que está pendente.
+- **Escolhas e epílogo:** opções de diálogo na lista do tema, com consequência imediata antes da confirmação. O epílogo reaproveita a apresentação dos finais da História. Títulos, objetivos, escolhas e estados entram nas tabelas PT/EN. A composição e os textos serão conferidos em 720p e 1080p quando houver o recorte jogável de [Saga](../content/SAGA.md).
+
 ### Treino, Tutorial e desafios
 
 - **Treino (fases 1 e 2)**: teclas de ferramenta F5 (comportamento do boneco: parado, em guarda, atacando, atirando com Poderes ligados, reproduzindo), F6 (gravar até 10 s dos comandos do jogador), F7 (reproduzir a gravação no boneco em loop) e F3 (caixas e estado). O rodapé mostra os comandos dos dois, os dados de quadro do último golpe do jogador (`Forte · bloqueado · −0,30 s`), o comportamento do boneco e o estado da gravação.
