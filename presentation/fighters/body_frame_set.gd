@@ -24,7 +24,7 @@ const STATE_CATEGORIES: Dictionary = {
 @export var hysteresis: float = 0.08
 @export var min_hold_seconds: float = 0.1
 @export var foot_follow_limit: float = 2.0
-@export var painted_parts: PackedStringArray = ["torso", "head", "hair", "thigh", "shin", "boot", "skirt"]
+@export var painted_parts: PackedStringArray
 @export var painted_cloth: Dictionary = {}
 
 func painted_cloth_fraction(cloth: String) -> float:

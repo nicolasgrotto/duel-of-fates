@@ -6,6 +6,7 @@ const SCALED_CAST: Array[StringName] = [&"wasp", &"heron", &"lynx", &"forge", &"
 const HERON_STYLE: int = 2
 const GUARD_SETTLE_TICKS: int = 4
 const KNOWN_INVERTED_TORSO_KEY: PackedStringArray = ["lynx/attack_1"]
+const BODY_PARTS: PackedStringArray = ["torso", "head", "hair", "thigh", "shin", "boot", "skirt"]
 
 
 func _texture() -> ImageTexture:
@@ -24,8 +25,14 @@ func _frame(id: StringName, key: PackedFloat32Array) -> BodyFrame:
 	return frame
 
 
-func _frames_with(keys: Array) -> BodyFrameSet:
+func _painted_body() -> BodyFrameSet:
 	var frames: BodyFrameSet = BodyFrameSet.new()
+	frames.painted_parts = BODY_PARTS.duplicate()
+	return frames
+
+
+func _frames_with(keys: Array) -> BodyFrameSet:
+	var frames: BodyFrameSet = _painted_body()
 	for index in keys.size():
 		frames.frames.append(_frame(StringName("f%d" % index), keys[index]))
 	return frames
@@ -87,8 +94,9 @@ func _shown_rig() -> FighterRig:
 	return rig
 
 
-func test_painted_parts_default_to_the_body_and_follow_the_written_list() -> void:
-	var plain: BodyFrameSet = BodyFrameSet.new()
+func test_painted_parts_follow_the_written_list() -> void:
+	assert_true(BodyFrameSet.new().painted_parts.is_empty(), "nothing is painted until the pipeline writes it")
+	var plain: BodyFrameSet = _painted_body()
 	plain.painted_parts.append("hood")
 	for part in ["torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood"]:
 		assert_true(plain.is_painted(part), part)
@@ -96,7 +104,7 @@ func test_painted_parts_default_to_the_body_and_follow_the_written_list() -> voi
 	var written: BodyFrameSet = BodyFrameSet.new()
 	written.painted_parts = PackedStringArray(["torso", "mask"])
 	assert_true(written.is_painted("mask"))
-	assert_false(written.is_painted("head"), "the written list replaces the default")
+	assert_false(written.is_painted("head"), "only the written parts count")
 	assert_true(written.fits(PackedStringArray(["mask"])))
 	assert_false(written.fits(PackedStringArray(["hair"])), "the costume hides the painted mask")
 	assert_true(plain.fits(PackedStringArray(["hood"])), "only the painted head covers decide the fit")
