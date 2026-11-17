@@ -18,3 +18,4 @@ finisher_pool = ExtResource("6_pool")
 ai_profile = ExtResource("7_ai")
 id = &"heavy"
 compatibility = Array[int]([1, 3, 3, 3, 0, 0])
+firm_guard = 0.1

@@ -59,5 +59,5 @@ func _advance_parry_window(sim: MatchSimulation, fighter: FighterState) -> void:
 
 func debug_lines(_sim: MatchSimulation, fighter: FighterState) -> PackedStringArray:
 	return PackedStringArray([
-		"parry %d  lockout %d  blockstun %d" % [fighter.parry_ticks, fighter.parry_lockout_ticks, fighter.stun_ticks],
+		"parry %d  lockout %d  blockstun %d  firm %.2f" % [fighter.parry_ticks, fighter.parry_lockout_ticks, fighter.stun_ticks, fighter.character.firm_guard()],
 	])

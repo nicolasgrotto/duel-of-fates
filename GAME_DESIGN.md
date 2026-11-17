@@ -424,6 +424,17 @@ A decisão 19 do plano 02 deixava o cancelamento da recuperação em acerto, só
 - **Resultado** (Garça, Difícil, 520 duelos por variante): sem cancelamento 63,7%; nos rápidos com a IA usando em 25% das sequências 66,0%, em 50% 67,9%, sempre 70,4%; só no último rápido, sempre, 71,9%. Qualquer forma fortalece o estilo que já fica acima da faixa no Difícil desde a cadência (Garça 61,0%, Ceifador 63,5%), e baixar o uso da IA só esconde a força, porque um jogador humano usaria sempre.
 - **Decisão do autor (20/11/2026):** retirado por ora; volta a ser avaliado depois do equilíbrio do elenco (task 108). A implementação avaliada fica guardada fora do jogo (`build/t94_cancel.patch`).
 
+### Variantes defensivas por estilo (02-F9.4, task 95)
+
+Cada estilo pode **defender de um jeito próprio** na guarda comum, sempre como dado do estilo e nunca mudando as janelas globais de parry e de Ira do `CombatConfig`, que as Operações também leem (plano 02, H.7).
+
+- **Por quê:** as diferenças defensivas eram só numéricas (janelas, custos) ou de habilidade; nenhum estilo defendia de outro jeito (achado G-D1).
+- **Pesado** (Bastião, Forja), primeiro: **guarda firme**. Um golpe de lâmina bloqueado deixa o Colosso menos tempo travado na guarda (`CombatStyleData.firm_guard`, segundos tirados do atordoamento de bloqueio do golpe). O Pesado sai da guarda antes do atacante terminar a recuperação e pune de perto, o que compensa a lentidão dos golpes dele. Não vale na quebra de guarda, no parry, contra disparos nem contra poderes. Soma-se ao traço do Bastião (não é empurrado e anda em guarda), que continua só dele.
+- **Valor:** 0,1 s (6 ticks; o rápido comum de 0,24 s de atordoamento de bloqueio cai para 0,14 s). **Resultado** pelo §10.4 (100 duelos por lado contra cada rival, sementes 92000+): Forja no Difícil de 27,3% para **31,5%**, no Normal de 30,3% para 29,6% (igual dentro do ruído); Bastião de 57,3% para 56,3% e de 48,7% para 47,1% (dentro da faixa). Golpes limpos e round iguais. A Forja continua abaixo da faixa por causa dos números dela (task 108). Varredura de 20 duelos: 0,04 s quase não muda; 0,08 e 0,12 s dão o mesmo ganho.
+- **Primeira tentativa, descartada:** a **guarda que repele** (o bloqueio empurrava o atacante para trás). Medida pelo §10.4 com distância 40, piorou os dois: Forja de 27,3% para 24,3% no Difícil e de 30,3% para 26,2% no Normal; Bastião de 57,3% para 52,0% e de 48,7% para 45,3%. O espaço ajudava o atacante a recomeçar e tirava do Pesado a punição de perto. O autor escolheu a guarda firme (20/11/2026).
+- **Continua:** empurrão de ombro vence a guarda; parry de rápido só por leitura; nada muda nas janelas de parry.
+- Técnico, Agressivo, Defensivo e Acrobático seguem sem variante até a aprovação do Pesado.
+
 ## 13. Sensação de impacto
 
 Valores que fazem parte da regra porque mudam o tempo do duelo:

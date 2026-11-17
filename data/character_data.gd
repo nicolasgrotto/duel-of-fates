@@ -103,3 +103,7 @@ enum LockStyle { BLADE, FLOW_HOLD }
 
 func light_routes() -> Array[ChainRoute]:
 	return combat_style.light_routes if combat_style != null else NO_ROUTES
+
+
+func firm_guard() -> float:
+	return combat_style.firm_guard if combat_style != null else 0.0

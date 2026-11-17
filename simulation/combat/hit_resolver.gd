@@ -165,12 +165,16 @@ static func _block(sim: MatchSimulation, attacker: FighterState, defender: Fight
 	sim.gain_flow(defender, config.flow.gain_on_block)
 	var event: CombatEvent = _event(sim, CombatEvent.Type.BLOCK, attacker, defender, move)
 	event.amount = cost
-	defender.stun_ticks = Ticks.from_seconds(move.blockstun)
+	defender.stun_ticks = _blockstun(defender, move)
 	if not defender.character.block_push_immune:
 		var push: float = move.block_push / defender.defense_multiplier
 		defender.vx = CombatGeometry.away_from(attacker, defender) * _knockback(sim, attacker, push)
 	event.hitstop_ticks = sim.freeze_pair(attacker, defender, config.hitstop_block)
 	event.frame_advantage = defender.stun_ticks - attacker.ticks_left_in_move()
+
+
+static func _blockstun(defender: FighterState, move: MoveData) -> int:
+	return maxi(Ticks.from_seconds(move.blockstun - defender.character.firm_guard()), 0)
 
 
 static func _guard_gives_way(defender: FighterState, cost: float) -> bool:
