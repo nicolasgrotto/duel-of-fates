@@ -87,19 +87,19 @@ func _shown_rig() -> FighterRig:
 	return rig
 
 
-func test_painted_parts_join_the_legacy_parts_and_the_baked_covers() -> void:
-	var legacy: BodyFrameSet = BodyFrameSet.new()
-	legacy.baked_parts = PackedStringArray(["hood"])
+func test_painted_parts_default_to_the_body_and_follow_the_written_list() -> void:
+	var plain: BodyFrameSet = BodyFrameSet.new()
+	plain.painted_parts.append("hood")
 	for part in ["torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood"]:
-		assert_true(legacy.is_painted(part), part)
-	assert_false(legacy.is_painted("upper_arm"))
+		assert_true(plain.is_painted(part), part)
+	assert_false(plain.is_painted("upper_arm"))
 	var written: BodyFrameSet = BodyFrameSet.new()
 	written.painted_parts = PackedStringArray(["torso", "mask"])
 	assert_true(written.is_painted("mask"))
-	assert_false(written.is_painted("head"), "the written field wins over the legacy lists")
+	assert_false(written.is_painted("head"), "the written list replaces the default")
 	assert_true(written.fits(PackedStringArray(["mask"])))
 	assert_false(written.fits(PackedStringArray(["hair"])), "the costume hides the painted mask")
-	assert_true(legacy.fits(PackedStringArray(["hood"])), "only the painted head covers decide the fit")
+	assert_true(plain.fits(PackedStringArray(["hood"])), "only the painted head covers decide the fit")
 
 
 func test_every_drawn_frame_set_writes_its_painted_parts() -> void:
@@ -108,7 +108,6 @@ func test_every_drawn_frame_set_writes_its_painted_parts() -> void:
 		if frames == null:
 			continue
 		assert_false(frames.painted_parts.is_empty(), String(id))
-		assert_true(frames.baked_parts.is_empty(), "%s keeps no legacy covers" % id)
 		for part in ["torso", "head", "hair", "thigh", "shin", "boot", "skirt"]:
 			assert_true(frames.painted_parts.has(part), "%s paints %s" % [id, part])
 
@@ -325,7 +324,7 @@ func test_the_frame_follows_the_live_feet_within_a_limit() -> void:
 
 func test_costume_without_a_baked_head_cover_keeps_the_rig() -> void:
 	var frames: BodyFrameSet = _frames_with([PackedFloat32Array([0, 0, 0, 0, 0, 0])])
-	frames.baked_parts = PackedStringArray(["hood"])
+	frames.painted_parts.append("hood")
 	assert_true(frames.fits(PackedStringArray(["hood", "hair"])))
 	assert_false(frames.fits(PackedStringArray(["hair"])), "the costume hides the hood painted on the body")
 	var data: CharacterData = (load(CharacterRoster.path(&"shadow")) as CharacterData).duplicate()

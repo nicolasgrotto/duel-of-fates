@@ -19,36 +19,20 @@ const STATE_CATEGORIES: Dictionary = {
 }
 
 @export var frames: Array[BodyFrame] = []
-@export var parts: Array[String] = ["torso", "head", "hair", "thigh", "shin", "boot", "skirt"]
 @export var match_limit: float = 1.2
 @export var category_limits: Dictionary = {&"guard": 1.15, &"walk": 0.6, &"attack": 1.2, &"defense": 0.9, &"hit": 1.2, &"dodge": 1.2}
 @export var hysteresis: float = 0.08
 @export var min_hold_seconds: float = 0.1
 @export var foot_follow_limit: float = 2.0
-@export var baked_parts: PackedStringArray
-@export var painted_parts: PackedStringArray
+@export var painted_parts: PackedStringArray = ["torso", "head", "hair", "thigh", "shin", "boot", "skirt"]
 @export var painted_cloth: Dictionary = {}
-
-var _legacy_painted: PackedStringArray
-
-
-func painted() -> PackedStringArray:
-	if not painted_parts.is_empty():
-		return painted_parts
-	if _legacy_painted.is_empty():
-		_legacy_painted = PackedStringArray(parts)
-		for part in baked_parts:
-			if not _legacy_painted.has(part):
-				_legacy_painted.append(part)
-	return _legacy_painted
-
 
 func painted_cloth_fraction(cloth: String) -> float:
 	return clampf(float(painted_cloth.get(cloth, 0.0)), 0.0, 1.0)
 
 
 func is_painted(part: String) -> bool:
-	return painted().has(part)
+	return painted_parts.has(part)
 
 
 func fits(visible_parts: PackedStringArray) -> bool:
