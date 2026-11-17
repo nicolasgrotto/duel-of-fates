@@ -17,6 +17,7 @@ SKIN, METAL, EYES = 3, 5, 7
 SLOTS = 7
 GUARD_HEIGHT = (85, 108)
 HEAD_RANGE = (13.0, 17.0)
+COLOSSUS_HEAD_MAX = 20.0
 MIN_EYE_CONTRAST = 25.0
 EYE_ANCHOR_LIMIT = 1.0
 MAX_DELTA_E = 3.0
@@ -74,7 +75,7 @@ def character(identifier):
     ramp = re.search(r"ramp = PackedColorArray\(([^)]*)\)", text)
     return {
         "colors": colors, "ramp": bool(ramp and ramp.group(1).strip()),
-        "eclipse": "eclipse_eyes = true" in text, "metal_mask": identifier in frames_module.METAL_ON_SKIN,
+        "eclipse": "eclipse_eyes = true" in text, "colossus": "families/colossus.tres" in text, "metal_mask": identifier in frames_module.METAL_ON_SKIN,
     }
 
 
@@ -91,10 +92,11 @@ def frame_items(identifier):
     low, high = GUARD_HEIGHT
     covered = [part for part in COVERS if part in painted]
     head = guard["neck"][1] - int(np.argmax(alpha.any(axis=1)))
+    head_max = COLOSSUS_HEAD_MAX if data["colossus"] else HEAD_RANGE[1]
     items = [
         _item("Altura", low <= height <= high, f"{height} px", f"quadro `guard` {low}–{high} px"),
-        _item("Cabeça", None if covered else HEAD_RANGE[0] <= head <= HEAD_RANGE[1], f"{head:.1f} px",
-              "D2 pendente: 14–16 px ±1 do topo do cabelo à âncora `neck`", "rosto coberto" if covered else "regra da D2 ainda não respondida"),
+        _item("Cabeça", None if covered else HEAD_RANGE[0] <= head <= head_max, f"{head:.1f} px",
+              "D2: 14–16 px ±1 do topo do cabelo à âncora `neck`; Colosso até 19", "rosto coberto" if covered else ""),
     ]
     counts, emissive, offsets, metal, dark = {}, {}, [], 0, []
     for name, shot in shots.items():
