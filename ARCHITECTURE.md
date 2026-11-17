@@ -596,6 +596,18 @@ godot --headless --path . --script res://tools/simulate.gd -- --duels 100 --diff
 - **Travessias das lições** (`tests/modes/test_lesson_traversal.gd`, plano 02 §6 02-F0i): Tutorial e Treinos guiados (`guided_evade`, `guided_exhaustion`, `guided_lock`) atravessados headless do primeiro passo ao fechamento, com o mesmo duelo do `LessonMode` (Guardião × Sombra, `endless`, sem poderes), o boneco real (`DummyController`, semente 7) e o `LessonTracker` contando os eventos. Um jogador roteirizado por objetivo do passo (`_drive`) só produz intenções: aproxima, ataca, segura guarda, toca guarda 2 ticks antes do ativo, evade 3 ticks antes, gira de perto, abre e vence a disputa. Cada passo tem limite de 1800 ticks; o teste confere a ordem dos passos visitados, o fim da lição e a repetição idêntica. As exibições (`exhibition.tres`, `showcase.tres`) seguem cobertas por `tests/modes/test_exhibition.gd` (cada luta termina na finalização esperada).
 - **Fonte única do elenco** (`data/character_roster.gd`, `CharacterRoster`; plano 02 §6 02-F0f): `DUEL_CAST` (os 13 do Duelo e da matriz, na ordem da matriz), `SECRET_CAST` (Soberano, Ancião, Predestinado), `IDS = DUEL_CAST + SECRET_CAST` (16) e `VARIANTS` (Sombra Desperta, Predestinado Eclipse). `DuelMode.CAST`, a matriz de `tools/simulate.gd` e `tests/simulation/test_cast.gd` (`IDS + VARIANTS`) leem daí; mudar a ordem de `DUEL_CAST` muda as sementes da matriz (`a.hash()`) e a ordem de `IDS` muda a tabela de ouro das finalizações.
 
+## Grafo do projeto (graphify)
+
+Ferramenta só de desenvolvimento, fora do jogo e do build: [graphify](https://pypi.org/project/graphifyy/) (`graphifyy`, MIT) com o adaptador [graphify-godot](https://codeberg.org/Drathal/graphify-godot) (MIT), que acrescenta leitores de `.gd`, `.tscn` e `.tres`. Gera em `graphify-out/` (fora do git) um grafo de classes, funções, cenas, recursos e documentos para agentes navegarem o projeto.
+
+```
+pip install graphifyy git+https://codeberg.org/Drathal/graphify-godot.git
+bash tools/graph/update_graph.sh
+```
+
+- O script existe porque o adaptador se registra só no processo atual, e o graphify 0.9 no Windows perde esse registro duas vezes: ao se reiniciar para fixar `PYTHONHASHSEED` e ao abrir processos auxiliares de extração. O script fixa `PYTHONHASHSEED=0` e `GRAPHIFY_MAX_WORKERS=1`. Por isso `graphify update` e `/graphify` puros não servem aqui.
+- `.graphifyignore` deixa de fora `assets/`, `art/`, `addons/`, `build/`, `localization/`, mídia e `tests/` (os helpers de teste dominavam os nós centrais).
+
 ## Ferramenta de inspeção
 
 `tools/inspect/` (plano 03, seção 5.3; fila de emergência, tasks 01–10) captura o jogo em execução para conferir composição, quadros e rostos, sem alterar nenhum arquivo do jogo. Saída só em `build/inspect/<execução>/`, fora do git. Outras tasks só acrescentam modos, com aviso no ROADMAP.

@@ -1,0 +1,37 @@
+# Godot cache, local exports and agent workspaces
+.godot/
+build/
+.claude/
+.codex/
+.preview/
+graphify-out/
+
+# Third-party editor add-on
+addons/
+
+# Binary assets and generated art pipeline
+assets/
+art/
+docs/art-briefs/
+*.png
+*.jpg
+*.webp
+*.svg
+*.ogg
+*.wav
+*.mp3
+*.import
+*.uid
+
+# Generated data: goldens, translations, tool fixtures
+tests/golden/
+localization/
+tools/art/*.json
+tools/audio/*.json
+
+# CI and local templates
+.github/
+AGENTS.md.example
+
+# Test suite dominates hub ranking; search tests directly
+tests/

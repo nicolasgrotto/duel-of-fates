@@ -37,3 +37,6 @@ desktop.ini
 .DS_Store
 *.tmp
 *.zip
+
+# Local knowledge graph (graphify)
+graphify-out/
