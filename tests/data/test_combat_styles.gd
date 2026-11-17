@@ -100,7 +100,8 @@ func test_the_cast_keeps_every_value_as_an_override_except_the_inherited_slots()
 		var inherited: Array = INHERITED_SLOTS.get(id, [])
 		for slot in StyleMoves.SLOTS:
 			assert_eq(StyleMoves.is_unset(source.get(slot)), inherited.has(slot), "%s %s" % [id, slot])
-		if inherited.is_empty():
+		var paced: bool = source.combat_style.cadence != null and not source.combat_style.cadence.is_neutral()
+		if inherited.is_empty() and not paced:
 			assert_true(is_same(CharacterResolver.resolve(source), source), String(id))
 
 

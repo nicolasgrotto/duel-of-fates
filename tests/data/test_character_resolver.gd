@@ -19,9 +19,20 @@ func test_a_character_without_a_style_resolves_to_itself() -> void:
 	assert_true(CharacterResolver.resolve(null) == null)
 
 
+func _paced(character: CharacterData) -> bool:
+	var cadence: StyleCadence = character.combat_style.cadence
+	return cadence != null and not cadence.is_neutral()
+
+
+func _same_move(resolved: Variant, expected: Variant) -> bool:
+	if resolved is Array and expected is Array:
+		return (resolved as Array).map(func(move: MoveData) -> StringName: return move.id) == (expected as Array).map(func(move: MoveData) -> StringName: return move.id)
+	return resolved is MoveData and expected is MoveData and (resolved as MoveData).id == (expected as MoveData).id
+
+
 func test_a_character_the_style_fills_nothing_resolves_to_itself() -> void:
 	for character in _every_character():
-		if not character.combat_style.fills(character):
+		if not character.combat_style.fills(character) and not _paced(character):
 			assert_true(is_same(CharacterResolver.resolve(character), character), String(character.id))
 
 
@@ -45,7 +56,10 @@ func test_the_ai_reads_the_same_slots_after_resolution() -> void:
 			var expected: Variant = character.get(slot)
 			if StyleMoves.SLOTS.has(slot) and StyleMoves.is_unset(expected):
 				expected = character.combat_style.get(slot)
-			assert_true(is_same(resolved.get(slot), expected) or resolved.get(slot) == expected, "%s %s" % [character.id, slot])
+			var same: bool = is_same(resolved.get(slot), expected) or resolved.get(slot) == expected
+			if _paced(character) and StyleMoves.SLOTS.has(slot):
+				same = same or _same_move(resolved.get(slot), expected)
+			assert_true(same, "%s %s" % [character.id, slot])
 			assert_false(StyleMoves.SLOTS.has(slot) and StyleMoves.is_unset(resolved.get(slot)), "%s %s empty" % [character.id, slot])
 
 
@@ -69,5 +83,5 @@ func test_the_protagonist_starts_from_the_resolved_style_character() -> void:
 		var campaign: StoryCampaign = StoryCampaign.create("Teste", 0, style, 0, 0, 1)
 		var source: CharacterData = CharacterResolver.resolve(campaign.style_character())
 		var hero: CharacterData = campaign.protagonist()
-		assert_true(is_same(hero.heavy, source.heavy), "style %d" % style)
-		assert_true(is_same(hero.light_chain, source.light_chain) or hero.light_chain == source.light_chain, "style %d" % style)
+		assert_eq(CanonicalState.of_resource(hero.heavy), CanonicalState.of_resource(source.heavy), "style %d" % style)
+		assert_eq(hero.light_chain.map(CanonicalState.of_resource), source.light_chain.map(CanonicalState.of_resource), "style %d" % style)

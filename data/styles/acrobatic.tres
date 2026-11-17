@@ -7,6 +7,12 @@
 [ext_resource type="Resource" path="res://data/characters/common/aerial_heavy.tres" id="5_aerial_heavy"]
 [ext_resource type="Resource" path="res://data/finisher_pools/dancer.tres" id="6_pool"]
 [ext_resource type="Resource" path="res://data/characters/heron/heron_ai.tres" id="7_ai"]
+[ext_resource type="Script" path="res://data/style_cadence.gd" id="cadence_script"]
+
+[sub_resource type="Resource" id="cadence"]
+script = ExtResource("cadence_script")
+light = Vector3(0.9, 1, 1.8)
+heavy = Vector3(0.95, 1, 1.7)
 
 [resource]
 script = ExtResource("1_script")
@@ -18,3 +24,4 @@ finisher_pool = ExtResource("6_pool")
 ai_profile = ExtResource("7_ai")
 id = &"acrobatic"
 compatibility = Array[int]([1, 0, 0, 2, 1, 0])
+cadence = SubResource("cadence")

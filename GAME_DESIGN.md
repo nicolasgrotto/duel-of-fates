@@ -396,6 +396,15 @@ Seis atributos: **Vida, Vigor, Lâmina, Defesa, Agilidade, Fluxo**.
 - Ordem de aplicação de dano de lâmina: dano base → bônus de punição → carga → ponto doce → exaustão → Ira de quem ataca → Ira de quem defende → armadura.
 - O balanceamento é medido com simulações IA contra IA sem gráficos (ver ARCHITECTURE.md): taxa de vitória por par de personagens, golpes até o K.O., duração do round.
 
+### Cadência por estilo (02-F9.1, task 92)
+
+Cada estilo de combate pode ter uma **cadência**: multiplicadores de preparação, ativo e recuperação para os rápidos e para os fortes (forte, forte em sequência, forte de avanço) dos seus membros. A cadência vale para os golpes do próprio personagem; golpes comuns (contra-ataque, empurrão, aéreos, desengajamento) não mudam. Os tempos resultantes caem em ticks inteiros.
+
+- **Por quê:** hoje todos os estilos têm o mesmo ritmo de golpe; a diferença de jogo vinha só dos números de cada personagem. A cadência dá ritmo de estilo sem regra nova.
+- **Um estilo por vez** (PC.9), cada um com equilíbrio pelo método do plano 02 §10.4 e aprovação do autor antes do próximo.
+- **Acrobático** (Garça, Ceifador), primeiro: **entra rápido e fica exposto** — rápidos com preparação ×0,9 e recuperação ×1,8; fortes com preparação ×0,95 e recuperação ×1,7. Os dois eram os mais fortes da matriz (73,6% e 78,5% no Difícil); a recuperação longa dá ao rival a janela de punição que o estilo acrobático compensa com mobilidade. Em ticks, o rápido sai de 6 para 5 de preparação e de 12 para 22 de recuperação; o forte, de 19 para 18 e de 25 para 43. Medido pelo §10.4 (200 duelos por par, metade em cada lado, semente 92000), o agregado caiu de 70,4% para 61,4% (Garça) e de 71,6% para 62,7% (Ceifador) no Difícil, e de 71,1% para 56,5% e de 71,7% para 57,0% no Normal; 7,8–8,6 golpes limpos até o K.O.; round de 11–13 s. A recuperação é o que pesa: na varredura, preparar mais rápido devolve uns 4 pontos e recuperar acima de ×1,8 quase não muda o resultado. Os pares que seguem fora da faixa são contra Sombra, Lança, Brasa, Forja e Eco (acima de 60%) e contra o Lince (abaixo de 40%), que ficam fora ou dentro com qualquer cadência medida: é desequilíbrio desses personagens, não do estilo.
+- Técnico, Agressivo, Defensivo e Pesado seguem sem cadência até a aprovação do Acrobático.
+
 ## 13. Sensação de impacto
 
 Valores que fazem parte da regra porque mudam o tempo do duelo:
