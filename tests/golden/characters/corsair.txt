@@ -866,6 +866,7 @@ technique_forward.routes.0.move.vigor_cost = 0.000000000
 technique_forward.routes.0.move.wound_limb = 0
 technique_forward.routes.0.needs_contact = false
 technique_forward.routes.0.own_heavy = false
+technique_forward.routes.0.to_link = -1
 technique_forward.routes.0.trigger = 3
 technique_forward.shot_count = 1
 technique_forward.shot_interval = 0.120000000
