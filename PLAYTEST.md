@@ -906,3 +906,14 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | --- | --- | --- |
 | 49.1 | Jogar com a Haste e usar o forte de avanço | A lança recolhe baixa e estende reta na linha do rival, em vez de subir por cima da cabeça e descer |
 | 49.2 | Aprovar o protótipo e escolher quais fortes ganham pose própria | Cada escolhido vira uma task no fim da fila; recusa: a trilha sai de `lance.tres` |
+
+## 50. Corpo desenhado no pulo e nos poderes (task 99, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 50.1 | Pular e dar pulo duplo com Guardião, Garça, Vespa e Bastião | O corpo continua desenhado no ar, sem trocar para o modelo antigo; no alto do pulo aparece o quadro de esquiva (pernas recolhidas), na subida e na descida um quadro de ataque |
+| 50.2 | Lançar e segurar um poder (Raio, Estrangular, Puxar) com a Sombra, o Soberano e o Eco | O corpo fica desenhado na postura de guarda enquanto o braço lança |
+| 50.3 | Jogar com a Sombra Desperta: pular, lançar poder, levar um forte | A máscara aparece em todos os momentos, também quando o corpo cai no manequim |
+| 50.4 | Esquiva aérea (cambalhota no ar) | Continua no manequim: nenhum quadro existente cabe; quadro novo só por D9 |
+| 50.5 | Levar um forte da Sombra | Nos primeiros instantes do tranco o corpo ainda pode cair no manequim (ajuste do clipe na task 117) |
+| 50.6 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `JUMPING`, `CASTING` e `CHANNELING` de `BodyFrameSet.STATE_CATEGORIES` volta ao manequim nesses estados |
