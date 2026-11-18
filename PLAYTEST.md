@@ -988,3 +988,11 @@ Execute `screens/side/side_screen.tscn` para abrir diretamente o Campo de teste 
 | 57.7 | Voltar ao Hangar após a missão espacial | Os pontos e os componentes são do Hangar da Saga |
 
 Os pilotos de validação passaram pelas oito batidas em Aurora com lâmina e em Eclipse com blaster. As folhas de contato documentam os dois percursos em 1280×720 e 1920×1080. A travessia de Ação lateral foi exercitada com os quatro estilos iniciais da História.
+
+## 58. Forte de avanço do Agressor (task 104, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 58.1 | Jogar com a Sombra e a Sombra Desperta e usar o forte de avanço | A lâmina baixa pela frente até a guarda baixa, sobe em diagonal no avanço e termina alta |
+| 58.2 | Levar esse golpe | A vítima ainda reage como a um corte de cima (o golpe continua marcado como descendente na simulação; mudar exige decisão) |
+| 58.3 | Aprovar, pedir ajuste ou recusar | Recusa: tirar a linha `pose_track` do forte de avanço em `shadow.tres` e `awakened_shadow.tres` |
