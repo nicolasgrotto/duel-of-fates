@@ -44,6 +44,11 @@ func _until_split(stage: Stage, hero_id: StringName, scenario: Dictionary, folde
 	return played
 
 
+static func _spend_slow_motion(stage: Stage) -> void:
+	var runner: TickRunner = stage.screen._runner
+	runner._slow_left = maxf(runner._slow_left - Ticks.DELTA, 0.0)
+
+
 func _target_kind(role: String) -> String:
 	if role != "executor" or wanted == HEAD or wanted == SPLIT:
 		return ""
@@ -81,6 +86,7 @@ func _play(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: Stri
 	var kind: String = "NONE"
 	for tick in scenario["ticks"] + SAMPLE_TICKS:
 		await stage.tick()
+		_spend_slow_motion(stage)
 		var victim: int = _victim(stage)
 		if started < 0 and victim >= 0:
 			started = tick
