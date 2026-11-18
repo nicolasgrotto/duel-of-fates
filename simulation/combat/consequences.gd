@@ -57,6 +57,9 @@ static func family_finisher(sim: MatchSimulation, killer: FighterState, victim: 
 	var catalog: FinisherCatalog = Finisher.catalog()
 	var options: Array[Finisher.Kind] = [base]
 	options.append_array(pool.kinds())
+	for kind in catalog.offered_to(killer.character.weapon.kind):
+		if not options.has(kind):
+			options.append(kind)
 	options = options.filter(func(kind: Finisher.Kind) -> bool: return catalog.accepts(kind, killer.character, victim.character, move))
 	if options.is_empty():
 		return base

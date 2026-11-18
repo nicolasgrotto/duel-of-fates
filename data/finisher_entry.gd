@@ -9,6 +9,7 @@ const NAME_KEY_PREFIX: String = "FINISHER_"
 @export var requirements: FinisherRequirements
 @export var staging: Staging = Staging.NONE
 @export var long_ko: bool = false
+@export var offered_weapons: Array[WeaponData.Kind] = []
 
 
 func kind() -> Finisher.Kind:
@@ -17,6 +18,10 @@ func kind() -> Finisher.Kind:
 
 func name_key() -> String:
 	return NAME_KEY_PREFIX + String(id).to_upper()
+
+
+func offered_to(weapon: WeaponData.Kind) -> bool:
+	return offered_weapons.has(weapon)
 
 
 func is_staged() -> bool:

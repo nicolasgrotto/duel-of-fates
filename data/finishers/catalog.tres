@@ -268,7 +268,7 @@ staging = 2
 
 [sub_resource type="Resource" id="req_overhead"]
 script = ExtResource("requirements_script")
-killer_weapons = Array[int]([0])
+killer_weapons = Array[int]([0, 2, 3])
 move_kinds = Array[int]([1])
 
 [sub_resource type="Resource" id="entry_overhead"]
@@ -276,6 +276,7 @@ script = ExtResource("entry_script")
 id = &"overhead"
 requirements = SubResource("req_overhead")
 staging = 1
+offered_weapons = Array[int]([2, 3])
 
 [sub_resource type="Resource" id="req_precise_sentence"]
 script = ExtResource("requirements_script")

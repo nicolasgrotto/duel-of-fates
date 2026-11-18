@@ -499,3 +499,21 @@ func test_twin_blades_is_never_drawn_against_a_non_single_blade() -> void:
 		duel.step(tick_offset)
 		assert_ne(_heavy(duel, false)["finisher"], Finisher.Kind.TWIN_BLADES)
 
+
+
+func test_the_overhead_execution_is_offered_to_lance_and_staff_only() -> void:
+	assert_eq(Finisher.catalog().offered_to(WeaponData.Kind.LANCE), [Finisher.Kind.OVERHEAD] as Array[Finisher.Kind])
+	assert_eq(Finisher.catalog().offered_to(WeaponData.Kind.STAFF), [Finisher.Kind.OVERHEAD] as Array[Finisher.Kind])
+	assert_true(Finisher.catalog().offered_to(WeaponData.Kind.SINGLE).is_empty())
+	for id in [&"lance", &"reaper"]:
+		var drawn: Dictionary = {}
+		for tick_offset in 24:
+			var duel: DuelFixture = _duel(id, &"shadow", 1, true, false)
+			duel.step(tick_offset)
+			drawn[_heavy(duel, false)["finisher"]] = true
+		assert_true(drawn.has(Finisher.Kind.OVERHEAD), "%s draws the overhead execution" % id)
+	for id in [&"mirror", &"sovereign"]:
+		for tick_offset in 24:
+			var duel: DuelFixture = _duel(id, &"shadow", 1, true, false)
+			duel.step(tick_offset)
+			assert_ne(_heavy(duel, false)["finisher"], Finisher.Kind.OVERHEAD, "%s keeps its fencer draw" % id)

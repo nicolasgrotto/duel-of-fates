@@ -22,6 +22,14 @@ func accepts(kind: Finisher.Kind, killer: CharacterData, victim: CharacterData, 
 	return found != null and found.requirements.accepts(killer, victim, move)
 
 
+func offered_to(weapon: WeaponData.Kind) -> Array[Finisher.Kind]:
+	var found: Array[Finisher.Kind] = []
+	for item in entries:
+		if item.offered_to(weapon):
+			found.append(item.kind())
+	return found
+
+
 func suits_victim(kind: Finisher.Kind, victim: CharacterData) -> bool:
 	var found: FinisherEntry = entry(kind)
 	return found == null or found.requirements.accepts_victim(victim)
