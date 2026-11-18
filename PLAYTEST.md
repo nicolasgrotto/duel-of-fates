@@ -943,3 +943,11 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 53.1 | Vencer a luta decisiva com o forte de avanço do Ceifador várias vezes | Às vezes sai o Giro: o Ceifador gira o bastão na mão, as duas lâminas passam, ele cruza por trás da vítima e corta |
 | 53.2 | Vencer com o forte parado do Ceifador | O Giro nunca sai (só no forte de avanço) |
 | 53.3 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `STAFF` e `offered_weapons` da entrada `whirl` do catálogo |
+
+## 54. Forte de avanço do Colosso (task 103, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 54.1 | Jogar com Bastião e Forja e usar o forte de avanço | A lâmina carrega sobre o ombro logo no começo e desce em diagonal com o corpo inteiro acompanhando, sem giro |
+| 54.2 | Acertar e ser bloqueado com esse golpe | O contato acontece na descida; o corpo continua desenhado o golpe inteiro |
+| 54.3 | Aprovar, pedir ajuste ou recusar | Recusa: tirar a linha `pose_track` do forte de avanço em `bastion.tres` e `forge.tres` |
