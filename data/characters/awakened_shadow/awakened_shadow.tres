@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_strike.png" id="blade_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/awakened_shadow.png" id="portrait"]
 [ext_resource type="Resource" path="res://data/styles/aggressive.tres" id="combat_style"]
+[ext_resource type="Resource" path="res://data/pose_tracks/aggressor_rising.tres" id="rising_track"]
 
 [sub_resource type="Resource" id="awakened_shadow_light_1"]
 script = ExtResource("2_move")
@@ -160,6 +161,7 @@ blade_angle_windup = -160.0
 blade_angle_strike = 60.0
 cut = 1
 cinematic_finisher = 9
+pose_track = ExtResource("rising_track")
 
 [sub_resource type="Resource" id="awakened_shadow_ability_move"]
 script = ExtResource("2_move")

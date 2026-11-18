@@ -1,10 +1,12 @@
 extends TestCase
 
 const TRACKED_MOVES: Dictionary = {
+	"awakened_shadow": ["awakened_shadow_forward_heavy"],
 	"bastion": ["bastion_forward_heavy"],
 	"forge": ["forge_forward_heavy"],
 	"heron": ["heron_forward_heavy"],
 	"lance": ["lance_forward_heavy"],
+	"shadow": ["shadow_forward_heavy"],
 	"wasp": ["wasp_light_5"],
 }
 
@@ -80,3 +82,19 @@ func test_the_colossus_charge_loads_over_the_shoulder_and_cuts_down_while_active
 		assert_eq(key.trail, key.time > 1.0 and key.time <= 2.0, "trail only on the active keys")
 		assert_eq(key.twirl, 0.0, "no spin of the blade")
 		assert_eq(key.turn, 0.0, "no pirouette")
+
+
+func test_the_aggressor_rises_from_a_low_guard_to_a_high_finish() -> void:
+	var track: PoseTrack = CharacterRoster.character(&"shadow").forward_heavy.pose_track
+	assert_true(is_same(track, CharacterRoster.character(&"awakened_shadow").forward_heavy.pose_track), "both aggressors share the rising cut")
+	var coiled: PoseKey = null
+	var high: PoseKey = null
+	for key in track.keys:
+		if key.time <= 1.0:
+			coiled = key
+		elif key.time <= 2.0:
+			high = key
+		assert_eq(key.turn, 0.0, "no pirouette")
+	assert_gt(coiled.blade_angle, 90.0, "the blade waits low behind at the end of the startup")
+	assert_lt(high.blade_angle, -45.0, "the cut ends high at the end of the active")
+	assert_lt(high.grip.y, coiled.grip.y, "the hands rise with the cut")
