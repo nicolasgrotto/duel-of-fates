@@ -81,3 +81,21 @@ func test_the_story_code_names_no_character() -> void:
 	assert_ne(source, "")
 	for id in CharacterRoster.IDS + GoldenTables.EXTRA_CHARACTERS:
 		assert_false(source.contains("\"%s\"" % id), "%s names %s" % [STORY_CODE, id])
+
+
+func test_the_pair_style_comes_fifth_with_two_blades_and_the_wasp_kit() -> void:
+	var styles: Array[StoryStyleData] = StoryCampaign.CAMPAIGN.styles
+	assert_eq(styles[4].id, &"pair")
+	assert_eq(styles[4].name_key, "STYLE_PAIR")
+	var pair: CharacterData = styles[4].base_character()
+	assert_eq(pair.weapon.kind, WeaponData.Kind.DUAL)
+	assert_eq(pair.family.id, &"wasp")
+	assert_eq(pair.finisher_pool.id, &"wasp")
+	assert_eq(pair.combat_style, DuelFixture.character(&"shadow").combat_style, "the aggressive style")
+	assert_true(pair.technique_forward != null and pair.technique_back != null and pair.technique_air != null, "five useful nodes in the blade tree")
+	var campaign: StoryCampaign = StoryCampaign.create("Iria", 0, 4, 0, 0, 1)
+	assert_eq(campaign.to_dict()["style"], 4)
+	assert_eq(StoryCampaign.from_dict(campaign.to_dict()).style_data().id, &"pair")
+	var hero: CharacterData = campaign.protagonist()
+	assert_eq(hero.weapon.kind, WeaponData.Kind.DUAL)
+	assert_true(hero.light_chain[hero.light_chain.size() - 1].pose_track != null, "the chain closes on the scissors")

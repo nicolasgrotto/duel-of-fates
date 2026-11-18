@@ -5,7 +5,7 @@ const GROUPS: Dictionary = {
 	"P6": ["wasp", "guardian", "shadow", "bastion", "heron", "forge"],
 	"PA": ["guardian", "mirror", "corsair", "lynx", "holster", "bastion", "forge", "awakened_shadow", "wasp", "ember", "reaper", "lance"],
 	"PS": ["wasp", "heron", "lynx", "forge", "awakened_shadow", "bastion"],
-	"PP": ["protagonist_technique", "protagonist_fury", "protagonist_flight", "protagonist_holster"],
+	"PP": ["protagonist_technique", "protagonist_fury", "protagonist_flight", "protagonist_holster", "protagonist_pair"],
 }
 const PROTAGONIST_PREFIX: String = "protagonist_"
 const PROTAGONIST_NAME: String = "Iria"
