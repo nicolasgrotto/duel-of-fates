@@ -24,6 +24,8 @@ static func body(stage: Stage) -> Dictionary:
 	if drawn == null:
 		return entry
 	entry["nearest"] = nearest(drawn.frame_set, key)
+	entry["by_category"] = nearest_by_category(drawn.frame_set, key)
+	entry["key"] = Array(key).map(func(value: float) -> float: return snappedf(value, 0.0001))
 	if drawn.showing():
 		var frame: BodyFrame = drawn.frame_set.frames[drawn.current]
 		entry["frame_category"] = frame_category(frame.id)
@@ -45,6 +47,16 @@ static func nearest(frames: BodyFrameSet, key: PackedFloat32Array) -> Array:
 			best = index
 			best_distance = candidate
 	return [String(frames.frames[best].id), snappedf(best_distance, 0.0001)] if best >= 0 else []
+
+
+static func nearest_by_category(frames: BodyFrameSet, key: PackedFloat32Array) -> Dictionary:
+	var found: Dictionary = {}
+	for frame: BodyFrame in frames.frames:
+		var category: String = frame_category(frame.id)
+		var candidate: float = snappedf(BodyFrameSet.distance(key, frame.key), 0.0001)
+		if candidate < float(found.get(category, INF)):
+			found[category] = candidate
+	return found
 
 
 static func elbow_branches(points: Dictionary) -> Dictionary:
