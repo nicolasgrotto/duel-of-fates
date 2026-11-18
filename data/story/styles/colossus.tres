@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryStyleData" format=3]
+
+[ext_resource type="Script" path="res://data/story/story_style_data.gd" id="1_style"]
+[ext_resource type="Resource" path="res://data/characters/bastion/bastion.tres" id="2_character"]
+[ext_resource type="Resource" path="res://data/techniques/plunge.tres" id="3_air"]
+
+[resource]
+script = ExtResource("1_style")
+id = &"colossus"
+name_key = "STYLE_COLOSSUS"
+character = ExtResource("2_character")
+technique_air = ExtResource("3_air")

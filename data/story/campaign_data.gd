@@ -27,7 +27,7 @@ const TreeNodeData = preload("res://data/story/story_tree_node.gd")
 @export var styles: Array[StoryStyleData] = [
 	preload("res://data/story/styles/technique.tres"), preload("res://data/story/styles/fury.tres"),
 	preload("res://data/story/styles/flight.tres"), preload("res://data/story/styles/holster.tres"),
-	preload("res://data/story/styles/pair.tres"),
+	preload("res://data/story/styles/pair.tres"), preload("res://data/story/styles/colossus.tres"),
 ]
 @export var blasters: Array[BlasterData] = [
 	preload("res://data/blasters/holster_pistol.tres"), preload("res://data/blasters/thigh_revolver.tres"),

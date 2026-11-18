@@ -99,3 +99,20 @@ func test_the_pair_style_comes_fifth_with_two_blades_and_the_wasp_kit() -> void:
 	var hero: CharacterData = campaign.protagonist()
 	assert_eq(hero.weapon.kind, WeaponData.Kind.DUAL)
 	assert_true(hero.light_chain[hero.light_chain.size() - 1].pose_track != null, "the chain closes on the scissors")
+
+
+func test_the_colossus_style_comes_sixth_with_the_broad_blade_and_its_armour() -> void:
+	var styles: Array[StoryStyleData] = StoryCampaign.CAMPAIGN.styles
+	assert_eq(styles[5].id, &"colossus")
+	assert_eq(styles[5].name_key, "STYLE_COLOSSUS")
+	var colossus: CharacterData = styles[5].base_character()
+	assert_eq(colossus.weapon.hands, 2)
+	assert_gt(colossus.weapon.blade_width, 1.0, "a broad blade")
+	assert_eq(colossus.family.id, &"colossus")
+	assert_eq(colossus.finisher_pool.id, &"colossus")
+	assert_eq(colossus.combat_style, DuelFixture.character(&"bastion").combat_style, "the heavy style")
+	assert_gt(colossus.ability.move.armor_hits, 0, "the strike carries armour")
+	assert_true(colossus.technique_forward != null and colossus.technique_back != null and colossus.technique_air != null)
+	var campaign: StoryCampaign = StoryCampaign.create("Oren", 1, 5, 0, 0, 1)
+	assert_eq(StoryCampaign.from_dict(campaign.to_dict()).style_data().id, &"colossus")
+	assert_eq(campaign.protagonist().weapon.hands, 2)
