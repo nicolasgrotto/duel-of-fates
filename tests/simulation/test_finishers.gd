@@ -224,7 +224,7 @@ func test_each_family_offers_exclusive_finishers_that_fit_the_knockout() -> void
 			var extra: float = config.consequences.long_cinematic_ko_time if Finisher.is_long(kind) else config.consequences.cinematic_ko_time
 			var done: float = maxf(motion.end_time(), motion.reaction.fall_at + FighterView.KNEEL_TIME + FighterView.FALL_DURATION)
 			assert_lt(done, config.ko_duration + extra, "%s %d fits the knockout" % [id, value])
-	assert_eq(seen.size(), 32)
+	assert_eq(seen.size(), 33)
 
 
 func test_every_character_points_at_the_pool_of_its_family() -> void:
@@ -272,7 +272,7 @@ func test_the_fallback_execution_keeps_the_forward_heavy_requirement_of_the_tabl
 	assert_eq(Finisher.suited(guardian.heavy.cinematic_finisher, DuelFixture.character(&"wasp")), Finisher.UNFIT_FALLBACK)
 
 
-const OLD_STAGED: Array[Finisher.Kind] = [Finisher.Kind.EXECUTION, Finisher.Kind.SCISSORS, Finisher.Kind.STAB, Finisher.Kind.TWIN_BLADES, Finisher.Kind.OVERHEAD, Finisher.Kind.DOUBLE_ROTATION, Finisher.Kind.WHIRL, Finisher.Kind.CROSSED_EXECUTION, Finisher.Kind.PRECISE_SENTENCE, Finisher.Kind.GUARDIAN_DISARM, Finisher.Kind.GUARDIAN_RETURN, Finisher.Kind.GUARDIAN_COUNTER, Finisher.Kind.GUARDIAN_BOW, Finisher.Kind.AGGRESSOR_RISING, Finisher.Kind.AGGRESSOR_THREE, Finisher.Kind.AGGRESSOR_THROAT, Finisher.Kind.COLOSSUS_CRUSH, Finisher.Kind.COLOSSUS_CLEAVE, Finisher.Kind.COLOSSUS_LEG, Finisher.Kind.WASP_REVERSE, Finisher.Kind.WASP_SWARM, Finisher.Kind.WASP_CROSS, Finisher.Kind.WASP_SPIRAL, Finisher.Kind.FENCER_SALUTE, Finisher.Kind.FENCER_TRIPLE, Finisher.Kind.FENCER_LINE, Finisher.Kind.FENCER_HEART, Finisher.Kind.STRIKER_FEINT, Finisher.Kind.STRIKER_ANSWER, Finisher.Kind.STRIKER_BEHIND, Finisher.Kind.STRIKER_DOUBLE, Finisher.Kind.DANCER_LEAP, Finisher.Kind.DANCER_LOW, Finisher.Kind.DANCER_DESCENT, Finisher.Kind.REAPER_WHEEL, Finisher.Kind.REAPER_HOOK, Finisher.Kind.REAPER_X, Finisher.Kind.REAPER_CHEST, Finisher.Kind.VERSATILE_SHOT_CUT, Finisher.Kind.VERSATILE_TWO_SHOTS, Finisher.Kind.VERSATILE_POINT_BLANK]
+const OLD_STAGED: Array[Finisher.Kind] = [Finisher.Kind.EXECUTION, Finisher.Kind.SCISSORS, Finisher.Kind.STAB, Finisher.Kind.TWIN_BLADES, Finisher.Kind.OVERHEAD, Finisher.Kind.DOUBLE_ROTATION, Finisher.Kind.WHIRL, Finisher.Kind.CROSSED_EXECUTION, Finisher.Kind.PRECISE_SENTENCE, Finisher.Kind.GUARDIAN_DISARM, Finisher.Kind.GUARDIAN_RETURN, Finisher.Kind.GUARDIAN_COUNTER, Finisher.Kind.GUARDIAN_BOW, Finisher.Kind.AGGRESSOR_RISING, Finisher.Kind.AGGRESSOR_THREE, Finisher.Kind.AGGRESSOR_THROAT, Finisher.Kind.COLOSSUS_CRUSH, Finisher.Kind.COLOSSUS_CLEAVE, Finisher.Kind.COLOSSUS_LEG, Finisher.Kind.WASP_REVERSE, Finisher.Kind.WASP_SWARM, Finisher.Kind.WASP_CROSS, Finisher.Kind.WASP_SPIRAL, Finisher.Kind.FENCER_SALUTE, Finisher.Kind.FENCER_TRIPLE, Finisher.Kind.FENCER_LINE, Finisher.Kind.FENCER_HEART, Finisher.Kind.STRIKER_FEINT, Finisher.Kind.STRIKER_ANSWER, Finisher.Kind.STRIKER_BEHIND, Finisher.Kind.STRIKER_DOUBLE, Finisher.Kind.DANCER_LEAP, Finisher.Kind.DANCER_LOW, Finisher.Kind.DANCER_DESCENT, Finisher.Kind.REAPER_WHEEL, Finisher.Kind.REAPER_HOOK, Finisher.Kind.REAPER_X, Finisher.Kind.REAPER_CHEST, Finisher.Kind.VERSATILE_SHOT_CUT, Finisher.Kind.VERSATILE_TWO_SHOTS, Finisher.Kind.VERSATILE_POINT_BLANK, Finisher.Kind.LANCE_SWEEP]
 const OLD_BEHIND: Array[Finisher.Kind] = [Finisher.Kind.WHIRL, Finisher.Kind.PRECISE_SENTENCE, Finisher.Kind.GUARDIAN_RETURN, Finisher.Kind.FENCER_LINE, Finisher.Kind.STRIKER_BEHIND, Finisher.Kind.DANCER_LEAP]
 const POOL_DIR: String = "res://data/finisher_pools"
 const OLD_LONG: Array[Finisher.Kind] = [Finisher.Kind.TWIN_BLADES, Finisher.Kind.CROSSED_EXECUTION, Finisher.Kind.PRECISE_SENTENCE]
@@ -329,13 +329,17 @@ func test_requirements_match_the_current_rule_on_every_pair() -> void:
 				var requirements: FinisherRequirements = Finisher.catalog().entry(kind).requirements
 				for victim in fighters:
 					var label: String = "%s %s on %s" % [killer.id, Finisher.Kind.keys()[kind], victim.id]
-					assert_eq(requirements.accepts(killer, victim, move), _rule_before_the_catalog(kind, victim), label)
+					assert_eq(requirements.accepts(killer, victim, move), _rule_before_the_catalog(kind, victim) and _killer_rule(kind, killer), label)
 					checked += 1
 	assert_gt(float(checked), 2000.0)
 
 
 func _rule_before_the_catalog(kind: Finisher.Kind, victim: CharacterData) -> bool:
 	return kind != Finisher.Kind.TWIN_BLADES or victim.weapon.kind == WeaponData.Kind.SINGLE
+
+
+func _killer_rule(kind: Finisher.Kind, killer: CharacterData) -> bool:
+	return kind != Finisher.Kind.LANCE_SWEEP or killer.weapon.kind == WeaponData.Kind.LANCE
 
 
 func test_the_victim_check_matches_the_rule_before_the_catalog_for_every_finisher() -> void:
@@ -506,14 +510,25 @@ func test_the_overhead_execution_is_offered_to_lance_and_staff_only() -> void:
 	assert_eq(Finisher.catalog().offered_to(WeaponData.Kind.STAFF), [Finisher.Kind.OVERHEAD] as Array[Finisher.Kind])
 	assert_true(Finisher.catalog().offered_to(WeaponData.Kind.SINGLE).is_empty())
 	for id in [&"lance", &"reaper"]:
-		var drawn: Dictionary = {}
-		for tick_offset in 24:
-			var duel: DuelFixture = _duel(id, &"shadow", 1, true, false)
-			duel.step(tick_offset)
-			drawn[_heavy(duel, false)["finisher"]] = true
-		assert_true(drawn.has(Finisher.Kind.OVERHEAD), "%s draws the overhead execution" % id)
+		assert_true(_heavy_draws(id).has(Finisher.Kind.OVERHEAD), "%s draws the overhead execution" % id)
 	for id in [&"mirror", &"sovereign"]:
-		for tick_offset in 24:
-			var duel: DuelFixture = _duel(id, &"shadow", 1, true, false)
-			duel.step(tick_offset)
-			assert_ne(_heavy(duel, false)["finisher"], Finisher.Kind.OVERHEAD, "%s keeps its fencer draw" % id)
+		assert_false(_heavy_draws(id).has(Finisher.Kind.OVERHEAD), "%s keeps its fencer draw" % id)
+
+
+func _heavy_draws(id: StringName) -> Dictionary:
+	var duel: DuelFixture = _duel(id, &"shadow", 1, true, false)
+	var heavy: MoveData = duel.fighter(0).character.heavy
+	var drawn: Dictionary = {}
+	for seed_value in 32:
+		duel.sim.seed_value = seed_value
+		drawn[Consequences.family_finisher(duel.sim, duel.fighter(0), duel.fighter(1), heavy, heavy.cinematic_finisher)] = true
+	return drawn
+
+
+func test_the_lance_sweep_is_drawn_only_by_the_lance() -> void:
+	assert_true(DuelFixture.character(&"lance").finisher_pool.has_kind(Finisher.Kind.LANCE_SWEEP))
+	assert_true(_heavy_draws(&"lance").has(Finisher.Kind.LANCE_SWEEP))
+	for id in [&"mirror", &"sovereign"]:
+		assert_false(_heavy_draws(id).has(Finisher.Kind.LANCE_SWEEP), "%s cannot sweep without a lance" % id)
+	var forward: MoveData = DuelFixture.character(&"lance").forward_heavy
+	assert_true(Finisher.catalog().accepts(Finisher.Kind.LANCE_SWEEP, DuelFixture.character(&"lance"), DuelFixture.character(&"shadow"), forward))

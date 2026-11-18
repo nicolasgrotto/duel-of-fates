@@ -209,6 +209,17 @@ FAMILIES = {
         ], dict(kneel_at=1.2, fall_at=1.35),
             streaks=[0.58], holes=[0.58],
             cues=[(0.38, WIND, -2, 1.0), (0.58, HEAVY_HIT, 0, 1.3), (1.3, WIND, -6, 0.8)]),
+        "LANCE_SWEEP": motion([
+            k(0.15, -8, -4, 165, crouch=12, lean=2),
+            k(0.45, 34, 8, 8, crouch=24, lean=12, step=10, trail=True),
+            k(0.62, 30, 6, 12, crouch=20, lean=10, step=10),
+            k(1.0, 14, -62, -75, crouch=2, lean=-6, step=20),
+            k(1.3, 50, -10, 30, crouch=20, lean=22, step=40, trail=True, accent=True),
+            k(1.62, 50, -10, 30, crouch=18, lean=20, step=40),
+            k(1.95, 10, -48, -90),
+        ], dict(fall_at=0.5, fall_backward=True, push_back=-18, push_at=0.5, push_time=0.4),
+            streaks=[0.45, 1.28], holes=[1.28],
+            cues=[(0.2, WIND, 0, 1.2), (0.45, LIGHT_HIT, 0, 0.9), (1.05, HEAVY_WIND, 0, 1.1), (1.28, HEAVY_HIT, 0, 1.2)]),
     },
     "striker": {
         "STRIKER_FEINT": motion([

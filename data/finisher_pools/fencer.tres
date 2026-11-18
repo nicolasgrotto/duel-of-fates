@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_script")
 id = &"fencer"
-finishers = Array[StringName]([&"fencer_salute", &"fencer_triple", &"fencer_line", &"fencer_heart"])
+finishers = Array[StringName]([&"fencer_salute", &"fencer_triple", &"fencer_line", &"fencer_heart", &"lance_sweep"])
