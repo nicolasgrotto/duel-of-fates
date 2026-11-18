@@ -917,3 +917,12 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 50.4 | Esquiva aérea (cambalhota no ar) | Continua no manequim: nenhum quadro existente cabe; quadro novo só por D9 |
 | 50.5 | Levar um forte da Sombra | Nos primeiros instantes do tranco o corpo ainda pode cair no manequim (ajuste do clipe na task 117) |
 | 50.6 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `JUMPING`, `CASTING` e `CHANNELING` de `BodyFrameSet.STATE_CATEGORIES` volta ao manequim nesses estados |
+
+## 51. Execução por cima com lança e bastão (task 100, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 51.1 | Vencer a luta decisiva com o forte da Haste algumas vezes (Treino ou Duelo) | Às vezes sai a Execução por cima: a vítima se ajoelha, a Haste ergue a lança com as duas mãos e a ponta desce sobre ela, partindo-a ao meio |
+| 51.2 | O mesmo com o Ceifador | O bastão sobe na horizontal acima da cabeça, com as duas lâminas acima do corpo, e desce na diagonal sobre a vítima |
+| 51.3 | O mesmo com Espelho e Soberano | Nunca sai a Execução por cima (o sorteio deles não muda) |
+| 51.4 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `offered_weapons` e `LANCE`/`STAFF` da entrada `overhead` do catálogo e apagar `overhead_staff.tres` |
