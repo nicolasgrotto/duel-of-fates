@@ -1,6 +1,8 @@
 extends TestCase
 
 const TRACKED_MOVES: Dictionary = {
+	"bastion": ["bastion_forward_heavy"],
+	"forge": ["forge_forward_heavy"],
 	"heron": ["heron_forward_heavy"],
 	"lance": ["lance_forward_heavy"],
 	"wasp": ["wasp_light_5"],
@@ -67,3 +69,14 @@ func test_scissor_trails_only_while_active() -> void:
 	assert_false(_solve(_scissor_fighter(FighterState.Phase.STARTUP, 3)).trail)
 	assert_true(_solve(_scissor_fighter(FighterState.Phase.ACTIVE, 2)).trail)
 	assert_false(_solve(_scissor_fighter(FighterState.Phase.RECOVERY, 3)).trail)
+
+
+func test_the_colossus_charge_loads_over_the_shoulder_and_cuts_down_while_active() -> void:
+	var track: PoseTrack = CharacterRoster.character(&"bastion").forward_heavy.pose_track
+	assert_true(is_same(track, CharacterRoster.character(&"forge").forward_heavy.pose_track), "both colossi share the charge")
+	assert_lt(track.keys[0].blade_angle, -90.0, "the blade starts behind, over the shoulder")
+	assert_lt(track.keys[0].time, 1.0)
+	for key in track.keys:
+		assert_eq(key.trail, key.time > 1.0 and key.time <= 2.0, "trail only on the active keys")
+		assert_eq(key.twirl, 0.0, "no spin of the blade")
+		assert_eq(key.turn, 0.0, "no pirouette")

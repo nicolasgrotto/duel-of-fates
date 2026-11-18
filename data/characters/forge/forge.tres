@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_charge.png" id="blade_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/forge.png" id="portrait"]
 [ext_resource type="Resource" path="res://data/styles/heavy.tres" id="combat_style"]
+[ext_resource type="Resource" path="res://data/pose_tracks/colossus_charge.tres" id="charge_track"]
 
 [sub_resource type="Resource" id="forge_light_1"]
 script = ExtResource("2_move")
@@ -131,6 +132,7 @@ blade_angle_windup = -160.0
 blade_angle_strike = 60.0
 cut = 1
 cinematic_finisher = 9
+pose_track = ExtResource("charge_track")
 
 [sub_resource type="Resource" id="forge_ability_move"]
 script = ExtResource("2_move")
