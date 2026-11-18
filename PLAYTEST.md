@@ -1004,3 +1004,13 @@ Os pilotos de validação passaram pelas oito batidas em Aurora com lâmina e em
 | 59.1 | Jogar com o Ceifador e usar o forte de avanço | O bastão gira na mão antes de avançar e dá mais uma volta no golpe; as duas lâminas passam pela frente; o corpo não gira |
 | 59.2 | Acertar e ser bloqueado | O contato acontece durante a volta; o corpo continua desenhado |
 | 59.3 | Aprovar, pedir ajuste ou recusar | Recusa: tirar a linha `pose_track` do forte de avanço em `reaper.tres` |
+
+## 60. Estilo Par na História (task 106, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 60.1 | Nova campanha: passar pelos estilos | Par aparece como quinto estilo, com a prévia em duas lâminas; os quatro antigos continuam na mesma ordem |
+| 60.2 | Jogar o primeiro encontro com o Par | Duas lâminas; a outra lâmina apara o rápido; a sequência de rápidos fecha na tesoura; o corpo desenhado da Vespa com a cabeça da protagonista |
+| 60.3 | Árvore de Lâmina | Rajada (frente), Lâmina arremessada (trás), Investida descendente (ar), habilidade da Vespa e Corte Projetado |
+| 60.4 | Abrir um save antigo | Abre com o mesmo estilo de antes |
+| 60.5 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `pair.tres` da lista em `campaign_data.gd` (um save que já o use cai no último estilo da lista) |
