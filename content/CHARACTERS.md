@@ -25,7 +25,7 @@ Todos os personagens são originais. A referência é sempre um **arquétipo** (
 
 | Personagem (PT / EN) | Caminho | Estilo | Rápidos | V · Vg · L · D · A · F |
 | --- | --- | --- | --- | --- |
-| Guardião / Guardian | Aurora | técnico, fundamentos | 2 | 5 · 4 · 4 · 6 · 4 · 5 |
+| Guardião / Guardian | Aurora | técnico, fundamentos | 2 | 4 · 4 · 4 · 6 · 4 · 5 |
 | Sombra / Shadow | Eclipse | agressiva, pressão | 3 | 3 · 4 · 5 · 3 · 4 · 5 |
 | Bastião / Bastion | Aurora | tanque, peso | 2 | 6 · 6 · 6 · 7 · 2 · 2 |
 | Vespa / Wasp | Aurora | velocidade, duas lâminas | 4 | 3 · 6 · 3 · 3 · 7 · 3 |
