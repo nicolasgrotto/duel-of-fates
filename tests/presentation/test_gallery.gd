@@ -158,7 +158,7 @@ func test_entry_names_take_their_category_color() -> void:
 
 func test_every_family_finisher_has_a_named_entry_and_a_wielder_of_that_family() -> void:
 	var entries: Array[MoveData] = GalleryPanel.family_finisher_entries()
-	assert_eq(entries.size(), 32)
+	assert_eq(entries.size(), 33)
 	var kinds: Dictionary = {}
 	for entry in entries:
 		assert_true(GalleryPanel.is_finisher_entry(entry))
@@ -206,6 +206,14 @@ func test_powers_and_finishers_live_in_separate_sections() -> void:
 		assert_false(GalleryPanel.is_finisher_entry(entry))
 	for entry in finishers._entries:
 		assert_true(GalleryPanel.is_finisher_entry(entry))
-	assert_eq(finishers._entries.size(), 41)
+	assert_eq(finishers._entries.size(), 42)
 	powers.free()
 	finishers.free()
+
+
+func test_the_lance_sweep_is_shown_by_the_lance() -> void:
+	for entry in GalleryPanel.family_finisher_entries():
+		if entry.cinematic_finisher == Finisher.Kind.LANCE_SWEEP:
+			assert_eq(entry.get_meta(GalleryPanel.FINISHER_WIELDER), &"lance")
+			return
+	assert_true(false, "the lance sweep is in the gallery")

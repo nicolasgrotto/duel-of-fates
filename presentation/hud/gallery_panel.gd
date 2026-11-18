@@ -85,8 +85,21 @@ static func family_finisher_entries() -> Array[MoveData]:
 	for id in FINISHER_WIELDERS:
 		var character: CharacterData = DuelMode.character(id)
 		for finisher in character.finisher_pool.finishers:
-			entries.append(_finisher_entry(character.heavy, Finisher.catalog().find(finisher).kind(), id))
+			var wielder: StringName = _pool_wielder(id, finisher)
+			entries.append(_finisher_entry(DuelMode.character(wielder).heavy, Finisher.catalog().find(finisher).kind(), wielder))
 	return entries
+
+
+static func _pool_wielder(id: StringName, finisher: StringName) -> StringName:
+	var weapons: Array[WeaponData.Kind] = Finisher.catalog().find(finisher).requirements.killer_weapons
+	var character: CharacterData = DuelMode.character(id)
+	if weapons.is_empty() or weapons.has(character.weapon.kind):
+		return id
+	for other in CharacterRoster.IDS:
+		var candidate: CharacterData = DuelMode.character(other)
+		if candidate.finisher_pool == character.finisher_pool and weapons.has(candidate.weapon.kind):
+			return other
+	return id
 
 
 static func signature_finisher_entries() -> Array[MoveData]:
