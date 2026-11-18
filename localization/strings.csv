@@ -45,7 +45,28 @@ SIDE_TUTORIAL,Tutorial,Tutorial
 SIDE_TUTORIAL_BRIEF,Aprenda a atravessar plataformas e enfrentar o fogo cruzado.,Learn to cross platforms and face incoming fire.
 SIDE_TEST_LEVEL,Campo de teste,Proving Ground
 SIDE_TEST_BRIEF,Atravesse o refino e vença os guardas.,Cross the refinery and defeat the guards.
+SIDE_REFINERY,Condutos do Refino,Refinery Conduits
+SIDE_REFINERY_BRIEF,Use os dutos para cruzar os dois vãos. Vença a patrulha antes da saída.,Use the conduits to cross the two gaps. Defeat the patrol before reaching the exit.
+SIDE_CROSSFIRE,Minas Cruzadas,Crossfire Mine
+SIDE_CROSSFIRE_BRIEF,Passe pelos patamares e vire o fogo dos atiradores contra eles.,Use the platforms and turn the shooters' fire against them.
+SIDE_ROOFTOPS,Telhados Suspensos,Suspended Rooftops
+SIDE_ROOFTOPS_BRIEF,Suba pelos telhados e encontre a Garça no último terraço.,Climb the rooftops and meet the Heron on the last terrace.
+SIDE_FORGE,Passagem da Forja,Forge Passage
+SIDE_FORGE_BRIEF,Atravesse a patrulha. A Forja guarda a última passagem.,Cross the patrol. The Forge guards the last passage.
+SIDE_CHARACTER,Lutador · {name},Fighter · {name}
+SIDE_COLOR,Cor da lâmina · {name},Blade tint · {name}
+SIDE_COLOR_DEFAULT,Padrão,Default
+SIDE_COLOR_HINT,Conclua uma fase levando sua cápsula para obter uma nova cor.,Finish a level with its capsule to earn a new tint.
+SIDE_BEST,Melhor tempo · {time} s,Best time · {time} s
+SIDE_BOSS,Mini-chefe · {name},Mini-boss · {name}
+SIDE_RESULT,Tempo · {time} s    Dano · {damage}    {loot},Time · {time} s    Damage · {damage}    {loot}
+SIDE_COLLECTED,Cápsula coletada,Capsule collected
+SIDE_NOT_COLLECTED,Cápsula pendente,Capsule pending
+SIDE_LEVELS,Fases,Levels
+SIDE_NEXT,Próxima,Next level
+SIDE_SAVE_FAILED,Falha ao salvar o resultado.,Could not save the result.
 SIDE_CLEAR,Fase concluída,Level cleared
+SIDE_RESTART,Reiniciar fase,Restart level
 SIDE_FAILED,Tentativa encerrada,Attempt ended
 SIDE_LEARN_MOVE,{key} · Avance.,{key} · Move ahead.
 SIDE_LEARN_JUMP,{key} · Pule de novo no ar.,{key} · Jump again in midair.
@@ -56,6 +77,7 @@ SIDE_LEARN_HIT,{key} · Acerte o lutador.,{key} · Hit the fighter.
 SIDE_LEARN_GUARD,{key} · Entre em guarda.,{key} · Take guard.
 SIDE_LEARN_RETURN,{key} · Apare um disparo vindo de trás.,{key} · Parry a bolt from behind.
 SIDE_LEARN_EVADE,{key} · Esquive na hora do disparo.,{key} · Evade as the bolt arrives.
+SIDE_LEARN_SHOVE,{block} + {key} · Empurre o guarda de escudo.,{block} + {key} · Shove the shield guard.
 SIDE_LEARN_EXIT,{key} · Alcance a saída.,{key} · Reach the exit.
 HINT_SKIP,pular,skip
 HINT_CONFIRM,confirmar,confirm

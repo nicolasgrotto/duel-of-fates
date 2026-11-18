@@ -1,10 +1,25 @@
 class_name SideFighterView
 extends FighterView
 
+const PLATES: Texture2D = preload("res://assets/side/enemy_plates.png")
+const PLATE_SIZE: Vector2 = Vector2(24.0, 20.0)
+const PLATE_SCALE: float = 1.5
+
 var reflect_seconds: float
 var _return_left: float = 0.0
 var _was_dead: bool = false
 var _rear_pose: RigPose = RigPose.new()
+var _armor: Sprite2D
+
+
+func add_armor(tactic: SideEnemyData.Tactic) -> void:
+	_armor = Sprite2D.new()
+	_armor.texture = PLATES
+	_armor.region_enabled = true
+	_armor.region_rect = Rect2(float(tactic) * PLATE_SIZE.x, 0.0, PLATE_SIZE.x, PLATE_SIZE.y)
+	_armor.scale = Vector2.ONE * PLATE_SCALE
+	_armor.z_index = 14
+	add_child(_armor)
 
 
 func on_event(event: CombatEvent) -> void:
@@ -25,6 +40,10 @@ func on_ticked() -> void:
 func _process(delta: float) -> void:
 	_return_left = maxf(0.0, _return_left - delta)
 	super._process(delta)
+	if _armor != null:
+		_armor.position = to_local(chest_position())
+		_armor.rotation = _pose.torso_angle
+		_armor.modulate = rig.modulate
 
 
 func _update_blade() -> void:

@@ -15,3 +15,8 @@ extends Resource
 @export var exit_area: Rect2
 @export var needs_clear: bool = true
 @export var tutorial: bool = false
+@export var surface_index: int = -1
+@export var boss_section: Rect2
+@export var boss_difficulty: AiDifficultyData
+@export var loot_position: Vector2
+@export var loot_color: Color = Color.TRANSPARENT

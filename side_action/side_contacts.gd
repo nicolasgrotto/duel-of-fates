@@ -25,10 +25,12 @@ func _resolve_clashes(sim: SideSimulation) -> void:
 	var player: FighterState = sim.player
 	for index in range(1, sim.actor_count):
 		var enemy: FighterState = sim.fighters[index]
-		if not ClashResolver._blades_meet(sim, player, enemy):
+		if not sim.combatant_active(index) or not ClashResolver._blades_meet(sim, player, enemy):
 			continue
 		if player.move.is_technique() and enemy.move.is_technique():
 			ClashResolver._technique_clash(sim, player, enemy)
+		elif sim.boss_engaged and index == SideSimulation.BOSS_INDEX and ClashResolver._can_lock(sim, player, enemy, CombatGeometry.gap(sim.config, player, enemy)):
+			BladeLockResolver.start(sim, player, enemy)
 		elif player.move.is_heavy() or enemy.move.is_heavy():
 			ClashResolver._heavy_clash(sim, player, enemy)
 		else:
@@ -40,11 +42,11 @@ func _collect_hits(sim: SideSimulation) -> void:
 	for source in sim.actor_count:
 		var attacker: FighterState = sim.fighters[source]
 		var previous: bool = attacker.move_hit_done
-		if not attacker.is_active() or (previous and sim.swing_contacts[source] == 0):
+		if not sim.combatant_active(source) or not attacker.is_active() or (previous and sim.swing_contacts[source] == 0):
 			continue
 		attacker.move_hit_done = false
 		for target in sim.actor_count:
-			if not _opposed(source, target) or (sim.swing_contacts[source] & (1 << target)) != 0:
+			if not _opposed(source, target) or not sim.combatant_active(target) or (sim.swing_contacts[source] & (1 << target)) != 0:
 				continue
 			var defender: FighterState = sim.fighters[target]
 			if not HitResolver._connects(sim, attacker, defender):
@@ -102,7 +104,7 @@ func _projectile_target(sim: SideSimulation, projectile: Projectile, from: Vecto
 		if not _opposed(projectile.owner, index):
 			continue
 		var defender: FighterState = sim.fighters[index]
-		if not defender.is_alive() or not ProjectileSystem._touches(sim, projectile, defender):
+		if not sim.combatant_active(index) or not ProjectileSystem._touches(sim, projectile, defender):
 			continue
 		var distance: float = absf(defender.x - from.x)
 		if distance < nearest:
@@ -162,7 +164,7 @@ func _advance_hazards(sim: SideSimulation) -> void:
 			if not _opposed(owner.index, index):
 				continue
 			var defender: FighterState = sim.fighters[index]
-			if defender.is_alive() and absf(defender.x - hazard.x) <= hazard.half_width + sim.config.body_width * 0.5 and not sim.hazard_group_hit(hazard.group, index):
+			if sim.combatant_active(index) and absf(defender.x - hazard.x) <= hazard.half_width + sim.config.body_width * 0.5 and not sim.hazard_group_hit(hazard.group, index):
 				_hazard_hit(sim, hazard, owner, defender)
 
 

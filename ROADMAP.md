@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Task 54 — Fases, inimigos e menu de Ação lateral.** Quatro fases, cinco perfis de inimigo e dois mini-chefes, com tutorial em **Jogar › Modos especiais › Ação lateral**. `SideMode` recebe personagem e equipamento explícitos e devolve o resultado ao chamador. As quatro travessias por intenções passaram. Suíte de **1.215 para 1.222 testes**, zero falhas, e diff vazio contra a t93. Folhas de contato locais em `build/modes-validation/render-54-final-720/contact_sheet.png` e `render-54-final-1080/contact_sheet.png`. Revisão do autor pendente. O próximo passo nesta fila é o recorte da Saga.
+
 - [ ] **Task 52 — Saga.** Parte A documentada em [content/SAGA.md](content/SAGA.md) com nove capítulos e duas rotas espelhadas. O autor autorizou a parte B em 20/11/2026. O recorte segue após a task 54, com a restrição X-5 sobre `core/story_campaign.gd` e o duelo.
 - [x] **Task 53 — Núcleo de Ação lateral.** Campo de teste e tutorial em `screens/side/side_lab.tscn` (executar cena), com dados e simulação em módulos dedicados. O piloto por intenções completou a fase com três adversários em 855 ticks. Suíte de **1.206 para 1.215 testes**, zero falhas. A matriz de referência no ponto de partida `475d9b9` é `build/canonical/matrix_t93.txt` (decisão do autor, 20/11/2026). Após a alteração, diff vazio contra a t93 (hit 50.412, clash 2.298, lock 97, press 0). Ouros, determinismo e catracas verdes. Próximo: task 54 com fases, inimigos, mini-chefes, menu e entrada externa. A revisão do autor continua pendente. A revisão visual tem folhas de contato locais em `build/modes-validation/render-53-720/contact_sheet.png` e `render-53-1080/contact_sheet.png`.
 

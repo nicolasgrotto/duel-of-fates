@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="SideLevelData" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="SideLevelData" load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://data/side/side_level_data.gd" id="1"]
 [ext_resource type="Script" path="res://data/side/side_enemy_data.gd" id="2"]
 [ext_resource type="Resource" path="res://data/arenas/refinery_platform.tres" id="3"]
 [ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="4"]
 [ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="5"]
+
+[ext_resource type="Resource" path="res://data/characters/bastion/bastion.tres" id="6"]
 
 [sub_resource type="Resource" id="first"]
 script = ExtResource("2")
@@ -23,6 +25,17 @@ sight_range = 550.0
 attack_interval = 1.9
 health_ratio = 1.0
 
+[sub_resource type="Resource" id="shield"]
+script = ExtResource("2")
+character = ExtResource("6")
+tactic = 2
+spawn = Vector2(1260, 0)
+health_ratio = 0.34
+attack_range = 94.0
+sight_range = 400.0
+attack_interval = 3.2
+armored = true
+
 [resource]
 script = ExtResource("1")
 id = &"side_tutorial"
@@ -34,7 +47,7 @@ world_bounds = Rect2(-1800, -210, 3600, 700)
 platforms = Array[Rect2]([Rect2(-1800, -35, 1090, 35), Rect2(-1160, 0, 48, 175), Rect2(-560, -35, 1450, 35), Rect2(1040, -35, 760, 35)])
 one_way_platforms = Array[Rect2]([Rect2(-1495, 114, 225, 16), Rect2(-1100, 180, 190, 16), Rect2(-693, 42, 117, 12)])
 checkpoints = PackedVector2Array(-545, 0, 720, 0)
-enemies = Array[ExtResource("2")]([SubResource("first"), SubResource("shooter")])
+enemies = Array[ExtResource("2")]([SubResource("first"), SubResource("shooter"), SubResource("shield")])
 exit_area = Rect2(1650, -10, 140, 135)
 needs_clear = false
 tutorial = true

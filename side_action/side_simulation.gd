@@ -2,6 +2,7 @@ class_name SideSimulation
 extends MatchSimulation
 
 const CONFIG: SideConfig = preload("res://data/side/side_config.tres")
+const BOSS_INDEX: int = 1
 
 var level: SideLevelData
 var settings: SideConfig
@@ -17,6 +18,8 @@ var damage_taken: float = 0.0
 var pit_falls: int = 0
 var platform_drops: int = 0
 var tutorial: SideTutorial
+var collected: bool = false
+var boss_engaged: bool = false
 var _inputs: Array[Intent] = []
 var _pair_inputs: Array[Intent] = [Intent.new(), Intent.new()]
 var _contacts: SideContacts
@@ -26,6 +29,8 @@ var _overflow_event: CombatEvent = CombatEvent.new()
 func _init(combat: CombatConfig, stage: SideLevelData, character: CharacterData, match_seed: int = 1, side_config: SideConfig = CONFIG) -> void:
 	super(_world_config(combat, stage), _side_rules(), _cast(stage, character, side_config.actor_capacity), match_seed)
 	level = stage
+	if level.boss_section.has_area():
+		assert(not level.enemies.is_empty() and level.enemies[0].tactic == SideEnemyData.Tactic.BOSS)
 	settings = side_config
 	actor_count = fighters.size() - 1
 	player = fighters[0]
@@ -53,6 +58,7 @@ static func _world_config(combat: CombatConfig, stage: SideLevelData) -> CombatC
 
 static func _side_rules() -> MatchRules:
 	var capabilities: MatchRules = MatchRules.new()
+	capabilities.rounds_to_win = 1
 	capabilities.blade_lock = false
 	capabilities.finishers = false
 	capabilities.wounds = false
@@ -81,6 +87,12 @@ func start_match() -> void:
 	damage_taken = 0.0
 	pit_falls = 0
 	platform_drops = 0
+	collected = false
+	cinematic_ticks = 0
+	cinematic_ko = false
+	long_cinematic = false
+	lock_cooldown_ticks = 0
+	_set_boss_engaged(false)
 	if tutorial != null:
 		tutorial.step = SideTutorial.Step.MOVE
 	event_count = 0
@@ -137,7 +149,7 @@ func _update_targets() -> void:
 	for index in range(1, actor_count):
 		var enemy: FighterState = fighters[index]
 		target_indices[index] = 0 if player.is_alive() and enemy.is_alive() else -1
-		if not player.is_alive() or not enemy.is_alive():
+		if not player.is_alive() or not combatant_active(index):
 			continue
 		var distance: float = Vector2(enemy.x - player.x, enemy.y - player.y).length_squared()
 		if distance < nearest:
@@ -156,11 +168,16 @@ func advance(intents: Array[Intent]) -> void:
 	if completed:
 		return
 	tick += 1
+	if cinematic_ticks > 0:
+		cinematic_ticks -= 1
+		ProjectileSystem.drift(self)
+		return
 	round_tick += 1
+	_update_boss_section()
 	_update_targets()
 	for index in actor_count:
 		var fighter: FighterState = fighters[index]
-		if not fighter.is_alive():
+		if not combatant_active(index):
 			continue
 		var source: Intent = intents[index] if index < intents.size() else _neutral_intent
 		var input: Intent = _inputs[index]
@@ -172,16 +189,70 @@ func advance(intents: Array[Intent]) -> void:
 		ActionStarter.update_buffer(self, fighter, input)
 	for index in actor_count:
 		var fighter: FighterState = fighters[index]
-		if fighter.is_alive():
+		if combatant_active(index):
 			_step_fighter(fighter, _inputs[index])
 	for first in actor_count:
+		if not combatant_active(first):
+			continue
 		for second in range(first + 1, actor_count):
-			SideBodyResolver.separate(self, fighters[first], fighters[second])
+			if combatant_active(second):
+				SideBodyResolver.separate(self, fighters[first], fighters[second])
 	_contacts.resolve(self)
 	SINGULARITY.step(self)
+	if boss_engaged:
+		BladeLockResolver.step(self)
+		BladePress.observe(self)
+	if lock_cooldown_ticks > 0:
+		lock_cooldown_ticks -= 1
 	if tutorial != null:
 		tutorial.observe(self)
 	_resolve_level()
+
+
+func combatant_active(index: int) -> bool:
+	return fighters[index].is_alive() and (index != BOSS_INDEX or not level.boss_section.has_area() or boss_engaged)
+
+
+func movement_bounds(fighter: FighterState) -> Rect2:
+	var bounds: Rect2 = level.world_bounds
+	if not level.boss_section.has_area() or fighter.index > BOSS_INDEX:
+		return bounds
+	if boss_engaged:
+		return level.boss_section
+	if fighter == player and _besides_boss_alive():
+		bounds.size.x = level.boss_section.position.x - bounds.position.x
+	return bounds
+
+
+func gate_closed() -> bool:
+	return level.boss_section.has_area() and (boss_engaged or _besides_boss_alive())
+
+
+func _besides_boss_alive() -> bool:
+	for index in range(BOSS_INDEX + 1, actor_count):
+		if fighters[index].is_alive():
+			return true
+	return false
+
+
+func _update_boss_section() -> void:
+	if not level.boss_section.has_area():
+		return
+	var boss: FighterState = fighters[BOSS_INDEX]
+	if boss_engaged:
+		if not boss.is_alive():
+			_set_boss_engaged(false)
+	elif boss.is_alive() and player.x >= level.boss_section.position.x and not _besides_boss_alive():
+		_set_boss_engaged(true)
+
+
+func _set_boss_engaged(enabled: bool) -> void:
+	boss_engaged = enabled
+	rules.blade_lock = enabled
+	rules.wounds = enabled
+	rules.finishers = enabled
+	if not enabled:
+		BladePress.reset(self)
 
 
 func _prepare_movement(fighter: FighterState, input: Intent) -> void:
@@ -263,6 +334,11 @@ func apply_damage(fighter: FighterState, amount: float, power_damage: bool = fal
 
 
 func kill(victim: FighterState, killer: FighterState, move: MoveData, power: PowerData = null, thrown: MoveData = null) -> void:
+	if boss_engaged and victim.index <= BOSS_INDEX and victim != killer:
+		super.kill(victim, killer, move, power, thrown)
+		if cinematic_ko:
+			cinematic_ticks = Ticks.from_seconds(cinematic_seconds())
+		return
 	victim.health = 0.0
 	change_state(victim, FighterState.State.DEAD)
 	var event: CombatEvent = emit(CombatEvent.Type.DEATH, killer.index, victim.index)
@@ -280,9 +356,12 @@ func _resolve_level() -> void:
 			else:
 				kill(fighter, player, null)
 	if not player.is_alive():
-		_finish(false)
+		if cinematic_ticks == 0:
+			_finish(false)
 		return
 	_reach_checkpoint()
+	if level.loot_color.a > 0.0 and not collected:
+		collected = Vector2(player.x, player.y).distance_squared_to(level.loot_position) <= settings.loot_radius * settings.loot_radius
 	if tutorial != null and tutorial.step != SideTutorial.Step.EXIT:
 		_restore_practice_target()
 		return
@@ -293,12 +372,18 @@ func _resolve_level() -> void:
 
 
 func _restore_practice_target() -> void:
-	var index: int = 1 if tutorial.step <= SideTutorial.Step.HIT else actor_count - 1
-	if index <= 0 or index >= actor_count or fighters[index].is_alive():
-		return
-	var data: SideEnemyData = level.enemies[index - 1]
-	_place(fighters[index], data.spawn, data.facing)
-	fighters[index].health = maxf(1.0, fighters[index].max_health * data.health_ratio)
+	var needed: SideEnemyData.Tactic = SideEnemyData.Tactic.BLADE
+	if tutorial.step == SideTutorial.Step.SHOVE:
+		needed = SideEnemyData.Tactic.SHIELD
+	elif tutorial.step > SideTutorial.Step.HIT:
+		needed = SideEnemyData.Tactic.SHOOTER
+	for index in range(1, actor_count):
+		var data: SideEnemyData = level.enemies[index - 1]
+		var actor: FighterState = fighters[index]
+		if data.tactic == needed and not actor.is_alive():
+			_place(actor, data.spawn, data.facing)
+			actor.health = maxf(1.0, actor.max_health * data.health_ratio)
+			return
 
 
 func living_enemies() -> int:
@@ -351,6 +436,8 @@ func capture() -> Dictionary:
 	snapshot["side_damage"] = damage_taken
 	snapshot["side_falls"] = pit_falls
 	snapshot["side_drops"] = platform_drops
+	snapshot["side_collected"] = collected
+	snapshot["side_boss_engaged"] = boss_engaged
 	if tutorial != null:
 		snapshot["side_tutorial"] = tutorial.step
 	snapshot["side_completed"] = completed
@@ -368,6 +455,8 @@ func restore(snapshot: Dictionary) -> void:
 	damage_taken = snapshot["side_damage"]
 	pit_falls = snapshot["side_falls"]
 	platform_drops = snapshot["side_drops"]
+	collected = snapshot.get("side_collected", false)
+	_set_boss_engaged(snapshot.get("side_boss_engaged", false))
 	if tutorial != null:
 		tutorial.step = snapshot["side_tutorial"]
 	completed = snapshot["side_completed"]

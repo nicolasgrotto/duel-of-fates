@@ -1,16 +1,16 @@
 class_name SideTutorial
 extends RefCounted
 
-enum Step { MOVE, DOUBLE_JUMP, DROP, WALL_JUMP, DASH, HIT, GUARD, RETURN, EVADE, EXIT, COMPLETE }
+enum Step { MOVE, DOUBLE_JUMP, DROP, WALL_JUMP, DASH, HIT, GUARD, RETURN, EVADE, SHOVE, EXIT, COMPLETE }
 
 const INSTRUCTIONS: PackedStringArray = [
 	"SIDE_LEARN_MOVE", "SIDE_LEARN_JUMP", "SIDE_LEARN_DROP", "SIDE_LEARN_WALL",
 	"SIDE_LEARN_DASH", "SIDE_LEARN_HIT", "SIDE_LEARN_GUARD", "SIDE_LEARN_RETURN",
-	"SIDE_LEARN_EVADE", "SIDE_LEARN_EXIT",
+	"SIDE_LEARN_EVADE", "SIDE_LEARN_SHOVE", "SIDE_LEARN_EXIT",
 ]
 const ACTIONS: Array[StringName] = [
 	&"p1_move_right", &"p1_jump", &"p1_jump", &"p1_jump", &"p1_dodge", &"p1_light_attack",
-	&"p1_block", &"p1_block", &"p1_evade", &"p1_move_right",
+	&"p1_block", &"p1_block", &"p1_evade", &"p1_light_attack", &"p1_move_right",
 ]
 
 var step: int = Step.MOVE
@@ -50,5 +50,8 @@ func _satisfied(sim: SideSimulation) -> bool:
 					return true
 			Step.EVADE:
 				if event.type == CombatEvent.Type.EVADE_SUCCESS and event.target == 0:
+					return true
+			Step.SHOVE:
+				if event.type == CombatEvent.Type.SHOVE and event.source == 0 and sim.level.enemies[event.target - 1].tactic == SideEnemyData.Tactic.SHIELD:
 					return true
 	return false

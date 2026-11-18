@@ -208,6 +208,8 @@ A restrição X-5 mantém os scripts do duelo fora desta mudança. `SideSimulati
 
 `SideBodyResolver` usa caixas e coordenadas de mundo em u com Y positivo para cima. Identidades dos atores e as máscaras de contato por ataque ficam fixas durante a tentativa. O snapshot inclui avanço de fase, seleção de alvo, memória de contato, plataformas ignoradas e checkpoints. Combate e apresentação usam a faixa de índices dos atores para manter as fontes dos eventos estáveis. A tela monta os controladores e rig por lutador e lê os eventos do tick. Dados de calibração e fase em `data/side/`.
 
+Na task 54, `SideMode` monta a tentativa com `SideLoadout`, sela `SideResult` e delega persistência a `SideProgress` no fluxo próprio. O fluxo externo recebe `finished` ou `exit_requested`. O checkpoint da tentativa e a cápsula estão no snapshot. O mini-chefe ocupa o índice 1 enquanto o índice 0 continua sendo o protagonista, para reaproveitar as rotinas de disputa e pressão. A câmera e a geometria leem a seção ativa. Controladores dos cinco inimigos só produzem intenções e os mini-chefes usam `AiController`. O modo fica no grupo `special` do SceneRouter, com a bancada da task 53 preservada nos testes de base.
+
 ### Duelo
 
 - **`MatchSimulation`**: dono do tick. `step(intents)` avança 1/60 s: aplica intenções, máquina de estados dos lutadores, movimento, colisão de corpos, fases dos golpes, choques, acertos, poderes, projéteis, consequências, regeneração, fim de round. Acumula `CombatEvent` do tick.

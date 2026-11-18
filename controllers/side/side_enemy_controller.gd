@@ -26,8 +26,10 @@ func produce(sim: MatchSimulation, fighter_index: int, intent: Intent) -> void:
 		return
 	if absf(offset) > data.attack_range:
 		intent.move_x = int(signf(offset))
+	elif data.tactic == SideEnemyData.Tactic.SHIELD and sim.tick < _next_attack:
+		intent.hold(Intent.Command.BLOCK)
 	elif me.is_free():
-		_attack(sim, intent, Intent.Command.HEAVY if strong else Intent.Command.LIGHT, 0)
+		_attack(sim, intent, Intent.Command.HEAVY if strong else Intent.Command.LIGHT, int(signf(offset)))
 
 
 func _attack(sim: MatchSimulation, intent: Intent, command: Intent.Command, direction: int) -> void:

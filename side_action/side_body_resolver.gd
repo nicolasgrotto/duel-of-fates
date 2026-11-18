@@ -95,7 +95,8 @@ static func _move_x(sim: SideSimulation, fighter: FighterState, distance: float,
 		return
 	var half: float = sim.config.body_width * 0.5
 	var desired: float = fighter.x + distance
-	var next: float = clampf(desired, sim.level.world_bounds.position.x + half, sim.level.world_bounds.end.x - half)
+	var bounds: Rect2 = sim.movement_bounds(fighter)
+	var next: float = clampf(desired, bounds.position.x + half, bounds.end.x - half)
 	for rect in sim.level.platforms:
 		if not _overlaps_y(rect, fighter.y, sim.config.body_height):
 			continue

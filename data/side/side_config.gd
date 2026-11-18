@@ -5,6 +5,7 @@ extends Resource
 @export var pit_damage: float = 18.0
 @export var respawn_immunity_seconds: float = 0.8
 @export var checkpoint_radius: float = 40.0
+@export var loot_radius: float = 24.0
 @export var actor_capacity: int = 12
 @export var event_capacity: int = 128
 @export var projectile_capacity: int = 48

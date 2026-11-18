@@ -1,9 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://screens/side/side_lab.gd" id="1"]
+[ext_resource type="Script" path="res://screens/side/side_menu.gd" id="1"]
 [ext_resource type="Theme" path="res://ui/theme/main_theme.tres" id="2"]
 
-[node name="SideLab" type="Control"]
+[node name="SideMenu" type="Control"]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

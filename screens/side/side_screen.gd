@@ -1,6 +1,5 @@
 extends Node2D
 
-const COMBAT: CombatConfig = preload("res://data/balance/combat_config.tres")
 const EFFECTS: EffectsConfig = preload("res://data/balance/effects_config.tres")
 const POWER_VFX: PowerVfxConfig = preload("res://data/balance/power_vfx_config.tres")
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
@@ -10,6 +9,7 @@ const DEFAULT_CHARACTER: CharacterData = preload("res://data/characters/heron/he
 const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/duel.tres")
 
 var sim: SideSimulation
+var mode: SideMode
 var runner: SideTickRunner
 var _camera: SideCamera
 var _views: Array[FighterView] = []
@@ -18,7 +18,9 @@ var _debug_label: Label
 var _hint: Label
 var _objective: Label
 var _bars: Array[HudBar] = []
-var _params: Dictionary
+var _terrain: SideTerrain
+var _boss_hud: VBoxContainer
+var _boss_health: HudBar
 var _result_open: bool = false
 var _hint_step: int = -2
 
@@ -35,21 +37,23 @@ func _open_direct() -> void:
 func open(params: Dictionary) -> void:
 	if sim != null:
 		return
-	_params = params
-	var level: SideLevelData = params.get("level", PRACTICE)
-	var character: CharacterData = params.get("character", DEFAULT_CHARACTER)
-	sim = SideSimulation.new(COMBAT, level, character, params.get("seed", 1))
-	var loadout: Array[PowerData] = []
-	loadout.assign(params.get("powers", []))
-	if not loadout.is_empty():
-		sim.player.equip_powers(loadout)
-	var flow_level: int = params.get("flow_level", 0)
-	if flow_level > 0:
-		sim.player.set_flow_level(flow_level, sim.config)
+	mode = params.get("mode") as SideMode
+	if mode == null:
+		var loadout: SideLoadout = SideLoadout.new()
+		loadout.powers.assign(params.get("powers", []))
+		loadout.flow_level = params.get("flow_level", 0)
+		loadout.costume = params.get("costume")
+		loadout.blade_color = params.get("blade_color", Color.TRANSPARENT)
+		mode = SideMode.new(params.get("level", PRACTICE), params.get("character", DEFAULT_CHARACTER), loadout)
+	var level: SideLevelData = mode.data
+	sim = mode.create_simulation()
 	runner = SideTickRunner.new()
 	var controllers: Array[FighterController] = [PlayerController.new(0)]
 	for enemy in level.enemies:
-		controllers.append(SideEnemyController.new(enemy))
+		if enemy.tactic == SideEnemyData.Tactic.BOSS:
+			controllers.append(AiController.new(level.boss_difficulty, enemy.character.ai_profile, sim.seed_value + controllers.size()))
+		else:
+			controllers.append(SideEnemyController.new(enemy))
 	runner.begin(sim, controllers)
 	add_child(runner)
 	_build_world()
@@ -78,9 +82,11 @@ func _build_world() -> void:
 	var ambient: CanvasModulate = CanvasModulate.new()
 	ambient.color = sim.level.arena.ambient
 	world.add_child(ambient)
-	var terrain: SideTerrain = SideTerrain.new()
-	terrain.level = sim.level
-	world.add_child(terrain)
+	_terrain = SideTerrain.new()
+	_terrain.level = sim.level
+	_terrain.sim = sim
+	world.add_child(_terrain)
+	_terrain.refresh()
 	var glow: CanvasLayer = CanvasLayer.new()
 	glow.layer = 2
 	glow.follow_viewport_enabled = true
@@ -105,13 +111,18 @@ func _build_fighters(world: Node2D, glow: CanvasLayer) -> void:
 		var actor: FighterState = sim.fighters[index]
 		var view: SideFighterView = SideFighterView.new()
 		view.reflect_seconds = sim.settings.reflect_pose_seconds
-		view.show_finishers = false
+		view.show_finishers = Settings.show_finishers
 		view.reduced_effects = Settings.reduced_effects
 		world.add_child(view)
-		var costume: CostumeData = _params.get("costume", actor.character.costumes[0]) if index == 0 else actor.character.costumes[0]
+		var outfit_index: int = sim.level.enemies[index - 1].outfit_index if index > 0 else 0
+		var costume: CostumeData = actor.character.costumes[clampi(outfit_index, 0, actor.character.costumes.size() - 1)]
+		if index == 0 and mode.loadout.costume != null:
+			costume = mode.loadout.costume
 		view.setup(actor, sim.opponent_of(actor), runner, EFFECTS, glow, costume, false)
-		if index == 0 and _params.has("blade_color"):
-			view.set_blade_color(_params["blade_color"])
+		if index == 0 and mode.loadout.blade_color.a > 0.0:
+			view.set_blade_color(mode.loadout.blade_color)
+		if index > 0 and sim.level.enemies[index - 1].armored:
+			view.add_armor(sim.level.enemies[index - 1].tactic)
 		runner.combat_event.connect(view.on_event)
 		_views.append(view)
 	_update_views()
@@ -154,7 +165,7 @@ func _build_effects(world: Node2D, glow: CanvasLayer, ambient: CanvasModulate) -
 
 
 func _play_event(event: CombatEvent, audio: DuelAudio) -> void:
-	if event.type != CombatEvent.Type.DEATH:
+	if event.type != CombatEvent.Type.DEATH or sim.boss_engaged:
 		audio.on_event(event)
 
 
@@ -185,14 +196,42 @@ func _build_hud() -> void:
 	_debug_label.theme_type_variation = &"HintLabel"
 	_debug_label.visible = false
 	panel.add_child(_debug_label)
+	if sim.level.boss_section.has_area():
+		_build_boss_hud(layer)
+
+
+func _build_boss_hud(layer: CanvasLayer) -> void:
+	var margin: MarginContainer = MarginContainer.new()
+	margin.theme = THEME
+	layer.add_child(margin)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	margin.offset_left = -440.0
+	margin.offset_right = -50.0
+	margin.offset_top = 35.0
+	_boss_hud = VBoxContainer.new()
+	margin.add_child(_boss_hud)
+	var name_label: Label = Label.new()
+	name_label.theme_type_variation = &"HudNameLabel"
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	name_label.text = tr(sim.fighters[SideSimulation.BOSS_INDEX].character.name_key)
+	_boss_hud.add_child(name_label)
+	_boss_health = HudBar.new()
+	_boss_health.custom_minimum_size.y = 12.0
+	_boss_health.fill_color = PALETTE.danger
+	_boss_health.ghost_ratio = 0.0
+	_boss_health.anchored_right = true
+	_boss_hud.add_child(_boss_health)
 
 
 func _on_tick() -> void:
 	_update_views()
+	_terrain.refresh()
 	_refresh()
 	if sim.completed and not _result_open:
 		_result_open = true
-		SceneRouter.push(&"side_lab", {"attempt": _params, "result": sim.won})
+		mode.finish(sim)
+		if not mode.external:
+			SceneRouter.push(&"side_overlay", {"mode": mode, "result": mode.result})
 
 
 func _update_views() -> void:
@@ -210,6 +249,10 @@ func _refresh() -> void:
 	_bars[2].ratio = sim.player.flow / sim.config.flow.maximum
 	for bar in _bars:
 		bar.queue_redraw()
+	if _boss_hud != null:
+		_boss_hud.visible = sim.boss_engaged
+		_boss_health.ratio = sim.fighters[SideSimulation.BOSS_INDEX].health_ratio()
+		_boss_health.queue_redraw()
 	_refresh_hint()
 	if _debug_label.visible:
 		_debug_label.text = "%d FPS  tick %d  checkpoint %d  drops %d  falls %d" % [Engine.get_frames_per_second(), sim.tick, sim.checkpoint, sim.platform_drops, sim.pit_falls]
@@ -225,7 +268,8 @@ func _refresh_hint() -> void:
 	if index >= 0 and index < SideTutorial.Step.COMPLETE:
 		var command: String = _binding(SideTutorial.ACTIONS[index])
 		var down: String = _binding(&"p1_evade")
-		_hint.text = tr(SideTutorial.INSTRUCTIONS[index]).format({"key": command, "down": down})
+		var guard: String = _binding(&"p1_block")
+		_hint.text = tr(SideTutorial.INSTRUCTIONS[index]).format({"key": command, "down": down, "block": guard})
 	else:
 		_hint.text = "%s  %s" % [_binding(&"p1_pause"), tr("HINT_PAUSE")]
 
@@ -265,4 +309,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"p1_pause") or event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
-		SceneRouter.push(&"side_lab", {"attempt": _params})
+		SceneRouter.push(&"side_overlay", {"mode": mode})

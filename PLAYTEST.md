@@ -909,7 +909,7 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 
 ## 50. Bancada de Ação lateral (task 53)
 
-Abra `screens/side/side_lab.tscn` e execute a cena. A primeira opção inicia o tutorial, e Campo de teste entra na fase com dois lutadores e uma atiradora.
+Execute `screens/side/side_screen.tscn` para abrir diretamente o Campo de teste com dois lutadores e uma atiradora. O tutorial fica em Jogar › Modos especiais › Ação lateral.
 
 | Passo | Verificar | Resultado esperado |
 | --- | --- | --- |
@@ -919,3 +919,13 @@ Abra `screens/side/side_lab.tscn` e execute a cena. A primeira opção inicia o 
 | 50.4 | Passe por cima da atiradora, mantenha a frente e apare seu disparo pelas costas | A lâmina alcança as costas. O desvio comum inverte a linha e o perfeito mira a atiradora. Guarda fora da janela recebe o disparo |
 | 50.5 | Caia depois de marcar o checkpoint | Volta ao checkpoint e perde vida. Passe por todos os passos do tutorial para habilitar a saída |
 | 50.6 | Repita as instruções com controle e teclado remapeado e ative F3 | As dicas mostram os bindings atuais. F3 indica plataformas, raio, estados e alvos |
+
+## 51. Fases de Ação lateral (task 54)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 51.1 | Abrir Ação lateral pelo menu e voltar | Tutorial vem primeiro. Todas as quatro fases podem ser selecionadas e Voltar conserva Ação lateral em foco |
+| 51.2 | Alternar o lutador e iniciar Condutos do Refino | O kit do lutador escolhido fica equipado. A cápsula está fora da saída e libera somente uma cor ao concluir |
+| 51.3 | Jogar Minas Cruzadas e o empurrão no tutorial | Atirador prepara o disparo. A torre fica no posto. O escudo guarda de frente e abre com empurrão ou flanco |
+| 51.4 | Enfrentar Garça e Forja nas duas últimas fases | A câmera enquadra a seção. As bordas fecham durante o confronto. Choque, disputa, pressão e finalização seguem as regras de duelo |
+| 51.5 | Usar pausa, Tentar de novo, Próxima e Fases | A nova tentativa reinicia a fase. O resultado mostra tempo, dano e coleta. Um triunfo mais lento conserva o recorde |

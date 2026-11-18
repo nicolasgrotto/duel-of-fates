@@ -38,4 +38,7 @@ func _update_target() -> void:
 		_ground_height = player.y
 	var airborne: float = maxf(player.y - _ground_height, 0.0)
 	var center_y: float = _ground_height + sim.settings.camera_lift + airborne * sim.settings.camera_air_follow
+	if sim.boss_engaged:
+		center_x = sim.level.boss_section.get_center().x
+		center_y = sim.level.boss_section.position.y + sim.settings.camera_lift
 	follow_target = Vector2(center_x, -center_y)
