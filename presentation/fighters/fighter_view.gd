@@ -283,7 +283,7 @@ func _start_death(event: CombatEvent) -> void:
 	if show_finishers and event.finisher != Finisher.Kind.NONE:
 		_finisher = FinisherPlayer.new()
 		add_child(_finisher)
-		_finisher.start(self, event.finisher, opponent.x, rival.fighter.character.finisher_style if rival != null else null)
+		_finisher.start(self, event.finisher, opponent.x, rival.fighter.character.finisher_style if rival != null else null, opponent.character.weapon.kind)
 		_fall_limb = _finisher.fall_limb()
 		return
 	if show_finishers and event.limb != MoveData.Limb.NONE and (event.limb == MoveData.Limb.ARM or event.limb == MoveData.Limb.LEG):
@@ -297,7 +297,7 @@ func _start_death(event: CombatEvent) -> void:
 
 func _start_cutter_pose(event: CombatEvent) -> void:
 	if Finisher.is_staged(event.finisher):
-		_cutter = FinisherMotion.for_kind(event.finisher, fighter.character.finisher_style)
+		_cutter = FinisherMotion.for_kind(event.finisher, fighter.character.finisher_style, fighter.character.weapon.kind)
 		_solver.start_motion(_cutter)
 		_cutter_time = 0.0 if _cutter != null else -1.0
 		if _cutter != null and _cutter.travels():

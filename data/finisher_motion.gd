@@ -3,6 +3,7 @@ extends PoseTrack
 
 const NEVER: float = -1.0
 const PATH: String = "res://data/finishers/%s.tres"
+const WEAPON_SUFFIX: String = "_"
 
 @export var travel_from: float = NEVER
 @export var travel_to: float = NEVER
@@ -18,13 +19,19 @@ const PATH: String = "res://data/finishers/%s.tres"
 static var _cache: Dictionary = {}
 
 
-static func for_kind(kind: Finisher.Kind, style: FinisherStyle = null) -> FinisherMotion:
-	var key: String = "%d:%d" % [kind, style.get_instance_id() if style != null else 0]
+static func for_kind(kind: Finisher.Kind, style: FinisherStyle = null, weapon: WeaponData.Kind = WeaponData.Kind.SINGLE) -> FinisherMotion:
+	var key: String = "%d:%d:%d" % [kind, style.get_instance_id() if style != null else 0, weapon]
 	if not _cache.has(key):
-		var path: String = PATH % String(Finisher.Kind.keys()[kind]).to_lower()
+		var path: String = _path_for(kind, weapon)
 		var base: FinisherMotion = load(path) if ResourceLoader.exists(path) else null
 		_cache[key] = base.styled(style) if base != null and style != null else base
 	return _cache[key]
+
+
+static func _path_for(kind: Finisher.Kind, weapon: WeaponData.Kind) -> String:
+	var name: String = String(Finisher.Kind.keys()[kind]).to_lower()
+	var variant: String = PATH % (name + WEAPON_SUFFIX + String(WeaponData.Kind.keys()[weapon]).to_lower())
+	return variant if ResourceLoader.exists(variant) else PATH % name
 
 
 static func fired(at: float, before: float, now: float) -> bool:

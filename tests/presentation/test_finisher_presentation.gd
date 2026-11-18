@@ -458,3 +458,16 @@ func test_the_replay_tail_holds_every_choreography_on_the_scaled_clock() -> void
 			continue
 		var tail: float = config.consequences.long_replay_tail if catalog.long_ko(kind) else config.replay_tail
 		assert_true(_choreography_end(motion) <= tail, "%s ends at %.2f, tail %.2f" % [Finisher.Kind.keys()[kind], _choreography_end(motion), tail])
+
+
+func test_the_staff_lifts_the_overhead_execution_level_with_the_same_timing() -> void:
+	var base: FinisherMotion = FinisherMotion.for_kind(Finisher.Kind.OVERHEAD)
+	var staff: FinisherMotion = FinisherMotion.for_kind(Finisher.Kind.OVERHEAD, null, WeaponData.Kind.STAFF)
+	assert_ne(staff, base)
+	assert_eq(FinisherMotion.for_kind(Finisher.Kind.OVERHEAD, null, WeaponData.Kind.LANCE), base, "the lance keeps the shared staging")
+	assert_eq(staff.keys.size(), base.keys.size())
+	for index in base.keys.size():
+		assert_almost(staff.keys[index].time, base.keys[index].time, 0.0001)
+	assert_almost(staff.reaction.split_at, base.reaction.split_at, 0.0001)
+	for index in [1, 2]:
+		assert_lt(absf(wrapf(staff.keys[index].blade_angle, -180.0, 180.0)), 30.0, "both blades stay above the head")

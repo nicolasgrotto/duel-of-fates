@@ -61,7 +61,7 @@ func _init() -> void:
 	z_index = FighterRig.BODY_DEPTH + 20
 
 
-func start(owner_view: FighterView, finisher: Finisher.Kind, killer_x: float, style: FinisherStyle = null) -> void:
+func start(owner_view: FighterView, finisher: Finisher.Kind, killer_x: float, style: FinisherStyle = null, killer_weapon: WeaponData.Kind = WeaponData.Kind.SINGLE) -> void:
 	view = owner_view
 	rig = view.rig
 	config = view.effects
@@ -71,7 +71,7 @@ func start(owner_view: FighterView, finisher: Finisher.Kind, killer_x: float, st
 	slide = -away_local if kind == Finisher.Kind.DASH_THROUGH or kind == Finisher.Kind.PULL_CUT else away_local
 	_away = int(away_world)
 	_split_as = kind
-	_motion = FinisherMotion.for_kind(kind, style)
+	_motion = FinisherMotion.for_kind(kind, style, killer_weapon)
 	if _motion != null:
 		_fire(-1.0, 0.0)
 	match kind:
