@@ -6,6 +6,7 @@ const TRACKED_MOVES: Dictionary = {
 	"forge": ["forge_forward_heavy"],
 	"heron": ["heron_forward_heavy"],
 	"lance": ["lance_forward_heavy"],
+	"reaper": ["reaper_forward_heavy"],
 	"shadow": ["shadow_forward_heavy"],
 	"wasp": ["wasp_light_5"],
 }
@@ -98,3 +99,39 @@ func test_the_aggressor_rises_from_a_low_guard_to_a_high_finish() -> void:
 	assert_gt(coiled.blade_angle, 90.0, "the blade waits low behind at the end of the startup")
 	assert_lt(high.blade_angle, -45.0, "the cut ends high at the end of the active")
 	assert_lt(high.grip.y, coiled.grip.y, "the hands rise with the cut")
+
+
+func test_the_reaper_spins_the_staff_so_both_blades_cross_the_hitbox_while_active() -> void:
+	var data: CharacterData = CharacterResolver.resolve(CharacterRoster.character(&"reaper"))
+	var move: MoveData = data.forward_heavy
+	for key in move.pose_track.keys:
+		assert_eq(key.turn, 0.0, "the staff spins, the body does not")
+	var config: CombatConfig = DuelFixture.CONFIG
+	var fighter: FighterState = FighterState.new()
+	fighter.setup(0, data, config)
+	fighter.state = FighterState.State.HEAVY_ATTACK
+	fighter.move = move
+	fighter.move_phase = FighterState.Phase.ACTIVE
+	var solver: PoseSolver = PoseSolver.new()
+	solver.setup(data, data.art)
+	var pose: RigPose = RigPose.new()
+	var geometry: WeaponPose = WeaponPose.new()
+	var hitbox: Rect2 = CombatGeometry.hitbox(config, fighter, move).grow(12.0)
+	var scale: float = data.art.dim("scale")
+	var crossed: Array[bool] = [false, false]
+	for tick in move.active_ticks():
+		fighter.phase_ticks = tick
+		solver.solve(fighter, fighter, pose)
+		geometry.compute(data.weapon, pose)
+		crossed[0] = crossed[0] or _segment_in(geometry.blade_base, geometry.tip(), scale, hitbox)
+		crossed[1] = crossed[1] or _segment_in(geometry.second_base, geometry.second_base + geometry.second_direction * geometry.second_length, scale, hitbox)
+	assert_true(crossed[0], "the first blade crosses the hitbox")
+	assert_true(crossed[1], "the second blade crosses the hitbox")
+
+
+func _segment_in(base: Vector2, tip: Vector2, scale: float, hitbox: Rect2) -> bool:
+	for sample in 25:
+		var point: Vector2 = base.lerp(tip, float(sample) / 24.0) * scale
+		if hitbox.has_point(Vector2(point.x, -point.y)):
+			return true
+	return false

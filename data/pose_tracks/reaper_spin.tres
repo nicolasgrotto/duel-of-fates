@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="PoseTrack" format=3]
+
+[ext_resource type="Script" path="res://data/pose_track.gd" id="1_track"]
+[ext_resource type="Script" path="res://data/pose_key.gd" id="2_key"]
+
+[sub_resource type="Resource" id="present"]
+script = ExtResource("2_key")
+time = 0.5
+grip = Vector2(14, -30)
+blade_angle = -30.0
+crouch = 6.0
+lean = 2.0
+step = 4.0
+
+[sub_resource type="Resource" id="spin"]
+script = ExtResource("2_key")
+time = 1.0
+grip = Vector2(18, -30)
+blade_angle = -30.0
+twirl = 1.0
+crouch = 8.0
+lean = 4.0
+step = 8.0
+
+[sub_resource type="Resource" id="pass"]
+script = ExtResource("2_key")
+time = 2.0
+grip = Vector2(28, -28)
+blade_angle = -30.0
+twirl = 1.0
+crouch = 10.0
+lean = 8.0
+step = 14.0
+trail = true
+
+[sub_resource type="Resource" id="settle"]
+script = ExtResource("2_key")
+time = 2.4
+grip = Vector2(24, -26)
+blade_angle = -20.0
+crouch = 8.0
+lean = 6.0
+step = 12.0
+
+[resource]
+script = ExtResource("1_track")
+keys = Array[ExtResource("2_key")]([SubResource("present"), SubResource("spin"), SubResource("pass"), SubResource("settle")])
+blend_time = 0.6
+lead_in = true
