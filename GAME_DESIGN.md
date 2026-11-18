@@ -435,6 +435,18 @@ Cada estilo pode **defender de um jeito próprio** na guarda comum, sempre como 
 - **Continua:** empurrão de ombro vence a guarda; parry de rápido só por leitura; nada muda nas janelas de parry.
 - Técnico, Agressivo, Defensivo e Acrobático seguem sem variante até a aprovação do Pesado.
 
+### Equilíbrio do elenco (task 108)
+
+Ajuste de personagens, um por vez, pelos dados do personagem ou pelo perfil de IA, sem mexer no `CombatConfig` nem nas regras. Cada passo é medido pelo §10.4 do plano 02 (100 duelos por lado contra cada um dos 13, semente 92000, Difícil e Normal); o relatório fica em `build/balance/`.
+
+- **Linha de base** (depois das tasks 92–95 e 99–107): Lince 79,7% no Difícil e 74,9% no Normal, Guardião 73,3/61,5%, Ceifador 64,8/58,4%, Garça 62,7/58,4%, Vespa 47,1/62,1%; Sombra 27,1/47,8%, Forja 31,5/29,6%, Haste 32,5/43,4%, Brasa 35,8/28,3%, Eco 37,2/41,9%, Corsária 41,7/46,3%; Espelho e Bastião dentro.
+- **Diagnóstico.** Os fracos não perdem nos poderes: a Sombra causa mais dano de poder do que recebe (60 contra 35 por minuto no Difícil). Perdem na lâmina: atacam 23–28 vezes por minuto, contra 38–47 do Guardião, do Espelho e do Lince, e levam acerto em dois terços dos ataques que recebem. Três causas:
+  - **Raio usado de perto.** Todos os fracos têm o Raio no primeiro espaço; a IA o quer em qualquer distância até o alcance dele (480), também colada no rival, e a Sombra não usa outro poder. Canalizando, ela não ataca nem defende, e contra quem tem **Barreira** (Guardião, Espelho, Vespa, Bastião, Lince) o Raio é bloqueado: 8,9 Raios bloqueados por minuto contra o Guardião no Difícil, 2,8 no Normal.
+  - **Fortes contra a IA do Difícil.** A IA do Difícil apara fortes com frequência e só lê rápidos; quem usa muitos fortes (Sombra 0,45) é aparado e punido, quem vive de rápidos (Lince 0,3) domina.
+  - **Atributos.** O Lince soma Lâmina 6 aos três rápidos mais rápidos do elenco.
+- **Ordem:** primeiro os fortes, porque baixá-los sobe todos os outros; depois os fracos. No perfil de IA, a varredura mostra que um ajuste só move as duas dificuldades juntas, então a distância entre o Difícil e o Normal de um personagem fraco só fecha quando os fortes descem.
+- **Lince** (passo 1): Lâmina 6 → **5**; IA com fortes 0,3 → **0,55** e agressividade 0,6 → **0,5**. Por quê: na varredura de 20 duelos por lado, nenhum atributo sozinho baixa o Lince no Difícil (Lâmina 4: 76%; Vida 3: 76%; sem Precisão: 80%); a taxa de fortes é o que pesa (0,5: 69%), e a Lâmina tira o resto no Normal. **Resultado:** Difícil 79,7% → **58,3%** (IC 56,4–60,2%), Normal 74,9% → **44,0%** (dentro); 7,2–7,6 golpes limpos até o K.O.; round de 13 s. Para o jogador, a mudança é só a Lâmina.
+
 ## 13. Sensação de impacto
 
 Valores que fazem parte da regra porque mudam o tempo do duelo:

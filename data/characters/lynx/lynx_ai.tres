@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_script")
 id = &"lynx"
-aggression = 0.6
+aggression = 0.5
 defense = 0.55
-heavy_ratio = 0.3
+heavy_ratio = 0.55
 shove_bias = 0.45
 parry_bias = 0.55
 dodge_bias = 0.3

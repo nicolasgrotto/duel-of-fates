@@ -37,7 +37,7 @@ Todos os personagens são originais. A referência é sempre um **arquétipo** (
 | Ceifador / Reaper | Eclipse | acrobata, lâmina dupla | 3 | 3 · 5 · 4 · 2 · 6 · 4 |
 | Eco / Echo | Eclipse | trapaceira, fintas | 2 | 6 · 6 · 5 · 3 · 6 · 6 |
 | Corsária / Corsair | Eclipse | versátil, duas armas | 3 | 4 · 5 · 4 · 4 · 5 · 4 |
-| Lince / Lynx | Aurora | versátil, surpresa | 3 | 4 · 4 · 6 · 4 · 5 · 4 |
+| Lince / Lynx | Aurora | versátil, surpresa | 3 | 4 · 4 · 5 · 4 · 5 · 4 |
 | **Chefe** Sombra Desperta / Awakened Shadow | Eclipse | chefe | 3 | 7 · 6 · 6 · 5 · 4 · 7 |
 | **Secreto** Soberano / Sovereign | Eclipse | senhor do Fluxo | 2 | 7 · 6 · 9 · 9 · 4 · 9 |
 | **Secreto** Ancião / Elder | Aurora | mestre da Aurora | 3 | 6 · 6 · 8 · 8 · 8 · 8 |
@@ -292,7 +292,7 @@ Decisão do autor (tasks 07 e 08): lâmina numa mão e disparos de blaster. Mec�
 
 **A surpresa.** Luta de lâmina e guarda o tiro para cortar a aproximação no momento certo.
 
-- **Atributos**: Vida 4 · Vigor 4 · Lâmina 6 · Defesa 4 · Agilidade 5 · Fluxo 4. Caminho Aurora.
+- **Atributos**: Vida 4 · Vigor 4 · Lâmina 5 · Defesa 4 · Agilidade 5 · Fluxo 4. Caminho Aurora (Lâmina 6 → 5 na task 108).
 - **Traço — Precisão**: +15% de dano contra quem está em recovery, desequilibrado ou atordoado.
 - **Habilidade — Contragolpe**: postura de resposta (0,4 s); a resposta é um corte rápido.
 - **Sequência**: 3 rápidos, todos de lâmina (horizontal; descendente; estocada).
