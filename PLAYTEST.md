@@ -1014,3 +1014,12 @@ Os pilotos de validação passaram pelas oito batidas em Aurora com lâmina e em
 | 60.3 | Árvore de Lâmina | Rajada (frente), Lâmina arremessada (trás), Investida descendente (ar), habilidade da Vespa e Corte Projetado |
 | 60.4 | Abrir um save antigo | Abre com o mesmo estilo de antes |
 | 60.5 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `pair.tres` da lista em `campaign_data.gd` (um save que já o use cai no último estilo da lista) |
+
+## 61. Estilo Colosso na História (task 107, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 61.1 | Nova campanha: passar pelos estilos | Colosso aparece como sexto estilo, depois do Par, com a lâmina larga de duas mãos na prévia |
+| 61.2 | Jogar um encontro com o Colosso | Golpes lentos e pesados; o golpe da habilidade aguenta dois acertos sem parar; quebrar a guarda do rival o deixa atordoado mais tempo; corpo desenhado do Bastião com a cabeça da protagonista |
+| 61.3 | Árvore de Lâmina | Corte ascendente (frente), Avanço com corte (trás), Investida descendente (ar), habilidade do Bastião e Corte Projetado |
+| 61.4 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `colossus.tres` da lista em `campaign_data.gd` |
