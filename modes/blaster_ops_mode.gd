@@ -2,7 +2,6 @@ class_name BlasterOpsMode
 extends InfiltrationMode
 
 signal finished(value: BlasterOpsMissionResult)
-signal exit_requested
 
 const TUTORIALS: Array[BlasterOpsMissionData] = [
 	preload("res://data/blaster_ops/missions/training_infiltration.tres"),
@@ -20,13 +19,11 @@ const INCURSIONS: Array[BlasterOpsMissionData] = [
 
 const RECORD_LAYOUT: int = 2
 
-var external: bool = false
 var sealed: BlasterOpsMissionResult
 
 
 func _init(mission_data: BlasterOpsMissionData, fighter: CharacterData = null, loadout: BlasterOpsLoadout = null, embedded: bool = false, appearance: InfiltrationLook = null) -> void:
-	super(mission_data, fighter, loadout, appearance)
-	external = embedded
+	super(mission_data, fighter, loadout, appearance, embedded)
 
 
 func start() -> void:

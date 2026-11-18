@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LessonData" format=3]
+
+[ext_resource type="Script" path="res://data/lessons/lesson_data.gd" id="lesson"]
+[ext_resource type="Script" path="res://data/lessons/lesson_step.gd" id="step"]
+
+[sub_resource type="Resource" id="step_0"]
+script = ExtResource("step")
+text_key = "SAGA_LESSON_BLOCK"
+goal = 4
+dummy = 2
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+text_key = "SAGA_LESSON_PARRY"
+goal = 5
+dummy = 4
+
+[resource]
+script = ExtResource("lesson")
+id = &"saga_hunt"
+title_key = "SAGA_HUNT_PRACTICE"
+done_key = "LESSON_GUIDED_DONE"
+steps = Array[ExtResource("step")]([SubResource("step_0"), SubResource("step_1")])

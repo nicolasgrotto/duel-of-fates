@@ -121,6 +121,8 @@ func open(params: Dictionary) -> void:
 	_view = BlasterOpsView.new()
 	_stage.viewport.add_child(_view)
 	_view.setup(sim, mode.mission_look() if mode != null else InfiltrationMode.current_look())
+	if mode != null and mode.faction_look != null:
+		_view.faction_look = mode.faction_look
 	_view.emitter = sim.loadout.integrated
 	_view.reduced = Settings.reduced_effects
 	_camera = Camera2D.new()
@@ -465,7 +467,7 @@ func step_once(command: InfiltrationIntent) -> void:
 	if mode != null and sim.mission.outcome != InfiltrationMissionState.Outcome.ACTIVE:
 		_finished = true
 		mode.finish(sim)
-		if not (mode is BlasterOpsMode and (mode as BlasterOpsMode).external):
+		if not mode.external:
 			_begin_closure()
 
 
@@ -858,8 +860,8 @@ func _on_pause_chosen(option: StringName) -> void:
 			_view.setup(sim, mode.mission_look() if mode != null else InfiltrationMode.current_look())
 			_set_paused(false)
 		&"back":
-			if mode is BlasterOpsMode and (mode as BlasterOpsMode).external:
-				(mode as BlasterOpsMode).exit_requested.emit()
+			if mode != null and mode.external:
+				mode.exit_requested.emit()
 				return
 			if mode != null:
 				SceneRouter.change(&"operations", {"mission": mode.data.id})

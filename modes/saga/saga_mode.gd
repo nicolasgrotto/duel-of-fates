@@ -1,0 +1,205 @@
+class_name SagaMode
+extends RefCounted
+
+const CAMPAIGN_PATH: String = "res://data/saga/campaign.tres"
+const PRACTICE_LESSON_PATH: String = "res://data/saga/tutorial_hub.tres"
+
+enum Page { HUB, BRIEFING, RESULT, PRACTICE }
+
+var progress: SagaProgress
+var practice: SagaPractice
+var won: bool = false
+var training: bool = false
+var last_beat: SagaBeat
+var _attempt: int = 0
+var _checkpoint: Dictionary = {}
+
+
+func _init(state: SagaProgress = null) -> void:
+	progress = state if state != null else SagaProgress.new(campaign_data())
+	if state == null:
+		progress.read()
+
+
+static func campaign_data() -> SagaData:
+	return load(CAMPAIGN_PATH) as SagaData
+
+
+static func practice_lesson() -> LessonData:
+	return load(PRACTICE_LESSON_PATH) as LessonData
+
+
+func open(page: Page = Page.HUB, focus: StringName = &"") -> void:
+	SceneRouter.change(&"saga_hub", {"mode": self, "page": page, "focus": focus})
+
+
+func show_hub() -> void:
+	practice = null
+	_checkpoint.clear()
+	open()
+
+
+func begin_profile() -> void:
+	SceneRouter.change(&"story_new", {"created": _profile_created, "back": show_hub})
+
+
+func _profile_created(profile: StoryCampaign) -> void:
+	var destination: SagaProgress = SagaProgress.new(progress.data, progress.file_path) if progress.has_finished() else progress
+	if destination.open_profile(profile) == OK:
+		progress = destination
+		edit(&"story_attributes")
+	else:
+		progress.error = destination.error
+		show_hub()
+
+
+func edit(screen: StringName) -> void:
+	SceneRouter.change(screen, {"profile": progress.profile, "persist": progress.save, "back": open.bind(Page.HUB, screen)})
+
+
+func hangar() -> void:
+	SceneRouter.change(&"space_ships", {"panel": &"ships", "progress": progress.space, "persist": progress.save, "back": open.bind(Page.HUB, &"hangar")})
+
+
+func briefing() -> void:
+	if progress.beat() != null:
+		open(Page.BRIEFING)
+
+
+func tutorial_available() -> bool:
+	var beat: SagaBeat = progress.beat()
+	return beat != null and beat.tutorial != null and not beat.kind in progress.visited
+
+
+func launch(as_training: bool = false) -> void:
+	var beat: SagaBeat = progress.beat()
+	if beat == null or beat.kind == SagaBeat.Kind.CHOICE or (as_training and beat.tutorial == null):
+		return
+	if beat.kind != SagaBeat.Kind.DIALOGUE and progress.record_visit(beat.kind) != OK:
+		briefing()
+		return
+	_attempt += 1
+	var ticket: int = _attempt
+	if beat.kind == SagaBeat.Kind.DIALOGUE:
+		SceneRouter.change(&"dialogue", {"campaign": progress.profile, "encounter": beat.payload, "completed": _dialogue_finished.bind(ticket)})
+		return
+	var prepared: RefCounted = SagaEmbeds.prepare(beat, progress.profile, progress.space, as_training)
+	var result: Callable = _finished.bind(ticket, as_training)
+	var cancelled: Callable = _cancelled.bind(ticket)
+	_attach(prepared, result, cancelled, ticket, as_training)
+
+
+func choose(option: StringName) -> void:
+	var beat: SagaBeat = progress.beat()
+	if beat == null or beat.kind != SagaBeat.Kind.CHOICE or progress.advance(beat, option) != OK:
+		briefing()
+		return
+	last_beat = beat
+	won = true
+	training = false
+	open(Page.RESULT)
+
+
+func start_practice() -> void:
+	practice = SagaPractice.new()
+	open(Page.PRACTICE)
+
+
+func practice_action() -> void:
+	match practice.step:
+		SagaPractice.Step.INSPECT:
+			practice.inspect()
+			open(Page.PRACTICE)
+		SagaPractice.Step.EQUIP:
+			SceneRouter.change(&"story_arsenal", {"profile": practice.profile, "persist": practice.equipment_changed, "back": open.bind(Page.PRACTICE)})
+		SagaPractice.Step.RESUME:
+			practice.resume()
+			var lesson: SagaDuel = SagaDuel.new(LessonMode.new(practice_lesson()), practice.profile)
+			lesson.finished.connect(_practice_finished, CONNECT_ONE_SHOT)
+			lesson.exit_requested.connect(_practice_finished.bind(false), CONNECT_ONE_SHOT)
+			lesson.start()
+		SagaPractice.Step.DONE:
+			show_hub()
+
+
+func _practice_finished(success: bool) -> void:
+	practice.finish(success)
+	open(Page.PRACTICE)
+
+
+func _attach(mode: RefCounted, report: Callable, leave: Callable, ticket: int, as_training: bool) -> void:
+	if mode is BlasterOpsMode:
+		var ops: BlasterOpsMode = mode as BlasterOpsMode
+		ops.finished.connect(func(result: BlasterOpsMissionResult) -> void: report.call(result.won), CONNECT_ONE_SHOT)
+		ops.exit_requested.connect(leave, CONNECT_ONE_SHOT)
+		ops.start()
+	elif mode is InfiltrationMode:
+		var infiltration: InfiltrationMode = mode as InfiltrationMode
+		infiltration.infiltration_finished.connect(report, CONNECT_ONE_SHOT)
+		infiltration.exit_requested.connect(leave, CONNECT_ONE_SHOT)
+		infiltration.start()
+	elif mode is SpaceMode:
+		var flight: SpaceMode = mode as SpaceMode
+		flight.finished.connect(_space_finished.bind(ticket, as_training), CONNECT_ONE_SHOT)
+		flight.exit_requested.connect(leave, CONNECT_ONE_SHOT)
+		flight.start()
+	elif mode is SideMode:
+		var side: SideMode = mode as SideMode
+		side.finished.connect(_side_finished.bind(report, ticket, as_training), CONNECT_ONE_SHOT)
+		side.exit_requested.connect(leave, CONNECT_ONE_SHOT)
+		SceneRouter.change(&"side_screen", {"mode": side, "checkpoint": {} if as_training else _checkpoint})
+	elif mode is SagaDuel:
+		var duel: SagaDuel = mode as SagaDuel
+		duel.finished.connect(report, CONNECT_ONE_SHOT)
+		duel.exit_requested.connect(leave, CONNECT_ONE_SHOT)
+		duel.start()
+
+
+func _space_finished(result: SpaceMissionResult, ticket: int, as_training: bool) -> void:
+	_finished(result.won(), ticket, as_training, result)
+
+
+func _side_finished(result: SideResult, report: Callable, ticket: int, as_training: bool) -> void:
+	if ticket != _attempt:
+		return
+	if not as_training:
+		_checkpoint = result.checkpoint_state
+	report.call(result.won)
+
+
+func _dialogue_finished(ticket: int) -> void:
+	if not _apply_result(true, ticket, false):
+		return
+	if won and progress.beat() != null:
+		briefing()
+	else:
+		open(Page.RESULT)
+
+
+func _finished(success: bool, ticket: int, as_training: bool, flight: SpaceMissionResult = null) -> void:
+	if not _apply_result(success, ticket, as_training, flight):
+		return
+	if as_training:
+		briefing()
+	else:
+		open(Page.RESULT)
+
+
+func _apply_result(success: bool, ticket: int, as_training: bool, flight: SpaceMissionResult = null) -> bool:
+	if ticket != _attempt:
+		return false
+	_attempt += 1
+	last_beat = progress.beat()
+	training = as_training
+	won = success
+	if won and not training:
+		won = progress.advance(last_beat, &"", flight) == OK
+	return true
+
+
+func _cancelled(ticket: int) -> void:
+	if ticket != _attempt:
+		return
+	_attempt += 1
+	_checkpoint.clear()
+	briefing()

@@ -67,6 +67,64 @@ SIDE_NEXT,Próxima,Next level
 SIDE_SAVE_FAILED,Falha ao salvar o resultado.,Could not save the result.
 SIDE_CLEAR,Fase concluída,Level cleared
 SIDE_RESTART,Reiniciar fase,Restart level
+SAGA_TITLE,Saga,Saga
+SAGA_WAY_OUT,A janela de saída,The Way Out
+SAGA_OVERVIEW,Retire os prisioneiros do Anel em um capítulo que passa por seis modos de jogo.,Extract the prisoners from the Ring in one chapter across six game modes.
+SAGA_NEW,Nova Saga,New Saga
+SAGA_CONTINUE,Continuar Saga,Continue Saga
+SAGA_PRACTICE,Tutorial da Saga,Saga Tutorial
+SAGA_HUNT_PRACTICE,Treino de caçada,Hunt Practice
+SAGA_BACK_HUB,Voltar ao hub,Return to campaign hub
+SAGA_NEXT_BEAT,Próxima batida · {beat},Next beat · {beat}
+SAGA_MODE_TUTORIAL,Jogar tutorial do modo,Play mode tutorial
+SAGA_ENTER,Iniciar batida,Start beat
+SAGA_EQUIPMENT,Caminho e equipamento · {path} · {weapon},Path and equipment · {path} · {weapon}
+SAGA_BEAT_CLEARED,Batida concluída,Beat completed
+SAGA_BEAT_FAILED,Tentativa encerrada,Attempt ended
+SAGA_CHAPTER_CLEARED,Capítulo concluído,Chapter completed
+SAGA_SAVE_ERROR,Falha ao gravar a Saga. Tente novamente.,Saga progress could not be saved. Try again.
+SAGA_INSPECT,Inspecionar briefing,Inspect briefing
+SAGA_RESUME_PRACTICE,Retomar prática,Resume practice
+SAGA_PRACTICE_INSPECT,Abra o briefing da retirada para ver o objetivo e o equipamento.,Open the extraction briefing to see the objective and equipment.
+SAGA_PRACTICE_EQUIP,Equipe a pistola no Arsenal de prática. Depois volte ao hub.,Equip the pistol in the practice Arsenal. Then return to the hub.
+SAGA_PRACTICE_RESUME,Retome a prática de duelo com o equipamento que acabou de escolher.,Resume duel practice with the equipment you just chose.
+SAGA_PRACTICE_DONE,A prática terminou. O hub leva de volta à próxima batida.,Practice is complete. Use the hub to return to the next beat.
+SAGA_LESSON_HIT,Acerte um golpe leve com {light_attack}.,Land a light strike with {light_attack}.
+SAGA_LESSON_BLOCK,Segure {block} para defender o golpe.,Hold {block} to block the strike.
+SAGA_LESSON_PARRY,Use {block} no instante do golpe forte.,Use {block} just before the heavy strike lands.
+SAGA_BRIEFING,Uma janela,One Window
+SAGA_AURORA_BRIEF,Encontre a Eco e confirme a janela de retirada dos aliados da Aurora.,Meet Echo and confirm the extraction window for the Aurora allies.
+SAGA_ECLIPSE_BRIEF,Encontre o Ceifador e confirme a janela de retirada dos agentes do Eclipse.,Meet Reaper and confirm the extraction window for the Eclipse agents.
+SAGA_AURORA_LINE_1,"{name}, os guardas do império trocam de turno em instantes. É nossa única janela.","{name}, the imperial guards change shifts in moments. It's our only window."
+SAGA_AURORA_LINE_2,Eu abro as celas. Onde as famílias podem esperar pelos transportes?,I'll open the cells. Where can the families wait for the transports?
+SAGA_AURORA_LINE_3,"Do lado de fora do Anel. Primeiro, mantenha o transmissor de pé.","Outside the Ring. First, keep the transmitter standing."
+SAGA_ECLIPSE_LINE_1,"{name}, a guarda da Aurora vai ceder o posto. Os nossos agentes têm uma saída.","{name}, the Aurora guard is about to change over. Our agents have a way out."
+SAGA_ECLIPSE_LINE_2,Eu tiro os agentes de lá. A Sombra Desperta pediu nomes ou sobreviventes?,I'll get the agents out. Did the Awakened Shadow ask for names or survivors?
+SAGA_ECLIPSE_LINE_3,Sobreviventes. O transmissor precisa aguentar até os transportes partirem.,Survivors. The transmitter must hold until the transports leave.
+SAGA_RESCUE,Libertar os presos,Free the Prisoners
+SAGA_AURORA_RESCUE,Abra as celas do posto imperial e leve os aliados da Aurora até a extração.,Open the cells in the imperial outpost and lead the Aurora allies to extraction.
+SAGA_ECLIPSE_RESCUE,Abra as celas do posto da Aurora e leve os agentes do Eclipse até a extração.,Open the cells in the Aurora outpost and lead the Eclipse agents to extraction.
+SAGA_DEFENSE,Defender o transmissor,Defend the Transmitter
+SAGA_DEFENSE_BRIEF,Proteja o transmissor durante as ondas de reforços e alcance a extração quando a passagem abrir.,Protect the transmitter through the reinforcement waves and reach extraction once the passage opens.
+SAGA_CORRIDOR,Abrir a rota,Clear the Route
+SAGA_CORRIDOR_BRIEF,Destrua a patrulha na rota dos transportes de evacuação.,Destroy the patrol on the evacuation transports' route.
+SAGA_ESCAPE,Pelo hangar,Through the Hangar
+SAGA_ESCAPE_BRIEF,Atravesse os condutos e alcance a saída do hangar.,Cross the conduits and reach the hangar exit.
+SAGA_GATE,Tomar a comporta,Take the Gate
+SAGA_AURORA_GATE,Derrote a Sombra para tirar do império o controle da comporta.,Defeat the Shadow to wrest control of the gate from the empire.
+SAGA_ECLIPSE_GATE,Derrote o Espelho para tirar da Aurora o controle da comporta.,Defeat the Mirror to wrest control of the gate from Aurora.
+SAGA_HUNT,O último bloqueio,The Last Blockade
+SAGA_AURORA_HUNT,Sobreviva à singularidade da Sombra Desperta e vença a caçada na cidadela.,Survive the Awakened Shadow's singularity and win the hunt in the citadel.
+SAGA_ECLIPSE_HUNT,Execute as defesas perfeitas exigidas e vença o Bastião no santuário.,Land the required perfect parries and defeat Bastion at the sanctuary.
+SAGA_ECLIPSE_HUNT_TITLE,O guardião do santuário,The Sanctuary Warden
+SAGA_NAMES,A lista de resgatados,The Names of the Rescued
+SAGA_NAMES_BRIEF,Decida para quem enviar a lista antes de fechar o transmissor.,Decide where the list goes before shutting down the transmitter.
+SAGA_PUBLIC,Transmitir às famílias,Transmit to the families
+SAGA_PRIVATE,Entregar em sigilo,Hand over in confidence
+SAGA_AURORA_PUBLIC_RESPONSE,A Eco abre o canal civil. As famílias recebem os nomes antes do primeiro pouso.,Echo opens the civilian channel. The families receive the names before the first landing.
+SAGA_AURORA_PRIVATE_RESPONSE,A Eco guarda a lista. Os resgatados decidem quando avisar as famílias.,Echo keeps the list. The rescued decide when to contact their families.
+SAGA_ECLIPSE_PUBLIC_RESPONSE,O Ceifador libera a lista ao canal civil. As famílias escutam os nomes na retirada.,Reaper releases the list to the civilian channel. The families hear the names during extraction.
+SAGA_ECLIPSE_PRIVATE_RESPONSE,O Ceifador sela a lista. Os agentes reencontram suas famílias em sigilo.,Reaper seals the list. The agents reunite with their families in private.
 SIDE_FAILED,Tentativa encerrada,Attempt ended
 SIDE_LEARN_MOVE,{key} · Avance.,{key} · Move ahead.
 SIDE_LEARN_JUMP,{key} · Pule de novo no ar.,{key} · Jump again in midair.

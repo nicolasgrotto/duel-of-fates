@@ -46,7 +46,7 @@ func open(params: Dictionary) -> void:
 		loadout.blade_color = params.get("blade_color", Color.TRANSPARENT)
 		mode = SideMode.new(params.get("level", PRACTICE), params.get("character", DEFAULT_CHARACTER), loadout)
 	var level: SideLevelData = mode.data
-	sim = mode.create_simulation()
+	sim = mode.create_simulation(params.get("checkpoint", {}))
 	runner = SideTickRunner.new()
 	var controllers: Array[FighterController] = [PlayerController.new(0)]
 	for enemy in level.enemies:
@@ -224,6 +224,7 @@ func _build_boss_hud(layer: CanvasLayer) -> void:
 
 
 func _on_tick() -> void:
+	mode.remember_checkpoint(sim)
 	_update_views()
 	_terrain.refresh()
 	_refresh()

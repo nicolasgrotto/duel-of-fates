@@ -1,6 +1,9 @@
 class_name InfiltrationMode
 extends RefCounted
 
+signal infiltration_finished(won: bool)
+signal exit_requested
+
 const MISSIONS: Array[InfiltrationMissionData] = [
 	preload("res://data/infiltration/missions/first_access.tres"),
 	preload("res://data/infiltration/missions/silent_network.tres"),
@@ -15,6 +18,9 @@ var result: Dictionary = {}
 var character: CharacterData
 var equipment: BlasterOpsLoadout
 var look: InfiltrationLook
+var external: bool = false
+var faction_look: InfiltrationFactionLook
+var configuration: BlasterOpsConfig = BlasterOpsTraining.CONFIG
 
 
 static func look_character() -> CharacterData:
@@ -48,11 +54,12 @@ static func current_look() -> InfiltrationLook:
 	return InfiltrationLook.create(character, look_costume(character), look_blade(character))
 
 
-func _init(mission: InfiltrationMissionData, fighter: CharacterData = null, loadout: BlasterOpsLoadout = null, appearance: InfiltrationLook = null) -> void:
+func _init(mission: InfiltrationMissionData, fighter: CharacterData = null, loadout: BlasterOpsLoadout = null, appearance: InfiltrationLook = null, embedded: bool = false) -> void:
 	data = mission
 	character = fighter
 	equipment = loadout
 	look = appearance
+	external = embedded
 
 
 func create_simulation() -> BlasterOpsSimulation:
@@ -61,7 +68,7 @@ func create_simulation() -> BlasterOpsSimulation:
 	if data is BlasterOpsMissionData and (data as BlasterOpsMissionData).forced_weapon != &"":
 		weapon = (data as BlasterOpsMissionData).forced_weapon
 	var loadout: BlasterOpsLoadout = equipment if equipment != null else BlasterOpsTraining.mission_loadout(fighter, weapon)
-	return BlasterOpsSimulation.new(BlasterOpsTraining.CONFIG, data.map, loadout, data)
+	return BlasterOpsSimulation.new(configuration, data.map, loadout, data)
 
 
 func mission_look() -> InfiltrationLook:
@@ -82,8 +89,10 @@ func finish(sim: InfiltrationSimulation) -> void:
 	result["ticks"] = sim.mission.finished_tick
 	result["bonuses"] = sim.mission.bonuses(sim.mission.finished_tick)
 	result["objectives"] = objective_lines(sim)
-	if sim.mission.outcome == InfiltrationMissionState.Outcome.COMPLETED:
+	var won: bool = sim.mission.outcome == InfiltrationMissionState.Outcome.COMPLETED
+	if won and not external:
 		SaveService.record_infiltration(data.id, result.ticks, result.bonuses)
+	infiltration_finished.emit(won)
 
 
 func objective_lines(sim: InfiltrationSimulation) -> Array[Dictionary]:

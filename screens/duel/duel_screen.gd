@@ -51,6 +51,8 @@ var _replaying: bool = false
 var _replay_controllers: Array[FighterController] = []
 var _replay_end: int = 0
 var _finished: bool = false
+var _embedded: bool = false
+var _leave: Callable
 
 
 func required_resources(params: Dictionary) -> PackedStringArray:
@@ -59,6 +61,8 @@ func required_resources(params: Dictionary) -> PackedStringArray:
 
 func open(params: Dictionary) -> void:
 	mode = params["mode"]
+	_embedded = params.get("embedded", false)
+	_leave = params.get("leave", Callable())
 	setup = mode.build_setup()
 	setup.resolve_characters()
 	setup.fill_default_looks()
@@ -338,7 +342,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		mode.after_match()
 		return
 	if event.is_action_pressed(&"p1_pause") or event.is_action_pressed(&"p2_pause"):
-		SceneRouter.push(&"pause", {"mode": mode, "move_lists": _move_lists()})
+		SceneRouter.push(&"pause", {"mode": mode, "move_lists": _move_lists(), "leave": _leave})
 		get_viewport().set_input_as_handled()
 
 
@@ -510,6 +514,9 @@ func _finish_replay() -> void:
 func _show_result() -> void:
 	_finished = true
 	mode.finish(sim.match_winner, sim, Ticks.to_seconds(stats.fight_ticks))
+	if _embedded:
+		_runner.set_process(false)
+		return
 	var unlocked: PackedStringArray = mode.unlock_messages()
 	var against_ai: bool = setup.controllers.size() > 1 and setup.controllers[PLAYER_INDEX] == DuelSetup.ControllerKind.PLAYER and setup.controllers[1] == DuelSetup.ControllerKind.AI
 	if against_ai and sim.match_winner == PLAYER_INDEX:

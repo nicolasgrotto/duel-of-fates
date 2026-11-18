@@ -22,6 +22,8 @@ var progress: SideProgress = SideProgress.new()
 var simulation: SideSimulation
 var save_error: Error = OK
 var _exited: bool = false
+var _checkpoint_index: int = -1
+var _checkpoint_state: Dictionary = {}
 
 
 func _init(level: SideLevelData, fighter: CharacterData, equipment: SideLoadout, external_flow: bool = false) -> void:
@@ -31,7 +33,7 @@ func _init(level: SideLevelData, fighter: CharacterData, equipment: SideLoadout,
 	external = external_flow
 
 
-func create_simulation() -> SideSimulation:
+func create_simulation(checkpoint_state: Dictionary = {}) -> SideSimulation:
 	result = null
 	save_error = OK
 	_exited = false
@@ -43,7 +45,18 @@ func create_simulation() -> SideSimulation:
 		simulation.player.equip_powers(loadout.powers)
 	if loadout.flow_level > 0:
 		simulation.player.set_flow_level(loadout.flow_level, simulation.config)
+	_checkpoint_index = -1
+	_checkpoint_state = checkpoint_state
+	if not checkpoint_state.is_empty():
+		simulation.restore(checkpoint_state)
+		_checkpoint_index = simulation.checkpoint
 	return simulation
+
+
+func remember_checkpoint(attempt: SideSimulation) -> void:
+	if external and attempt == simulation and not attempt.completed and attempt.checkpoint > _checkpoint_index:
+		_checkpoint_index = attempt.checkpoint
+		_checkpoint_state = attempt.capture()
 
 
 func finish(attempt: SideSimulation) -> void:
@@ -55,6 +68,8 @@ func finish(attempt: SideSimulation) -> void:
 	result.ticks = attempt.tick
 	result.damage = attempt.damage_taken
 	result.collected = attempt.collected
+	if not result.won:
+		result.checkpoint_state = _checkpoint_state
 	if result.won and not external and not data.tutorial:
 		save_error = progress.record(result)
 	finished.emit(result)

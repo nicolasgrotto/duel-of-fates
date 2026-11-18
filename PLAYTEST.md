@@ -929,3 +929,17 @@ Execute `screens/side/side_screen.tscn` para abrir diretamente o Campo de teste 
 | 51.3 | Jogar Minas Cruzadas e o empurrão no tutorial | Atirador prepara o disparo. A torre fica no posto. O escudo guarda de frente e abre com empurrão ou flanco |
 | 51.4 | Enfrentar Garça e Forja nas duas últimas fases | A câmera enquadra a seção. As bordas fecham durante o confronto. Choque, disputa, pressão e finalização seguem as regras de duelo |
 | 51.5 | Usar pausa, Tentar de novo, Próxima e Fases | A nova tentativa reinicia a fase. O resultado mostra tempo, dano e coleta. Um triunfo mais lento conserva o recorde |
+
+## 52. A janela de saída (Saga)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 52.1 | Abrir Jogar › História e visitar as duas opções | História abre seu próprio percurso e Saga abre o capítulo A janela de saída |
+| 52.2 | Jogar o tutorial do hub | Um passo por vez. O briefing abre o equipamento de demonstração. A prática retoma no duelo com a dica do golpe leve |
+| 52.3 | Criar protagonista, entrar em uma Operação com a lâmina e equipar a pistola no Arsenal | O briefing e o HUD refletem o equipamento. Os objetivos de resgate e defesa continuam disponíveis com ambos os conjuntos |
+| 52.4 | Jogar uma batida pela primeira vez, abrir seu tutorial e voltar | O tutorial retorna ao mesmo briefing. A batida e os ganhos da campanha aguardam a própria conclusão |
+| 52.5 | Perder, repetir, fechar o jogo e voltar | A Saga retoma a batida pendente. Ação lateral permite retentar do checkpoint durante a mesma tentativa. Os progressos da História e dos modos avulsos têm seus próprios saves |
+| 52.6 | Vencer o último bloqueio e confirmar cada opção nos dois caminhos | A Aurora enfrenta a Sombra Desperta e o Eclipse enfrenta o Bastião. A decisão sobre os nomes aparece no resultado e permanece ao reabrir a Saga |
+| 52.7 | Voltar ao Hangar após a missão espacial | Os pontos e os componentes são do Hangar da Saga |
+
+Os pilotos de validação passaram pelas oito batidas em Aurora com lâmina e em Eclipse com blaster. As folhas de contato documentam os dois percursos em 1280×720 e 1920×1080. A travessia de Ação lateral foi exercitada com os quatro estilos iniciais da História.

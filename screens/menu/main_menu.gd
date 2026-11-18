@@ -16,6 +16,7 @@ const LESSON_PATH: String = "res://data/lessons/%s.tres"
 const CHALLENGE_PATH: String = "res://data/challenges/%s.tres"
 const GROUPS: Dictionary = {
 	&"play": {"title": "MENU_PLAY", "items": [[&"story", "MENU_STORY"], [&"duel", "MENU_DUEL"], [&"battles", "MENU_BATTLES"], [&"special", "MENU_SPECIAL"]]},
+	&"story": {"title": "MENU_STORY", "parent": &"play", "items": [[&"story_classic", "MENU_STORY"], [&"saga", "SAGA_TITLE"]]},
 	&"duel": {"title": "MENU_DUEL", "parent": &"play", "items": [[&"versus", "MENU_ONE_PLAYER"], [&"two_players", "MENU_TWO_PLAYERS"], [&"spectate", "MENU_CPU_VS_CPU"]]},
 	&"battles": {"title": "MENU_BATTLES", "parent": &"play", "items": [[&"arcade", "MENU_ARCADE"], [&"survival", "MENU_SURVIVAL"], [&"hunts", "MENU_HUNTS"]]},
 	&"special": {"title": "MENU_SPECIAL", "parent": &"play", "items": [[&"operations", "MENU_OPERATIONS"], [&"space", "MENU_SPACE"], [&"side_action", "SIDE_ACTION"]]},
@@ -192,7 +193,9 @@ func _on_chosen(id: StringName) -> void:
 			ExhibitionMode.new().start()
 		&"exhibition_duel":
 			ExhibitionMode.new(ExhibitionMode.SHOWCASE).start()
-		&"story":
+		&"saga":
+			SagaMode.new().open()
+		&"story_classic":
 			SceneRouter.change(&"story_hub" if not SaveService.campaign.is_empty() else &"story_new")
 		&"story_gallery":
 			SceneRouter.change(&"story_gallery")

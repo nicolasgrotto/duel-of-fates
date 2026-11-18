@@ -6,6 +6,7 @@ var won: bool
 var ticks: int
 var damage: float
 var collected: bool
+var checkpoint_state: Dictionary = {}
 
 
 func to_dict() -> Dictionary:

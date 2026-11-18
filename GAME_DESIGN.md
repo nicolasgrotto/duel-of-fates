@@ -655,7 +655,7 @@ Revisão do autor: fases de 3 a 5 minutos, sexta missão, quatro naves no Hangar
 
 Modo completo em Jogar › Modos especiais › Combate de naves; a rota técnica temporária deixa o roteador. [content/SPACE.md](content/SPACE.md) define as cinco operações, formações, inimigos, mísseis interceptáveis, detritos, capitais por seções, chefe de três fases, avaliação e melhorias. A secundária passa a ser um míssil por toque. Regras de propulsão, escudo e impulso da task 13 permanecem. Slots de ondas e projéteis são pools; nenhum controlador resolve dano, fase ou objetivo. Resultados e progresso são selados, separados do núcleo; conjunto e resultado explícitos permitem fluxo externo sem salvar ou navegar automaticamente.
 
-## Saga (task 52, parte A)
+## Saga (task 52)
 
 Campanha proposta em nove capítulos, com diálogos, duelos, Caçadas, Operações, naves, escolhas e ação lateral quando houver fases próprias disponíveis. No **Eclipse**, o Soberano ordena a destruição dos cavaleiros da Aurora pela Sombra Desperta, sua subordinada direta e superior do protagonista. Na **Aurora**, o Ancião envia o protagonista para derrubar o império do Soberano. Os caminhos espelham objetivos e trocam aliados e adversários. Nas Infiltrações, a Aurora resgata seus aliados mantidos pelo império e o Eclipse resgata seus agentes detidos pela ordem.
 

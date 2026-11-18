@@ -1,6 +1,7 @@
 extends Node
 
 const SCREENS: Dictionary = {
+	&"saga_hub": "res://screens/saga/saga_hub.tscn",
 	&"side_menu": "res://screens/side/side_menu.tscn",
 	&"side_overlay": "res://screens/side/side_overlay.tscn",
 	&"side_screen": "res://screens/side/side_screen.tscn",

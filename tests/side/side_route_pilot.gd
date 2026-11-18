@@ -6,6 +6,12 @@ var attacks: int = 0
 var _retreating: bool = false
 var _vault_direction: int = 0
 var _vault_enemy: int = -1
+var _commit_gaps: bool
+var _crossing_gap: bool = false
+
+
+func _init(commit_gaps: bool = false) -> void:
+	_commit_gaps = commit_gaps
 
 
 func plan(sim: SideSimulation, intent: Intent) -> void:
@@ -15,6 +21,8 @@ func plan(sim: SideSimulation, intent: Intent) -> void:
 	if _defend_against_bolt(sim, intent) or _continue_vault(sim, intent):
 		return
 	intent.move_x = 1
+	if _commit_gaps and _cross_gap(sim, intent):
+		return
 	if nearest != null:
 		var dx: float = nearest.x - player.x
 		var dy: float = nearest.y - player.y
@@ -34,6 +42,19 @@ func plan(sim: SideSimulation, intent: Intent) -> void:
 	elif player.state == FighterState.State.JUMPING and player.vy < 94.0 and player.jumps_used == 1:
 		intent.press(Intent.Command.JUMP)
 		jumps += 1
+
+
+func _cross_gap(sim: SideSimulation, intent: Intent) -> bool:
+	var player: FighterState = sim.player
+	if player.on_ground:
+		_crossing_gap = _at_edge_or_wall(sim, 1)
+		if _crossing_gap:
+			intent.press(Intent.Command.JUMP)
+			jumps += 1
+	elif _crossing_gap and player.state == FighterState.State.JUMPING and player.vy < 94.0 and player.jumps_used == 1:
+		intent.press(Intent.Command.JUMP)
+		jumps += 1
+	return _crossing_gap
 
 
 func _defend_against_bolt(sim: SideSimulation, intent: Intent) -> bool:
@@ -110,7 +131,8 @@ func _fight(sim: SideSimulation, intent: Intent, target: FighterState, dx: float
 
 func _at_edge_or_wall(sim: SideSimulation, direction: int) -> bool:
 	var p: FighterState = sim.player
-	var look: float = p.x + 115.0 * direction
+	var lead: float = 62.0 if _commit_gaps else 115.0
+	var look: float = p.x + lead * direction
 	var safe: bool = false
 	for platform in sim.level.platforms:
 		if look < platform.position.x or look > platform.end.x:

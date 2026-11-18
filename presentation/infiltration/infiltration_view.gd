@@ -33,6 +33,9 @@ var _next_fallen: int = 0
 var _last_fallen: int = -1
 
 
+var faction_look: InfiltrationFactionLook
+
+
 func setup(simulation: InfiltrationSimulation, look: InfiltrationLook) -> void:
 	sim = simulation
 	_look = look
@@ -124,13 +127,14 @@ func _draw_actor(actor: InfiltrationActor, sprite: int, enemy: bool = false, tex
 	if not enemy and sprite == SPRITE_PLAYER and actor.locomotion == InfiltrationActor.Locomotion.SNEAK:
 		scale.y = 0.9
 	draw_set_transform(_snap(location), aim.angle() + PI * 0.5, scale)
+	var tint: Color = faction_look.guards if enemy and faction_look != null else Color.WHITE
 	if texture != null:
 		var large: Vector2 = texture.get_size() * sim.config.units_per_pixel
-		draw_texture_rect(texture, Rect2(-large * 0.5, large), false)
+		draw_texture_rect(texture, Rect2(-large * 0.5, large), false, tint)
 	elif not enemy and sprite == SPRITE_PLAYER:
 		draw_texture_rect(_look.texture, Rect2(-size * 0.5, size), false)
 	else:
-		draw_texture_rect_region(sim.map.enemy_sprites if enemy else sim.map.sprites, Rect2(-size * 0.5, size), Rect2(Vector2(sprite * sim.config.sprite_pixels.x, 0), Vector2(sim.config.sprite_pixels)))
+		draw_texture_rect_region(sim.map.enemy_sprites if enemy else sim.map.sprites, Rect2(-size * 0.5, size), Rect2(Vector2(sprite * sim.config.sprite_pixels.x, 0), Vector2(sim.config.sprite_pixels)), tint)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -164,7 +168,8 @@ func _draw_mission() -> void:
 		color = PALETTE.text if actor.health > 0.0 else PALETTE.danger
 		var size: Vector2 = Vector2(sim.config.sprite_pixels) * sim.config.units_per_pixel
 		draw_set_transform(point, actor.aim.angle() + PI * 0.5)
-		draw_texture_rect(_prisoner_texture(index), Rect2(-size * 0.5, size), false, Color.WHITE if actor.health > 0.0 else PALETTE.danger)
+		var tint: Color = faction_look.captives if faction_look != null else Color.WHITE
+		draw_texture_rect(_prisoner_texture(index), Rect2(-size * 0.5, size), false, tint if actor.health > 0.0 else PALETTE.danger)
 		draw_set_transform(Vector2.ZERO)
 		var marker: Vector2 = point - Vector2(0, 40)
 		var locked: bool = sim.mission.prisoners_locked(sim)
@@ -280,6 +285,8 @@ func _draw_fallen_body(index: int, tint: Color) -> void:
 		draw_texture_rect_region(sim.map.sprites, Rect2(-size * 0.5, size), Rect2(Vector2(kind * sim.config.sprite_pixels.x, 0), Vector2(sim.config.sprite_pixels)), tint)
 		return
 	var data: InfiltrationEnemyData = sim.target_data[index] as InfiltrationEnemyData
+	if faction_look != null:
+		tint *= faction_look.guards
 	if data.texture != null:
 		var large: Vector2 = data.texture.get_size() * sim.config.units_per_pixel
 		draw_texture_rect(data.texture, Rect2(-large * 0.5, large), false, tint)

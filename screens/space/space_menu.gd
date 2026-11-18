@@ -61,6 +61,9 @@ var _track_caption: Label
 var _effect_label: Label
 var _notice: Label
 var _focused_ship: StringName = &""
+var _progress: SpaceProgress
+var _persist: Callable
+var _back: Callable
 
 
 func _ready() -> void:
@@ -88,6 +91,9 @@ func _ready() -> void:
 
 
 func open(params: Dictionary) -> void:
+	_progress = params.get("progress", SaveService.space)
+	_persist = params.get("persist", Callable())
+	_back = params.get("back", Callable())
 	_panel = params.get("panel", &"missions")
 	_mission = params.get("mission", &"open_corridor")
 	_mode = params.get("mode")
@@ -104,7 +110,7 @@ func open(params: Dictionary) -> void:
 
 
 func _show_sector() -> void:
-	_header.set_content(tr("MENU_SPACE"), tr("SPACE_MAP_PROGRESS").format({"done": SaveService.space.records.size(), "total": SpaceMode.MISSIONS.size(), "points": SaveService.space.earned()}))
+	_header.set_content(tr("MENU_SPACE"), tr("SPACE_MAP_PROGRESS").format({"done": _progress.records.size(), "total": SpaceMode.MISSIONS.size(), "points": _progress.earned()}))
 	_body.add_child(_build_map_column())
 	_body.add_child(_build_mission_panel())
 	_focus = maxi(_mission_index(_mission), 0)
@@ -134,7 +140,7 @@ func _build_map_column() -> VBoxContainer:
 	var done: Array[bool] = []
 	var rates: PackedInt32Array = []
 	for mission in SpaceMode.MISSIONS:
-		var record: Dictionary = SaveService.space.records.get(String(mission.id), {})
+		var record: Dictionary = _progress.records.get(String(mission.id), {})
 		done.append(not record.is_empty())
 		rates.append(int(record.get("rating", 0)))
 	_map.configure(SpaceMode.MISSIONS, done, rates)
@@ -143,7 +149,7 @@ func _build_map_column() -> VBoxContainer:
 	tools.add_theme_constant_override(&"separation", CHIP_GAP)
 	_tools.clear()
 	_tools.append(_tool_button(tr("SPACE_TRAINING_TITLE"), TOOL_TRAINING))
-	_tools.append(_tool_button(tr("SPACE_HANGAR_ROW").format({"name": tr(SaveService.space.selected_ship().name_key)}), TOOL_HANGAR))
+	_tools.append(_tool_button(tr("SPACE_HANGAR_ROW").format({"name": tr(_progress.selected_ship().name_key)}), TOOL_HANGAR))
 	_tools.append(_tool_button(tr("MENU_BACK"), TOOL_BACK))
 	for tool in _tools:
 		tools.add_child(tool)
@@ -252,7 +258,7 @@ func _refresh_focus() -> void:
 func _show_mission(data: SpaceMissionData) -> void:
 	if not data.is_tutorial():
 		_mission = data.id
-	_mode = SpaceMode.new(data, SaveService.space.loadout())
+	_mode = SpaceMode.new(data, _progress.loadout())
 	_detail_preview.show_texture(data.preview)
 	_detail_title.text = tr(data.title_key)
 	_detail_objective.text = tr(data.objective_key)
@@ -265,7 +271,7 @@ func _show_mission(data: SpaceMissionData) -> void:
 	_status_row.visible = not data.is_tutorial()
 	_reward.text = tr("OPS_MENU_TRAINING_RULES" if data.is_tutorial() else "SPACE_MAP_REWARD")
 	_threat.level = data.threat
-	var record: Dictionary = SaveService.space.records.get(String(data.id), {})
+	var record: Dictionary = _progress.records.get(String(data.id), {})
 	_rating.level = int(record.get("rating", 0))
 	_best.text = ChallengeMode.format_time(record.ticks * Ticks.DELTA) if not record.is_empty() else "–"
 	_status_glyph.state = StatusGlyph.State.COMPLETED if not record.is_empty() else StatusGlyph.State.AVAILABLE
@@ -312,7 +318,7 @@ func _on_tool_input(event: InputEvent, tool: int) -> void:
 
 func _run_tool(tool: int) -> void:
 	if tool == TOOL_TRAINING:
-		_mode = SpaceMode.new(SpaceMode.TUTORIAL, SaveService.space.loadout())
+		_mode = SpaceMode.new(SpaceMode.TUTORIAL, _progress.loadout())
 		_mode.start()
 	elif tool == TOOL_HANGAR:
 		SceneRouter.change(&"space_ships", {"panel": &"ships", "mission": _mission})
@@ -322,12 +328,12 @@ func _run_tool(tool: int) -> void:
 
 func _start_mission() -> void:
 	AudioDirector.play_ui(&"ui_confirm")
-	_mode.loadout = SaveService.space.loadout()
+	_mode.loadout = _progress.loadout()
 	_mode.start()
 
 
 func _show_hangar() -> void:
-	_header.set_content(tr("SPACE_HANGAR_TITLE"), tr("SPACE_POINTS_EARNED").format({"points": SaveService.space.earned(), "total": SpaceMode.MISSIONS.size()}))
+	_header.set_content(tr("SPACE_HANGAR_TITLE"), tr("SPACE_POINTS_EARNED").format({"points": _progress.earned(), "total": SpaceMode.MISSIONS.size()}))
 	var ships_panel: PanelContainer = PanelContainer.new()
 	ships_panel.theme_type_variation = &"TacticalPanel"
 	ships_panel.custom_minimum_size.x = SHIP_LIST_WIDTH
@@ -344,7 +350,7 @@ func _show_hangar() -> void:
 	_track_list.adjusted.connect(_on_column_switch)
 	_track_list.active = false
 	_fill_ship_list()
-	_focused_ship = SaveService.space.selected_ship().id
+	_focused_ship = _progress.selected_ship().id
 	_ship_list.select_id(_focused_ship)
 	_set_hangar_footer()
 	_refresh_ship()
@@ -422,10 +428,10 @@ func _fill_ship_list() -> void:
 	var keep: int = _ship_list.selected
 	_ship_list.clear_items()
 	for ship in SpaceProgress.SHIPS:
-		var owned: PackedInt32Array = SaveService.space.levels_for(ship.id)
+		var owned: PackedInt32Array = _progress.levels_for(ship.id)
 		var total: int = owned[0] + owned[1] + owned[2]
 		var pips: LevelPips = LevelPips.new(total, SpaceProgress.CONFIG.max_level * owned.size())
-		var state: StatusGlyph.State = StatusGlyph.State.ACTIVE if ship.id == SaveService.space.ship_id else StatusGlyph.State.AVAILABLE
+		var state: StatusGlyph.State = StatusGlyph.State.ACTIVE if ship.id == _progress.ship_id else StatusGlyph.State.AVAILABLE
 		_ship_list.add_row(ship.id, tr(ship.name_key), state, "", "", false, pips)
 	_ship_list.add_rule()
 	_ship_list.add_row(BACK_ROW, tr("MENU_BACK"))
@@ -436,7 +442,7 @@ func _fill_ship_list() -> void:
 func _fill_track_list() -> void:
 	var keep: int = _track_list.selected
 	_track_list.clear_items()
-	var owned: PackedInt32Array = SaveService.space.levels_for(_focused_ship)
+	var owned: PackedInt32Array = _progress.levels_for(_focused_ship)
 	for track in TRACK_KEYS.size():
 		var maxed: bool = owned[track] >= SpaceProgress.CONFIG.max_level
 		var pips: LevelPips = LevelPips.new(owned[track], SpaceProgress.CONFIG.max_level)
@@ -465,10 +471,10 @@ func _ship_by_id(id: StringName) -> SpaceShipData:
 
 func _refresh_ship() -> void:
 	var ship: SpaceShipData = _ship_by_id(_focused_ship)
-	var built: SpaceShipData = SaveService.space.loadout_for(ship).build_ship(SpaceProgress.CONFIG, ship)
+	var built: SpaceShipData = _progress.loadout_for(ship).build_ship(SpaceProgress.CONFIG, ship)
 	_ship_sprite.texture = ship.sprite
 	_ship_name.text = tr(ship.name_key)
-	if ship.id == SaveService.space.ship_id:
+	if ship.id == _progress.ship_id:
 		_ship_name.text += ControlHints.SEPARATOR + tr("SPACE_IN_USE")
 	_ship_note.text = tr(ship.description_key)
 	_set_stat(&"hull", ship.hull, built.hull)
@@ -477,7 +483,7 @@ func _refresh_ship() -> void:
 	_set_stat(&"agility", ship.rotation_degrees, built.rotation_degrees)
 	_set_stat(&"firepower", ship.primary.damage / ship.primary.interval, built.primary.damage / built.primary.interval)
 	_track_caption.text = tr("SPACE_TRACK_CAPTION").format({"ship": tr(ship.name_key)}).to_upper()
-	_points_label.text = tr("SPACE_POINTS_SHIP").format({"ship": tr(ship.name_key), "free": SaveService.space.available(ship.id), "total": SaveService.space.earned()})
+	_points_label.text = tr("SPACE_POINTS_SHIP").format({"ship": tr(ship.name_key), "free": _progress.available(ship.id), "total": _progress.earned()})
 	_fill_track_list()
 	_refresh_effect()
 
@@ -493,7 +499,7 @@ func _refresh_effect() -> void:
 		_effect_label.text = tr("SPACE_HANGAR_INFO")
 		return
 	var track: int = int(String(id))
-	var owned: PackedInt32Array = SaveService.space.levels_for(_focused_ship)
+	var owned: PackedInt32Array = _progress.levels_for(_focused_ship)
 	var maxed: bool = owned[track] >= SpaceProgress.CONFIG.max_level
 	_effect_label.text = _effect_text(track, owned[track], owned[track] if maxed else owned[track] + 1)
 	if maxed:
@@ -525,7 +531,11 @@ func _on_ship_chosen(id: StringName) -> void:
 	if id == BACK_ROW:
 		_leave()
 		return
-	SaveService.select_space_ship(id)
+	if _persist.is_valid():
+		_progress.select_ship(id)
+		_persist.call()
+	else:
+		SaveService.select_space_ship(id)
 	_fill_ship_list()
 	_refresh_ship()
 	_notice.text = tr("SPACE_SHIP_EQUIPPED").format({"name": tr(_ship_by_id(id).name_key)})
@@ -549,11 +559,15 @@ func _on_track_highlighted(_id: StringName) -> void:
 
 func _on_track_chosen(id: StringName) -> void:
 	if id == RESET_ROW:
-		SaveService.reset_space_upgrades(_focused_ship)
+		if _persist.is_valid():
+			_progress.reset_upgrades(_focused_ship)
+			_persist.call()
+		else:
+			SaveService.reset_space_upgrades(_focused_ship)
 		_notice.text = tr("SPACE_UP_RESET_DONE")
-	elif SaveService.buy_space_upgrade(int(String(id)), _focused_ship):
+	elif _buy_upgrade(int(String(id))):
 		_notice.text = tr("SPACE_UP_PURCHASED")
-	elif SaveService.space.levels_for(_focused_ship)[int(String(id))] >= SpaceProgress.CONFIG.max_level:
+	elif _progress.levels_for(_focused_ship)[int(String(id))] >= SpaceProgress.CONFIG.max_level:
 		_notice.text = tr("SPACE_TRACK_FULL")
 	else:
 		_notice.text = tr("SPACE_TRACK_NEED_POINT")
@@ -609,7 +623,7 @@ func _show_result() -> void:
 func _on_result_chosen(id: StringName) -> void:
 	match id:
 		&"retry":
-			_mode.loadout = SaveService.space.loadout()
+			_mode.loadout = _progress.loadout()
 			_mode.start()
 		&"upgrades":
 			SceneRouter.change(&"space_ships", {"panel": &"ships", "mission": _mission})
@@ -619,7 +633,19 @@ func _on_result_chosen(id: StringName) -> void:
 			_leave()
 
 
+func _buy_upgrade(track: int) -> bool:
+	if not _persist.is_valid():
+		return SaveService.buy_space_upgrade(track, _focused_ship)
+	if not _progress.buy(track, _focused_ship):
+		return false
+	_persist.call()
+	return true
+
+
 func _leave() -> void:
+	if _back.is_valid():
+		_back.call()
+		return
 	if _panel != &"missions":
 		SceneRouter.change(&"space", {"mission": _mission})
 	else:

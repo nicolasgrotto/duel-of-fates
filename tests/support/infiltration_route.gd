@@ -41,7 +41,19 @@ func produce(sim: InfiltrationSimulation) -> InfiltrationIntent:
 	if sim is BlasterOpsSimulation:
 		result.held = _operations_commands(result.held)
 		result.pressed = _operations_commands(result.pressed)
+		_use_operations_blade(sim as BlasterOpsSimulation, result)
 	return result
+
+
+func _use_operations_blade(sim: BlasterOpsSimulation, command: InfiltrationIntent) -> void:
+	if sim.loadout.blaster == null or (command.pressed & Intent.Command.LIGHT) == 0:
+		return
+	command.pressed &= ~Intent.Command.LIGHT
+	if sim.loadout.switchable and not sim.state.blade_drawn:
+		if sim.state.switch_ticks == 0:
+			command.pressed |= InfiltrationIntent.SWITCH_WEAPON
+	else:
+		command.pressed |= Intent.Command.HEAVY
 
 
 func _operations_commands(commands: int) -> int:
