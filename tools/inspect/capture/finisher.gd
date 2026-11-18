@@ -10,8 +10,9 @@ const SAMPLE_TICKS: int = 150
 const SEED_ATTEMPTS: int = 8
 const HEAD_ATTEMPTS: int = 32
 const HEAD: String = "head"
+const SPLIT: String = "split"
 
-var wanted: String = "split"
+var wanted: String = SPLIT
 
 
 func capture(stage: Stage, hero_id: StringName, folder: String, relative: String) -> Dictionary:
@@ -21,25 +22,32 @@ func capture(stage: Stage, hero_id: StringName, folder: String, relative: String
 	for scenario in EV.new().scenarios(hero, rival):
 		var role: String = ROLES.get(scenario["id"], "")
 		if role != "" and not scenario.has("unavailable"):
-			result[role] = await _until_split(stage, hero_id, scenario, folder.path_join(role), relative.path_join(role))
+			result[role] = await _until_split(stage, hero_id, scenario, folder.path_join(role), relative.path_join(role), role)
 	return result
 
 
-func _until_split(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: String, relative: String) -> Dictionary:
+func _until_split(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: String, relative: String, role: String) -> Dictionary:
 	var base: int = stage.seed_value
 	var tried: Array[String] = []
 	var played: Dictionary = {}
-	for attempt in HEAD_ATTEMPTS if wanted == HEAD else SEED_ATTEMPTS:
+	var target: String = _target_kind(role)
+	for attempt in HEAD_ATTEMPTS if wanted == HEAD or target != "" else SEED_ATTEMPTS:
 		stage.seed_value = base + attempt
 		played = await _play(stage, hero_id, scenario, folder, relative)
 		played["seed"] = stage.seed_value
 		tried.append(played["kind"])
-		if _satisfied(played):
+		if (played["kind"] == target) if target != "" else _satisfied(played):
 			break
 	stage.seed_value = base
 	played["tried"] = tried
 	played["split"] = _has_split(played)
 	return played
+
+
+func _target_kind(role: String) -> String:
+	if role != "executor" or wanted == HEAD or wanted == SPLIT:
+		return ""
+	return wanted.to_upper()
 
 
 func _satisfied(played: Dictionary) -> bool:
