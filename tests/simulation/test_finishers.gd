@@ -507,7 +507,7 @@ func test_twin_blades_is_never_drawn_against_a_non_single_blade() -> void:
 
 func test_the_overhead_execution_is_offered_to_lance_and_staff_only() -> void:
 	assert_eq(Finisher.catalog().offered_to(WeaponData.Kind.LANCE), [Finisher.Kind.OVERHEAD] as Array[Finisher.Kind])
-	assert_eq(Finisher.catalog().offered_to(WeaponData.Kind.STAFF), [Finisher.Kind.OVERHEAD] as Array[Finisher.Kind])
+	assert_eq(Finisher.catalog().offered_to(WeaponData.Kind.STAFF), [Finisher.Kind.OVERHEAD, Finisher.Kind.WHIRL] as Array[Finisher.Kind])
 	assert_true(Finisher.catalog().offered_to(WeaponData.Kind.SINGLE).is_empty())
 	for id in [&"lance", &"reaper"]:
 		assert_true(_heavy_draws(id).has(Finisher.Kind.OVERHEAD), "%s draws the overhead execution" % id)
@@ -515,9 +515,9 @@ func test_the_overhead_execution_is_offered_to_lance_and_staff_only() -> void:
 		assert_false(_heavy_draws(id).has(Finisher.Kind.OVERHEAD), "%s keeps its fencer draw" % id)
 
 
-func _heavy_draws(id: StringName) -> Dictionary:
+func _heavy_draws(id: StringName, forward: bool = false) -> Dictionary:
 	var duel: DuelFixture = _duel(id, &"shadow", 1, true, false)
-	var heavy: MoveData = duel.fighter(0).character.heavy
+	var heavy: MoveData = duel.fighter(0).character.forward_heavy if forward else duel.fighter(0).character.heavy
 	var drawn: Dictionary = {}
 	for seed_value in 32:
 		duel.sim.seed_value = seed_value
@@ -532,3 +532,10 @@ func test_the_lance_sweep_is_drawn_only_by_the_lance() -> void:
 		assert_false(_heavy_draws(id).has(Finisher.Kind.LANCE_SWEEP), "%s cannot sweep without a lance" % id)
 	var forward: MoveData = DuelFixture.character(&"lance").forward_heavy
 	assert_true(Finisher.catalog().accepts(Finisher.Kind.LANCE_SWEEP, DuelFixture.character(&"lance"), DuelFixture.character(&"shadow"), forward))
+
+
+func test_the_staff_whirls_on_its_forward_heavy() -> void:
+	assert_true(_heavy_draws(&"reaper", true).has(Finisher.Kind.WHIRL))
+	assert_false(_heavy_draws(&"reaper").has(Finisher.Kind.WHIRL), "the whirl stays a forward heavy finisher")
+	for id in [&"guardian", &"mirror", &"lance"]:
+		assert_false(_heavy_draws(id, true).has(Finisher.Kind.WHIRL), "%s keeps its forward heavy draw" % id)
