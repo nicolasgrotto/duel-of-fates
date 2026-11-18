@@ -22,6 +22,8 @@ func capture(stage: Stage, hero_id: StringName, folder: String, relative: String
 	for scenario in EV.new().scenarios(hero, rival):
 		var role: String = ROLES.get(scenario["id"], "")
 		if role != "" and not scenario.has("unavailable"):
+			if _target_kind(role) != "" and _needs_forward_heavy():
+				scenario = _with_forward_heavy(scenario)
 			result[role] = await _until_split(stage, hero_id, scenario, folder.path_join(role), relative.path_join(role), role)
 	return result
 
@@ -47,6 +49,21 @@ func _until_split(stage: Stage, hero_id: StringName, scenario: Dictionary, folde
 static func _spend_slow_motion(stage: Stage) -> void:
 	var runner: TickRunner = stage.screen._runner
 	runner._slow_left = maxf(runner._slow_left - Ticks.DELTA, 0.0)
+
+
+func _needs_forward_heavy() -> bool:
+	var entry: FinisherEntry = Finisher.catalog().find(StringName(wanted))
+	if entry == null:
+		return false
+	var kinds: Array[MoveData.Kind] = entry.requirements.move_kinds
+	return not kinds.is_empty() and not kinds.has(MoveData.Kind.HEAVY) and kinds.has(MoveData.Kind.FORWARD_HEAVY)
+
+
+static func _with_forward_heavy(scenario: Dictionary) -> Dictionary:
+	var copy: Dictionary = scenario.duplicate()
+	var cues: Array[ExhibitionCue] = [EV.new()._cue(EV.HERO, EV.LEAD_IN, Intent.Command.HEAVY, 1, 2)]
+	copy["cues"] = cues
+	return copy
 
 
 func _target_kind(role: String) -> String:
