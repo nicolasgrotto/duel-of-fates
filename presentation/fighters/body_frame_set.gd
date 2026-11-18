@@ -5,6 +5,8 @@ const KEY_BONES: Array[String] = ["torso", "head", "thigh_front", "shin_front", 
 const KEY_WEIGHTS: PackedFloat32Array = [1.5, 0.5, 1.0, 1.0, 1.0, 1.0]
 const MANNEQUIN: StringName = &"mannequin"
 const COVER_PARTS: PackedStringArray = ["hood", "mask"]
+const AIRBORNE: StringName = &"airborne"
+const CATEGORY_GROUPS: Dictionary = {AIRBORNE: [&"dodge", &"attack"]}
 const STATE_CATEGORIES: Dictionary = {
 	FighterState.State.IDLE: &"guard",
 	FighterState.State.WALKING: &"walk",
@@ -16,6 +18,9 @@ const STATE_CATEGORIES: Dictionary = {
 	FighterState.State.STAGGERED: &"hit",
 	FighterState.State.STUNNED: &"hit",
 	FighterState.State.DODGING: &"dodge",
+	FighterState.State.JUMPING: AIRBORNE,
+	FighterState.State.CASTING: &"guard",
+	FighterState.State.CHANNELING: &"guard",
 }
 
 @export var frames: Array[BodyFrame] = []
@@ -64,10 +69,23 @@ func limit_for(category: StringName) -> float:
 	return minf(category_limits.get(category, match_limit), match_limit)
 
 
+static func members(category: StringName) -> Array:
+	return CATEGORY_GROUPS.get(category, [category])
+
+
+func member_of(index: int, category: StringName) -> StringName:
+	var id: String = String(frames[index].id)
+	for member: StringName in members(category):
+		if id.begins_with(member):
+			return member
+	return MANNEQUIN
+
+
 func accepts(index: int, key: PackedFloat32Array, category: StringName) -> bool:
 	if category == MANNEQUIN or index < 0 or index >= frames.size():
 		return false
-	return String(frames[index].id).begins_with(category) and distance(key, frames[index].key) <= limit_for(category) + hysteresis
+	var member: StringName = member_of(index, category)
+	return member != MANNEQUIN and distance(key, frames[index].key) <= limit_for(member) + hysteresis
 
 
 func nearest(key: PackedFloat32Array, current: int = -1, category: StringName = &"") -> int:
@@ -77,19 +95,18 @@ func nearest(key: PackedFloat32Array, current: int = -1, category: StringName = 
 
 
 func _nearest_in(key: PackedFloat32Array, current: int, category: StringName) -> int:
-	var prefix: String = String(category)
 	var best: int = -1
 	var best_distance: float = INF
 	for index in frames.size():
-		if not String(frames[index].id).begins_with(prefix):
+		var member: StringName = member_of(index, category)
+		if member == MANNEQUIN:
 			continue
 		var candidate: float = distance(key, frames[index].key)
-		if candidate < best_distance:
+		if candidate <= limit_for(member) and candidate < best_distance:
 			best = index
 			best_distance = candidate
-	var limit: float = limit_for(category)
-	if current >= 0 and current < frames.size() and String(frames[current].id).begins_with(prefix):
+	if current >= 0 and current < frames.size() and member_of(current, category) != MANNEQUIN:
 		var kept: float = distance(key, frames[current].key)
-		if kept <= best_distance + hysteresis and kept <= limit + hysteresis:
+		if kept <= best_distance + hysteresis and kept <= limit_for(member_of(current, category)) + hysteresis:
 			return current
-	return best if best_distance <= limit else -1
+	return best

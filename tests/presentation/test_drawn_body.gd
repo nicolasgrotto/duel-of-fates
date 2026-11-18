@@ -367,10 +367,24 @@ func test_every_state_has_a_category_or_the_mannequin() -> void:
 		FighterState.State.IDLE: &"guard", FighterState.State.WALKING: &"walk", FighterState.State.ATTACKING: &"attack",
 		FighterState.State.HEAVY_ATTACK: &"attack", FighterState.State.BLADE_LOCK: &"attack", FighterState.State.BLOCKING: &"defense",
 		FighterState.State.HIT: &"hit", FighterState.State.STAGGERED: &"hit", FighterState.State.STUNNED: &"hit", FighterState.State.DODGING: &"dodge",
+		FighterState.State.JUMPING: BodyFrameSet.AIRBORNE, FighterState.State.CASTING: &"guard", FighterState.State.CHANNELING: &"guard",
 	}
 	for state: int in FighterState.State.values():
 		fighter.state = state
 		assert_eq(BodyFrameSet.category_for(fighter), expected.get(state, BodyFrameSet.MANNEQUIN), "state %s" % FighterState.State.keys()[state])
+
+
+func test_the_jump_takes_dodge_and_attack_frames_but_never_guard() -> void:
+	var frames: BodyFrameSet = _frames_with([PackedFloat32Array([0, 0, 0, 0, 0, 0])])
+	frames.frames[0].id = &"guard"
+	frames.frames.append(_frame(&"dodge_1", PackedFloat32Array([0, 0, 0, 2.0, 0, 0])))
+	frames.frames.append(_frame(&"attack_1", PackedFloat32Array([0.4, 0, 0, 0, 0, 0])))
+	var standing: PackedFloat32Array = PackedFloat32Array([0.05, 0, 0, 0, 0, 0])
+	assert_eq(frames.nearest(standing, -1, BodyFrameSet.AIRBORNE), 2, "rising and falling use the closest attack frame, not the guard")
+	var tucked: PackedFloat32Array = PackedFloat32Array([0, 0, 0, 1.9, 0, 0])
+	assert_eq(frames.nearest(tucked, 2, BodyFrameSet.AIRBORNE), 1, "the apex uses the dodge frame")
+	assert_true(frames.accepts(1, tucked, BodyFrameSet.AIRBORNE))
+	assert_false(frames.accepts(0, standing, BodyFrameSet.AIRBORNE), "a guard frame never shows in the air")
 
 
 func test_each_category_has_its_own_distance_limit() -> void:
