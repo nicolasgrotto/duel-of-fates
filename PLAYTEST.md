@@ -926,3 +926,12 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 51.2 | O mesmo com o Ceifador | O bastão sobe na horizontal acima da cabeça, com as duas lâminas acima do corpo, e desce na diagonal sobre a vítima |
 | 51.3 | O mesmo com Espelho e Soberano | Nunca sai a Execução por cima (o sorteio deles não muda) |
 | 51.4 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `offered_weapons` e `LANCE`/`STAFF` da entrada `overhead` do catálogo e apagar `overhead_staff.tres` |
+
+## 52. Varredura da lança (task 101, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 52.1 | Vencer a luta decisiva com o forte e o forte de avanço da Haste várias vezes (sementes diferentes) | Às vezes sai a Varredura: a haste varre baixo as pernas, a vítima cai de costas um pouco mais perto, a Haste ergue a lança e crava a ponta nela no chão |
+| 52.2 | A mesma coisa com Espelho e Soberano | A Varredura nunca sai |
+| 52.3 | Galeria, seção de execuções | A Varredura da lança aparece com o nome nos dois idiomas, tocada pela Haste |
+| 52.4 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `LANCE_SWEEP` do gerador, do pool e do catálogo (o valor do enum fica reservado) |
