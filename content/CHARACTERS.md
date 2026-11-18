@@ -31,7 +31,7 @@ Todos os personagens são originais. A referência é sempre um **arquétipo** (
 | Vespa / Wasp | Aurora | velocidade, duas lâminas | 4 | 3 · 6 · 3 · 3 · 7 · 3 |
 | Espelho / Mirror | Aurora | defensivo, parry | 2 | 3 · 5 · 4 · 7 · 3 · 6 |
 | Haste / Lance | Eclipse | alcance, lâmina em haste | 2 | 7 · 4 · 4 · 4 · 3 · 4 |
-| Brasa / Ember | Eclipse | resposta, leitura | 3 | 3 · 5 · 5 · 4 · 4 · 5 |
+| Brasa / Ember | Eclipse | resposta, leitura | 3 | 4 · 5 · 5 · 4 · 4 · 5 |
 | Forja / Forge | Eclipse | pesada, carga | 2 | 6 · 3 · 6 · 5 · 3 · 2 |
 | Garça / Heron | Aurora | acrobática, mobilidade | 3 | 5 · 6 · 5 · 3 · 6 · 5 |
 | Ceifador / Reaper | Eclipse | acrobata, lâmina dupla | 3 | 3 · 5 · 4 · 2 · 6 · 4 |

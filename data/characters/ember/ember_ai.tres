@@ -16,3 +16,4 @@ preferred_gap = 70.0
 safe_gap = 250.0
 low_vigor_ratio = 0.3
 ability_bias = 0.35
+power_bias = 0.3
