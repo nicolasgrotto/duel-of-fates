@@ -935,3 +935,11 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 52.2 | A mesma coisa com Espelho e Soberano | A Varredura nunca sai |
 | 52.3 | Galeria, seção de execuções | A Varredura da lança aparece com o nome nos dois idiomas, tocada pela Haste |
 | 52.4 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `LANCE_SWEEP` do gerador, do pool e do catálogo (o valor do enum fica reservado) |
+
+## 53. Giro com o bastão (task 102, 21/11/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 53.1 | Vencer a luta decisiva com o forte de avanço do Ceifador várias vezes | Às vezes sai o Giro: o Ceifador gira o bastão na mão, as duas lâminas passam, ele cruza por trás da vítima e corta |
+| 53.2 | Vencer com o forte parado do Ceifador | O Giro nunca sai (só no forte de avanço) |
+| 53.3 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `STAFF` e `offered_weapons` da entrada `whirl` do catálogo |
