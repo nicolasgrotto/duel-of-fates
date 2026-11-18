@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SagaData" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_data.gd" id="data"]
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="chapter_type"]
+[ext_resource type="Resource" path="res://data/saga/the_way_out.tres" id="chapter"]
+
+[resource]
+script = ExtResource("data")
+chapters = Array[ExtResource("chapter_type")]([ExtResource("chapter")])
+opening_credits = 150

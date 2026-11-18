@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SideLevelData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://data/side/side_level_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/side/side_enemy_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/arenas/refinery_platform.tres" id="3"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="4"]
+[ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="5"]
+
+[sub_resource type="Resource" id="first"]
+script = ExtResource("2")
+character = ExtResource("4")
+spawn = Vector2(-390, 0)
+health_ratio = 0.18
+attack_range = 94.0
+
+[sub_resource type="Resource" id="second"]
+script = ExtResource("2")
+character = ExtResource("4")
+spawn = Vector2(-330, 0)
+health_ratio = 0.18
+attack_range = 94.0
+
+[sub_resource type="Resource" id="shooter"]
+script = ExtResource("2")
+character = ExtResource("5")
+tactic = 1
+spawn = Vector2(410, 0)
+attack_range = 550.0
+sight_range = 550.0
+attack_interval = 1.9
+health_ratio = 0.35
+
+[resource]
+script = ExtResource("1")
+id = &"side_proving_ground"
+title_key = &"SIDE_TEST_LEVEL"
+briefing_key = &"SIDE_TEST_BRIEF"
+arena = ExtResource("3")
+start_position = Vector2(-1660, 0)
+world_bounds = Rect2(-1800, -210, 3600, 700)
+platforms = Array[Rect2]([Rect2(-1800, -35, 1090, 35), Rect2(-1160, 0, 48, 175), Rect2(-560, -35, 1450, 35), Rect2(1040, -35, 760, 35)])
+one_way_platforms = Array[Rect2]([Rect2(-1495, 114, 225, 16), Rect2(-1100, 180, 190, 16), Rect2(-693, 42, 117, 12)])
+checkpoints = PackedVector2Array(-545, 0, 720, 0)
+enemies = Array[ExtResource("2")]([SubResource("first"), SubResource("second"), SubResource("shooter")])
+exit_area = Rect2(1650, -10, 140, 135)
+needs_clear = true
+tutorial = false

@@ -62,6 +62,7 @@ class TreeGraph extends Control:
 				draw_line(start + direction * margin, end - direction * margin, tint, 1.0)
 
 var campaign: StoryCampaign
+var _editor: StoryEditorContext
 var tree: StoryPowerTree
 var selected: int = 0
 var _graph: TreeGraph
@@ -90,8 +91,17 @@ var _footer: Label
 
 
 func _ready() -> void:
-	if campaign == null:
-		campaign = StoryCampaign.current()
+	_open_default.call_deferred()
+
+
+func _open_default() -> void:
+	if _editor == null:
+		open({})
+
+
+func open(params: Dictionary) -> void:
+	_editor = StoryEditorContext.new(params, campaign)
+	campaign = _editor.campaign
 	if campaign == null:
 		SceneRouter.change.call_deferred(&"story_new")
 		return
@@ -366,7 +376,7 @@ func _buy_selected() -> void:
 	if not tree.buy(selected):
 		AudioDirector.play_ui(&"rejected")
 		return
-	campaign.save()
+	_editor.save()
 	AudioDirector.play_ui(&"ui_confirm")
 	_refresh()
 
@@ -402,7 +412,7 @@ func _confirm(index: int) -> void:
 		return
 	if tree.blaster or (tree.blade and node.definition.kind != StoryCampaign.TreeNodeData.Kind.TECHNIQUE):
 		if tree.equip(selected, node.definition.style_slot()):
-			campaign.save()
+			_editor.save()
 			AudioDirector.play_ui(&"ui_confirm")
 			_refresh()
 		return
@@ -433,7 +443,7 @@ func _equip(slot: int) -> void:
 	if not tree.equip(selected, slot):
 		AudioDirector.play_ui(&"rejected")
 		return
-	campaign.save()
+	_editor.save()
 	AudioDirector.play_ui(&"ui_confirm")
 	_close_picker()
 	_refresh()
@@ -473,7 +483,7 @@ func _input(event: InputEvent) -> void:
 		if _picking:
 			_close_picker()
 		else:
-			SceneRouter.change(&"story_hub")
+			_editor.leave()
 	else:
 		return
 	get_viewport().set_input_as_handled()

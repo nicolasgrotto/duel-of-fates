@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="SideLevelData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://data/side/side_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://data/side/side_enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/arenas/neon_rooftop.tres" id="arena"]
+[ext_resource type="Resource" path="res://data/characters/heron/heron.tres" id="heron"]
+[ext_resource type="Resource" path="res://data/characters/bastion/bastion.tres" id="bastion"]
+[ext_resource type="Resource" path="res://data/characters/forge/forge.tres" id="forge"]
+[ext_resource type="Resource" path="res://data/balance/ai/difficulty_normal.tres" id="difficulty"]
+
+[sub_resource type="Resource" id="position_0"]
+script = ExtResource("enemy")
+character = ExtResource("heron")
+tactic = 5
+spawn = Vector2(1118, 0)
+facing = -1
+outfit_index = 0
+armored = false
+health_ratio = 0.67
+attack_range = 0.0
+sight_range = 0.0
+vertical_range = 0.0
+attack_interval = 0
+
+[sub_resource type="Resource" id="position_1"]
+script = ExtResource("enemy")
+character = ExtResource("bastion")
+tactic = 2
+spawn = Vector2(54, 232)
+facing = -1
+outfit_index = 2
+armored = true
+health_ratio = 0.24
+attack_range = 98.0
+sight_range = 380.0
+vertical_range = 135.0
+attack_interval = 2.7
+
+[sub_resource type="Resource" id="position_2"]
+script = ExtResource("enemy")
+character = ExtResource("forge")
+tactic = 4
+spawn = Vector2(347, 143)
+facing = -1
+outfit_index = 1
+armored = true
+health_ratio = 0.26
+attack_range = 112.0
+sight_range = 430.0
+vertical_range = 110.0
+attack_interval = 2.1
+
+[resource]
+script = ExtResource("level")
+id = &"side_rooftops"
+title_key = &"SIDE_ROOFTOPS"
+briefing_key = &"SIDE_ROOFTOPS_BRIEF"
+arena = ExtResource("arena")
+start_position = Vector2(-1580, 0)
+world_bounds = Rect2(-1750, -255, 3500, 1100)
+platforms = Array[Rect2]([Rect2(-1750, -42, 900, 42), Rect2(-850, -42, 340, 127), Rect2(-510, -42, 362, 200), Rect2(-148, -42, 390, 274), Rect2(242, -42, 270, 185), Rect2(512, -42, 1238, 42)])
+one_way_platforms = Array[Rect2]([Rect2(-1120, 121, 260, 15), Rect2(-653, 204, 125, 15), Rect2(-143, 332, 270, 15)])
+checkpoints = PackedVector2Array(-690, 85, 568, 0)
+enemies = Array[ExtResource("enemy")]([SubResource("position_0"), SubResource("position_1"), SubResource("position_2")])
+exit_area = Rect2(1580, -8, 108, 120)
+surface_index = 2
+loot_position = Vector2(-46, 347)
+loot_color = Color(0.49, 1, 0.78, 1)
+boss_section = Rect2(630, 0, 808, 415)
+boss_difficulty = ExtResource("difficulty")

@@ -1,0 +1,282 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="chapter"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="beat"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="option"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="line"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="encounter"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="faction"]
+[ext_resource type="Resource" path="res://data/arenas/refinery_platform.tres" id="arena"]
+[ext_resource type="Resource" path="res://data/arenas/flooded_sanctuary.tres" id="sanctuary"]
+[ext_resource type="Resource" path="res://data/infiltration/missions/first_access.tres" id="rescue"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/defense_node.tres" id="defense"]
+[ext_resource type="Resource" path="res://data/space/missions/open_corridor.tres" id="flight"]
+[ext_resource type="Resource" path="res://data/side/levels/refinery_conduits.tres" id="level"]
+[ext_resource type="Resource" path="res://data/hunts/weight_of_void.tres" id="hunt_aurora"]
+[ext_resource type="Resource" path="res://data/saga/sanctuary_warden.tres" id="hunt_eclipse"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/training_infiltration.tres" id="train_infiltration"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/training_incursion.tres" id="train_incursion"]
+[ext_resource type="Resource" path="res://data/space/missions/training_flight.tres" id="train_space"]
+[ext_resource type="Resource" path="res://data/side/levels/tutorial.tres" id="train_side"]
+[ext_resource type="Resource" path="res://data/lessons/tutorial.tres" id="train_duel"]
+[ext_resource type="Resource" path="res://data/saga/tutorial_hunt.tres" id="train_hunt"]
+
+[sub_resource type="Resource" id="aurora_colors"]
+script = ExtResource("faction")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="aurora_line_0"]
+script = ExtResource("line")
+speaker = &"echo"
+text_key = "SAGA_AURORA_LINE_1"
+
+[sub_resource type="Resource" id="aurora_line_1"]
+script = ExtResource("line")
+speaker = &"protagonist"
+text_key = "SAGA_AURORA_LINE_2"
+
+[sub_resource type="Resource" id="aurora_line_2"]
+script = ExtResource("line")
+speaker = &"echo"
+text_key = "SAGA_AURORA_LINE_3"
+
+[sub_resource type="Resource" id="aurora_intro"]
+script = ExtResource("encounter")
+id = &"extraction_brief"
+chapter = 5
+title_key = "SAGA_WAY_OUT"
+opponent = &"echo"
+arena = ExtResource("arena")
+before = Array[ExtResource("line")]([SubResource("aurora_line_0"), SubResource("aurora_line_1"), SubResource("aurora_line_2")])
+
+[sub_resource type="Resource" id="aurora_gate"]
+script = ExtResource("encounter")
+id = &"extraction_gate"
+chapter = 5
+title_key = "SAGA_GATE"
+opponent = &"shadow"
+arena = ExtResource("arena")
+
+[sub_resource type="Resource" id="aurora_public"]
+script = ExtResource("option")
+id = &"public"
+title_key = "SAGA_PUBLIC"
+response_key = "SAGA_AURORA_PUBLIC_RESPONSE"
+
+[sub_resource type="Resource" id="aurora_private"]
+script = ExtResource("option")
+id = &"private"
+title_key = "SAGA_PRIVATE"
+response_key = "SAGA_AURORA_PRIVATE_RESPONSE"
+
+[sub_resource type="Resource" id="aurora_choice"]
+script = ExtResource("choice")
+options = Array[ExtResource("option")]([SubResource("aurora_public"), SubResource("aurora_private")])
+
+[sub_resource type="Resource" id="aurora_beat_dialogue"]
+script = ExtResource("beat")
+id = &"dialogue"
+kind = 0
+title_key = "SAGA_BRIEFING"
+brief_key = "SAGA_AURORA_BRIEF"
+payload = SubResource("aurora_intro")
+
+[sub_resource type="Resource" id="aurora_beat_rescue"]
+script = ExtResource("beat")
+id = &"rescue"
+kind = 1
+title_key = "SAGA_RESCUE"
+brief_key = "SAGA_AURORA_RESCUE"
+payload = ExtResource("rescue")
+tutorial = ExtResource("train_infiltration")
+faction_look = SubResource("aurora_colors")
+
+[sub_resource type="Resource" id="aurora_beat_defense"]
+script = ExtResource("beat")
+id = &"defense"
+kind = 2
+title_key = "SAGA_DEFENSE"
+brief_key = "SAGA_DEFENSE_BRIEF"
+payload = ExtResource("defense")
+tutorial = ExtResource("train_incursion")
+faction_look = SubResource("aurora_colors")
+
+[sub_resource type="Resource" id="aurora_beat_flight"]
+script = ExtResource("beat")
+id = &"flight"
+kind = 3
+title_key = "SAGA_CORRIDOR"
+brief_key = "SAGA_CORRIDOR_BRIEF"
+payload = ExtResource("flight")
+tutorial = ExtResource("train_space")
+
+[sub_resource type="Resource" id="aurora_beat_escape"]
+script = ExtResource("beat")
+id = &"escape"
+kind = 4
+title_key = "SAGA_ESCAPE"
+brief_key = "SAGA_ESCAPE_BRIEF"
+payload = ExtResource("level")
+tutorial = ExtResource("train_side")
+
+[sub_resource type="Resource" id="aurora_beat_gate"]
+script = ExtResource("beat")
+id = &"gate"
+kind = 5
+title_key = "SAGA_GATE"
+brief_key = "SAGA_AURORA_GATE"
+payload = SubResource("aurora_gate")
+tutorial = ExtResource("train_duel")
+
+[sub_resource type="Resource" id="aurora_beat_hunt"]
+script = ExtResource("beat")
+id = &"hunt"
+kind = 6
+title_key = "SAGA_HUNT"
+brief_key = "SAGA_AURORA_HUNT"
+payload = ExtResource("hunt_aurora")
+tutorial = ExtResource("train_hunt")
+
+[sub_resource type="Resource" id="aurora_beat_names"]
+script = ExtResource("beat")
+id = &"names"
+kind = 7
+title_key = "SAGA_NAMES"
+brief_key = "SAGA_NAMES_BRIEF"
+payload = SubResource("aurora_choice")
+
+[sub_resource type="Resource" id="eclipse_colors"]
+script = ExtResource("faction")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="eclipse_line_0"]
+script = ExtResource("line")
+speaker = &"reaper"
+text_key = "SAGA_ECLIPSE_LINE_1"
+
+[sub_resource type="Resource" id="eclipse_line_1"]
+script = ExtResource("line")
+speaker = &"protagonist"
+text_key = "SAGA_ECLIPSE_LINE_2"
+
+[sub_resource type="Resource" id="eclipse_line_2"]
+script = ExtResource("line")
+speaker = &"reaper"
+text_key = "SAGA_ECLIPSE_LINE_3"
+
+[sub_resource type="Resource" id="eclipse_intro"]
+script = ExtResource("encounter")
+id = &"extraction_brief"
+chapter = 5
+title_key = "SAGA_WAY_OUT"
+opponent = &"reaper"
+arena = ExtResource("sanctuary")
+before = Array[ExtResource("line")]([SubResource("eclipse_line_0"), SubResource("eclipse_line_1"), SubResource("eclipse_line_2")])
+
+[sub_resource type="Resource" id="eclipse_gate"]
+script = ExtResource("encounter")
+id = &"extraction_gate"
+chapter = 5
+title_key = "SAGA_GATE"
+opponent = &"mirror"
+arena = ExtResource("arena")
+
+[sub_resource type="Resource" id="eclipse_public"]
+script = ExtResource("option")
+id = &"public"
+title_key = "SAGA_PUBLIC"
+response_key = "SAGA_ECLIPSE_PUBLIC_RESPONSE"
+
+[sub_resource type="Resource" id="eclipse_private"]
+script = ExtResource("option")
+id = &"private"
+title_key = "SAGA_PRIVATE"
+response_key = "SAGA_ECLIPSE_PRIVATE_RESPONSE"
+
+[sub_resource type="Resource" id="eclipse_choice"]
+script = ExtResource("choice")
+options = Array[ExtResource("option")]([SubResource("eclipse_public"), SubResource("eclipse_private")])
+
+[sub_resource type="Resource" id="eclipse_beat_dialogue"]
+script = ExtResource("beat")
+id = &"dialogue"
+kind = 0
+title_key = "SAGA_BRIEFING"
+brief_key = "SAGA_ECLIPSE_BRIEF"
+payload = SubResource("eclipse_intro")
+
+[sub_resource type="Resource" id="eclipse_beat_rescue"]
+script = ExtResource("beat")
+id = &"rescue"
+kind = 1
+title_key = "SAGA_RESCUE"
+brief_key = "SAGA_ECLIPSE_RESCUE"
+payload = ExtResource("rescue")
+tutorial = ExtResource("train_infiltration")
+faction_look = SubResource("eclipse_colors")
+
+[sub_resource type="Resource" id="eclipse_beat_defense"]
+script = ExtResource("beat")
+id = &"defense"
+kind = 2
+title_key = "SAGA_DEFENSE"
+brief_key = "SAGA_DEFENSE_BRIEF"
+payload = ExtResource("defense")
+tutorial = ExtResource("train_incursion")
+faction_look = SubResource("eclipse_colors")
+
+[sub_resource type="Resource" id="eclipse_beat_flight"]
+script = ExtResource("beat")
+id = &"flight"
+kind = 3
+title_key = "SAGA_CORRIDOR"
+brief_key = "SAGA_CORRIDOR_BRIEF"
+payload = ExtResource("flight")
+tutorial = ExtResource("train_space")
+
+[sub_resource type="Resource" id="eclipse_beat_escape"]
+script = ExtResource("beat")
+id = &"escape"
+kind = 4
+title_key = "SAGA_ESCAPE"
+brief_key = "SAGA_ESCAPE_BRIEF"
+payload = ExtResource("level")
+tutorial = ExtResource("train_side")
+
+[sub_resource type="Resource" id="eclipse_beat_gate"]
+script = ExtResource("beat")
+id = &"gate"
+kind = 5
+title_key = "SAGA_GATE"
+brief_key = "SAGA_ECLIPSE_GATE"
+payload = SubResource("eclipse_gate")
+tutorial = ExtResource("train_duel")
+
+[sub_resource type="Resource" id="eclipse_beat_hunt"]
+script = ExtResource("beat")
+id = &"hunt"
+kind = 6
+title_key = "SAGA_HUNT"
+brief_key = "SAGA_ECLIPSE_HUNT"
+payload = ExtResource("hunt_eclipse")
+tutorial = ExtResource("train_hunt")
+
+[sub_resource type="Resource" id="eclipse_beat_names"]
+script = ExtResource("beat")
+id = &"names"
+kind = 7
+title_key = "SAGA_NAMES"
+brief_key = "SAGA_NAMES_BRIEF"
+payload = SubResource("eclipse_choice")
+
+[resource]
+script = ExtResource("chapter")
+id = &"the_way_out"
+number = 5
+title_key = "SAGA_WAY_OUT"
+aurora = Array[ExtResource("beat")]([SubResource("aurora_beat_dialogue"), SubResource("aurora_beat_rescue"), SubResource("aurora_beat_defense"), SubResource("aurora_beat_flight"), SubResource("aurora_beat_escape"), SubResource("aurora_beat_gate"), SubResource("aurora_beat_hunt"), SubResource("aurora_beat_names")])
+eclipse = Array[ExtResource("beat")]([SubResource("eclipse_beat_dialogue"), SubResource("eclipse_beat_rescue"), SubResource("eclipse_beat_defense"), SubResource("eclipse_beat_flight"), SubResource("eclipse_beat_escape"), SubResource("eclipse_beat_gate"), SubResource("eclipse_beat_hunt"), SubResource("eclipse_beat_names")])
+attribute_points = PackedInt32Array(2, 2, 1)

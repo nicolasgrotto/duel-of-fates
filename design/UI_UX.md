@@ -255,6 +255,19 @@ Task 15: a criação inclui **Coldre / Holster** como quarta linha do estilo, co
 - **Diálogo**: arena do encontro ao fundo, escurecida, com os dois duelistas; título do capítulo no alto; faixa escura embaixo com o nome de quem fala (destaque, espaçado) e a fala, com fade a cada linha. Narração sem nome.
 - **Final**: barras de letterbox, título do final em destaque e as falas do narrador surgindo uma a uma (1,6 s); confirmar adianta e depois volta ao hub.
 
+### Ação lateral (tasks 53–54)
+
+A visão lateral segue o protagonista, com a área à sua frente aberta e uma faixa legível para o piso seguinte. O cenário segue a grade do duelo. O HUD apresenta vida, Vigor e Fluxo no topo e a instrução atual do tutorial abaixo das barras, com as teclas e botões de `ControlHints`. Jogar › Modos especiais › Ação lateral abre uma lista com Tutorial primeiro, quatro fases, seleção de personagem e cor. O cartão à direita mostra o objetivo, oponente principal e recorde da fase. Voltar conserva Ação lateral em foco. Na pausa, Continuar, Tentar de novo e Fases. O resultado mostra tempo, dano e coleta, com Tentar de novo, Próxima e Fases. O trecho do mini-chefe enquadra a arena, marca as saídas fechadas e deixa seu nome e vida legíveis. F3 desenha caixas de combate, plataformas, raio de alvo e estado dos atores. O desvio de costas usa o rig e o efeito de contato existentes.
+
+### Saga (task 52)
+
+Quando a campanha estiver jogável, **Jogar › História** abre um submenu com **História** e **Saga** na mesma composição de lista. Voltar devolve o foco a História em Jogar. A Saga volta a esse submenu com Saga em foco.
+
+- **Hub:** lista à esquerda, prévia e equipamento do protagonista à direita, com capítulo e próxima batida na linha de status. **Tutorial da Saga** vem primeiro, com **Continuar**, as telas de criação e progressão pertinentes, e **Voltar**. O tutorial usa uma partida de demonstração, com uma ação por passo e os comandos atuais de `ControlHints`.
+- **Briefing:** tipo de missão, objetivo obrigatório, equipamento disponível e condição de vitória. Na primeira entrada num modo ainda não experimentado, oferece o tutorial desse modo e a entrada direta na batida. O HUD de cada modo mantém a mesma composição da missão avulsa.
+- **Resultado:** objetivo cumprido ou motivo da falha. Ao vencer, **Continuar** avança. Ao falhar, aparecem **Tentar de novo** e **Voltar à Saga**. A retomada no hub identifica a batida que está pendente.
+- **Escolhas e epílogo:** opções de diálogo na lista do tema, com consequência imediata antes da confirmação. O epílogo reaproveita a apresentação dos finais da História. Títulos, objetivos, escolhas e estados entram nas tabelas PT/EN. A composição e os textos serão conferidos em 720p e 1080p quando houver o recorte jogável de [Saga](../content/SAGA.md).
+
 ### Treino, Tutorial e desafios
 
 - **Treino (fases 1 e 2)**: teclas de ferramenta F5 (comportamento do boneco: parado, em guarda, atacando, atirando com Poderes ligados, reproduzindo), F6 (gravar até 10 s dos comandos do jogador), F7 (reproduzir a gravação no boneco em loop) e F3 (caixas e estado). O rodapé mostra os comandos dos dois, os dados de quadro do último golpe do jogador (`Forte · bloqueado · −0,30 s`), o comportamento do boneco e o estado da gravação.

@@ -11,12 +11,26 @@ const ATTRIBUTE_KEYS: Dictionary = {
 }
 
 var campaign: StoryCampaign
+var _editor: StoryEditorContext
 var _list: MenuList
 var _subtitle: Label
 
 
 func _ready() -> void:
-	campaign = StoryCampaign.current()
+	_open_default.call_deferred()
+
+
+func _open_default() -> void:
+	if _editor == null:
+		open({})
+
+
+func open(params: Dictionary) -> void:
+	_editor = StoryEditorContext.new(params, campaign)
+	campaign = _editor.campaign
+	if campaign == null:
+		SceneRouter.change.call_deferred(&"story_new")
+		return
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var title: Label = _label(tr("STORY_ATTRIBUTES_TITLE"), &"ScreenTitleLabel")
 	title.offset_top = TITLE_TOP
@@ -63,7 +77,7 @@ func _on_chosen(id: StringName) -> void:
 		_leave()
 		return
 	if campaign.raise(id):
-		campaign.save()
+		_editor.save()
 		_refresh()
 	else:
 		AudioDirector.play_ui(&"rejected")
@@ -76,4 +90,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _leave() -> void:
-	SceneRouter.change(&"story_hub")
+	_editor.leave()

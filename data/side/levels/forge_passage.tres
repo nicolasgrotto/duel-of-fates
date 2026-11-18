@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="SideLevelData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://data/side/side_level_data.gd" id="level"]
+[ext_resource type="Script" path="res://data/side/side_enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/arenas/magma_forge.tres" id="arena"]
+[ext_resource type="Resource" path="res://data/characters/forge/forge.tres" id="forge"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="guardian"]
+[ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="corsair"]
+[ext_resource type="Resource" path="res://data/balance/ai/difficulty_hard.tres" id="difficulty"]
+
+[sub_resource type="Resource" id="position_0"]
+script = ExtResource("enemy")
+character = ExtResource("forge")
+tactic = 5
+spawn = Vector2(1110, 0)
+facing = -1
+outfit_index = 0
+armored = false
+health_ratio = 0.86
+attack_range = 0.0
+sight_range = 0.0
+vertical_range = 0.0
+attack_interval = 0
+
+[sub_resource type="Resource" id="position_1"]
+script = ExtResource("enemy")
+character = ExtResource("guardian")
+tactic = 0
+spawn = Vector2(-590, 0)
+facing = -1
+outfit_index = 1
+armored = true
+health_ratio = 0.17
+attack_range = 87.0
+sight_range = 410.0
+vertical_range = 105.0
+attack_interval = 1.35
+
+[sub_resource type="Resource" id="position_2"]
+script = ExtResource("enemy")
+character = ExtResource("corsair")
+tactic = 1
+spawn = Vector2(-248, 0)
+facing = -1
+outfit_index = 1
+armored = true
+health_ratio = 0.26
+attack_range = 510.0
+sight_range = 535.0
+vertical_range = 83.0
+attack_interval = 1.8
+
+[sub_resource type="Resource" id="position_3"]
+script = ExtResource("enemy")
+character = ExtResource("forge")
+tactic = 4
+spawn = Vector2(257, 0)
+facing = -1
+outfit_index = 1
+armored = true
+health_ratio = 0.26
+attack_range = 112.0
+sight_range = 430.0
+vertical_range = 110.0
+attack_interval = 2.1
+
+[resource]
+script = ExtResource("level")
+id = &"side_forge"
+title_key = &"SIDE_FORGE"
+briefing_key = &"SIDE_FORGE_BRIEF"
+arena = ExtResource("arena")
+start_position = Vector2(-1630, 0)
+world_bounds = Rect2(-1800, -255, 3600, 1100)
+platforms = Array[Rect2]([Rect2(-1800, -48, 960, 48), Rect2(-715, -48, 2515, 48)])
+one_way_platforms = Array[Rect2]([Rect2(-1290, 101, 265, 15), Rect2(-519, 114, 275, 15), Rect2(-64, 145, 205, 15)])
+checkpoints = PackedVector2Array(-681, 0, 544, 0)
+enemies = Array[ExtResource("enemy")]([SubResource("position_0"), SubResource("position_1"), SubResource("position_2"), SubResource("position_3")])
+exit_area = Rect2(1630, -8, 108, 120)
+surface_index = 3
+loot_position = Vector2(40, 160)
+loot_color = Color(1, 0.57, 0.29, 1)
+boss_section = Rect2(612, 0, 887, 420)
+boss_difficulty = ExtResource("difficulty")

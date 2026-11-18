@@ -951,3 +951,40 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 | 54.1 | Jogar com Bastião e Forja e usar o forte de avanço | A lâmina carrega sobre o ombro logo no começo e desce em diagonal com o corpo inteiro acompanhando, sem giro |
 | 54.2 | Acertar e ser bloqueado com esse golpe | O contato acontece na descida; o corpo continua desenhado o golpe inteiro |
 | 54.3 | Aprovar, pedir ajuste ou recusar | Recusa: tirar a linha `pose_track` do forte de avanço em `bastion.tres` e `forge.tres` |
+
+## 55. Bancada de Ação lateral (task 53)
+
+Execute `screens/side/side_screen.tscn` para abrir diretamente o Campo de teste com dois lutadores e uma atiradora. O tutorial fica em Jogar › Modos especiais › Ação lateral.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 55.1 | Pule duas vezes, atravesse a plataforma tracejada por baixo e depois desça pelo comando indicado | A altura da plataforma determina o pouso. A descida não consome o dash aéreo |
+| 55.2 | Pule encostado à parede com Garça e atravesse o abismo | O pulo lança na direção oposta à parede. A câmera deixa espaço para ver a próxima borda |
+| 55.3 | Avance contra os dois lutadores e depois recue segurando a direção | A trava suave orienta o ataque perto deles. Recuar conserva a direção pedida e cada rival recebe só um contato pelo mesmo golpe |
+| 55.4 | Passe por cima da atiradora, mantenha a frente e apare seu disparo pelas costas | A lâmina alcança as costas. O desvio comum inverte a linha e o perfeito mira a atiradora. Guarda fora da janela recebe o disparo |
+| 55.5 | Caia depois de marcar o checkpoint | Volta ao checkpoint e perde vida. Passe por todos os passos do tutorial para habilitar a saída |
+| 55.6 | Repita as instruções com controle e teclado remapeado e ative F3 | As dicas mostram os bindings atuais. F3 indica plataformas, raio, estados e alvos |
+
+## 56. Fases de Ação lateral (task 54)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 56.1 | Abrir Ação lateral pelo menu e voltar | Tutorial vem primeiro. Todas as quatro fases podem ser selecionadas e Voltar conserva Ação lateral em foco |
+| 56.2 | Alternar o lutador e iniciar Condutos do Refino | O kit do lutador escolhido fica equipado. A cápsula está fora da saída e libera somente uma cor ao concluir |
+| 56.3 | Jogar Minas Cruzadas e o empurrão no tutorial | Atirador prepara o disparo. A torre fica no posto. O escudo guarda de frente e abre com empurrão ou flanco |
+| 56.4 | Enfrentar Garça e Forja nas duas últimas fases | A câmera enquadra a seção. As bordas fecham durante o confronto. Choque, disputa, pressão e finalização seguem as regras de duelo |
+| 56.5 | Usar pausa, Tentar de novo, Próxima e Fases | A nova tentativa reinicia a fase. O resultado mostra tempo, dano e coleta. Um triunfo mais lento conserva o recorde |
+
+## 57. A janela de saída (Saga)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 57.1 | Abrir Jogar › História e visitar as duas opções | História abre seu próprio percurso e Saga abre o capítulo A janela de saída |
+| 57.2 | Jogar o tutorial do hub | Um passo por vez. O briefing abre o equipamento de demonstração. A prática retoma no duelo com a dica do golpe leve |
+| 57.3 | Criar protagonista, entrar em uma Operação com a lâmina e equipar a pistola no Arsenal | O briefing e o HUD refletem o equipamento. Os objetivos de resgate e defesa continuam disponíveis com ambos os conjuntos |
+| 57.4 | Jogar uma batida pela primeira vez, abrir seu tutorial e voltar | O tutorial retorna ao mesmo briefing. A batida e os ganhos da campanha aguardam a própria conclusão |
+| 57.5 | Perder, repetir, fechar o jogo e voltar | A Saga retoma a batida pendente. Ação lateral permite retentar do checkpoint durante a mesma tentativa. Os progressos da História e dos modos avulsos têm seus próprios saves |
+| 57.6 | Vencer o último bloqueio e confirmar cada opção nos dois caminhos | A Aurora enfrenta a Sombra Desperta e o Eclipse enfrenta o Bastião. A decisão sobre os nomes aparece no resultado e permanece ao reabrir a Saga |
+| 57.7 | Voltar ao Hangar após a missão espacial | Os pontos e os componentes são do Hangar da Saga |
+
+Os pilotos de validação passaram pelas oito batidas em Aurora com lâmina e em Eclipse com blaster. As folhas de contato documentam os dois percursos em 1280×720 e 1920×1080. A travessia de Ação lateral foi exercitada com os quatro estilos iniciais da História.

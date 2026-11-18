@@ -7,10 +7,12 @@ const TITLE_GAP: float = 48.0
 var mode: DuelMode
 var _list: MenuList
 var _move_lists: Array[Dictionary] = []
+var _leave: Callable
 
 
 func open(params: Dictionary) -> void:
 	mode = params["mode"]
+	_leave = params.get("leave", Callable())
 	_move_lists.assign(params.get("move_lists", []))
 	_list.add_item(&"continue", tr("PAUSE_CONTINUE"))
 	for index in _move_lists.size():
@@ -63,7 +65,10 @@ func _on_chosen(id: StringName) -> void:
 		&"restart":
 			mode.restart()
 		&"quit":
-			SceneRouter.change(&"menu")
+			if _leave.is_valid():
+				_leave.call()
+			else:
+				SceneRouter.change(&"menu")
 		_:
 			if String(id).begins_with("moves_"):
 				SceneRouter.push(&"moves", _move_lists[int(String(id).get_slice("_", 1))])

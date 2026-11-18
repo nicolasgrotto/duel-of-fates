@@ -24,9 +24,11 @@ var _index: int = -1
 var _speaker: Label
 var _text: Label
 var _fade: float = 1.0
+var _completed: Callable
 
 
 func open(params: Dictionary) -> void:
+	_completed = params.get("completed", Callable())
 	campaign = params.get("campaign")
 	hunt_mode = params.get("hunt_mode")
 	encounter = params["encounter"]
@@ -150,6 +152,9 @@ func _done() -> void:
 	if _index > _lines.size() + 1:
 		return
 	_index = _lines.size() + 2
+	if _completed.is_valid():
+		_completed.call()
+		return
 	if hunt_mode != null:
 		if part == &"before":
 			hunt_mode.start()

@@ -23,6 +23,8 @@ var _choices: Dictionary = {
 	&"hair_color": 0, &"skin": StoryCampaign.CAMPAIGN.default_skin, &"color": 0, &"difficulty": 1,
 }
 var _editing: StoryCampaign
+var _created: Callable
+var _back: Callable
 var _list: MenuList
 var _subtitle: Label
 var _preview: FighterPreview
@@ -131,6 +133,8 @@ func _add_options(keys: PackedStringArray) -> void:
 
 
 func open(params: Dictionary) -> void:
+	_created = params.get("created", Callable())
+	_back = params.get("back", Callable())
 	if not params.get("edit", false):
 		return
 	_editing = StoryCampaign.current()
@@ -180,8 +184,11 @@ func _next() -> void:
 		return
 	if _step + 1 >= STEPS.size():
 		var campaign: StoryCampaign = _build()
-		campaign.save()
-		SceneRouter.change(&"story_attributes", {"first": true})
+		if _created.is_valid():
+			_created.call(campaign)
+		else:
+			campaign.save()
+			SceneRouter.change(&"story_attributes", {"first": true})
 		return
 	_step += 1
 	_show_step()
@@ -196,7 +203,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _editing != null and STEPS[_step] == APPEARANCE_FIRST:
 			SceneRouter.change(&"story_hub")
 		elif _step == 0:
-			SceneRouter.change(&"menu", {"group": &"play", "focus": &"story"})
+			if _back.is_valid():
+				_back.call()
+			else:
+				SceneRouter.change(&"menu", {"group": &"story", "focus": &"story_classic"})
 		else:
 			_step -= 1
 			_show_step()

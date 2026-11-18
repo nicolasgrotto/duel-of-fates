@@ -10,6 +10,7 @@ const PREVIEW_HEIGHT: float = 240.0
 const BACK_ROW: StringName = &"back"
 
 var campaign: StoryCampaign
+var _editor: StoryEditorContext
 var _list: MenuList
 var _credits: Label
 var _preview: TextureRect
@@ -18,7 +19,20 @@ var _detail: Label
 
 
 func _ready() -> void:
-	campaign = StoryCampaign.current()
+	_open_default.call_deferred()
+
+
+func _open_default() -> void:
+	if _editor == null:
+		open({})
+
+
+func open(params: Dictionary) -> void:
+	_editor = StoryEditorContext.new(params, campaign)
+	campaign = _editor.campaign
+	if campaign == null:
+		SceneRouter.change.call_deferred(&"story_new")
+		return
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var heading: Label = _label(tr("ARSENAL_TITLE").to_upper(), &"ScreenTitleLabel")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -139,13 +153,13 @@ func _choose(id: StringName) -> void:
 		campaign.unequip_blaster()
 	else:
 		campaign.equip_blaster(blaster)
-	campaign.save()
+	_editor.save()
 	_refresh_rows()
 	_highlight(id)
 
 
 func _leave() -> void:
-	SceneRouter.change(&"story_hub")
+	_editor.leave()
 
 
 func _unhandled_input(event: InputEvent) -> void:

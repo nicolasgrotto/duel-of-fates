@@ -99,7 +99,7 @@ func _label(text: String, variation: StringName) -> Label:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
-		SceneRouter.change(&"menu", {"group": &"play", "focus": &"story"})
+		SceneRouter.change(&"menu", {"group": &"story", "focus": &"story_classic"})
 
 
 func _on_chosen(id: StringName) -> void:
@@ -119,4 +119,4 @@ func _on_chosen(id: StringName) -> void:
 		&"new":
 			SceneRouter.change(&"story_new")
 		&"back":
-			SceneRouter.change(&"menu", {"group": &"play", "focus": &"story"})
+			SceneRouter.change(&"menu", {"group": &"story", "focus": &"story_classic"})
