@@ -186,6 +186,8 @@ As tasks 92–96 (simulação) não se cruzam com esta fila em arquivo. Com o pl
 | R4 | Arcos elétricos percorrendo o corpo no choque (efeito novo no `PowerView`, sem asset)? | Sim: completa a leitura do choque sem depender da pose. |
 | R5 | Reações na guarda por categoria (bloquear um raio ≠ bloquear uma lâmina) numa leva seguinte? | Sim, depois da 119, com o mesmo mecanismo. |
 
+**Decisão do autor (20/11/2026):** R1 a R5 aprovadas conforme a recomendação.
+
 ## 9. Riscos
 
 - **Manequim nas poses novas:** o maior risco; mitigado pelo clipe declarar a categoria, pela medida por categoria e por ajustar o clipe ao quadro antes de pedir quadro novo.

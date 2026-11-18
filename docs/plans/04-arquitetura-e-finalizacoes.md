@@ -101,6 +101,8 @@ As tasks 92–96 (02-F9, simulação) e esta fila não se cruzam em arquivo, sal
 | P3 | Quadros novos de K.O. (D9, por personagem) se a P4-F2 não chegar a 90%? | Só depois de medir a P4-F2. |
 | P4 | Revisão de ritmo em lotes por família, com aprovação por lote? | Sim (o autor prefere revisar em lote). |
 
+**Decisão do autor (20/11/2026):** P1 a P4 aprovadas conforme a recomendação.
+
 ## 7. Riscos
 
 - Coreografia ajustada ao quadro pode perder expressão: cada lote tem aprovação com captura renderizada, não só tira.
