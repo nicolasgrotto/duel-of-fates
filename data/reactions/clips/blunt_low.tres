@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_key"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="Resource_key"]
+script = ExtResource("1_key")
+lean = 10.0
+crouch = 18.0
+head = 0.15
+grip = Vector2(20, -14)
+off_hand = Vector2(6, -24)
+front_foot = Vector2(8, -5)
+back_foot = Vector2(-4, 0)
+blade = 30.0
+open_hand = false
+
+[resource]
+script = ExtResource("2_clip")
+id = &"blunt_low"
+shape = 8
+frame_category = &"attack"
+key = SubResource("Resource_key")
+entry = 0.04
+release = 0.2

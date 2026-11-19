@@ -9,6 +9,8 @@ extends Resource
 @export var source_reacts: Array[CombatEvent.Type] = []
 @export var both_react: Array[CombatEvent.Type] = []
 @export var silent_powers: Array[PowerData.Kind] = []
+@export var toward_powers: Array[PowerData.Kind] = []
+@export var low_powers: Array[PowerData.Kind] = []
 
 
 func reacts(event: CombatEvent, viewer: int) -> bool:
@@ -26,6 +28,14 @@ func kind_for(event: CombatEvent) -> ImpactKind:
 		CombatEvent.Type.HIT:
 			return _for_move(event.move) if event.move != null else by_event.get(event.type)
 	return by_event.get(event.type)
+
+
+func toward(event: CombatEvent) -> bool:
+	return event.power != null and toward_powers.has(event.power.kind)
+
+
+func low(event: CombatEvent) -> bool:
+	return event.power != null and low_powers.has(event.power.kind)
 
 
 func _for_move(move: MoveData) -> ImpactKind:

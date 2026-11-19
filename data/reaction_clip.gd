@@ -1,7 +1,7 @@
 class_name ReactionClip
 extends Resource
 
-enum Shape { JOLT, WOBBLE, SLUMP, HOLD, RECOIL, TUMBLE, TREMOR, SHOCK }
+enum Shape { JOLT, WOBBLE, SLUMP, HOLD, RECOIL, TUMBLE, TREMOR, SHOCK, POSE }
 enum Policy { RESTART, SUSTAIN, ACCENT }
 enum Layer { STATE, OVERLAY }
 

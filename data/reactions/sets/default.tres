@@ -9,6 +9,10 @@
 [ext_resource type="Resource" path="res://data/reactions/clips/tumble.tres" id="7_1j6bk"]
 [ext_resource type="Resource" path="res://data/reactions/clips/freeze_tremor.tres" id="8_xyr6l"]
 [ext_resource type="Resource" path="res://data/reactions/clips/shock.tres" id="10_shock"]
+[ext_resource type="Resource" path="res://data/reactions/clips/force.tres" id="11_force"]
+[ext_resource type="Resource" path="res://data/reactions/clips/pull.tres" id="12_pull"]
+[ext_resource type="Resource" path="res://data/reactions/clips/blunt.tres" id="13_blunt"]
+[ext_resource type="Resource" path="res://data/reactions/clips/blunt_low.tres" id="14_blunt_low"]
 [ext_resource type="Script" path="res://data/reaction_set.gd" id="9_5qvsv"]
 
 [resource]
@@ -17,7 +21,11 @@ clips = Dictionary[StringName, ExtResource("1_e6cx1")]({
 &"blade": ExtResource("2_o56oe"),
 &"clash": ExtResource("6_5t3yl"),
 &"cold": ExtResource("8_xyr6l"),
-&"force": ExtResource("7_1j6bk"),
+&"force": ExtResource("11_force"),
+&"force_toward": ExtResource("12_pull"),
+&"blunt": ExtResource("13_blunt"),
+&"blunt_low": ExtResource("14_blunt_low"),
+&"tumble": ExtResource("7_1j6bk"),
 &"guard_break": ExtResource("4_2i04r"),
 &"shock": ExtResource("10_shock"),
 &"held": ExtResource("5_1nlo6"),

@@ -13,6 +13,8 @@ static func classify(table: ImpactTable, event: CombatEvent, viewer: int, behind
 	reading.line = event.move.cut if event.move != null else MoveData.Cut.ARC
 	reading.behind = behind
 	reading.sustained = kind.sustained
+	reading.toward = table.toward(event)
+	reading.low = table.low(event)
 	reading.event_type = event.type
 	reading.tick = tick
 	return true

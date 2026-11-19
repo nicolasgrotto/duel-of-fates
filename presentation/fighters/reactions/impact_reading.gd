@@ -6,6 +6,8 @@ var heavy: bool = false
 var line: MoveData.Cut = MoveData.Cut.ARC
 var behind: bool = false
 var sustained: bool = false
+var toward: bool = false
+var low: bool = false
 var event_type: CombatEvent.Type = CombatEvent.Type.HIT
 var tick: int = -1
 
@@ -16,6 +18,8 @@ func clear() -> void:
 	line = MoveData.Cut.ARC
 	behind = false
 	sustained = false
+	toward = false
+	low = false
 	tick = -1
 
 

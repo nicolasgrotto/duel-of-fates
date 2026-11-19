@@ -301,7 +301,13 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 			crouch += lock.x
 			lean = lock.y
 		FighterState.State.HIT:
-			var hit: Vector2 = reactions.shock(pose, guard_angle, guard_grip) if reactions.shocked(fighter) else reactions.jolt(fighter, pose, guard_angle, guard_grip)
+			var hit: Vector2
+			if reactions.shocked(fighter):
+				hit = reactions.shock(pose, guard_angle, guard_grip)
+			elif reactions.posing(fighter):
+				hit = reactions.posed(fighter, pose, guard_angle, guard_grip)
+			else:
+				hit = reactions.jolt(fighter, pose, guard_angle, guard_grip)
 			crouch += hit.x
 			lean = hit.y
 			_head_snap = reactions.head_snap
@@ -312,6 +318,11 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 				var shock: Vector2 = reactions.shock(pose, guard_angle, guard_grip)
 				crouch += shock.x
 				lean = shock.y
+				_body_shift = reactions.body_shift
+			elif reactions.posing(fighter):
+				var struck: Vector2 = reactions.posed(fighter, pose, guard_angle, guard_grip)
+				crouch += struck.x
+				lean = struck.y
 				_body_shift = reactions.body_shift
 			else:
 				lean = reactions.stagger(pose, guard_angle, guard_grip, time)

@@ -2,7 +2,7 @@ extends TestCase
 
 const FAMILIES_ROOT: String = "res://data/families"
 const DEFAULT_SET: ReactionSet = preload("res://data/reactions/sets/default.tres")
-const CATEGORIES: Array[StringName] = [&"blade", &"shove", &"parry_recoil", &"guard_break", &"held", &"clash", &"force", &"cold"]
+const CATEGORIES: Array[StringName] = [&"blade", &"shove", &"parry_recoil", &"guard_break", &"held", &"clash", &"force", &"force_toward", &"blunt", &"blunt_low", &"tumble", &"cold", &"shock"]
 const EXIT_TICKS: int = 6
 const TICKS: int = 600
 
@@ -171,3 +171,57 @@ func test_reduced_effects_quiet_the_shock_tremor() -> void:
 	var full_range: float = full_grips.max() - full_grips.min()
 	var quiet_range: float = quiet_grips.max() - quiet_grips.min()
 	assert_lt(quiet_range, full_range)
+
+
+func _posed_lean(id: StringName, toward: bool, low: bool, stun_seconds: float) -> float:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	var reading: ImpactReading = _reading(id)
+	reading.toward = toward
+	reading.low = low
+	solver.reactions.read(reading)
+	fighter.state = FighterState.State.STAGGERED
+	fighter.stun_ticks = Ticks.from_seconds(stun_seconds)
+	var pose: RigPose = RigPose.new()
+	for tick in 6:
+		solver.solve(fighter, fighter, pose)
+		solver.advance(1.0 / 60.0)
+	return rad_to_deg(pose.torso_angle)
+
+
+func test_force_carries_the_body_away_and_pull_toward() -> void:
+	assert_lt(_posed_lean(&"force", false, false, 0.5), -10.0)
+	assert_gt(_posed_lean(&"force", true, false, 0.5), 10.0)
+
+
+func test_blunt_folds_the_body_forward() -> void:
+	assert_gt(_posed_lean(&"blunt", false, false, 0.5), 15.0)
+
+
+func test_struck_pose_is_back_to_guard_when_the_stagger_ends() -> void:
+	var guard: float = _posed_lean(&"blunt", false, false, 0.0)
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	fighter.state = FighterState.State.IDLE
+	var pose: RigPose = RigPose.new()
+	solver.solve(fighter, fighter, pose)
+	assert_almost(guard, rad_to_deg(pose.torso_angle), 0.5)
+
+
+func test_tumble_waits_for_the_force_clip() -> void:
+	var solver: PoseSolver = _solver(&"bastion")
+	var fighter: FighterState = _fighter(&"bastion")
+	solver.reactions.read(_reading(&"force"))
+	solver.reactions.start_tumble()
+	var start: float = solver.reactions.tumble_left
+	fighter.state = FighterState.State.STAGGERED
+	fighter.stun_ticks = 30
+	var pose: RigPose = RigPose.new()
+	for tick in 10:
+		solver.solve(fighter, fighter, pose)
+		solver.advance(1.0 / 60.0)
+	assert_eq(solver.reactions.tumble_left, start)
+	fighter.state = FighterState.State.IDLE
+	solver.solve(fighter, fighter, pose)
+	solver.advance(1.0 / 60.0)
+	assert_lt(solver.reactions.tumble_left, start)

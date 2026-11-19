@@ -54,3 +54,5 @@ by_technique = Dictionary[int, ExtResource("2_jg1bp")]({
 source_reacts = Array[int]([5, 13])
 both_react = Array[int]([6, 29])
 silent_powers = Array[int]([6, 7, 8, 9, 10, 12, 17, 20])
+toward_powers = Array[int]([1])
+low_powers = Array[int]([5])

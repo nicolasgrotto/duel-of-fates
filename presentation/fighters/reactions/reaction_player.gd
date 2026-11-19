@@ -10,6 +10,10 @@ const CLASH: StringName = &"clash"
 const FORCE: StringName = &"force"
 const COLD: StringName = &"cold"
 const SHOCK: StringName = &"shock"
+const TUMBLE: StringName = &"tumble"
+const FORCE_TOWARD: StringName = &"force_toward"
+const BLUNT: StringName = &"blunt"
+const BLUNT_LOW: StringName = &"blunt_low"
 
 var reactions: ReactionSet = DEFAULT_SET
 var profiled: bool = false
@@ -37,6 +41,13 @@ var _tumble: ReactionClip
 var _tremor: ReactionClip
 var _shock: ReactionClip
 var _shocking: bool = false
+var _force: ReactionClip
+var _pull: ReactionClip
+var _blunt: ReactionClip
+var _blunt_low: ReactionClip
+var _posing: ReactionClip
+var _holding_tumble: bool = false
+var clip_time: float = 0.0
 var _freeze_time: float = 0.0
 
 
@@ -49,7 +60,11 @@ func setup(motion_family: MotionFamily) -> void:
 	_stun = clip_for(GUARD_BREAK)
 	_choke = clip_for(HELD)
 	_rebound = clip_for(CLASH)
-	_tumble = clip_for(FORCE)
+	_tumble = clip_for(TUMBLE)
+	_force = clip_for(FORCE)
+	_pull = clip_for(FORCE_TOWARD)
+	_blunt = clip_for(BLUNT)
+	_blunt_low = clip_for(BLUNT_LOW)
 	_tremor = clip_for(COLD)
 	_shock = clip_for(SHOCK)
 
@@ -65,6 +80,17 @@ func read(reading: ImpactReading) -> void:
 		shock_time = 0.0
 	if category == SHOCK:
 		release_left = 0.0
+	_posing = _pose_clip(reading)
+	clip_time = 0.0
+
+
+func _pose_clip(reading: ImpactReading) -> ReactionClip:
+	match category:
+		FORCE:
+			return _pull if reading.toward else _force
+		BLUNT:
+			return _blunt_low if reading.low else _blunt
+	return null
 
 
 func take_hit(heavy: bool, move: MoveData, behind: bool) -> void:
@@ -88,7 +114,10 @@ func start_clash() -> void:
 
 func advance(delta: float) -> void:
 	clash_left = maxf(clash_left - delta, 0.0)
-	tumble_left = maxf(tumble_left - delta, 0.0)
+	if not _holding_tumble:
+		tumble_left = maxf(tumble_left - delta, 0.0)
+	if _posing != null:
+		clip_time += delta
 	break_left = maxf(break_left - delta, 0.0)
 	release_left = maxf(release_left - delta, 0.0)
 	if _shocking:
@@ -102,6 +131,9 @@ func begin(fighter: FighterState) -> void:
 		_shocking = false
 		release_left = _shock.release
 		category = &""
+	if _posing != null and not posing(fighter):
+		_posing = null
+	_holding_tumble = false
 	head_snap = 0.0
 	body_shift = 0.0
 
@@ -165,7 +197,36 @@ func shock(pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
 
 
 func frame_category(fighter: FighterState) -> StringName:
-	return _shock.frame_category if shocked(fighter) else &""
+	if shocked(fighter):
+		return _shock.frame_category
+	if posing(fighter):
+		return _posing.frame_category
+	return &""
+
+
+func posing(fighter: FighterState) -> bool:
+	return _posing != null and (fighter.state == FighterState.State.HIT or fighter.state == FighterState.State.STAGGERED)
+
+
+func posed(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
+	var key: ReactionKey = _posing.key
+	var weight: float = _envelope(fighter, _posing)
+	_holding_tumble = _posing == _force
+	pose.grip = guard_grip.lerp(key.grip, weight)
+	pose.off_hand = PoseSolver.RELAXED_HAND.lerp(key.off_hand, weight)
+	pose.open_hand = key.open_hand and weight > 0.5
+	pose.blade_angle = lerpf(guard_angle, key.blade, weight)
+	pose.front_foot += key.front_foot * weight
+	pose.back_foot += key.back_foot * weight
+	head_snap = key.head * weight
+	body_shift = key.shift * weight
+	return Vector2(key.crouch * weight, lerpf(family.lean, key.lean, weight))
+
+
+func _envelope(fighter: FighterState, clip: ReactionClip) -> float:
+	var entry: float = minf(clip_time / clip.entry, 1.0) if clip.entry > 0.0 else 1.0
+	var recovery: float = clampf(Ticks.to_seconds(fighter.stun_ticks) / clip.release, 0.0, 1.0) if clip.release > 0.0 else 1.0
+	return minf(entry, recovery)
 
 
 func releasing() -> bool:
@@ -220,7 +281,7 @@ func hold(pose: RigPose) -> float:
 
 
 func tumbling(fighter: FighterState) -> bool:
-	return tumble_left > 0.0 and fighter.on_ground
+	return tumble_left > 0.0 and fighter.on_ground and not _holding_tumble
 
 
 func tumble(solver: PoseSolver, pose: RigPose, crouch: float) -> float:
