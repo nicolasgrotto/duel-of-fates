@@ -49,6 +49,8 @@ by_power = Dictionary[int, ExtResource("2_jg1bp")]({
 21: ExtResource("12_d0el0")
 })
 by_technique = Dictionary[int, ExtResource("2_jg1bp")]({
+2: ExtResource("1_m8o0q"),
+8: ExtResource("1_m8o0q"),
 9: ExtResource("3_djhoy")
 })
 source_reacts = Array[int]([5, 13])

@@ -17,6 +17,7 @@ const BLUNT_LOW: StringName = &"blunt_low"
 const HELD_SUSPENDED: StringName = &"held_suspended"
 const MIND: StringName = &"mind"
 const DRAIN: StringName = &"drain"
+const BOLT: StringName = &"bolt"
 const IMPACTS: ImpactTable = preload("res://data/impacts/impact_table.tres")
 
 var reactions: ReactionSet = DEFAULT_SET
@@ -55,6 +56,7 @@ var clip_time: float = 0.0
 var _extraction: ReactionClip
 var _mind: ReactionClip
 var _drain: ReactionClip
+var _bolt: ReactionClip
 var _mind_time: float = -1.0
 var _drain_weight: float = 0.0
 var _drained: bool = false
@@ -78,6 +80,7 @@ func setup(motion_family: MotionFamily) -> void:
 	_extraction = clip_for(HELD_SUSPENDED)
 	_mind = clip_for(MIND)
 	_drain = clip_for(DRAIN)
+	_bolt = clip_for(BOLT)
 	_tremor = clip_for(COLD)
 	_shock = clip_for(SHOCK)
 
@@ -105,6 +108,8 @@ func _pose_clip(reading: ImpactReading) -> ReactionClip:
 			return _pull if reading.toward else _force
 		BLUNT:
 			return _blunt_low if reading.low else _blunt
+		BOLT:
+			return _bolt
 	return null
 
 
@@ -237,6 +242,7 @@ func posed(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip:
 	pose.off_hand = PoseSolver.RELAXED_HAND.lerp(key.off_hand, weight)
 	pose.open_hand = key.open_hand and weight > 0.5
 	pose.front_foot += key.front_foot * weight
+	pose.turn = key.turn * weight
 	pose.back_foot += key.back_foot * weight
 	head_snap = key.head * weight
 	body_shift = key.shift * weight

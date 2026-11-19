@@ -5,6 +5,7 @@ extends Resource
 @export var crouch: float = 0.0
 @export var head: float = 0.0
 @export var shift: float = 0.0
+@export var turn: float = 0.0
 @export var grip: Vector2 = Vector2.ZERO
 @export var blade: float = 0.0
 @export var off_hand: Vector2 = Vector2.ZERO

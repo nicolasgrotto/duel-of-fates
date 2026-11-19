@@ -274,3 +274,20 @@ func test_drain_overlay_lowers_the_shoulders_slowly() -> void:
 		opponent.state = FighterState.State.CHANNELING
 		opponent.power = drain)
 	assert_gt(poses[1].pelvis.y, poses[0].pelvis.y)
+
+
+func test_bolt_twists_the_shoulder_and_keeps_the_blade() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	fighter.state = FighterState.State.IDLE
+	var guard: RigPose = RigPose.new()
+	solver.solve(fighter, fighter, guard)
+	solver.reactions.read(_reading(&"bolt"))
+	fighter.state = FighterState.State.HIT
+	fighter.stun_ticks = 12
+	var pose: RigPose = RigPose.new()
+	for tick in 3:
+		solver.solve(fighter, fighter, pose)
+		solver.advance(1.0 / 60.0)
+	assert_gt(pose.turn, 0.0)
+	assert_lt(absf(rad_to_deg(pose.torso_angle) - rad_to_deg(guard.torso_angle)), 12.0, "the bolt does not throw the body")

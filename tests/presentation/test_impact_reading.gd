@@ -142,3 +142,12 @@ func test_every_reaction_in_duels_has_a_known_reading() -> void:
 				previous_ticks[viewer] = fighter.state_ticks
 	assert_eq(problems, PackedStringArray(), "; ".join(problems))
 	assert_gt(seen.size(), 6.0, "categories seen: %s" % str(seen.keys()))
+
+
+func test_thrown_blade_and_wave_read_as_blade() -> void:
+	for style in [MoveData.TechniqueStyle.THROW, MoveData.TechniqueStyle.WAVE]:
+		var event: CombatEvent = _event(CombatEvent.Type.HIT, 0, 1)
+		event.move = MoveData.new()
+		event.move.kind = MoveData.Kind.TECHNIQUE
+		event.move.technique_style = style
+		assert_eq(_read(event, 1), &"blade")
