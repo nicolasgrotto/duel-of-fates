@@ -423,6 +423,7 @@ A decisão 19 do plano 02 deixava o cancelamento da recuperação em acerto, só
 
 - **Resultado** (Garça, Difícil, 520 duelos por variante): sem cancelamento 63,7%; nos rápidos com a IA usando em 25% das sequências 66,0%, em 50% 67,9%, sempre 70,4%; só no último rápido, sempre, 71,9%. Qualquer forma fortalece o estilo que já fica acima da faixa no Difícil desde a cadência (Garça 61,0%, Ceifador 63,5%), e baixar o uso da IA só esconde a força, porque um jogador humano usaria sempre.
 - **Decisão do autor (20/11/2026):** retirado por ora; volta a ser avaliado depois do equilíbrio do elenco (task 108). A implementação avaliada fica guardada fora do jogo (`build/t94_cancel.patch`).
+- **Reavaliado depois da task 108 (23/11/2026)**, com a regra aprovada pelo autor (entra só se Garça e Ceifador ficarem até 60% no Difícil): o patch como avaliado (rápidos de Garça e Ceifador, IA usando em 50% das sequências), §10.4 com 200 duelos por par: **Garça 62,2% no Difícil** (IC 60,4–64,1%) e 53,4% no Normal; Ceifador 48,5% e 44,9%. A Garça passa da faixa, então **o cancelamento continua retirado**; o patch segue guardado (`build/balance/t94b_report.md`).
 
 ### Variantes defensivas por estilo (02-F9.4, task 95)
 
