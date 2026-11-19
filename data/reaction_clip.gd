@@ -1,7 +1,7 @@
 class_name ReactionClip
 extends Resource
 
-enum Shape { JOLT, WOBBLE, SLUMP, HOLD, RECOIL, TUMBLE, TREMOR }
+enum Shape { JOLT, WOBBLE, SLUMP, HOLD, RECOIL, TUMBLE, TREMOR, SHOCK }
 enum Policy { RESTART, SUSTAIN, ACCENT }
 enum Layer { STATE, OVERLAY }
 
@@ -15,6 +15,8 @@ enum Layer { STATE, OVERLAY }
 @export var rebound: ReactionKey
 @export var decay: float = 0.0
 @export var duration: float = 0.0
+@export var entry: float = 0.0
+@export var release: float = 0.0
 @export var rate: float = 0.0
 @export var lean_floor: float = 0.0
 @export var lean_gain: float = 1.0

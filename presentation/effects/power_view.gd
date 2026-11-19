@@ -22,6 +22,8 @@ const STRAND_POINTS: int = 7
 const RIPPLE_STRANDS: int = 3
 const CRACKLE_CHANCE: float = 0.6
 const FREEZE_LIGHTEN: float = 0.35
+const IMPACTS: ImpactTable = preload("res://data/impacts/impact_table.tres")
+const SHOCK: StringName = &"shock"
 
 enum Burst { WAVE, RING_IN, RING_OUT, BOLT, FLASH, SHOCKWAVE, PULL_ORB, FREEZE_RIPPLE, FREEZE_RELEASE }
 
@@ -41,6 +43,10 @@ var _cleave_points: PackedVector2Array = []
 var _beam_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _crackle_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _was_frozen: Array[bool] = [false, false]
+var _shock_left: PackedFloat32Array = PackedFloat32Array([0.0, 0.0])
+var _shock_pulse: PackedInt32Array = PackedInt32Array([0, 0])
+var _shock_tier: PackedInt32Array = PackedInt32Array([0, 0])
+var _shock_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 var _kinds: PackedInt32Array = []
 var _positions: PackedVector2Array = []
@@ -103,7 +109,10 @@ func on_event(event: CombatEvent) -> void:
 		CombatEvent.Type.POWER_HIT:
 			if event.source < 0 or (event.power != null and event.power.kind == PowerData.Kind.FREEZE):
 				return
-			_burst(Burst.FLASH, at, 0.0, 0.12, 34.0, tier_color(sim.fighters[event.source].flow_tier))
+			var shock: bool = _is_shock(event)
+			if shock:
+				_on_shock(event)
+			_burst(Burst.FLASH, at, 0.0, 0.12, vfx.shock_flash_size if shock else 34.0, tier_color(sim.fighters[event.source].flow_tier))
 		CombatEvent.Type.HAZARD_TRIGGERED:
 			_on_hazard(event, at)
 		CombatEvent.Type.PROJECTILE_REFLECTED:
@@ -117,6 +126,18 @@ func on_event(event: CombatEvent) -> void:
 			for index in [event.source, event.target]:
 				if index >= 0 and _flow_holder(index):
 					_burst(Burst.RING_OUT, views[index].hand_position(false), 0.0, 0.2, vfx.flow_hold_radius * 3.0, tier_color(sim.fighters[index].flow_tier))
+
+
+func _is_shock(event: CombatEvent) -> bool:
+	var kind: ImpactKind = IMPACTS.kind_for(event)
+	return kind != null and kind.id == SHOCK and event.target >= 0 and event.target < _shock_left.size()
+
+
+func _on_shock(event: CombatEvent) -> void:
+	_shock_left[event.target] = vfx.shock_arc_hold
+	_shock_tier[event.target] = sim.fighters[event.source].flow_tier
+	if not reduced:
+		_shock_pulse[event.target] += 1
 
 
 func _flow_holder(index: int) -> bool:
@@ -197,6 +218,8 @@ func _process(delta: float) -> void:
 			_ages[i] += delta
 			if _ages[i] >= _lives[i]:
 				_lives[i] = 0.0
+	for i in _shock_left.size():
+		_shock_left[i] = maxf(_shock_left[i] - delta, 0.0)
 	_update_storm(delta)
 	_update_meteors()
 	_update_freeze_release()
@@ -328,6 +351,30 @@ func _draw_fighter(fighter: FighterState) -> void:
 		draw_circle(neck, 7.0 + 2.0 * sin(_time * 12.0), Color(color, 0.5))
 	if fighter.arsenal_count > 0:
 		_draw_arsenal(fighter, view, color)
+	if _shock_left[fighter.index] > 0.0:
+		_draw_shock_arcs(fighter.index, view)
+
+
+func _draw_shock_arcs(index: int, view: FighterView) -> void:
+	var fade: float = ceilf(_shock_left[index] / vfx.shock_arc_hold * FADE_STEPS) / FADE_STEPS
+	var color: Color = tier_color(_shock_tier[index])
+	var chest: Vector2 = view.chest_position()
+	var ends: PackedVector2Array = [view.hand_position(true), view.hand_position(false), view.head_position(), view.foot_position(true)]
+	var count: int = 1 if reduced else clampi(vfx.shock_arc_min + _shock_tier[index], vfx.shock_arc_min, ends.size())
+	for arc in count:
+		_draw_spark_arc(chest, ends[arc], Color(color, color.a * fade), _shock_pulse[index] * 13 + arc * 7 + index * 101)
+
+
+func _draw_spark_arc(from: Vector2, to: Vector2, color: Color, seed_value: int) -> void:
+	_shock_rng.seed = seed_value
+	var points: PackedVector2Array = [from]
+	var normal: Vector2 = (to - from).orthogonal().normalized()
+	for i in range(1, vfx.shock_arc_segments):
+		var t: float = float(i) / vfx.shock_arc_segments
+		points.append(from.lerp(to, t) + normal * _shock_rng.randf_range(-vfx.shock_arc_jitter, vfx.shock_arc_jitter))
+	points.append(to)
+	draw_polyline(points, Color(color, color.a * 0.4), vfx.shock_arc_width * 2.5)
+	draw_polyline(points, Color(Color.WHITE, color.a * 0.85), vfx.shock_arc_width)
 
 
 func _draw_channel(fighter: FighterState, view: FighterView, color: Color) -> void:

@@ -118,6 +118,7 @@ func _build(glow_layer: Node) -> void:
 		add_child(_light)
 	blade.trail_duration = effects.trail_duration
 	blade.reduced = reduced_effects
+	_solver.reactions.tremor_scale = effects.reduced_motion_scale if reduced_effects else 1.0
 	blade.glint_duration = effects.heavy_glint
 	blade.width_scale = fighter.character.weapon.blade_width
 	blade.eyes_color = costume.color(CostumeData.Slot.EYES)
@@ -271,7 +272,8 @@ func on_event(event: CombatEvent) -> void:
 
 func _read_impact(event: CombatEvent) -> void:
 	var tick: int = runner.sim.tick if runner != null and runner.sim != null else -1
-	ImpactClassifier.classify(IMPACTS, event, fighter.index, _struck_from_behind(event), tick, _impact)
+	if ImpactClassifier.classify(IMPACTS, event, fighter.index, _struck_from_behind(event), tick, _impact):
+		_solver.reactions.read(_impact)
 
 
 func impact_reading() -> ImpactReading:
@@ -541,7 +543,8 @@ func _process(delta: float) -> void:
 	rig.rotation = _pose.spin
 	rig.scale.x = fighter.character.art.dim("scale") * _turn_factor(_pose.turn)
 	rig.position = _pose.pelvis - _pose.pelvis.rotated(_pose.spin) if _pose.spin != 0.0 else Vector2.ZERO
-	rig.body_category = BodyFrameSet.category_for(fighter)
+	var clip_category: StringName = _solver.reactions.frame_category(fighter)
+	rig.body_category = clip_category if clip_category != &"" else BodyFrameSet.category_for(fighter)
 	if _finisher != null:
 		_finisher.update(clock, _pose, fighter.facing)
 	rig.apply(_pose, fighter.facing, delta)
@@ -824,6 +827,10 @@ func hand_position(front: bool) -> Vector2:
 
 func chest_position() -> Vector2:
 	return rig.to_global(rig.chest)
+
+
+func foot_position(front: bool) -> Vector2:
+	return rig.to_global(rig.front_foot if front else rig.back_foot)
 
 
 func head_position() -> Vector2:

@@ -94,3 +94,80 @@ func test_no_objects_are_created_per_tick() -> void:
 		solver.solve(fighter, fighter, pose)
 		solver.advance(1.0 / 60.0)
 	assert_eq(Performance.get_monitor(Performance.OBJECT_COUNT), before)
+
+
+func _reading(id: StringName) -> ImpactReading:
+	var reading: ImpactReading = ImpactReading.new()
+	reading.kind = load("res://data/impacts/%s.tres" % id)
+	reading.sustained = reading.kind.sustained
+	return reading
+
+
+func _shock_run(solver: PoseSolver, fighter: FighterState, ticks: int, pulse_every: int) -> Array[float]:
+	var leans: Array[float] = []
+	var pose: RigPose = RigPose.new()
+	fighter.state = FighterState.State.HIT
+	for tick in ticks:
+		if tick % pulse_every == 0:
+			solver.reactions.read(_reading(&"shock"))
+			fighter.state_ticks = 0
+		solver.solve(fighter, fighter, pose)
+		leans.append(rad_to_deg(pose.torso_angle))
+		solver.advance(1.0 / 60.0)
+		fighter.state_ticks += 1
+	return leans
+
+
+func test_shock_holds_through_pulses_without_restarting() -> void:
+	var leans: Array[float] = _shock_run(_solver(&"guardian"), _fighter(&"guardian"), 60, 6)
+	for tick in range(5, leans.size()):
+		assert_lt(absf(leans[tick] - leans[tick - 1]), 8.0, "tick %d" % tick)
+
+
+func test_shock_reaches_its_pose_within_four_ticks() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	_shock_run(solver, _fighter(&"guardian"), 4, 6)
+	assert_true(solver.reactions.shock_time >= DEFAULT_SET.clips[&"shock"].entry)
+
+
+func test_shock_lets_go_within_six_ticks() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	_shock_run(solver, fighter, 30, 6)
+	fighter.state = FighterState.State.IDLE
+	var pose: RigPose = RigPose.new()
+	var ticks: int = 0
+	solver.solve(fighter, fighter, pose)
+	while solver.reactions.releasing() and ticks < 30:
+		solver.advance(1.0 / 60.0)
+		solver.solve(fighter, fighter, pose)
+		ticks += 1
+	assert_true(ticks <= EXIT_TICKS, "released in %d ticks" % ticks)
+
+
+func test_blade_hit_after_a_shock_uses_the_blade_jolt() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	_shock_run(solver, fighter, 10, 6)
+	solver.reactions.read(_reading(&"blade"))
+	assert_false(solver.reactions.shocked(fighter))
+
+
+func test_reduced_effects_quiet_the_shock_tremor() -> void:
+	var full: PoseSolver = _solver(&"guardian")
+	var quiet: PoseSolver = _solver(&"guardian")
+	quiet.reactions.tremor_scale = 0.25
+	var full_grips: Array[float] = []
+	var quiet_grips: Array[float] = []
+	for solver in [full, quiet]:
+		var fighter: FighterState = _fighter(&"guardian")
+		fighter.state = FighterState.State.HIT
+		solver.reactions.read(_reading(&"shock"))
+		var pose: RigPose = RigPose.new()
+		for tick in 20:
+			solver.solve(fighter, fighter, pose)
+			(full_grips if solver == full else quiet_grips).append(pose.grip.y)
+			solver.advance(1.0 / 60.0)
+	var full_range: float = full_grips.max() - full_grips.min()
+	var quiet_range: float = quiet_grips.max() - quiet_grips.min()
+	assert_lt(quiet_range, full_range)

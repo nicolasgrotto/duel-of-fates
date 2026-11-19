@@ -301,14 +301,20 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 			crouch += lock.x
 			lean = lock.y
 		FighterState.State.HIT:
-			var hit: Vector2 = reactions.jolt(fighter, pose, guard_angle, guard_grip)
+			var hit: Vector2 = reactions.shock(pose, guard_angle, guard_grip) if reactions.shocked(fighter) else reactions.jolt(fighter, pose, guard_angle, guard_grip)
 			crouch += hit.x
 			lean = hit.y
 			_head_snap = reactions.head_snap
 			_body_shift = reactions.body_shift
 			off_free = true
 		FighterState.State.STAGGERED:
-			lean = reactions.stagger(pose, guard_angle, guard_grip, time)
+			if reactions.shocked(fighter):
+				var shock: Vector2 = reactions.shock(pose, guard_angle, guard_grip)
+				crouch += shock.x
+				lean = shock.y
+				_body_shift = reactions.body_shift
+			else:
+				lean = reactions.stagger(pose, guard_angle, guard_grip, time)
 			_head_snap = reactions.head_snap
 			off_free = true
 		FighterState.State.STUNNED:
@@ -337,6 +343,8 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		FighterState.State.HELD:
 			if fighter.held_by_choke:
 				lean = reactions.hold(pose)
+	if reactions.releasing() and not reactions.shocked(fighter):
+		crouch = reactions.release(crouch)
 	if fighter.singularity_throw_ticks > 0 and fighter.is_alive():
 		pose.off_hand = PULL_CLAW_HAND
 		pose.open_hand = false

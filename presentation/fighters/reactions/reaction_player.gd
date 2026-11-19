@@ -9,6 +9,7 @@ const HELD: StringName = &"held"
 const CLASH: StringName = &"clash"
 const FORCE: StringName = &"force"
 const COLD: StringName = &"cold"
+const SHOCK: StringName = &"shock"
 
 var reactions: ReactionSet = DEFAULT_SET
 var profiled: bool = false
@@ -20,6 +21,10 @@ var break_left: float = 0.0
 var tumble_left: float = 0.0
 var clash_left: float = 0.0
 var rebounding: bool = false
+var category: StringName = &""
+var shock_time: float = 0.0
+var release_left: float = 0.0
+var tremor_scale: float = 1.0
 var head_snap: float = 0.0
 var body_shift: float = 0.0
 
@@ -30,6 +35,8 @@ var _choke: ReactionClip
 var _rebound: ReactionClip
 var _tumble: ReactionClip
 var _tremor: ReactionClip
+var _shock: ReactionClip
+var _shocking: bool = false
 var _freeze_time: float = 0.0
 
 
@@ -44,10 +51,20 @@ func setup(motion_family: MotionFamily) -> void:
 	_rebound = clip_for(CLASH)
 	_tumble = clip_for(FORCE)
 	_tremor = clip_for(COLD)
+	_shock = clip_for(SHOCK)
 
 
 func clip_for(category: StringName) -> ReactionClip:
 	return reactions.clips.get(category, DEFAULT_SET.clips[category])
+
+
+func read(reading: ImpactReading) -> void:
+	var continuing: bool = reading.id() == SHOCK and category == SHOCK and (_shocking or release_left > 0.0)
+	category = reading.id()
+	if not continuing:
+		shock_time = 0.0
+	if category == SHOCK:
+		release_left = 0.0
 
 
 func take_hit(heavy: bool, move: MoveData, behind: bool) -> void:
@@ -73,11 +90,18 @@ func advance(delta: float) -> void:
 	clash_left = maxf(clash_left - delta, 0.0)
 	tumble_left = maxf(tumble_left - delta, 0.0)
 	break_left = maxf(break_left - delta, 0.0)
+	release_left = maxf(release_left - delta, 0.0)
+	if _shocking:
+		shock_time += delta
 
 
 func begin(fighter: FighterState) -> void:
 	if fighter.state != FighterState.State.HIT and clash_left == 0.0:
 		rebounding = false
+	if _shocking and not shocked(fighter):
+		_shocking = false
+		release_left = _shock.release
+		category = &""
 	head_snap = 0.0
 	body_shift = 0.0
 
@@ -115,6 +139,41 @@ func jolt(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip: 
 		head_snap = -head_snap
 		body_shift = -body_shift * reactions.behind_share
 	return Vector2(crouch, lean)
+
+
+func shocked(fighter: FighterState) -> bool:
+	return category == SHOCK and (fighter.state == FighterState.State.HIT or fighter.state == FighterState.State.STAGGERED)
+
+
+func shock(pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
+	_shocking = true
+	var key: ReactionKey = _shock.key
+	var swing: ReactionKey = _shock.swing
+	var weight: float = minf(shock_time / _shock.entry, 1.0) if _shock.entry > 0.0 else 1.0
+	var settle: float = minf(shock_time / _shock.duration, 1.0)
+	var tremor: float = tremor_at(_shock, shock_time) * tremor_scale
+	pose.grip = guard_grip.lerp(key.grip, weight) + Vector2(0.0, tremor)
+	pose.off_hand = PoseSolver.RELAXED_HAND.lerp(key.off_hand, weight) + Vector2(0.0, -tremor)
+	pose.open_hand = key.open_hand
+	pose.blade_angle = lerpf(guard_angle, key.blade, weight) + tremor * swing.blade
+	pose.front_foot.x += key.front_foot.x * weight
+	pose.back_foot.x += key.back_foot.x * weight
+	pose.tremble = key.tremble
+	head_snap = key.head * weight
+	body_shift = tremor * swing.shift
+	return Vector2(key.crouch * settle, lerpf(family.lean, key.lean, weight))
+
+
+func frame_category(fighter: FighterState) -> StringName:
+	return _shock.frame_category if shocked(fighter) else &""
+
+
+func releasing() -> bool:
+	return release_left > 0.0
+
+
+func release(crouch: float) -> float:
+	return crouch + _shock.key.crouch * release_left / _shock.release
 
 
 func stagger(pose: RigPose, guard_angle: float, guard_grip: Vector2, time: float) -> float:
@@ -220,4 +279,4 @@ static func tremor_at(clip: ReactionClip, time: float) -> float:
 
 
 func debug_line() -> String:
-	return "reaction set %s  hit %s %s behind %s  tumble %.2f  clash %.2f  break %.2f" % [reactions.resource_path.get_file().get_basename(), "heavy" if hit_heavy else "light", MoveData.Cut.keys()[hit_line].to_lower(), hit_behind, tumble_left, clash_left, break_left]
+	return "reaction set %s  clip %s  shock %.2f  release %.2f  hit %s %s behind %s  tumble %.2f  clash %.2f  break %.2f" % [reactions.resource_path.get_file().get_basename(), category if category != &"" else &"-", shock_time, release_left, "heavy" if hit_heavy else "light", MoveData.Cut.keys()[hit_line].to_lower(), hit_behind, tumble_left, clash_left, break_left]
