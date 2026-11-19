@@ -994,7 +994,7 @@ Os pilotos de validação passaram pelas oito batidas em Aurora com lâmina e em
 | Passo | Verificar | Resultado esperado |
 | --- | --- | --- |
 | 58.1 | Jogar com a Sombra e a Sombra Desperta e usar o forte de avanço | A lâmina baixa pela frente até a guarda baixa, sobe em diagonal no avanço e termina alta |
-| 58.2 | Levar esse golpe | A vítima ainda reage como a um corte de cima (o golpe continua marcado como descendente na simulação; mudar exige decisão) |
+| 58.2 | Levar esse golpe | A vítima ainda reage como a um corte de cima (o golpe continua marcado como descendente na simulação, que lê o tipo de corte na esquiva por instinto; mantido por decisão do autor de 22/11/2026) |
 | 58.3 | Aprovar, pedir ajuste ou recusar | Recusa: tirar a linha `pose_track` do forte de avanço em `shadow.tres` e `awakened_shadow.tres` |
 
 ## 59. Forte de avanço do Ceifador (task 105, 21/11/2026)
