@@ -1023,3 +1023,16 @@ Os pilotos de validação passaram pelas oito batidas em Aurora com lâmina e em
 | 61.2 | Jogar um encontro com o Colosso | Golpes lentos e pesados; o golpe da habilidade aguenta dois acertos sem parar; quebrar a guarda do rival o deixa atordoado mais tempo; corpo desenhado do Bastião com a cabeça da protagonista |
 | 61.3 | Árvore de Lâmina | Corte ascendente (frente), Avanço com corte (trás), Investida descendente (ar), habilidade do Bastião e Corte Projetado |
 | 61.4 | Aprovar, pedir ajuste ou recusar | Recusa: tirar `colossus.tres` da lista em `campaign_data.gd` |
+
+## 62. Equilíbrio do elenco (task 108, 23/11/2026)
+
+Duelo contra a IA no Difícil e no Normal. Os números são da medida IA×IA (GAME_DESIGN §12, "Equilíbrio do elenco"); o que conta aqui é a sensação.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 62.1 | Jogar com o Lince (Lâmina 5) contra Guardião e Bastião | Continua precisa e rápida, mas sem atravessar o rival em poucos acertos |
+| 62.2 | Enfrentar o Guardião (Vida 4) e o Lince na IA | Usam mais fortes; dá para aparar e punir com mais frequência |
+| 62.3 | Enfrentar Brasa, Forja, Eco e Haste na IA | Usam o Raio de longe, não colados; lutam mais com a lâmina |
+| 62.4 | Jogar com a Brasa (Vida 4) e a Forja (Vida 7) | Aguentam a troca de golpes um pouco mais do que antes |
+| 62.5 | Enfrentar a Sombra no Difícil e no Normal | Mais fraca no Difícil e mais forte no Normal (exceção aceita; distância tratada na task 120) |
+| 62.6 | Garça, Ceifador, Espelho e Vespa na IA | Garça, Ceifador e Espelho alternam mais fortes; a Vespa pressiona um pouco menos |
