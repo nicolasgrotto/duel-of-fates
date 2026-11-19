@@ -22,7 +22,12 @@ const LOCK_PRESSES: int = 20
 const DISENGAGE_MARGIN: int = 12
 const COMBAT: CombatConfig = preload("res://data/balance/combat_config.tres")
 const STORM: PowerData = preload("res://data/powers/storm.tres")
+const REPULSE: PowerData = preload("res://data/powers/repulse.tres")
+const PULL: PowerData = preload("res://data/powers/pull.tres")
+const THROW: PowerData = preload("res://data/powers/throw.tres")
+const FRACTURE: PowerData = preload("res://data/powers/fracture.tres")
 const LOW_FLOW: int = 3
+const SHOCK_TICK: int = 55
 
 static var only: PackedStringArray = []
 const HIGH_FLOW: int = 10
@@ -94,9 +99,13 @@ func scenarios(hero: CharacterData, rival: CharacterData) -> Array[Dictionary]:
 		_scenario("blade_lock", 30.0, 240, _blade_lock_cues(rival_heavy, hero_heavy), {"blade_lock": _state("BLADE_LOCK"), "acrobatic_recovery": func(row: Dictionary) -> bool: return row["tumble"]}),
 		_scenario("disengage", 30.0, 160, _disengage_cues(rival_heavy, hero_heavy), {"disengage": _move(BladeLockConfig.DISENGAGE_MOVE)}),
 		_scenario("cast_power", 150.0, 90, [_cue(HERO, 0, Intent.Command.POWER)], {"cast_power": func(row: Dictionary) -> bool: return row["state"] == "CASTING" or row["state"] == "CHANNELING"}, func(sim: MatchSimulation) -> void: sim.fighters[HERO].flow = 100.0),
-		_scenario("hit_lightning_t1", 150.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 70)], {"hit_lightning_t1": _state("HIT")}, _both_flow(LOW_FLOW)),
-		_scenario("hit_lightning_t4", 150.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 70)], {"hit_lightning_t4": _state("HIT")}, _both_flow(HIGH_FLOW)),
-		_scenario("hit_storm", 120.0, 240, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_storm": _state("STAGGERED")}, _rival_power(STORM, HIGH_FLOW)),
+		_scenario("hit_lightning_t1", 150.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 70)], {"hit_lightning_t1": _state_from("HIT", SHOCK_TICK)}, _both_flow(LOW_FLOW)),
+		_scenario("hit_lightning_t4", 150.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 70)], {"hit_lightning_t4": _state_from("HIT", SHOCK_TICK)}, _both_flow(HIGH_FLOW)),
+		_scenario("hit_storm", 120.0, 240, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_storm": _settled("STAGGERED", 4)}, _rival_power(STORM, HIGH_FLOW)),
+		_scenario("hit_repulse", 120.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_repulse": _settled("STAGGERED", 8)}, _rival_power(REPULSE, HIGH_FLOW)),
+		_scenario("hit_pull", 260.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_pull": _settled("STAGGERED", 8)}, _rival_power(PULL, HIGH_FLOW)),
+		_scenario("hit_throw", 300.0, 140, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_throw": _settled("HIT", 6)}, _rival_power(THROW, HIGH_FLOW)),
+		_scenario("hit_fracture", 200.0, 160, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_fracture": _settled("STAGGERED", 8)}, _rival_power(FRACTURE, HIGH_FLOW)),
 		_finisher("finisher_executor", [_cue(HERO, LEAD_IN, Intent.Command.HEAVY)], RIVAL, func(row: Dictionary) -> bool: return row["rival"] == "DEAD" and row["rival_finisher"] != "NONE"),
 		_finisher("finisher_victim", [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], HERO, func(row: Dictionary) -> bool: return row["state"] == "DEAD" and row["finisher"] != "NONE"),
 	]
@@ -117,7 +126,8 @@ func _both_flow(level: int) -> Callable:
 func _rival_power(power: PowerData, level: int) -> Callable:
 	return func(sim: MatchSimulation) -> void:
 		sim.fighters[RIVAL].powers[0] = power
-		sim.fighters[RIVAL].set_flow_level(level, COMBAT)
+		for fighter in sim.fighters:
+			fighter.set_flow_level(level, COMBAT)
 		sim.fighters[RIVAL].flow = 100.0
 
 
@@ -204,6 +214,14 @@ func _state(name: String) -> Callable:
 	return func(row: Dictionary) -> bool: return row["state"] == name
 
 
+func _settled(name: String, ticks: int) -> Callable:
+	return func(row: Dictionary) -> bool: return row["state"] == name and row["state_ticks"] >= ticks
+
+
+func _state_from(name: String, tick: int) -> Callable:
+	return func(row: Dictionary) -> bool: return row["state"] == name and row["tick"] >= tick
+
+
 func _dodge(kind: String) -> Callable:
 	return func(row: Dictionary) -> bool: return row["state"] == "DODGING" and row["dodge"] == kind
 
@@ -260,6 +278,7 @@ func _row(stage: Stage, tick: int) -> Dictionary:
 	return {
 		"tick": tick,
 		"state": FighterState.State.keys()[fighter.state],
+		"state_ticks": fighter.state_ticks,
 		"phase": FighterState.Phase.keys()[fighter.move_phase],
 		"move": String(fighter.move.id) if fighter.move != null else "",
 		"dodge": FighterState.DodgeKind.keys()[fighter.dodge_kind],
