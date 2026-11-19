@@ -1,0 +1,96 @@
+extends TestCase
+
+const FAMILIES_ROOT: String = "res://data/families"
+const DEFAULT_SET: ReactionSet = preload("res://data/reactions/sets/default.tres")
+const CATEGORIES: Array[StringName] = [&"blade", &"shove", &"parry_recoil", &"guard_break", &"held", &"clash", &"force", &"cold"]
+const EXIT_TICKS: int = 6
+const TICKS: int = 600
+
+
+func _solver(id: StringName) -> PoseSolver:
+	var data: CharacterData = CharacterRoster.character(id)
+	var solver: PoseSolver = PoseSolver.new()
+	solver.setup(data, data.art)
+	return solver
+
+
+func _fighter(id: StringName) -> FighterState:
+	var fighter: FighterState = FighterState.new()
+	fighter.setup(0, CharacterRoster.character(id), DuelFixture.CONFIG)
+	return fighter
+
+
+func test_default_set_has_a_clip_for_every_category() -> void:
+	for category in CATEGORIES:
+		assert_true(DEFAULT_SET.clips.has(category), String(category))
+
+
+func test_every_family_points_to_a_reaction_set() -> void:
+	for file in DirAccess.get_files_at(FAMILIES_ROOT):
+		if file.ends_with(".tres"):
+			var family: MotionFamily = load(FAMILIES_ROOT.path_join(file))
+			assert_true(family.reactions is ReactionSet, file)
+
+
+func test_family_set_falls_back_to_the_default_clip() -> void:
+	var solver: PoseSolver = _solver(&"bastion")
+	assert_true(solver.reactions.profiled)
+	assert_eq(solver.reactions.clip_for(&"blade"), DEFAULT_SET.clips[&"blade"])
+
+
+func test_without_a_family_set_the_player_is_neutral() -> void:
+	var data: CharacterData = CharacterRoster.character(&"guardian").duplicate()
+	data.family = data.family.duplicate()
+	data.family.reactions = null
+	var solver: PoseSolver = PoseSolver.new()
+	solver.setup(data, data.art)
+	assert_false(solver.reactions.profiled)
+	assert_eq(solver.reactions.reactions, DEFAULT_SET)
+
+
+func test_reaction_ends_with_the_state() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	var guard: RigPose = RigPose.new()
+	fighter.state = FighterState.State.IDLE
+	solver.solve(fighter, fighter, guard)
+	solver.reactions.take_hit(true, null, false)
+	fighter.state = FighterState.State.HIT
+	var struck: RigPose = RigPose.new()
+	solver.solve(fighter, fighter, struck)
+	assert_ne(struck.torso_angle, guard.torso_angle, "the hit moves the body")
+	fighter.state = FighterState.State.IDLE
+	var after: RigPose = RigPose.new()
+	solver.solve(fighter, fighter, after)
+	assert_eq(after.torso_angle, guard.torso_angle, "no reaction left once the state is over")
+
+
+func test_clash_rebound_lasts_the_clip_time() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	solver.reactions.start_clash()
+	var clip: ReactionClip = DEFAULT_SET.clips[&"clash"]
+	var ticks: int = 0
+	while solver.reactions.recoiling() and ticks < 100:
+		solver.advance(1.0 / 60.0)
+		ticks += 1
+	assert_lt(absf(ticks - clip.duration * 60.0), float(EXIT_TICKS))
+
+
+func test_no_objects_are_created_per_tick() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	var pose: RigPose = RigPose.new()
+	var states: Array[FighterState.State] = [FighterState.State.HIT, FighterState.State.STAGGERED, FighterState.State.STUNNED, FighterState.State.HELD]
+	fighter.held_by_choke = true
+	solver.reactions.take_hit(true, null, true)
+	solver.reactions.guard_broken()
+	solver.reactions.start_tumble()
+	solver.reactions.start_clash()
+	solver.solve(fighter, fighter, pose)
+	var before: float = Performance.get_monitor(Performance.OBJECT_COUNT)
+	for tick in TICKS:
+		fighter.state = states[tick % states.size()]
+		fighter.state_ticks = tick
+		solver.solve(fighter, fighter, pose)
+		solver.advance(1.0 / 60.0)
+	assert_eq(Performance.get_monitor(Performance.OBJECT_COUNT), before)

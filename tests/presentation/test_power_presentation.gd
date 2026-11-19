@@ -1,6 +1,7 @@
 extends TestCase
 
 const POWER_VFX: PowerVfxConfig = preload("res://data/balance/power_vfx_config.tres")
+const FREEZE_TREMOR: ReactionClip = preload("res://data/reactions/clips/freeze_tremor.tres")
 
 var fixture: DuelFixture
 var debris: DebrisLayer
@@ -52,8 +53,8 @@ func test_interrupted_cast_never_starts_the_meteor() -> void:
 func test_freeze_tremor_steps_on_the_grid_and_moves() -> void:
 	var seen: Dictionary = {}
 	for frame in 60:
-		var shift: float = FighterView.freeze_tremor(frame / 60.0, POWER_VFX.freeze_tremor, POWER_VFX.freeze_tremor_rate)
-		assert_true(absf(shift) <= POWER_VFX.freeze_tremor, "tremor stays small")
+		var shift: float = ReactionPlayer.tremor_at(FREEZE_TREMOR, frame / 60.0)
+		assert_true(absf(shift) <= FREEZE_TREMOR.amplitude, "tremor stays small")
 		assert_almost(fposmod(shift, 2.0), 0.0, 0.001, "tremor snaps to the 2 u grid")
 		seen[shift] = true
 	assert_gt(seen.size(), 2.0, "the body strains both ways")

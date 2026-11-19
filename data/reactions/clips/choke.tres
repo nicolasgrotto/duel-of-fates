@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_i3j55"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_ukl13"]
+
+[sub_resource type="Resource" id="Resource_vtdod"]
+script = ExtResource("1_i3j55")
+lean = -10.0
+grip = Vector2(8, -50)
+blade = 96.0
+off_hand = Vector2(4, -54)
+front_foot = Vector2(6, 8)
+back_foot = Vector2(-4, 12)
+open_hand = true
+
+[resource]
+script = ExtResource("2_ukl13")
+id = &"choke"
+shape = 3
+policy = 1
+key = SubResource("Resource_vtdod")
+pattern = PackedFloat32Array()

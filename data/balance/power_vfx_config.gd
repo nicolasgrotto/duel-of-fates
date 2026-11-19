@@ -163,8 +163,6 @@ const DEFAULT_STORM_SHELL_ALPHA: PackedFloat32Array = [0.5, 0.26, 0.12]
 @export var singularity_cup_grip: Vector2 = Vector2(8.0, -24.0)
 
 @export_group("Freeze")
-@export var freeze_tremor: float = 2.0
-@export var freeze_tremor_rate: float = 28.0
 @export var freeze_strands: int = 5
 @export var freeze_strand_height: float = 58.0
 @export var freeze_strand_sway: float = 4.0

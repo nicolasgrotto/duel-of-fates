@@ -1,0 +1,223 @@
+class_name ReactionPlayer
+extends RefCounted
+
+const DEFAULT_SET: ReactionSet = preload("res://data/reactions/sets/default.tres")
+const BLADE: StringName = &"blade"
+const SHOVE: StringName = &"shove"
+const GUARD_BREAK: StringName = &"guard_break"
+const HELD: StringName = &"held"
+const CLASH: StringName = &"clash"
+const FORCE: StringName = &"force"
+const COLD: StringName = &"cold"
+
+var reactions: ReactionSet = DEFAULT_SET
+var profiled: bool = false
+var family: MotionFamily
+var hit_heavy: bool = false
+var hit_line: MoveData.Cut = MoveData.Cut.HORIZONTAL
+var hit_behind: bool = false
+var break_left: float = 0.0
+var tumble_left: float = 0.0
+var clash_left: float = 0.0
+var rebounding: bool = false
+var head_snap: float = 0.0
+var body_shift: float = 0.0
+
+var _jolt: ReactionClip
+var _stagger: ReactionClip
+var _stun: ReactionClip
+var _choke: ReactionClip
+var _rebound: ReactionClip
+var _tumble: ReactionClip
+var _tremor: ReactionClip
+var _freeze_time: float = 0.0
+
+
+func setup(motion_family: MotionFamily) -> void:
+	family = motion_family
+	profiled = family.reactions != null
+	reactions = family.reactions if profiled else DEFAULT_SET
+	_jolt = clip_for(BLADE)
+	_stagger = clip_for(SHOVE)
+	_stun = clip_for(GUARD_BREAK)
+	_choke = clip_for(HELD)
+	_rebound = clip_for(CLASH)
+	_tumble = clip_for(FORCE)
+	_tremor = clip_for(COLD)
+
+
+func clip_for(category: StringName) -> ReactionClip:
+	return reactions.clips.get(category, DEFAULT_SET.clips[category])
+
+
+func take_hit(heavy: bool, move: MoveData, behind: bool) -> void:
+	hit_heavy = heavy
+	hit_line = PoseSolver.threat_line(move) if move != null else MoveData.Cut.HORIZONTAL
+	hit_behind = behind
+
+
+func guard_broken() -> void:
+	break_left = reactions.break_time
+
+
+func start_tumble() -> void:
+	tumble_left = family.tumble_time
+
+
+func start_clash() -> void:
+	clash_left = _rebound.duration
+	rebounding = true
+
+
+func advance(delta: float) -> void:
+	clash_left = maxf(clash_left - delta, 0.0)
+	tumble_left = maxf(tumble_left - delta, 0.0)
+	break_left = maxf(break_left - delta, 0.0)
+
+
+func begin(fighter: FighterState) -> void:
+	if fighter.state != FighterState.State.HIT and clash_left == 0.0:
+		rebounding = false
+	head_snap = 0.0
+	body_shift = 0.0
+
+
+func jolt(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
+	var key: ReactionKey = _jolt.key
+	var decay: float = exp(-Ticks.to_seconds(fighter.state_ticks) * _jolt.decay / reactions.hold(hit_heavy))
+	var power: float = decay * reactions.jolt_scale(hit_heavy)
+	var lean: float = key.lean * (_jolt.lean_floor + _jolt.lean_gain * power)
+	var crouch: float = key.crouch * power
+	if rebounding:
+		pose.grip = guard_grip.lerp(_jolt.rebound.grip, decay)
+		pose.blade_angle = lerpf(guard_angle, _jolt.rebound.blade, decay)
+	else:
+		pose.grip = guard_grip.lerp(key.grip, _jolt.grip_floor + _jolt.grip_gain * decay)
+		pose.blade_angle = lerpf(guard_angle, key.blade, _jolt.blade_floor + _jolt.blade_gain * decay)
+	pose.back_foot.x += key.back_foot.x * power
+	pose.front_foot.y = key.front_foot.y * power
+	head_snap = key.head * power
+	body_shift = key.shift * power
+	if not profiled:
+		return Vector2(crouch, lean)
+	match hit_line:
+		MoveData.Cut.DESCENDING:
+			crouch += reactions.descending_crouch * power
+			head_snap += deg_to_rad(reactions.descending_head) * power
+		MoveData.Cut.RISING:
+			lean += reactions.rising_lean * power
+			head_snap += deg_to_rad(reactions.rising_head) * power
+		MoveData.Cut.THRUST:
+			body_shift -= reactions.thrust_shift * power
+			pose.back_foot.x -= reactions.thrust_shift * power
+	if hit_behind:
+		lean = -lean * reactions.behind_share
+		head_snap = -head_snap
+		body_shift = -body_shift * reactions.behind_share
+	return Vector2(crouch, lean)
+
+
+func stagger(pose: RigPose, guard_angle: float, guard_grip: Vector2, time: float) -> float:
+	var key: ReactionKey = _stagger.key
+	var swing: ReactionKey = _stagger.swing
+	var wobble: float = sin(time * _stagger.rate * reactions.stagger_rate) * reactions.stagger_wobble
+	var lean: float = key.lean + wobble * swing.lean + reactions.stagger_lean
+	pose.grip = guard_grip + Vector2(key.grip.x, key.grip.y + wobble * swing.grip.y)
+	pose.blade_angle = guard_angle + key.blade + wobble * swing.blade
+	pose.front_foot.x += key.front_foot.x
+	pose.back_foot.x += key.back_foot.x
+	pose.front_foot.y = -maxf(wobble, 0.0) * swing.front_foot.y
+	head_snap = key.head
+	pose.tremble = key.tremble
+	return lean
+
+
+func slump(pose: RigPose, time: float) -> float:
+	var key: ReactionKey = _stun.key
+	pose.grip = key.grip
+	pose.blade_angle = key.blade + sin(time * _stun.rate) * _stun.swing.blade * reactions.stun_sway
+	return key.lean + reactions.stun_lean + _break_accent()
+
+
+func slump_crouch() -> float:
+	return _stun.key.crouch + reactions.stun_crouch
+
+
+func _break_accent() -> float:
+	if break_left <= 0.0 or reactions.break_time <= 0.0:
+		return 0.0
+	return reactions.break_lean * break_left / reactions.break_time
+
+
+func hold(pose: RigPose) -> float:
+	var key: ReactionKey = _choke.key
+	pose.grip = key.grip
+	pose.off_hand = key.off_hand
+	pose.open_hand = key.open_hand
+	pose.blade_angle = key.blade
+	pose.front_foot = key.front_foot
+	pose.back_foot = key.back_foot
+	return key.lean
+
+
+func tumbling(fighter: FighterState) -> bool:
+	return tumble_left > 0.0 and fighter.on_ground
+
+
+func tumble(solver: PoseSolver, pose: RigPose, crouch: float) -> float:
+	var progress: float = 1.0 - tumble_left / family.tumble_time
+	if family.acrobatic_recovery:
+		solver.tuck(pose, sin(progress * PI))
+		pose.spin = -TAU * ease(progress, _tumble.rate)
+		return crouch - sin(progress * PI) * _tumble.lift
+	var skid: float = 1.0 - smoothstep(0.5, 1.0, progress)
+	var low: float = lerpf(crouch, solver.hip_height - family.skid_hip_height, skid)
+	pose.off_hand = _tumble.key.off_hand + Vector2(0.0, solver.hip_height - low)
+	pose.open_hand = true
+	pose.back_foot.x += _tumble.key.back_foot.x * skid
+	return low
+
+
+func tumble_lean(lean: float) -> float:
+	return lean if family.acrobatic_recovery else family.skid_lean * tumble_left / family.tumble_time
+
+
+func skid_hand(fighter: FighterState, pose: RigPose) -> void:
+	if not tumbling(fighter) or family.acrobatic_recovery:
+		return
+	var skid: float = 1.0 - smoothstep(0.5, 1.0, 1.0 - tumble_left / family.tumble_time)
+	pose.off_hand = pose.off_hand.lerp(Vector2(_tumble.key.off_hand.x, 0.0), skid)
+
+
+func recoiling() -> bool:
+	return clash_left > 0.0
+
+
+func recoil(pose: RigPose, lean: float, flow_hold: bool) -> float:
+	var key: ReactionKey = _rebound.key
+	var recoil: float = clash_left / _rebound.duration
+	pose.grip += key.grip * recoil
+	pose.blade_angle += key.blade * recoil
+	if flow_hold:
+		pose.off_hand = PoseSolver.RELAXED_HAND.lerp(key.off_hand, recoil)
+		pose.open_hand = true
+	return lean + key.lean * recoil
+
+
+func recoil_shift(shift: float) -> float:
+	var recoil: float = clash_left / _rebound.duration
+	return shift + _rebound.key.shift * recoil
+
+
+func freeze_shake(fighter: FighterState, delta: float) -> float:
+	var frozen: bool = fighter.state == FighterState.State.HELD and not fighter.held_by_choke
+	_freeze_time = _freeze_time + delta if frozen else 0.0
+	return tremor_at(_tremor, _freeze_time) if frozen else 0.0
+
+
+static func tremor_at(clip: ReactionClip, time: float) -> float:
+	return clip.amplitude * clip.pattern[int(floorf(time * clip.rate)) % clip.pattern.size()]
+
+
+func debug_line() -> String:
+	return "reaction set %s  hit %s %s behind %s  tumble %.2f  clash %.2f  break %.2f" % [reactions.resource_path.get_file().get_basename(), "heavy" if hit_heavy else "light", MoveData.Cut.keys()[hit_line].to_lower(), hit_behind, tumble_left, clash_left, break_left]

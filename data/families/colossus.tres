@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="MotionFamily" format=3]
 
 [ext_resource type="Script" path="res://data/motion_family.gd" id="1_script"]
-[ext_resource type="Resource" path="res://data/reactions/sturdy.tres" id="2_reactions"]
+[ext_resource type="Resource" path="res://data/reactions/sets/sturdy.tres" id="2_reactions"]
 
 [resource]
 script = ExtResource("1_script")

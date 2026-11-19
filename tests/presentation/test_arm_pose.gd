@@ -204,7 +204,7 @@ func test_dodges_acrobatics_and_lock_pressure_keep_both_arms_reachable() -> void
 			_check_reach(data, pose, "vault")
 		fighter.state = FighterState.State.STAGGERED
 		fighter.on_ground = true
-		solver.start_tumble()
+		solver.reactions.start_tumble()
 		for sample in 30:
 			solver.solve(fighter, other, pose)
 			_check_reach(data, pose, "tumble")

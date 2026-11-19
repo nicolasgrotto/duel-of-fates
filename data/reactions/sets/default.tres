@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ReactionSet" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="1_e6cx1"]
+[ext_resource type="Resource" path="res://data/reactions/clips/blade_jolt.tres" id="2_o56oe"]
+[ext_resource type="Resource" path="res://data/reactions/clips/stagger.tres" id="3_2rikr"]
+[ext_resource type="Resource" path="res://data/reactions/clips/stun.tres" id="4_2i04r"]
+[ext_resource type="Resource" path="res://data/reactions/clips/choke.tres" id="5_1nlo6"]
+[ext_resource type="Resource" path="res://data/reactions/clips/clash_rebound.tres" id="6_5t3yl"]
+[ext_resource type="Resource" path="res://data/reactions/clips/tumble.tres" id="7_1j6bk"]
+[ext_resource type="Resource" path="res://data/reactions/clips/freeze_tremor.tres" id="8_xyr6l"]
+[ext_resource type="Script" path="res://data/reaction_set.gd" id="9_5qvsv"]
+
+[resource]
+script = ExtResource("9_5qvsv")
+clips = Dictionary[StringName, ExtResource("1_e6cx1")]({
+&"blade": ExtResource("2_o56oe"),
+&"clash": ExtResource("6_5t3yl"),
+&"cold": ExtResource("8_xyr6l"),
+&"force": ExtResource("7_1j6bk"),
+&"guard_break": ExtResource("4_2i04r"),
+&"held": ExtResource("5_1nlo6"),
+&"parry_recoil": ExtResource("3_2rikr"),
+&"shove": ExtResource("3_2rikr")
+})

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_xyp26"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_nqi5h"]
+
+[sub_resource type="Resource" id="Resource_j3qwk"]
+script = ExtResource("1_xyp26")
+lean = -26.0
+crouch = 6.0
+head = -0.5
+shift = -6.0
+grip = Vector2(6, -20)
+blade = 52.0
+front_foot = Vector2(0, -4)
+back_foot = Vector2(-8, 0)
+
+[sub_resource type="Resource" id="Resource_vny00"]
+script = ExtResource("1_xyp26")
+grip = Vector2(4, -50)
+blade = -125.0
+
+[resource]
+script = ExtResource("2_nqi5h")
+id = &"blade_jolt"
+key = SubResource("Resource_j3qwk")
+rebound = SubResource("Resource_vny00")
+decay = 9.0
+lean_floor = 0.4
+lean_gain = 0.6
+grip_floor = 0.4
+grip_gain = 0.6
+blade_floor = 0.5
+blade_gain = 0.5
+pattern = PackedFloat32Array()

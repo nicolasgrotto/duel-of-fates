@@ -18,7 +18,7 @@ func _hit_pose(data: CharacterData, heavy: bool, move: MoveData, behind: bool, t
 	fighter.state_ticks = tick
 	var solver: PoseSolver = PoseSolver.new()
 	solver.setup(data, data.art)
-	solver.take_hit(heavy, move, behind)
+	solver.reactions.take_hit(heavy, move, behind)
 	var pose: RigPose = RigPose.new()
 	solver.solve(fighter, fighter, pose)
 	return pose

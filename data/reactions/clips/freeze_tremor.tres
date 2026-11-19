@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="1_ean7y"]
+
+[resource]
+script = ExtResource("1_ean7y")
+id = &"freeze_tremor"
+shape = 6
+policy = 1
+rate = 28.0
+amplitude = 2.0
+pattern = PackedFloat32Array(1, -1, 0, 1, -1, -1, 1, 0, -1, 1, 1, -1)

@@ -1,5 +1,7 @@
-class_name ReactionProfile
+class_name ReactionSet
 extends Resource
+
+@export var clips: Dictionary[StringName, ReactionClip] = {}
 
 @export_group("Hit")
 @export var light_jolt: float = 1.0

@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="ReactionProfile" format=3]
+[gd_resource type="Resource" script_class="ReactionSet" format=3]
 
-[ext_resource type="Script" path="res://data/reaction_profile.gd" id="1_script"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="1_b8r21"]
+[ext_resource type="Script" path="res://data/reaction_set.gd" id="2_1toy1"]
 
 [resource]
-script = ExtResource("1_script")
+script = ExtResource("2_1toy1")
 light_jolt = 0.6
 heavy_jolt = 1.3
 heavy_hold = 1.3

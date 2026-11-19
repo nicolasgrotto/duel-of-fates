@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_vjwdi"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_1vc30"]
+
+[sub_resource type="Resource" id="Resource_js0if"]
+script = ExtResource("1_vjwdi")
+lean = -12.0
+shift = -6.0
+grip = Vector2(-6, -4)
+blade = -22.0
+off_hand = Vector2(40, -50)
+
+[resource]
+script = ExtResource("2_1vc30")
+id = &"clash_rebound"
+shape = 4
+frame_category = &"guard"
+key = SubResource("Resource_js0if")
+duration = 0.22
+pattern = PackedFloat32Array()

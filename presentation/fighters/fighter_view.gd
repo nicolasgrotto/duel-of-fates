@@ -20,7 +20,6 @@ const TRAVEL_DEPTH: int = -1
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const POWER_VFX: PowerVfxConfig = preload("res://data/balance/power_vfx_config.tres")
 const IMPACTS: ImpactTable = preload("res://data/impacts/impact_table.tres")
-const TREMOR_PATTERN: PackedFloat32Array = [1.0, -1.0, 0.0, 1.0, -1.0, -1.0, 1.0, 0.0, -1.0, 1.0, 1.0, -1.0]
 const CHEST_GLOW_DROP: float = 0.3
 
 var fighter: FighterState
@@ -60,7 +59,6 @@ var _severed: Array[SeveredPiece] = []
 var _fall_limb: MoveData.Limb = MoveData.Limb.NONE
 var _lost_blade: bool = false
 var _finisher: FinisherPlayer
-var _freeze_time: float = 0.0
 var _cutter: FinisherMotion
 var _cutter_time: float = -1.0
 var _borrowing: bool = false
@@ -234,27 +232,26 @@ func on_event(event: CombatEvent) -> void:
 				_solver.guard_recoiled(false, true)
 		CombatEvent.Type.CLASH, CombatEvent.Type.TECHNIQUE_CLASH:
 			if event.source == fighter.index or event.target == fighter.index:
-				_solver.clash_left = PoseSolver.CLASH_RECOIL_TIME
-				_solver.rebounding = true
+				_solver.reactions.start_clash()
 				if event.type == CombatEvent.Type.TECHNIQUE_CLASH:
-					_solver.start_tumble()
+					_solver.reactions.start_tumble()
 		CombatEvent.Type.HIT, CombatEvent.Type.GUARD_BREAK, CombatEvent.Type.BLADE_LOCK_ENDED, CombatEvent.Type.BLADE_PRESS_ENDED, CombatEvent.Type.BOLT_HIT:
 			if event.type == CombatEvent.Type.HIT:
 				_start_recoil(event)
 			if event.target == fighter.index and (event.type == CombatEvent.Type.HIT or event.type == CombatEvent.Type.BOLT_HIT):
-				_solver.take_hit(event.heavy, event.move, _struck_from_behind(event))
+				_solver.reactions.take_hit(event.heavy, event.move, _struck_from_behind(event))
 			if event.target == fighter.index and event.type == CombatEvent.Type.GUARD_BREAK:
-				_solver.guard_broken()
+				_solver.reactions.guard_broken()
 			if event.target == fighter.index and not reduced_effects:
 				_flash_left = effects.hit_flash_duration
 			if event.type != CombatEvent.Type.HIT and event.type != CombatEvent.Type.GUARD_BREAK and event.type != CombatEvent.Type.BOLT_HIT and event.target == fighter.index:
-				_solver.start_tumble()
+				_solver.reactions.start_tumble()
 		CombatEvent.Type.DISENGAGE:
 			if event.target == fighter.index:
-				_solver.take_hit(false, event.move, false)
+				_solver.reactions.take_hit(false, event.move, false)
 		CombatEvent.Type.POWER_HIT:
 			if event.target == fighter.index and event.power != null and (event.power.kind == PowerData.Kind.REPULSE or event.power.kind == PowerData.Kind.SUPREME_PUSH):
-				_solver.start_tumble()
+				_solver.reactions.start_tumble()
 		CombatEvent.Type.ATTACK_STARTED:
 			if event.source == fighter.index and event.heavy:
 				blade.glint = effects.heavy_glint
@@ -513,9 +510,9 @@ func _process(delta: float) -> void:
 	var frozen: bool = fighter.state == FighterState.State.HELD and not fighter.held_by_choke
 	if fighter.freeze_ticks > 0 and fighter.state == FighterState.State.HIT:
 		shake = randf_range(-HIT_SHAKE, HIT_SHAKE)
-	_freeze_time = _freeze_time + delta if frozen else 0.0
-	if frozen:
-		shake += freeze_tremor(_freeze_time, POWER_VFX.freeze_tremor, POWER_VFX.freeze_tremor_rate)
+	var tremor: float = _solver.reactions.freeze_shake(fighter, delta)
+	if tremor != 0.0:
+		shake += tremor
 	position = _previous.lerp(_current, alpha) + Vector2(shake + _travel_shift() + _recoil_shift(delta), 0.0)
 	_advance_solver(delta)
 	_check_vault()
@@ -660,7 +657,8 @@ func _update_intro() -> void:
 
 
 func impact_debug_line() -> String:
-	return "impact %s  %s  heavy %s  line %s  behind %s  sustained %s  tick %d" % [_impact.id(), CombatEvent.Type.keys()[_impact.event_type].to_lower(), _impact.heavy, MoveData.Cut.keys()[_impact.line].to_lower(), _impact.behind, _impact.sustained, _impact.tick]
+	return "%s
+" % _solver.reactions.debug_line() + "impact %s  %s  heavy %s  line %s  behind %s  sustained %s  tick %d" % [_impact.id(), CombatEvent.Type.keys()[_impact.event_type].to_lower(), _impact.heavy, MoveData.Cut.keys()[_impact.line].to_lower(), _impact.behind, _impact.sustained, _impact.tick]
 
 
 func finisher_debug_line() -> String:
@@ -826,10 +824,6 @@ func hand_position(front: bool) -> Vector2:
 
 func chest_position() -> Vector2:
 	return rig.to_global(rig.chest)
-
-
-static func freeze_tremor(time: float, amplitude: float, rate: float) -> float:
-	return amplitude * TREMOR_PATTERN[int(floorf(time * rate)) % TREMOR_PATTERN.size()]
 
 
 func head_position() -> Vector2:

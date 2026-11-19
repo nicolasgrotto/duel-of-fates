@@ -243,6 +243,6 @@ func _row(stage: Stage, tick: int) -> Dictionary:
 		"rival": FighterState.State.keys()[rival.state],
 		"finisher": Finisher.Kind.keys()[fighter.finisher_kind],
 		"rival_finisher": Finisher.Kind.keys()[rival.finisher_kind],
-		"tumble": solver.tumble_left > 0.0,
+		"tumble": solver.reactions.tumble_left > 0.0,
 		"evade_hold": solver.evade_hold_left > 0.0,
 	}

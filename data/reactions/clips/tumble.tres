@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_1tfr0"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_ristd"]
+
+[sub_resource type="Resource" id="Resource_kxk0c"]
+script = ExtResource("1_1tfr0")
+off_hand = Vector2(-22, -2)
+back_foot = Vector2(-10, 0)
+
+[resource]
+script = ExtResource("2_ristd")
+id = &"tumble"
+shape = 5
+frame_category = &"dodge"
+key = SubResource("Resource_kxk0c")
+rate = -1.6
+lift = 26.0
+pattern = PackedFloat32Array()

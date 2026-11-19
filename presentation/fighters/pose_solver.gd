@@ -6,7 +6,6 @@ const FLOW_HOLD_LEAN_BACK: float = 14.0
 const FLOW_HELD_SHORT: float = 16.0
 const FLOW_HOLD_GRIP: Vector2 = Vector2(-4.0, -12.0)
 const FLOW_HOLD_ANGLE: float = 125.0
-const FLOW_CLASH_HAND: Vector2 = Vector2(40.0, -50.0)
 enum GuardHand { MAIN, OFF, BOTH }
 
 const POWER_VFX: PowerVfxConfig = preload("res://data/balance/power_vfx_config.tres")
@@ -51,8 +50,6 @@ const CLEAVE_FLOOR_ANGLE: float = 76.0
 const CLEAVE_WINDUP_SHARE: float = 0.55
 const CLEAVE_HOLD: float = 0.3
 const REPULSE_RECOIL: float = 8.0
-const CHOKED_GRIP: Vector2 = Vector2(8.0, -50.0)
-const CHOKED_HAND: Vector2 = Vector2(4.0, -54.0)
 const TREMOR: float = 1.2
 const RELAXED_HAND: Vector2 = Vector2(-4.0, -30.0)
 const SHOVE_HAND: Vector2 = Vector2(34.0, -38.0)
@@ -88,7 +85,6 @@ const HORIZONTAL_TWIST: float = 2.5
 const THRUST_SHIFT: float = 8.0
 const ARC_CENTER: Vector2 = Vector2(-2.0, -34.0)
 const MAX_FROM_REACH: float = 60.0
-const HIT_DECAY: float = 9.0
 const KNEEL_DROP: float = 30.0
 const WOUNDED_ARM_DROP: float = 18.0
 const LIMP_DIP: float = 5.0
@@ -127,19 +123,12 @@ const PLUNGE_CUT_SPEED: float = 5.0
 const PLUNGE_THRUST_SPEED: float = 8.0
 const PLUNGE_HOLD: float = 0.3
 const PLUNGE_KNEEL: float = 26.0
-const REBOUND_GRIP: Vector2 = Vector2(4.0, -50.0)
-const REBOUND_ANGLE: float = -125.0
-const HIT_LEAN: float = -26.0
-const CLASH_RECOIL_TIME: float = 0.22
 const EVADE_HOLD_TIME: float = 0.32
 const EVADE_RELEASE_TIME: float = 0.2
 const EVADE_ENTRY_TICKS: float = 3.0
 const EVADE_GRIP_PULL: Vector2 = Vector2(-10.0, -6.0)
 const EVADE_BLADE_LIFT: float = -28.0
 const EVADE_TRAIL_WEIGHT: float = 0.3
-const CLASH_LEAN: float = 12.0
-const CLASH_SHIFT: float = 6.0
-const CLASH_BLADE: float = 22.0
 const LOCK_FACE_HEIGHT: float = 66.0
 const LOCK_SLIDE: float = 7.0
 const LOCK_PUSH: float = 5.0
@@ -151,16 +140,12 @@ const JUMP_APEX_SPEED: float = 260.0
 const FLIP_EASE: float = 0.6
 const FLIP_GRIP: Vector2 = Vector2(20.0, -30.0)
 const FLIP_BLADE_ANGLE: float = -10.0
-const TUMBLE_LIFT: float = 26.0
 const FINISH_HOLD_GRIP: Vector2 = Vector2(30.0, -34.0)
 const FINISH_HOLD_ANGLE: float = 4.0
 const FINISH_HOLD_BLEND: float = 0.2
 const SPIN_DODGE_GRIP: Vector2 = Vector2(-2.0, -18.0)
 const SPIN_DODGE_ANGLE: float = 110.0
 const EVADE_POSES: Array[Vector3] = [Vector3(12.0, -24.0, -8.0), Vector3(30.0, 6.0, -4.0), Vector3(4.0, -36.0, -14.0), Vector3(22.0, -12.0, 6.0)]
-const SKID_CROUCH: float = 22.0
-const SKID_LEAN: float = -20.0
-const SKID_HAND: Vector2 = Vector2(-22.0, -2.0)
 
 var character: CharacterData
 var family: MotionFamily
@@ -169,7 +154,6 @@ var time: float = 0.0
 var walk_phase: float = 0.0
 var flip_progress: float = -1.0
 var vault_progress: float = -1.0
-var tumble_left: float = 0.0
 var finish_hold_left: float = 0.0
 var kneeling: bool = false
 var motion: FinisherMotion
@@ -196,8 +180,6 @@ var _body_shift: float = 0.0
 var _head_snap: float = 0.0
 var _lock_presses: int = 0
 var _lock_pulse: float = 0.0
-var clash_left: float = 0.0
-var rebounding: bool = false
 var block_line: MoveData.Cut = MoveData.Cut.HORIZONTAL
 var afterimage: bool = false
 var evade_hold_left: float = 0.0
@@ -212,18 +194,14 @@ var _guard_weapon: WeaponPose = WeaponPose.new()
 var _guard_heavy: bool = false
 var guard_hand: GuardHand = GuardHand.MAIN
 var _weapon_pose: WeaponPoseStrategy
-var _reaction: ReactionProfile
-var hit_heavy: bool = false
-var hit_line: MoveData.Cut = MoveData.Cut.HORIZONTAL
-var hit_behind: bool = false
-var break_left: float = 0.0
+var reactions: ReactionPlayer = ReactionPlayer.new()
 
 
 func setup(data: CharacterData, art: FighterArt) -> void:
 	character = data
 	family = data.family
 	_weapon_pose = WeaponPoseStrategies.for_weapon(data.weapon)
-	_reaction = family.reactions if family.reactions != null else ReactionProfile.new()
+	reactions.setup(family)
 	guard.configure(family)
 	guard.reverse = family.block_reverse and cos(deg_to_rad(data.guard_angle)) < 0.0
 	if art != null:
@@ -234,12 +212,10 @@ func advance(delta: float) -> void:
 	time += delta
 	guard.advance(delta)
 	landing_left = maxf(landing_left - delta, 0.0)
-	clash_left = maxf(clash_left - delta, 0.0)
 	evade_hold_left = maxf(evade_hold_left - delta, 0.0)
 	instinct_hold_left = maxf(instinct_hold_left - delta, 0.0)
-	tumble_left = maxf(tumble_left - delta, 0.0)
 	finish_hold_left = maxf(finish_hold_left - delta, 0.0)
-	break_left = maxf(break_left - delta, 0.0)
+	reactions.advance(delta)
 	if motion_time >= 0.0:
 		motion_time += delta
 		if motion_time > motion.end_time():
@@ -266,8 +242,7 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 	_track_attack(fighter, pose, guard_angle, guard_grip)
 	rest_angle = guard_angle
 	rest_grip = guard_grip
-	if fighter.state != FighterState.State.HIT and clash_left == 0.0:
-		rebounding = false
+	reactions.begin(fighter)
 	_body_shift = 0.0
 	_head_snap = 0.0
 	afterimage = false
@@ -326,26 +301,19 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 			crouch += lock.x
 			lean = lock.y
 		FighterState.State.HIT:
-			var hit: Vector2 = _hit(fighter, pose, guard_angle, guard_grip)
+			var hit: Vector2 = reactions.jolt(fighter, pose, guard_angle, guard_grip)
 			crouch += hit.x
 			lean = hit.y
+			_head_snap = reactions.head_snap
+			_body_shift = reactions.body_shift
 			off_free = true
 		FighterState.State.STAGGERED:
-			var wobble: float = sin(time * 7.0 * _reaction.stagger_rate) * _reaction.stagger_wobble
-			lean = -14.0 + wobble * 5.0 + _reaction.stagger_lean
-			pose.grip = guard_grip + Vector2(-14.0, 12.0 + wobble * 3.0)
-			pose.blade_angle = guard_angle + 40.0 + wobble * 8.0
-			pose.front_foot.x += 4.0
-			pose.back_foot.x -= 6.0
-			pose.front_foot.y = -maxf(wobble, 0.0) * 3.0
-			_head_snap = -0.25
-			pose.tremble = true
+			lean = reactions.stagger(pose, guard_angle, guard_grip, time)
+			_head_snap = reactions.head_snap
 			off_free = true
 		FighterState.State.STUNNED:
-			lean = 30.0 + _reaction.stun_lean + _break_accent()
-			crouch += 12.0 + _reaction.stun_crouch
-			pose.grip = STUN_GRIP
-			pose.blade_angle = STUN_ANGLE + sin(time * 1.6) * 5.0 * _reaction.stun_sway
+			lean = reactions.slump(pose, time)
+			crouch += reactions.slump_crouch()
 			off_free = true
 		FighterState.State.DEAD:
 			pose.grip = HIT_GRIP
@@ -368,13 +336,7 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 			lean += cast.y
 		FighterState.State.HELD:
 			if fighter.held_by_choke:
-				pose.grip = CHOKED_GRIP
-				pose.off_hand = CHOKED_HAND
-				pose.open_hand = true
-				pose.blade_angle = STUN_ANGLE
-				pose.front_foot = Vector2(6.0, 8.0)
-				pose.back_foot = Vector2(-4.0, 12.0)
-				lean = -10.0
+				lean = reactions.hold(pose)
 	if fighter.singularity_throw_ticks > 0 and fighter.is_alive():
 		pose.off_hand = PULL_CLAW_HAND
 		pose.open_hand = false
@@ -416,21 +378,15 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		pose.open_hand = true
 		_weapon_pose.catch_throw(pose)
 	if fighter.is_airborne() and fighter.state != FighterState.State.JUMPING:
-		_tuck(pose, 0.7)
-	if tumble_left > 0.0 and fighter.on_ground:
-		crouch = _tumble(pose, crouch)
-		lean = family.skid_lean * tumble_left / family.tumble_time if not family.acrobatic_recovery else lean
+		tuck(pose, 0.7)
+	if reactions.tumbling(fighter):
+		crouch = reactions.tumble(self, pose, crouch)
+		lean = reactions.tumble_lean(lean)
 	pose.pelvis = Vector2(_body_shift, -hip_height + crouch)
-	if clash_left > 0.0:
-		var recoil: float = clash_left / CLASH_RECOIL_TIME
-		lean -= CLASH_LEAN * recoil
-		_body_shift -= CLASH_SHIFT * recoil
-		pose.grip += Vector2(-CLASH_SHIFT, -4.0) * recoil
-		pose.blade_angle -= CLASH_BLADE * recoil
+	if reactions.recoiling():
+		lean = reactions.recoil(pose, lean, character.lock_style == CharacterData.LockStyle.FLOW_HOLD)
+		_body_shift = reactions.recoil_shift(_body_shift)
 		pose.pelvis.x = _body_shift
-		if character.lock_style == CharacterData.LockStyle.FLOW_HOLD:
-			pose.off_hand = RELAXED_HAND.lerp(FLOW_CLASH_HAND, recoil)
-			pose.open_hand = true
 	pose.torso_angle = deg_to_rad(lean)
 	pose.head_angle = -pose.torso_angle * 0.55 + _head_snap
 	pose.grip += pose.pelvis
@@ -445,9 +401,7 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		_stage_off_hand(pose)
 	pose.grip = pose.pelvis + (pose.grip - pose.pelvis).rotated(pose.torso_angle)
 	pose.off_hand = pose.pelvis + (pose.off_hand - pose.pelvis).rotated(pose.torso_angle)
-	if tumble_left > 0.0 and fighter.on_ground and not family.acrobatic_recovery:
-		var skid: float = 1.0 - smoothstep(0.5, 1.0, 1.0 - tumble_left / family.tumble_time)
-		pose.off_hand = pose.off_hand.lerp(Vector2(SKID_HAND.x, 0.0), skid)
+	reactions.skid_hand(fighter, pose)
 	_set_arm_intent(fighter, pose)
 	var adjust: Vector2 = FighterAnatomy.of(character.anatomy).grip_offset().rotated(pose.torso_angle)
 	pose.grip += adjust
@@ -455,54 +409,12 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 	ArmGeometry.constrain(pose, character)
 
 
-func take_hit(heavy: bool, move: MoveData, behind: bool) -> void:
-	hit_heavy = heavy
-	hit_line = threat_line(move) if move != null else MoveData.Cut.HORIZONTAL
-	hit_behind = behind
 
 
-func guard_broken() -> void:
-	break_left = _reaction.break_time
 
 
-func _break_accent() -> float:
-	if break_left <= 0.0 or _reaction.break_time <= 0.0:
-		return 0.0
-	return _reaction.break_lean * break_left / _reaction.break_time
 
 
-func _hit(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
-	var jolt: float = exp(-Ticks.to_seconds(fighter.state_ticks) * HIT_DECAY / _reaction.hold(hit_heavy))
-	var power: float = jolt * _reaction.jolt_scale(hit_heavy)
-	var lean: float = HIT_LEAN * (0.4 + 0.6 * power)
-	var crouch: float = 6.0 * power
-	if rebounding:
-		pose.grip = guard_grip.lerp(REBOUND_GRIP, jolt)
-		pose.blade_angle = lerpf(guard_angle, REBOUND_ANGLE, jolt)
-	else:
-		pose.grip = guard_grip.lerp(HIT_GRIP, 0.4 + 0.6 * jolt)
-		pose.blade_angle = lerpf(guard_angle, HIT_ANGLE, 0.5 + 0.5 * jolt)
-	pose.back_foot.x -= 8.0 * power
-	pose.front_foot.y = -4.0 * power
-	_head_snap = -0.5 * power
-	_body_shift = -6.0 * power
-	if family.reactions == null:
-		return Vector2(crouch, lean)
-	match hit_line:
-		MoveData.Cut.DESCENDING:
-			crouch += _reaction.descending_crouch * power
-			_head_snap += deg_to_rad(_reaction.descending_head) * power
-		MoveData.Cut.RISING:
-			lean += _reaction.rising_lean * power
-			_head_snap += deg_to_rad(_reaction.rising_head) * power
-		MoveData.Cut.THRUST:
-			_body_shift -= _reaction.thrust_shift * power
-			pose.back_foot.x -= _reaction.thrust_shift * power
-	if hit_behind:
-		lean = -lean * _reaction.behind_share
-		_head_snap = -_head_snap
-		_body_shift = -_body_shift * _reaction.behind_share
-	return Vector2(crouch, lean)
 
 
 func start_motion(finisher: FinisherMotion) -> void:
@@ -772,8 +684,6 @@ func _evade_pose(streak: int, weight: float, pose: RigPose) -> Vector2:
 	return Vector2(shape.x, shape.y) * weight
 
 
-func start_tumble() -> void:
-	tumble_left = family.tumble_time
 
 
 func is_vaulting() -> bool:
@@ -784,38 +694,26 @@ func vault_turned() -> bool:
 	return vault_progress >= 0.5
 
 
-func _tumble(pose: RigPose, crouch: float) -> float:
-	var progress: float = 1.0 - tumble_left / family.tumble_time
-	if family.acrobatic_recovery:
-		_tuck(pose, sin(progress * PI))
-		pose.spin = -TAU * ease(progress, -1.6)
-		return crouch - sin(progress * PI) * TUMBLE_LIFT
-	var skid: float = 1.0 - smoothstep(0.5, 1.0, progress)
-	var low: float = lerpf(crouch, hip_height - family.skid_hip_height, skid)
-	pose.off_hand = SKID_HAND + Vector2(0.0, hip_height - low)
-	pose.open_hand = true
-	pose.back_foot.x -= 10.0 * skid
-	return low
 
 
 func _jump_pose(fighter: FighterState, pose: RigPose) -> void:
 	var rise: float = clampf(fighter.vy / JUMP_APEX_SPEED, -1.0, 1.0)
 	if rise > 0.0:
-		_tuck(pose, 1.0 - rise * 0.55)
+		tuck(pose, 1.0 - rise * 0.55)
 		pose.back_foot += Vector2(-6.0, 4.0) * rise
 	else:
-		_tuck(pose, 1.0 + rise * 0.45)
+		tuck(pose, 1.0 + rise * 0.45)
 		pose.front_foot += Vector2(4.0, 6.0) * -rise
 	if is_vaulting():
 		var roll: float = ease(vault_progress, FLIP_EASE)
-		_tuck(pose, 1.0)
+		tuck(pose, 1.0)
 		pose.grip = FLIP_GRIP
 		pose.blade_angle = FLIP_BLADE_ANGLE
 		pose.spin = TAU * roll if not vault_turned() else -TAU * (1.0 - roll)
 		return
 	if flip_progress >= 0.0 and flip_progress < 1.0 and family.flip_on_double_jump:
 		var turn: float = ease(flip_progress, FLIP_EASE)
-		_tuck(pose, 1.0)
+		tuck(pose, 1.0)
 		pose.grip = FLIP_GRIP
 		pose.blade_angle = FLIP_BLADE_ANGLE
 		pose.spin = TAU * family.double_jump_turns * turn
@@ -825,7 +723,7 @@ func _jump_pose(fighter: FighterState, pose: RigPose) -> void:
 			pose.blade_angle += 720.0 * turn
 
 
-func _tuck(pose: RigPose, amount: float) -> void:
+func tuck(pose: RigPose, amount: float) -> void:
 	pose.front_foot = pose.front_foot.lerp(TUCK_FRONT, amount)
 	pose.back_foot = pose.back_foot.lerp(TUCK_BACK, amount)
 
@@ -919,7 +817,7 @@ func _attack(fighter: FighterState, pose: RigPose, guard_angle: float, guard_gri
 			if family.one_hand_follow and heavy and settle < 1.0:
 				pose.off_hand = family.free_hand + Vector2(-family.follow_through * 0.3, -family.follow_through * 0.2) * (1.0 - settle)
 	if move.is_aerial():
-		_tuck(pose, 0.8)
+		tuck(pose, 0.8)
 		_body_shift = 0.0
 	return Vector2(crouch, lean)
 
@@ -990,7 +888,7 @@ func _plunge(fighter: FighterState, pose: RigPose, move: MoveData, guard_angle: 
 	match _visual_phase(fighter, move):
 		FighterState.Phase.STARTUP:
 			var ramp: float = 1.0 - pow(1.0 - progress, ANTICIPATION_EASE)
-			_tuck(pose, 1.0)
+			tuck(pose, 1.0)
 			pose.grip = _from_grip.lerp(PLUNGE_RAISED_GRIP, ramp)
 			pose.blade_angle = rad_to_deg(lerp_angle(deg_to_rad(_from_angle), deg_to_rad(PLUNGE_RAISED_ANGLE), ramp))
 			pose.spin = -PLUNGE_TILT * 0.5 * ramp
@@ -999,7 +897,7 @@ func _plunge(fighter: FighterState, pose: RigPose, move: MoveData, guard_angle: 
 			return Vector2(0.0, -10.0 * ramp)
 		FighterState.Phase.ACTIVE:
 			var swing: float = minf(progress * (PLUNGE_CUT_SPEED if cutting else PLUNGE_THRUST_SPEED), 1.0)
-			_tuck(pose, 0.8)
+			tuck(pose, 0.8)
 			pose.grip = _arc(PLUNGE_RAISED_GRIP, strike_grip, swing)
 			pose.blade_angle = lerpf(PLUNGE_RAISED_ANGLE, strike_angle, swing)
 			pose.spin = PLUNGE_TILT * swing
@@ -1343,7 +1241,7 @@ func _dodge(fighter: FighterState, pose: RigPose) -> Vector2:
 				pose.spin = TAU * clampf(Ticks.to_seconds(fighter.state_ticks) / duration, 0.0, 1.0) * (1.0 if toward else -1.0)
 			return Vector2(16.0, 22.0 if toward else -20.0)
 		FighterState.DodgeKind.AIR:
-			_tuck(pose, 0.6)
+			tuck(pose, 0.6)
 			return Vector2(0.0, 28.0)
 		FighterState.DodgeKind.DASH:
 			return Vector2(14.0, 26.0 if toward else -18.0)
@@ -1357,7 +1255,7 @@ func _dodge(fighter: FighterState, pose: RigPose) -> Vector2:
 			pose.turn = PI * smoothstep(0.0, 1.0, travel) if travel < 1.0 else 0.0
 			pose.grip = SPIN_DODGE_GRIP
 			pose.blade_angle = SPIN_DODGE_ANGLE
-			_tuck(pose, 0.35 * low)
+			tuck(pose, 0.35 * low)
 			afterimage = travel < 1.0
 			return Vector2(20.0 * low, 18.0 * low)
 	return Vector2.ZERO
