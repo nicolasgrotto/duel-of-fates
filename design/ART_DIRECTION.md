@@ -383,6 +383,8 @@ Bloqueios (`BLOCK`, `POWER_BLOCKED`, `BOLT_BLOCKED`) ficam com o recuo de guarda
 
 **Controle implementado (task 114):** frio e Estrangular como antes; a Extração suspende e encolhe o corpo em vez de congelar a pose; Truque Mental e Dreno são camadas leves por cima do que o lutador estiver fazendo (cabeça e ombros), sem mexer na lâmina, porque ele continua livre.
 
+**Disparo implementado (task 115):** o disparo de blaster torce o ombro atingido e leva a mão livre ao ponto, sem jogar o corpo; a lâmina fica na guarda. Lâmina arremessada e onda do Corte Projetado reagem como golpe de lâmina.
+
 **Folha de silhuetas:** `build/inspect/109_reaction_sheet.png` (P6: Guardião, Sombra, Bastião, Forja, Vespa e Garça × guarda e as 13 categorias), com poses-chave de um protótipo fora do jogo (`build/t109_poses.gd`, `build/t109_sheet.py`), sem som nem efeito. Valores finais de cada clipe saem das tasks 112 a 116, com folha e captura por categoria.
 
 ### Técnicas

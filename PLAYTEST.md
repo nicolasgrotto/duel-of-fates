@@ -1076,3 +1076,13 @@ Folha: `build/inspect/114_control_sheet.png` (antes e depois, Truque Mental, Dre
 | 65.4 | Ser drenado | Os ombros caem aos poucos enquanto o rival canaliza e voltam depois |
 | 65.5 | Extração da Singularidade (Soberano) | O corpo fica suspenso e encolhido, não congelado; o efeito e o som de gelo ainda aparecem (pendência registrada) |
 | 65.6 | Aprovar, pedir ajuste ou recusar | |
+
+## 66. Disparo e projéteis (task 115, 24/11/2026)
+
+Folha: `build/inspect/115_bolt_sheet.png` (antes e depois, disparo do Lince e lâmina arremessada do Guardião).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 66.1 | Levar o Tiro de guarda do Lince ou um disparo da Corsária | O ombro atingido torce, a mão livre vai ao ponto, o corpo não é jogado para trás e a lâmina fica na guarda |
+| 66.2 | Levar a lâmina arremessada do Guardião | O tranco de lâmina de sempre |
+| 66.3 | Aprovar, pedir ajuste ou recusar | |
