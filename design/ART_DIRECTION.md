@@ -381,6 +381,8 @@ Bloqueios (`BLOCK`, `POWER_BLOCKED`, `BOLT_BLOCKED`) ficam com o recuo de guarda
 
 **Força e contusão implementadas (task 113):** a Repulsão leva o corpo para trás com braços e lâmina ficando para trás, o Puxão o leva para a frente com os braços estendidos para quem puxa, as pedras dobram o tronco e a Fratura dobra os joelhos. O corpo desenhado usa os quadros de **ataque**, os mais próximos dessas poses (o quadro `hit` é o do tranco para trás); o rolamento da Repulsão vem depois do empurrão.
 
+**Controle implementado (task 114):** frio e Estrangular como antes; a Extração suspende e encolhe o corpo em vez de congelar a pose; Truque Mental e Dreno são camadas leves por cima do que o lutador estiver fazendo (cabeça e ombros), sem mexer na lâmina, porque ele continua livre.
+
 **Folha de silhuetas:** `build/inspect/109_reaction_sheet.png` (P6: Guardião, Sombra, Bastião, Forja, Vespa e Garça × guarda e as 13 categorias), com poses-chave de um protótipo fora do jogo (`build/t109_poses.gd`, `build/t109_sheet.py`), sem som nem efeito. Valores finais de cada clipe saem das tasks 112 a 116, com folha e captura por categoria.
 
 ### Técnicas

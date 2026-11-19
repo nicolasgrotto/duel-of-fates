@@ -1063,3 +1063,16 @@ Folha: `build/inspect/113_force_blunt_sheet.png` (antes e depois, Repulsão, Pux
 | 64.4 | Levar uma Fratura | Os joelhos cedem por baixo |
 | 64.5 | Golpes de lâmina e choque | Iguais aos de antes |
 | 64.6 | Aprovar, pedir ajuste ou recusar | Observação: o corpo desenhado usa os quadros de ataque, os mais próximos dessas poses |
+
+## 65. Controle: frio, preso, mente e dreno (task 114, 24/11/2026)
+
+Folha: `build/inspect/114_control_sheet.png` (antes e depois, Truque Mental, Dreno, Congelar, Estrangular).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 65.1 | Ser congelado (Brasa como rival) | Igual a antes: pose travada e tremor de esforço; com efeitos reduzidos, tremor menor |
+| 65.2 | Ser estrangulado (Sombra como rival) | Igual a antes |
+| 65.3 | Levar o Truque Mental | Cabeça e tronco balançam devagar enquanto durar; mão na cabeça no começo, se estiver livre; a lâmina segue onde estava |
+| 65.4 | Ser drenado | Os ombros caem aos poucos enquanto o rival canaliza e voltam depois |
+| 65.5 | Extração da Singularidade (Soberano) | O corpo fica suspenso e encolhido, não congelado; o efeito e o som de gelo ainda aparecem (pendência registrada) |
+| 65.6 | Aprovar, pedir ajuste ou recusar | |
