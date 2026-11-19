@@ -1050,3 +1050,16 @@ Folha: `build/inspect/112_shock_sheet.png` (antes e depois, Raio tier IV e Tempe
 | 63.5 | Ligar Efeitos reduzidos e repetir | Tremor bem menor, um arco fixo, sem flash |
 | 63.6 | Golpes de lâmina depois do choque | O tranco de lâmina de sempre |
 | 63.7 | Aprovar, pedir ajuste ou recusar | Observação: com o corpo desenhado, os braços aparecem na guarda; braços abertos só com quadro novo (R3) |
+
+## 64. Força e contusão (task 113, 24/11/2026)
+
+Folha: `build/inspect/113_force_blunt_sheet.png` (antes e depois, Repulsão, Puxão, Arremesso e Fratura).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 64.1 | Levar uma Repulsão (Guardião ou Bastião como rival) | O corpo é levado para trás com braços e lâmina ficando para trás; o rolamento vem depois do empurrão |
+| 64.2 | Levar um Puxão (Sombra como rival) | O corpo vai para a frente, braços estendidos para quem puxa |
+| 64.3 | Levar pedras do Arremesso | O tronco dobra para a frente e recupera pesado |
+| 64.4 | Levar uma Fratura | Os joelhos cedem por baixo |
+| 64.5 | Golpes de lâmina e choque | Iguais aos de antes |
+| 64.6 | Aprovar, pedir ajuste ou recusar | Observação: o corpo desenhado usa os quadros de ataque, os mais próximos dessas poses |

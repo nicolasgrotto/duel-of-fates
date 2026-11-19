@@ -379,6 +379,8 @@ Bloqueios (`BLOCK`, `POWER_BLOCKED`, `BOLT_BLOCKED`) ficam com o recuo de guarda
 
 **Choque implementado (task 112):** o corpo desenhado usa o quadro de **guarda** durante o choque (o clipe declara a categoria, C3), porque a pose ereta e rígida fica perto dele e longe do quadro `hit`; por isso, com quadro desenhado, os braços aparecem na posição de guarda e não abertos como no protótipo. A leitura vem do corpo ereto e parado, do tremor fino e dos arcos elétricos. Braços travados e abertos dependem de quadro novo por personagem (R3, tasks 117 e 118).
 
+**Força e contusão implementadas (task 113):** a Repulsão leva o corpo para trás com braços e lâmina ficando para trás, o Puxão o leva para a frente com os braços estendidos para quem puxa, as pedras dobram o tronco e a Fratura dobra os joelhos. O corpo desenhado usa os quadros de **ataque**, os mais próximos dessas poses (o quadro `hit` é o do tranco para trás); o rolamento da Repulsão vem depois do empurrão.
+
 **Folha de silhuetas:** `build/inspect/109_reaction_sheet.png` (P6: Guardião, Sombra, Bastião, Forja, Vespa e Garça × guarda e as 13 categorias), com poses-chave de um protótipo fora do jogo (`build/t109_poses.gd`, `build/t109_sheet.py`), sem som nem efeito. Valores finais de cada clipe saem das tasks 112 a 116, com folha e captura por categoria.
 
 ### Técnicas
