@@ -328,7 +328,7 @@ Personagens com o mesmo jeito de lutar compartilham a base de animação.
 | Guarda | lâmina quase vertical à frente do corpo, mãos adiantadas, base baixa |
 | Esquiva | corpo baixo e inclinado na direção da esquiva; rolamentos e saltos curtos conforme o personagem |
 | Esquiva de precisão | inclinação breve para trás, joelhos baixos, recuo mínimo; varia a cada sucesso seguido. Entra em 3 ticks, recolhe a lâmina para perto do corpo e a ergue, segura no sucesso e volta à guarda suavemente |
-| Atingido | tronco joga para trás, lâmina cai |
+| Atingido | tronco joga para trás, lâmina cai (só golpe de lâmina; os outros impactos têm reação própria, ver "Reações a impacto") |
 | Desequilibrado | tronco aberto, lâmina tremulando, base desfeita |
 | Atordoado | corpo curvado, lâmina apontando para o chão, balanço lento |
 | Morto | cai para trás e a lâmina apaga |
@@ -337,6 +337,47 @@ Personagens com o mesmo jeito de lutar compartilham a base de animação.
 | Invocar | lâmina baixa ao lado, mão livre erguida ao céu |
 | Estrangular | quem segura: mão estendida e firme; vítima: erguida, mãos no pescoço, pernas pendendo, lâmina caída |
 | Congelado | parado na pose do instante, dentro da casca de gelo de energia |
+
+### Reações a impacto (plano 05, task 109)
+
+Cada tipo de impacto move o corpo de um jeito próprio, legível em silhueta, sem som e sem efeito. A linha "Atingido" da tabela acima passa a ser só a categoria `blade`. As reações são dados (clipes aditivos sobre a pose do momento, plano 05 §3), nunca regra: a simulação decide estado, duração e posição, e o clipe estica para caber nesse tempo. Decisões R1–R5 aprovadas pelo autor em 20/11/2026.
+
+**Tempos de referência (todas as categorias):** entrada até 2 ticks no impacto (até 4 nos sustentados); sustentação esticada para a duração do estado na simulação; saída até 6 ticks depois que o estado acaba, nunca antes. Impactos repetidos (pulsos do Raio, raios da Tempestade, Dreno) não recomeçam o tranco: o corpo segura a pose e o pulso vira um acento pequeno.
+
+| Categoria | Origem | Natureza do movimento | Silhueta-chave |
+| --- | --- | --- | --- |
+| `blade` | golpe de lâmina | tranco mais contido que o de hoje: o rápido sacode tronco e cabeça; o forte dá o passo atrás; a linha do corte decide o eixo (de cima afunda, de baixo ergue o queixo, estocada empurra o quadril) | tronco para trás, lâmina baixa à frente |
+| `bolt` | disparo | golpe pontual: o ombro atingido torce para trás, a mão livre vai ao ponto, o corpo quase não sai do lugar | mão aberta no ombro, tronco torcido |
+| `shock` | Raio, raios da Tempestade | corpo rígido e ereto, braços travados e abertos, dedos esticados, tremor fino e rápido de pouca amplitude, joelhos cedendo aos poucos; ao soltar, um afrouxar curto | ereto, braços abertos para os dois lados, joelhos dobrando |
+| `force` | Repulsão, Repulsão Suprema, Puxão | corpo levado inteiro na direção do empurrão, pés arrastando, braços para trás (para a frente no Puxão); o rolamento de hoje é o fim do clipe | inclinado para trás, lâmina arrastada atrás |
+| `blunt` | Arremesso, Telecinese em Massa, Fratura, Arsenal | contusão: dobra no ponto do impacto (tronco; pernas na Fratura), perde o equilíbrio e se recupera pesado | dobrado para a frente, lâmina baixa |
+| `cold` | Congelar | travado no meio do movimento, tremor de esforço, sem tranco | pose do instante (lâmina erguida, passo no meio) |
+| `held` | Estrangular, Extração, Singularidade | erguido, mãos no pescoço, pés pendurados; na Extração, suspenso e encolhido | vertical, mãos no pescoço, pés fora do chão |
+| `mind` | Truque Mental | no impacto, mão na cabeça; depois, por cima do que ele fizer (está livre), cabeça balançando devagar e ombros desalinhados | mão na cabeça, cabeça caída de lado |
+| `drain` | Dreno ativo | por cima do que ele fizer (está livre): ombros caindo aos poucos, guarda um pouco mais baixa | ombros e guarda baixos |
+| `clash` | choque de lâminas, fim de disputa | rebote: lâmina jogada para cima e para trás, meio passo atrás | lâmina alta atrás da cabeça |
+| `shove` | empurrão de ombro sofrido | cambaleio para trás com os braços abertos (o de hoje) | base desfeita, braços abertos |
+| `parry_recoil` | parry perfeito e resposta sofridos | desequilíbrio para trás com a lâmina jogada para fora, aberto para a punição | lâmina para trás na horizontal, peito aberto |
+| `guard_break` | quebra de guarda | o atordoamento de hoje com o acento da quebra | curvado, lâmina para o chão |
+
+Bloqueios (`BLOCK`, `POWER_BLOCKED`, `BOLT_BLOCKED`) ficam com o recuo de guarda atual na primeira leva; reação na guarda por categoria vem depois da task 119 (R5).
+
+**Por família** (o jeito do corpo, em todas as categorias):
+
+- **Guardião**: o padrão.
+- **Colosso** (Bastião, Forja): firma os pés e encolhe; metade da inclinação e do recuo, base mais larga e mais baixa; no choque trava agachado; na força arrasta sem cair.
+- **Dançarina** (Garça) e **Vespa**: giram para fora do golpe; a força vira meia-volta e a contusão um rolamento curto.
+- **Agressor** (Sombra, Sombra Desperta): cede para a frente, de dentes cerrados, em vez de ser jogado para trás.
+- **Esgrimista** (Espelho, Haste, Soberano): mantém a linha da lâmina; o corpo reage, a lâmina quase não sai do lugar.
+- **Golpeador** (Brasa, Eco): encolhe e devolve o peso para baixo, pronto para subir no contra.
+- **Ceifador**: apoia no bastão.
+- **Versáteis** (Corsária, Lince): o padrão até a task 116 decidir se pedem jeito próprio.
+
+**Por personagem** (só onde muda a leitura de quem ele é, R2): Sombra Desperta quase não cede (metade da escala, tremor contido, máscara sempre presente); Bastião e Forja com o tremor do choque mais grave (lento e largo); Ancião com a recuperação mais lenta; Garça com a meia-volta mais longa.
+
+**Regras de qualidade** (plano 05 §4): nada de estalo entre ticks (até 8° de inclinação, 45° de lâmina e 12 px de mão fora do impacto); máscara, capuz e peças de cobertura presentes em 100% dos ticks; corpo desenhado com a categoria de quadro que o clipe declara, sem duas representações.
+
+**Folha de silhuetas:** `build/inspect/109_reaction_sheet.png` (P6: Guardião, Sombra, Bastião, Forja, Vespa e Garça × guarda e as 13 categorias), com poses-chave de um protótipo fora do jogo (`build/t109_poses.gd`, `build/t109_sheet.py`), sem som nem efeito. Valores finais de cada clipe saem das tasks 112 a 116, com folha e captura por categoria.
 
 ### Técnicas
 

@@ -205,6 +205,28 @@ Propulsão: chama curta em 3 degraus na cor de menu_blade_b e rastro de pontos d
 
 Task 14: leque de linhas tracejadas acompanha os dados da arma durante a preparação; míssil mantém corpo, rastro e alvo no F3. Interceptação usa faísca curta do casco. Gerador/torre/motor destruído usa a explosão existente; a espinha do casco permanece enquanto outras seções vivem. Troca de fase anuncia texto e muda o contorno do núcleo, sem câmera lenta, tremor ou flash global. Efeitos reduzidos preservam avisos, míssil e estado aberto/fechado. HUD e VFX leem regras, nunca abrem o ponto fraco.
 
+## Reações a impacto: efeito no corpo (plano 05, task 109)
+
+O corpo reage pelo clipe da categoria (design/ART_DIRECTION.md, "Reações a impacto"); os efeitos continuam no `PowerView`, no `DebrisLayer` e no áudio, reagindo aos eventos, nunca ao clipe. Nenhum efeito novo precisa de asset: tudo em formas e partículas, com receita no `PowerVfxConfig`/`EffectsConfig`.
+
+| Categoria | Já existe | Falta |
+| --- | --- | --- |
+| `blade` | faíscas, hit flash, hit stop, tremor | nada |
+| `bolt` | faíscas do disparo no ponto | marca curta de calor no ombro atingido (2–3 px, some em degraus) |
+| `shock` | feixes do Raio até o corpo, flash no atingido a cada pulso | **arcos elétricos percorrendo o corpo** (R4): 2–4 arcos curtos e quebrados correndo do ponto de chegada pelos braços e pernas, redesenhados a cada pulso, na cor do tier; somem em 3 degraus ao soltar. O flash por pulso passa a ser um acento menor (o arco já lê o pulso) |
+| `force` | onda da Repulsão, bola do Puxão, poeira | riscos de arrasto no chão sob os pés enquanto o corpo é levado |
+| `blunt` | fragmentos e poeira do impacto | uma lufada de poeira na altura do ponto dobrado (tronco ou pernas) |
+| `cold` | ondulação, fios verticais, partículas suspensas, tremor (no `FighterView`) | nada; o tremor passa para o clipe (task 114) sem mudar o desenho |
+| `held` | brilho no pescoço, poeira na soltura | nada |
+| `mind` | anéis elípticos sobre a cabeça | nada |
+| `drain` | fio de partículas do alvo à mão | nada |
+| `clash` | faíscas nas duas cores, anel de contato | nada |
+| `shove` | poeira do empurrão | nada |
+| `parry_recoil` | faíscas do parry perfeito, estrela | nada |
+| `guard_break` | faíscas e flash da quebra | nada |
+
+**Efeitos reduzidos:** tremor de reação a 25% da amplitude (o do choque e o do frio), arcos do choque sem redesenho por pulso (um arco fixo que some), sem flash por pulso; riscos de arrasto e lufadas de poeira desligados. A silhueta do corpo continua a mesma: a leitura não depende do efeito.
+
 ## Efeitos reduzidos
 
 Opção de acessibilidade: tremor e punch-in a 25%, flash e hit flash desligados, menos partículas, sem flicker da lâmina, halo e glow de tela a 60%. Hit stop, câmera lenta e dessaturação continuam (não piscam nem tremem).

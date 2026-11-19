@@ -188,6 +188,8 @@ As tasks 92–96 (simulação) não se cruzam com esta fila em arquivo. Com o pl
 
 **Decisão do autor (20/11/2026):** R1 a R5 aprovadas conforme a recomendação.
 
+**Task 109 (22/11/2026):** catálogo registrado em design/ART_DIRECTION.md ("Reações a impacto": 13 categorias, tempos de referência, famílias e identidades por personagem) e design/VFX.md ("Reações a impacto: efeito no corpo", com os arcos do choque da R4 e a receita de efeitos reduzidos). Folha de silhuetas `build/inspect/109_reaction_sheet.png` (P6 × guarda e 13 categorias), poses-chave de protótipo fora do jogo. Na família, Golpeador (Brasa, Eco) e Versáteis (Corsária, Lince), que a §3.4 não citava, entram como "encolhe e devolve o peso para baixo" e "padrão até a 116".
+
 ## 9. Riscos
 
 - **Manequim nas poses novas:** o maior risco; mitigado pelo clipe declarar a categoria, pela medida por categoria e por ajustar o clipe ao quadro antes de pedir quadro novo.
