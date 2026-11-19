@@ -60,6 +60,8 @@ var _bolt: ReactionClip
 var _mind_time: float = -1.0
 var _drain_weight: float = 0.0
 var _drained: bool = false
+var overlay_crouch: float = 0.0
+var overlay_lean: float = 0.0
 var _freeze_time: float = 0.0
 
 
@@ -375,22 +377,23 @@ func suspend(pose: RigPose) -> Vector2:
 	return Vector2(key.crouch, key.lean)
 
 
-func overlay(fighter: FighterState, opponent: FighterState, pose: RigPose, crouch: float, lean: float) -> Vector2:
+func overlay(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void:
+	overlay_crouch = 0.0
+	overlay_lean = 0.0
 	_drained = opponent != null and opponent.state == FighterState.State.CHANNELING and opponent.power != null and _category_of(opponent.power) == DRAIN
 	if fighter.twisted_ticks <= 0:
 		_mind_time = -1.0
 	if _mind_time >= 0.0:
 		var sway: float = sin(_mind_time * TAU * _mind.rate)
-		lean += sway * _mind.key.lean
+		overlay_lean += sway * _mind.key.lean
 		head_snap += sway * _mind.key.head
 		if _mind_time < _mind.duration and fighter.is_free():
 			pose.off_hand = _mind.key.off_hand
 			pose.open_hand = _mind.key.open_hand
 	if _drain_weight > 0.0:
-		crouch += _drain.key.crouch * _drain_weight
-		lean += _drain.key.lean * _drain_weight
+		overlay_crouch += _drain.key.crouch * _drain_weight
+		overlay_lean += _drain.key.lean * _drain_weight
 		head_snap += _drain.key.head * _drain_weight
-	return Vector2(crouch, lean)
 
 
 func overlaying() -> bool:

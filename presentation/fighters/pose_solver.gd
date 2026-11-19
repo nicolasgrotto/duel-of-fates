@@ -364,9 +364,11 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 	if fighter.is_alive() and (reactions.overlaying() or opponent.state == FighterState.State.CHANNELING):
 		var head_before: float = reactions.head_snap
 		reactions.head_snap = _head_snap
-		var layered: Vector2 = reactions.overlay(fighter, opponent, pose, crouch, lean)
-		crouch = layered.x
-		lean = layered.y
+		reactions.overlay(fighter, opponent, pose)
+		if reactions.overlay_crouch != 0.0:
+			crouch += reactions.overlay_crouch
+		if reactions.overlay_lean != 0.0:
+			lean += reactions.overlay_lean
 		_head_snap = reactions.head_snap
 		reactions.head_snap = head_before
 	if fighter.singularity_throw_ticks > 0 and fighter.is_alive():
