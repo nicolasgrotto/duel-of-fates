@@ -19,6 +19,7 @@ const HILT_DROP_TOSS: Vector2 = Vector2(70.0, -260.0)
 const TRAVEL_DEPTH: int = -1
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
 const POWER_VFX: PowerVfxConfig = preload("res://data/balance/power_vfx_config.tres")
+const IMPACTS: ImpactTable = preload("res://data/impacts/impact_table.tres")
 const TREMOR_PATTERN: PackedFloat32Array = [1.0, -1.0, 0.0, 1.0, -1.0, -1.0, 1.0, 0.0, -1.0, 1.0, 1.0, -1.0]
 const CHEST_GLOW_DROP: float = 0.3
 
@@ -38,6 +39,7 @@ var _emitter_left: float = 0.0
 var _light: PointLight2D
 var _second_light: PointLight2D
 var _solver: PoseSolver = PoseSolver.new()
+var _impact: ImpactReading = ImpactReading.new()
 var _target: RigPose = RigPose.new()
 var _pose: RigPose = RigPose.new()
 var _geometry: WeaponPose = WeaponPose.new()
@@ -203,8 +205,10 @@ func _on_evaded(event: CombatEvent) -> void:
 
 
 func on_event(event: CombatEvent) -> void:
+	_read_impact(event)
 	match event.type:
 		CombatEvent.Type.ROUND_STARTED:
+			_impact.clear()
 			reset_round(true)
 		CombatEvent.Type.PARRY, CombatEvent.Type.PERFECT_PARRY, CombatEvent.Type.RESPONSE:
 			if event.target == fighter.index:
@@ -266,6 +270,15 @@ func on_event(event: CombatEvent) -> void:
 				_start_death(event)
 			elif event.source == fighter.index and show_finishers:
 				_start_cutter_pose(event)
+
+
+func _read_impact(event: CombatEvent) -> void:
+	var tick: int = runner.sim.tick if runner != null and runner.sim != null else -1
+	ImpactClassifier.classify(IMPACTS, event, fighter.index, _struck_from_behind(event), tick, _impact)
+
+
+func impact_reading() -> ImpactReading:
+	return _impact
 
 
 func _struck_from_behind(event: CombatEvent) -> bool:
@@ -644,6 +657,10 @@ func _update_intro() -> void:
 		rig.fade_intro_cloak(ceilf(opacity * effects.fade_steps) / effects.fade_steps)
 	if title:
 		rig.remove_intro_cloak()
+
+
+func impact_debug_line() -> String:
+	return "impact %s  %s  heavy %s  line %s  behind %s  sustained %s  tick %d" % [_impact.id(), CombatEvent.Type.keys()[_impact.event_type].to_lower(), _impact.heavy, MoveData.Cut.keys()[_impact.line].to_lower(), _impact.behind, _impact.sustained, _impact.tick]
 
 
 func finisher_debug_line() -> String:

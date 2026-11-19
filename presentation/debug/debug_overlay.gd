@@ -127,6 +127,7 @@ func _fighter_lines(i: int) -> PackedStringArray:
 		if fighter.state == FighterState.State.BLOCKING:
 			lines.append_array(views[i].guard_debug_lines())
 		lines.append(views[i].finisher_debug_line())
+		lines.append(views[i].impact_debug_line())
 	if runner != null and i < runner.controllers.size():
 		var intent: Intent = runner.intents[i]
 		lines.append("intent move %d  held %s  pressed %s" % [intent.move_x, _bits(intent.held), _bits(intent.pressed)])

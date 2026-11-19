@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="ImpactTable" format=3]
+
+[ext_resource type="Resource" path="res://data/impacts/blade.tres" id="1_m8o0q"]
+[ext_resource type="Script" path="res://data/impact_kind.gd" id="2_jg1bp"]
+[ext_resource type="Resource" path="res://data/impacts/bolt.tres" id="3_djhoy"]
+[ext_resource type="Resource" path="res://data/impacts/guard_break.tres" id="4_xvbmi"]
+[ext_resource type="Resource" path="res://data/impacts/clash.tres" id="5_hfby6"]
+[ext_resource type="Resource" path="res://data/impacts/shove.tres" id="6_45l05"]
+[ext_resource type="Resource" path="res://data/impacts/parry_recoil.tres" id="7_ntfts"]
+[ext_resource type="Resource" path="res://data/impacts/shock.tres" id="8_qkg3h"]
+[ext_resource type="Resource" path="res://data/impacts/force.tres" id="9_k3aji"]
+[ext_resource type="Resource" path="res://data/impacts/blunt.tres" id="10_xfaxt"]
+[ext_resource type="Resource" path="res://data/impacts/cold.tres" id="11_ed4v3"]
+[ext_resource type="Resource" path="res://data/impacts/held.tres" id="12_d0el0"]
+[ext_resource type="Resource" path="res://data/impacts/mind.tres" id="13_5yhta"]
+[ext_resource type="Resource" path="res://data/impacts/drain.tres" id="14_sd45l"]
+[ext_resource type="Script" path="res://data/impact_table.gd" id="15_3j1o0"]
+
+[resource]
+script = ExtResource("15_3j1o0")
+blade = ExtResource("1_m8o0q")
+by_event = Dictionary[int, ExtResource("2_jg1bp")]({
+1: ExtResource("1_m8o0q"),
+3: ExtResource("4_xvbmi"),
+5: ExtResource("7_ntfts"),
+6: ExtResource("5_hfby6"),
+9: ExtResource("5_hfby6"),
+10: ExtResource("6_45l05"),
+13: ExtResource("7_ntfts"),
+29: ExtResource("5_hfby6"),
+42: ExtResource("5_hfby6"),
+43: ExtResource("6_45l05"),
+44: ExtResource("3_djhoy")
+})
+by_power = Dictionary[int, ExtResource("2_jg1bp")]({
+0: ExtResource("9_k3aji"),
+1: ExtResource("9_k3aji"),
+2: ExtResource("10_xfaxt"),
+3: ExtResource("13_5yhta"),
+4: ExtResource("9_k3aji"),
+5: ExtResource("10_xfaxt"),
+11: ExtResource("10_xfaxt"),
+13: ExtResource("8_qkg3h"),
+14: ExtResource("12_d0el0"),
+15: ExtResource("11_ed4v3"),
+16: ExtResource("8_qkg3h"),
+18: ExtResource("14_sd45l"),
+19: ExtResource("10_xfaxt"),
+21: ExtResource("12_d0el0")
+})
+by_technique = Dictionary[int, ExtResource("2_jg1bp")]({
+9: ExtResource("3_djhoy")
+})
+source_reacts = Array[int]([5, 13])
+both_react = Array[int]([6, 29])
+silent_powers = Array[int]([6, 7, 8, 9, 10, 12, 17, 20])
