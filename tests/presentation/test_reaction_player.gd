@@ -225,3 +225,9 @@ func test_tumble_waits_for_the_force_clip() -> void:
 	solver.solve(fighter, fighter, pose)
 	solver.advance(1.0 / 60.0)
 	assert_lt(solver.reactions.tumble_left, start)
+
+
+func test_fencers_keep_the_blade_line_when_struck() -> void:
+	var solver: PoseSolver = _solver(&"mirror")
+	assert_true(solver.reactions.clip_for(&"blunt").holds_guard)
+	assert_false(_solver(&"guardian").reactions.clip_for(&"blunt").holds_guard)

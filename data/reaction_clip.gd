@@ -10,6 +10,7 @@ enum Layer { STATE, OVERLAY }
 @export var policy: Policy = Policy.RESTART
 @export var layer: Layer = Layer.STATE
 @export var frame_category: StringName = &"hit"
+@export var holds_guard: bool = false
 @export var key: ReactionKey
 @export var swing: ReactionKey
 @export var rebound: ReactionKey

@@ -212,10 +212,11 @@ func posed(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip:
 	var key: ReactionKey = _posing.key
 	var weight: float = _envelope(fighter, _posing)
 	_holding_tumble = _posing == _force
-	pose.grip = guard_grip.lerp(key.grip, weight)
+	if not _posing.holds_guard:
+		pose.grip = guard_grip.lerp(key.grip, weight)
+		pose.blade_angle = lerpf(guard_angle, key.blade, weight)
 	pose.off_hand = PoseSolver.RELAXED_HAND.lerp(key.off_hand, weight)
 	pose.open_hand = key.open_hand and weight > 0.5
-	pose.blade_angle = lerpf(guard_angle, key.blade, weight)
 	pose.front_foot += key.front_foot * weight
 	pose.back_foot += key.back_foot * weight
 	head_snap = key.head * weight
