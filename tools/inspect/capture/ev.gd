@@ -26,8 +26,13 @@ const REPULSE: PowerData = preload("res://data/powers/repulse.tres")
 const PULL: PowerData = preload("res://data/powers/pull.tres")
 const THROW: PowerData = preload("res://data/powers/throw.tres")
 const FRACTURE: PowerData = preload("res://data/powers/fracture.tres")
+const FREEZE: PowerData = preload("res://data/powers/freeze.tres")
+const CHOKE: PowerData = preload("res://data/powers/choke.tres")
+const MIND_TWIST: PowerData = preload("res://data/powers/mind_twist.tres")
+const DRAIN: PowerData = preload("res://data/powers/drain.tres")
 const LOW_FLOW: int = 3
 const SHOCK_TICK: int = 55
+const OVERLAY_TICK: int = 70
 
 static var only: PackedStringArray = []
 const HIGH_FLOW: int = 10
@@ -106,6 +111,10 @@ func scenarios(hero: CharacterData, rival: CharacterData) -> Array[Dictionary]:
 		_scenario("hit_pull", 260.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_pull": _settled("STAGGERED", 8)}, _rival_power(PULL, HIGH_FLOW)),
 		_scenario("hit_throw", 300.0, 140, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_throw": _settled("HIT", 6)}, _rival_power(THROW, HIGH_FLOW)),
 		_scenario("hit_fracture", 200.0, 160, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_fracture": _settled("STAGGERED", 8)}, _rival_power(FRACTURE, HIGH_FLOW)),
+		_scenario("hit_freeze", 150.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_freeze": _settled("HELD", 8)}, _rival_power(FREEZE, HIGH_FLOW)),
+		_scenario("hit_choke", 60.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 80)], {"hit_choke": _settled("HELD", 20)}, _rival_power(CHOKE, HIGH_FLOW, LOW_FLOW)),
+		_scenario("hit_mind", 150.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_mind": _state_from("IDLE", OVERLAY_TICK)}, _rival_power(MIND_TWIST, HIGH_FLOW)),
+		_scenario("hit_drain", 150.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 80)], {"hit_drain": _state_from("IDLE", OVERLAY_TICK)}, _rival_power(DRAIN, HIGH_FLOW)),
 		_finisher("finisher_executor", [_cue(HERO, LEAD_IN, Intent.Command.HEAVY)], RIVAL, func(row: Dictionary) -> bool: return row["rival"] == "DEAD" and row["rival_finisher"] != "NONE"),
 		_finisher("finisher_victim", [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], HERO, func(row: Dictionary) -> bool: return row["state"] == "DEAD" and row["finisher"] != "NONE"),
 	]
@@ -123,11 +132,11 @@ func _both_flow(level: int) -> Callable:
 		sim.fighters[RIVAL].flow = 100.0
 
 
-func _rival_power(power: PowerData, level: int) -> Callable:
+func _rival_power(power: PowerData, level: int, hero_level: int = -1) -> Callable:
 	return func(sim: MatchSimulation) -> void:
 		sim.fighters[RIVAL].powers[0] = power
-		for fighter in sim.fighters:
-			fighter.set_flow_level(level, COMBAT)
+		sim.fighters[RIVAL].set_flow_level(level, COMBAT)
+		sim.fighters[HERO].set_flow_level(level if hero_level < 0 else hero_level, COMBAT)
 		sim.fighters[RIVAL].flow = 100.0
 
 
