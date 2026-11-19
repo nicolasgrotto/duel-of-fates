@@ -14,6 +14,10 @@ const TUMBLE: StringName = &"tumble"
 const FORCE_TOWARD: StringName = &"force_toward"
 const BLUNT: StringName = &"blunt"
 const BLUNT_LOW: StringName = &"blunt_low"
+const HELD_SUSPENDED: StringName = &"held_suspended"
+const MIND: StringName = &"mind"
+const DRAIN: StringName = &"drain"
+const IMPACTS: ImpactTable = preload("res://data/impacts/impact_table.tres")
 
 var reactions: ReactionSet = DEFAULT_SET
 var profiled: bool = false
@@ -48,6 +52,12 @@ var _blunt_low: ReactionClip
 var _posing: ReactionClip
 var _holding_tumble: bool = false
 var clip_time: float = 0.0
+var _extraction: ReactionClip
+var _mind: ReactionClip
+var _drain: ReactionClip
+var _mind_time: float = -1.0
+var _drain_weight: float = 0.0
+var _drained: bool = false
 var _freeze_time: float = 0.0
 
 
@@ -65,6 +75,9 @@ func setup(motion_family: MotionFamily) -> void:
 	_pull = clip_for(FORCE_TOWARD)
 	_blunt = clip_for(BLUNT)
 	_blunt_low = clip_for(BLUNT_LOW)
+	_extraction = clip_for(HELD_SUSPENDED)
+	_mind = clip_for(MIND)
+	_drain = clip_for(DRAIN)
 	_tremor = clip_for(COLD)
 	_shock = clip_for(SHOCK)
 
@@ -81,6 +94,8 @@ func read(reading: ImpactReading) -> void:
 	if category == SHOCK:
 		release_left = 0.0
 	_posing = _pose_clip(reading)
+	if category == MIND:
+		_mind_time = 0.0
 	clip_time = 0.0
 
 
@@ -118,6 +133,10 @@ func advance(delta: float) -> void:
 		tumble_left = maxf(tumble_left - delta, 0.0)
 	if _posing != null:
 		clip_time += delta
+	if _mind_time >= 0.0:
+		_mind_time += delta
+	var drain_step: float = delta / (_drain.entry if _drained else _drain.release)
+	_drain_weight = clampf(_drain_weight + (drain_step if _drained else -drain_step), 0.0, 1.0)
 	break_left = maxf(break_left - delta, 0.0)
 	release_left = maxf(release_left - delta, 0.0)
 	if _shocking:
@@ -330,10 +349,57 @@ func recoil_shift(shift: float) -> float:
 	return shift + _rebound.key.shift * recoil
 
 
+func frozen(fighter: FighterState) -> bool:
+	return fighter.state == FighterState.State.HELD and not fighter.held_by_choke and category != HELD
+
+
+func suspended(fighter: FighterState) -> bool:
+	return fighter.state == FighterState.State.HELD and not fighter.held_by_choke and category == HELD
+
+
+func suspend(pose: RigPose) -> Vector2:
+	var key: ReactionKey = _extraction.key
+	pose.grip = key.grip
+	pose.off_hand = key.off_hand
+	pose.open_hand = key.open_hand
+	pose.blade_angle = key.blade
+	pose.front_foot = key.front_foot
+	pose.back_foot = key.back_foot
+	head_snap = key.head
+	return Vector2(key.crouch, key.lean)
+
+
+func overlay(fighter: FighterState, opponent: FighterState, pose: RigPose, crouch: float, lean: float) -> Vector2:
+	_drained = opponent != null and opponent.state == FighterState.State.CHANNELING and opponent.power != null and _category_of(opponent.power) == DRAIN
+	if fighter.twisted_ticks <= 0:
+		_mind_time = -1.0
+	if _mind_time >= 0.0:
+		var sway: float = sin(_mind_time * TAU * _mind.rate)
+		lean += sway * _mind.key.lean
+		head_snap += sway * _mind.key.head
+		if _mind_time < _mind.duration and fighter.is_free():
+			pose.off_hand = _mind.key.off_hand
+			pose.open_hand = _mind.key.open_hand
+	if _drain_weight > 0.0:
+		crouch += _drain.key.crouch * _drain_weight
+		lean += _drain.key.lean * _drain_weight
+		head_snap += _drain.key.head * _drain_weight
+	return Vector2(crouch, lean)
+
+
+func overlaying() -> bool:
+	return _mind_time >= 0.0 or _drain_weight > 0.0 or _drained
+
+
+static func _category_of(power: PowerData) -> StringName:
+	var kind: ImpactKind = IMPACTS.by_power.get(power.kind)
+	return kind.id if kind != null else &""
+
+
 func freeze_shake(fighter: FighterState, delta: float) -> float:
-	var frozen: bool = fighter.state == FighterState.State.HELD and not fighter.held_by_choke
-	_freeze_time = _freeze_time + delta if frozen else 0.0
-	return tremor_at(_tremor, _freeze_time) if frozen else 0.0
+	var is_frozen: bool = frozen(fighter)
+	_freeze_time = _freeze_time + delta if is_frozen else 0.0
+	return tremor_at(_tremor, _freeze_time) * tremor_scale if is_frozen else 0.0
 
 
 static func tremor_at(clip: ReactionClip, time: float) -> float:

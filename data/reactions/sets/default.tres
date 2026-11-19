@@ -13,6 +13,9 @@
 [ext_resource type="Resource" path="res://data/reactions/clips/pull.tres" id="12_pull"]
 [ext_resource type="Resource" path="res://data/reactions/clips/blunt.tres" id="13_blunt"]
 [ext_resource type="Resource" path="res://data/reactions/clips/blunt_low.tres" id="14_blunt_low"]
+[ext_resource type="Resource" path="res://data/reactions/clips/extraction.tres" id="15_extraction"]
+[ext_resource type="Resource" path="res://data/reactions/clips/mind.tres" id="16_mind"]
+[ext_resource type="Resource" path="res://data/reactions/clips/drain.tres" id="17_drain"]
 [ext_resource type="Script" path="res://data/reaction_set.gd" id="9_5qvsv"]
 
 [resource]
@@ -29,6 +32,9 @@ clips = Dictionary[StringName, ExtResource("1_e6cx1")]({
 &"guard_break": ExtResource("4_2i04r"),
 &"shock": ExtResource("10_shock"),
 &"held": ExtResource("5_1nlo6"),
+&"held_suspended": ExtResource("15_extraction"),
+&"mind": ExtResource("16_mind"),
+&"drain": ExtResource("17_drain"),
 &"parry_recoil": ExtResource("3_2rikr"),
 &"shove": ExtResource("3_2rikr")
 })

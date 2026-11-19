@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_key"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="Resource_key"]
+script = ExtResource("1_key")
+lean = 4.0
+crouch = 3.0
+head = 0.1
+
+[resource]
+script = ExtResource("2_clip")
+id = &"drain"
+shape = 8
+layer = 1
+key = SubResource("Resource_key")
+policy = 1
+entry = 0.6
+release = 0.25

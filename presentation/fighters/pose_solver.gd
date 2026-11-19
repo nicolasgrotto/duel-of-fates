@@ -354,8 +354,21 @@ func solve(fighter: FighterState, opponent: FighterState, pose: RigPose) -> void
 		FighterState.State.HELD:
 			if fighter.held_by_choke:
 				lean = reactions.hold(pose)
+			elif reactions.suspended(fighter):
+				var suspended: Vector2 = reactions.suspend(pose)
+				crouch += suspended.x
+				lean = suspended.y
+				_head_snap = reactions.head_snap
 	if reactions.releasing() and not reactions.shocked(fighter):
 		crouch = reactions.release(crouch)
+	if fighter.is_alive() and (reactions.overlaying() or opponent.state == FighterState.State.CHANNELING):
+		var head_before: float = reactions.head_snap
+		reactions.head_snap = _head_snap
+		var layered: Vector2 = reactions.overlay(fighter, opponent, pose, crouch, lean)
+		crouch = layered.x
+		lean = layered.y
+		_head_snap = reactions.head_snap
+		reactions.head_snap = head_before
 	if fighter.singularity_throw_ticks > 0 and fighter.is_alive():
 		pose.off_hand = PULL_CLAW_HAND
 		pose.open_hand = false

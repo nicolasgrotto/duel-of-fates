@@ -509,7 +509,7 @@ func _process(delta: float) -> void:
 	var alpha: float = runner.alpha if runner != null else 1.0
 	var clock: float = presentation_delta(delta, runner)
 	var shake: float = 0.0
-	var frozen: bool = fighter.state == FighterState.State.HELD and not fighter.held_by_choke
+	var frozen: bool = _solver.reactions.frozen(fighter)
 	if fighter.freeze_ticks > 0 and fighter.state == FighterState.State.HIT:
 		shake = randf_range(-HIT_SHAKE, HIT_SHAKE)
 	var tremor: float = _solver.reactions.freeze_shake(fighter, delta)

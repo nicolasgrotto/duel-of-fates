@@ -231,3 +231,46 @@ func test_fencers_keep_the_blade_line_when_struck() -> void:
 	var solver: PoseSolver = _solver(&"mirror")
 	assert_true(solver.reactions.clip_for(&"blunt").holds_guard)
 	assert_false(_solver(&"guardian").reactions.clip_for(&"blunt").holds_guard)
+
+
+func test_freeze_locks_but_extraction_is_posed() -> void:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	fighter.state = FighterState.State.HELD
+	fighter.held_by_choke = false
+	solver.reactions.read(_reading(&"cold"))
+	assert_true(solver.reactions.frozen(fighter))
+	solver.reactions.read(_reading(&"held"))
+	assert_false(solver.reactions.frozen(fighter))
+	assert_true(solver.reactions.suspended(fighter))
+
+
+func _overlay_run(id: StringName, setup: Callable) -> Array[RigPose]:
+	var solver: PoseSolver = _solver(&"guardian")
+	var fighter: FighterState = _fighter(&"guardian")
+	var opponent: FighterState = _fighter(&"shadow")
+	fighter.state = FighterState.State.IDLE
+	setup.call(fighter, opponent)
+	var plain: RigPose = RigPose.new()
+	solver.solve(fighter, FighterState.new(), plain)
+	if id != &"":
+		solver.reactions.read(_reading(id))
+	var layered: RigPose = RigPose.new()
+	for tick in 40:
+		solver.advance(1.0 / 60.0)
+		solver.solve(fighter, opponent, layered)
+	return [plain, layered]
+
+
+func test_mind_overlay_moves_the_head_but_not_the_blade() -> void:
+	var poses: Array[RigPose] = _overlay_run(&"mind", func(fighter: FighterState, _opponent: FighterState) -> void: fighter.twisted_ticks = 120)
+	assert_ne(poses[1].head_angle, poses[0].head_angle)
+	assert_almost(poses[1].blade_angle, poses[0].blade_angle, 6.0)
+
+
+func test_drain_overlay_lowers_the_shoulders_slowly() -> void:
+	var drain: PowerData = load("res://data/powers/drain.tres")
+	var poses: Array[RigPose] = _overlay_run(&"", func(_fighter: FighterState, opponent: FighterState) -> void:
+		opponent.state = FighterState.State.CHANNELING
+		opponent.power = drain)
+	assert_gt(poses[1].pelvis.y, poses[0].pelvis.y)

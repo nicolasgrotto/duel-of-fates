@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_key"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="Resource_key"]
+script = ExtResource("1_key")
+lean = 10.0
+crouch = -4.0
+head = 0.35
+grip = Vector2(10, -26)
+off_hand = Vector2(6, -34)
+open_hand = false
+blade = 110.0
+front_foot = Vector2(6, -16)
+back_foot = Vector2(-2, -12)
+
+[resource]
+script = ExtResource("2_clip")
+id = &"extraction"
+shape = 3
+layer = 0
+key = SubResource("Resource_key")
+policy = 1
+frame_category = &"hit"
