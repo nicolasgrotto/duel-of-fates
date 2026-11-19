@@ -1036,3 +1036,17 @@ Duelo contra a IA no Difícil e no Normal. Os números são da medida IA×IA (GA
 | 62.4 | Jogar com a Brasa (Vida 4) e a Forja (Vida 7) | Aguentam a troca de golpes um pouco mais do que antes |
 | 62.5 | Enfrentar a Sombra no Difícil e no Normal | Mais fraca no Difícil e mais forte no Normal (exceção aceita; distância tratada na task 120) |
 | 62.6 | Garça, Ceifador, Espelho e Vespa na IA | Garça, Ceifador e Espelho alternam mais fortes; a Vespa pressiona um pouco menos |
+
+## 63. Choque elétrico (task 112, 23/11/2026)
+
+Folha: `build/inspect/112_shock_sheet.png` (antes e depois, Raio tier IV e Tempestade, P6).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 63.1 | Levar o Raio da Sombra parado (Duelar, Sombra como rival) | O corpo fica ereto e rígido, a lâmina não cai, tremor fino; não é jogado para trás a cada pulso |
+| 63.2 | Segurar o Raio por todo o tempo | Os joelhos cedem aos poucos; ao soltar, um afrouxar curto e volta à guarda |
+| 63.3 | Olhar o corpo durante o Raio | Arcos curtos percorrem o corpo (2 no tier I, até 4 no tier IV), na cor do tier, e somem logo depois do último pulso |
+| 63.4 | Levar um raio da Tempestade | A mesma reação de choque, curta |
+| 63.5 | Ligar Efeitos reduzidos e repetir | Tremor bem menor, um arco fixo, sem flash |
+| 63.6 | Golpes de lâmina depois do choque | O tranco de lâmina de sempre |
+| 63.7 | Aprovar, pedir ajuste ou recusar | Observação: com o corpo desenhado, os braços aparecem na guarda; braços abertos só com quadro novo (R3) |

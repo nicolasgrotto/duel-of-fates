@@ -213,7 +213,7 @@ O corpo reage pelo clipe da categoria (design/ART_DIRECTION.md, "Reações a imp
 | --- | --- | --- |
 | `blade` | faíscas, hit flash, hit stop, tremor | nada |
 | `bolt` | faíscas do disparo no ponto | marca curta de calor no ombro atingido (2–3 px, some em degraus) |
-| `shock` | feixes do Raio até o corpo, flash no atingido a cada pulso | **arcos elétricos percorrendo o corpo** (R4): 2–4 arcos curtos e quebrados correndo do ponto de chegada pelos braços e pernas, redesenhados a cada pulso, na cor do tier; somem em 3 degraus ao soltar. O flash por pulso passa a ser um acento menor (o arco já lê o pulso) |
+| `shock` | feixes do Raio até o corpo; **arcos elétricos percorrendo o corpo** (R4, task 112): 2 a 4 arcos curtos e quebrados do peito até as mãos, a cabeça e o pé (2 no tier I, 4 no tier III e IV), redesenhados a cada pulso, na cor do tier, somem em 3 degraus 0,2 s depois do último pulso; o flash por pulso virou um acento menor (18 u em vez de 34). Valores no grupo Shock do `PowerVfxConfig` | nada |
 | `force` | onda da Repulsão, bola do Puxão, poeira | riscos de arrasto no chão sob os pés enquanto o corpo é levado |
 | `blunt` | fragmentos e poeira do impacto | uma lufada de poeira na altura do ponto dobrado (tronco ou pernas) |
 | `cold` | ondulação, fios verticais, partículas suspensas, tremor (no `FighterView`) | nada; o tremor passa para o clipe (task 114) sem mudar o desenho |
@@ -225,7 +225,7 @@ O corpo reage pelo clipe da categoria (design/ART_DIRECTION.md, "Reações a imp
 | `parry_recoil` | faíscas do parry perfeito, estrela | nada |
 | `guard_break` | faíscas e flash da quebra | nada |
 
-**Efeitos reduzidos:** tremor de reação a 25% da amplitude (o do choque e o do frio), arcos do choque sem redesenho por pulso (um arco fixo que some), sem flash por pulso; riscos de arrasto e lufadas de poeira desligados. A silhueta do corpo continua a mesma: a leitura não depende do efeito.
+**Efeitos reduzidos:** tremor de reação a 25% da amplitude (o do choque e o do frio), arcos do choque sem redesenho por pulso (um arco fixo que some; implementado na task 112), sem flash por pulso (o flash já some com efeitos reduzidos); riscos de arrasto e lufadas de poeira desligados. A silhueta do corpo continua a mesma: a leitura não depende do efeito.
 
 ## Efeitos reduzidos
 

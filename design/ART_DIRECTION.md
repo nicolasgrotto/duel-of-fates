@@ -377,6 +377,8 @@ Bloqueios (`BLOCK`, `POWER_BLOCKED`, `BOLT_BLOCKED`) ficam com o recuo de guarda
 
 **Regras de qualidade** (plano 05 §4): nada de estalo entre ticks (até 8° de inclinação, 45° de lâmina e 12 px de mão fora do impacto); máscara, capuz e peças de cobertura presentes em 100% dos ticks; corpo desenhado com a categoria de quadro que o clipe declara, sem duas representações.
 
+**Choque implementado (task 112):** o corpo desenhado usa o quadro de **guarda** durante o choque (o clipe declara a categoria, C3), porque a pose ereta e rígida fica perto dele e longe do quadro `hit`; por isso, com quadro desenhado, os braços aparecem na posição de guarda e não abertos como no protótipo. A leitura vem do corpo ereto e parado, do tremor fino e dos arcos elétricos. Braços travados e abertos dependem de quadro novo por personagem (R3, tasks 117 e 118).
+
 **Folha de silhuetas:** `build/inspect/109_reaction_sheet.png` (P6: Guardião, Sombra, Bastião, Forja, Vespa e Garça × guarda e as 13 categorias), com poses-chave de um protótipo fora do jogo (`build/t109_poses.gd`, `build/t109_sheet.py`), sem som nem efeito. Valores finais de cada clipe saem das tasks 112 a 116, com folha e captura por categoria.
 
 ### Técnicas
