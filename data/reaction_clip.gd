@@ -27,4 +27,4 @@ enum Layer { STATE, OVERLAY }
 @export var blade_gain: float = 1.0
 @export var lift: float = 0.0
 @export var amplitude: float = 0.0
-@export var pattern: PackedFloat32Array = PackedFloat32Array()
+@export var pattern: PackedFloat32Array
