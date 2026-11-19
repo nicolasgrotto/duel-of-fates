@@ -57,6 +57,7 @@ func _run() -> void:
 		return
 	var root: String = ProjectSettings.globalize_path(OUTPUT_ROOT.path_join(options["out"]))
 	var sets: PackedStringArray = options["sets"]
+	EV.only = options["only"]
 	var images: Array[Dictionary] = []
 	var live: Dictionary = {}
 	var duels: Dictionary = {}
@@ -181,7 +182,7 @@ func _parse(args: PackedStringArray) -> Dictionary:
 			if not RESOLUTIONS.has(size):
 				return {}
 	var cloth: float = float(values.get("cloth", str(NO_CLOTH_DECLARATION)))
-	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1", "cloth": cloth, "finish": values.get("finish", "split")}
+	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1", "cloth": cloth, "finish": values.get("finish", "split"), "only": PackedStringArray(values["only"].split(",")) if values.has("only") else PackedStringArray()}
 
 
 func _declare_cloth(id: StringName, fraction: float) -> CharacterData:

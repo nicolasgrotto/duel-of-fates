@@ -14,7 +14,7 @@ static func body(stage: Stage) -> Dictionary:
 		if item["group"] != "frame":
 			pieces.append(item["name"])
 	var entry: Dictionary = {
-		"state_category": String(BodyFrameSet.category_for(stage.subject())),
+		"state_category": String(stage.subject_view().rig.body_category),
 		"points": points,
 		"elbow": elbow_branches(points),
 		"pieces": pieces,

@@ -21,6 +21,11 @@ const LOCK_PRESS_EVERY: int = 5
 const LOCK_PRESSES: int = 20
 const DISENGAGE_MARGIN: int = 12
 const COMBAT: CombatConfig = preload("res://data/balance/combat_config.tres")
+const STORM: PowerData = preload("res://data/powers/storm.tres")
+const LOW_FLOW: int = 3
+
+static var only: PackedStringArray = []
+const HIGH_FLOW: int = 10
 const STATES: PackedStringArray = [
 	"guard_idle", "walk_forward", "walk_back", "heavy", "heavy_forward", "heavy_chain", "dash_slash",
 	"aerial_light", "aerial_heavy", "plunge", "jump", "double_jump", "block_light", "block_heavy",
@@ -89,10 +94,31 @@ func scenarios(hero: CharacterData, rival: CharacterData) -> Array[Dictionary]:
 		_scenario("blade_lock", 30.0, 240, _blade_lock_cues(rival_heavy, hero_heavy), {"blade_lock": _state("BLADE_LOCK"), "acrobatic_recovery": func(row: Dictionary) -> bool: return row["tumble"]}),
 		_scenario("disengage", 30.0, 160, _disengage_cues(rival_heavy, hero_heavy), {"disengage": _move(BladeLockConfig.DISENGAGE_MOVE)}),
 		_scenario("cast_power", 150.0, 90, [_cue(HERO, 0, Intent.Command.POWER)], {"cast_power": func(row: Dictionary) -> bool: return row["state"] == "CASTING" or row["state"] == "CHANNELING"}, func(sim: MatchSimulation) -> void: sim.fighters[HERO].flow = 100.0),
+		_scenario("hit_lightning_t1", 150.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 70)], {"hit_lightning_t1": _state("HIT")}, _both_flow(LOW_FLOW)),
+		_scenario("hit_lightning_t4", 150.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 70)], {"hit_lightning_t4": _state("HIT")}, _both_flow(HIGH_FLOW)),
+		_scenario("hit_storm", 120.0, 240, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_storm": _state("STAGGERED")}, _rival_power(STORM, HIGH_FLOW)),
 		_finisher("finisher_executor", [_cue(HERO, LEAD_IN, Intent.Command.HEAVY)], RIVAL, func(row: Dictionary) -> bool: return row["rival"] == "DEAD" and row["rival_finisher"] != "NONE"),
 		_finisher("finisher_victim", [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], HERO, func(row: Dictionary) -> bool: return row["state"] == "DEAD" and row["finisher"] != "NONE"),
 	]
-	return list
+	if only.is_empty():
+		return list
+	var picked: Array[Dictionary] = []
+	picked.assign(list.filter(func(scenario: Dictionary) -> bool: return only.has(scenario["id"])))
+	return picked
+
+
+func _both_flow(level: int) -> Callable:
+	return func(sim: MatchSimulation) -> void:
+		for fighter in sim.fighters:
+			fighter.set_flow_level(level, COMBAT)
+		sim.fighters[RIVAL].flow = 100.0
+
+
+func _rival_power(power: PowerData, level: int) -> Callable:
+	return func(sim: MatchSimulation) -> void:
+		sim.fighters[RIVAL].powers[0] = power
+		sim.fighters[RIVAL].set_flow_level(level, COMBAT)
+		sim.fighters[RIVAL].flow = 100.0
 
 
 func _scenario(id: String, distance: float, ticks: int, cues: Array[ExhibitionCue], states: Dictionary, setup: Callable = Callable(), finishing: bool = false) -> Dictionary:
