@@ -42,7 +42,7 @@ func capture(stage: Stage, hero_id: StringName, folder: String, relative: String
 
 
 func _play(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: String, relative: String) -> Dictionary:
-	await stage.open(hero_id, scenario["distance"], false, scenario["finishing"])
+	await stage.open(hero_id, scenario["distance"], false, scenario["finishing"], scenario.get("rival_id", Stage.RIVAL))
 	var setup: Callable = scenario["setup"]
 	if setup.is_valid():
 		setup.call(stage.screen.sim)

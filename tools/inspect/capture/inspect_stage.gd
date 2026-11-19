@@ -58,7 +58,7 @@ func _init(scene_tree: SceneTree, light_name: String, seed_number: int) -> void:
 	seed_value = seed_number
 
 
-func open(hero_id: StringName, distance: float, ai: bool = false, finishing: bool = false) -> void:
+func open(hero_id: StringName, distance: float, ai: bool = false, finishing: bool = false, rival_id: StringName = RIVAL) -> void:
 	seed(seed_value)
 	_seeded_effects = 0
 	if not tree.node_added.is_connected(_seed_effect):
@@ -67,7 +67,7 @@ func open(hero_id: StringName, distance: float, ai: bool = false, finishing: boo
 	mode.ai = ai
 	mode.finishing = finishing
 	mode.hero = Sets.character(hero_id)
-	mode.rival = CharacterRoster.character(RIVAL)
+	mode.rival = CharacterRoster.character(rival_id)
 	mode.stage_arena = Lights.arena(light)
 	mode.seed_value = seed_value
 	screen = SCREEN.instantiate()

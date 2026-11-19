@@ -115,6 +115,8 @@ func scenarios(hero: CharacterData, rival: CharacterData) -> Array[Dictionary]:
 		_scenario("hit_choke", 60.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 80)], {"hit_choke": _settled("HELD", 20)}, _rival_power(CHOKE, HIGH_FLOW, LOW_FLOW)),
 		_scenario("hit_mind", 150.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER)], {"hit_mind": _state_from("IDLE", OVERLAY_TICK)}, _rival_power(MIND_TWIST, HIGH_FLOW)),
 		_scenario("hit_drain", 150.0, 120, [_cue(RIVAL, LEAD_IN, Intent.Command.POWER, 0, 80)], {"hit_drain": _state_from("IDLE", OVERLAY_TICK)}, _rival_power(DRAIN, HIGH_FLOW)),
+		_rival_scenario("hit_bolt", &"lynx", 150.0, 90, [_cue(RIVAL, LEAD_IN, Intent.Command.SPECIAL, 1, 10)], {"hit_bolt": _settled("HIT", 6)}),
+		_rival_scenario("hit_blade_throw", &"guardian", 150.0, 110, [_cue(RIVAL, LEAD_IN, Intent.Command.SPECIAL, -1, 10)], {"hit_blade_throw": _settled("HIT", 3)}),
 		_finisher("finisher_executor", [_cue(HERO, LEAD_IN, Intent.Command.HEAVY)], RIVAL, func(row: Dictionary) -> bool: return row["rival"] == "DEAD" and row["rival_finisher"] != "NONE"),
 		_finisher("finisher_victim", [_cue(RIVAL, LEAD_IN, Intent.Command.HEAVY)], HERO, func(row: Dictionary) -> bool: return row["state"] == "DEAD" and row["finisher"] != "NONE"),
 	]
@@ -123,6 +125,12 @@ func scenarios(hero: CharacterData, rival: CharacterData) -> Array[Dictionary]:
 	var picked: Array[Dictionary] = []
 	picked.assign(list.filter(func(scenario: Dictionary) -> bool: return only.has(scenario["id"])))
 	return picked
+
+
+func _rival_scenario(id: String, rival_id: StringName, distance: float, ticks: int, cues: Array[ExhibitionCue], states: Dictionary) -> Dictionary:
+	var scenario: Dictionary = _scenario(id, distance, ticks, cues, states)
+	scenario["rival_id"] = rival_id
+	return scenario
 
 
 func _both_flow(level: int) -> Callable:
@@ -250,7 +258,7 @@ func _event(name: String) -> Callable:
 
 
 func _play(stage: Stage, hero_id: StringName, scenario: Dictionary, folder: String, relative: String, reached: Dictionary) -> Array:
-	await stage.open(hero_id, scenario["distance"], false, scenario["finishing"])
+	await stage.open(hero_id, scenario["distance"], false, scenario["finishing"], scenario.get("rival_id", Stage.RIVAL))
 	var setup: Callable = scenario["setup"]
 	if setup.is_valid():
 		setup.call(stage.screen.sim)
