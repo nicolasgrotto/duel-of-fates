@@ -451,6 +451,7 @@ Ajuste de personagens, um por vez, pelos dados do personagem ou pelo perfil de I
 - **Forja** (passo 4): Vida 6 → **7**; IA com poderes 0,5 → **0,2** e fortes 0,45 → **0,3**. Por quê: fraca nas duas dificuldades por igual e nenhuma alavanca sozinha passa de +7 pontos (Raio 0,25: +7; fortes 0,3: +4/+7; Vida 7: +3/+5; Vigor e Agilidade nada); as três juntas somam. O Pesado continua usando mais fortes do que a média do elenco. **Resultado:** Difícil 31,5% → **50,2%**, Normal 29,6% → **49,3%** (dentro); 6,9–7,4 golpes limpos; round de 14 s.
 - **Garça** (passo 5): só a IA, com fortes 0,3 → **0,45**. Por quê: a cadência do Acrobático (task 92) segue como aprovada; o que a deixava acima no Difícil era viver de rápidos contra a IA que só apara fortes, como o Lince e o Guardião (Vida 4 dá quase o mesmo, mas mexe no personagem do jogador). **Resultado:** Difícil 62,7% → **56,2%**, Normal 58,4% → **50,1%** (dentro); 7,5–8,2 golpes limpos; round de 13 s.
 - **Ceifador** (passo 6): só a IA, com fortes 0,3 → **0,5**. Por quê: o mesmo caso da Garça, com a cadência do Acrobático aprovada; 0,45 ainda deixava o Normal em 57,5% na varredura. **Resultado:** Difícil 64,8% → **52,6%**, Normal 58,4% → **48,3%** (dentro); 7,1–7,8 golpes limpos; round de 12 s.
+- **Eco** (passo 7): só a IA, com poderes 0,5 → **0,25**. Por quê: o Raio de perto, como na Brasa e na Forja; com menos fortes também (0,3) ela passava de 60% na varredura. **Resultado:** Difícil 37,2% → **52,2%**, Normal 41,9% → **55,3%** (dentro); 7,6–8,1 golpes limpos; round de 14 s.
 
 ## 13. Sensação de impacto
 

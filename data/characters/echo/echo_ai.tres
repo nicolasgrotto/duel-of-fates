@@ -16,4 +16,5 @@ preferred_gap = 60.0
 safe_gap = 260.0
 low_vigor_ratio = 0.3
 ability_bias = 0.2
+power_bias = 0.25
 feint_bias = 0.5
