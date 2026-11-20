@@ -16,6 +16,7 @@ PREVIEW_SCALE = 6
 BACKGROUND = (96, 96, 104, 255)
 BACK_SHADE = 0.68
 PILOT_PLAN = {"guard": 1, "attack": 3, "defense": 1, "hit": 1, "walk": 4, "dodge": 2}
+REACTION_PLAN = {"force": 1, "force_toward": 1, "held": 1, "shove": 1, "guard_break": 1}
 
 
 def read_index(folder):

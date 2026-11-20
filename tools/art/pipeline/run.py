@@ -146,14 +146,18 @@ def run_repack(args):
 
 def run_poses(args):
     godot = args.godot or os.environ.get("GODOT", DEFAULT_GODOT)
-    suffix = f"_c{args.costume}" if args.costume else ""
+    suffix = ("_reactions" if args.reactions else "") + (f"_c{args.costume}" if args.costume else "")
     raw = os.path.join(ROOT, "art", "processed", args.id, "poses_raw" + suffix)
     os.makedirs(raw, exist_ok=True)
-    code = subprocess.call([godot, "--path", ROOT, "--resolution", "1280x720", "res://tools/art/pipeline/pose_export.tscn", "--", args.id, os.path.abspath(raw), str(args.costume)])
+    mode = ["reactions"] if args.reactions else []
+    code = subprocess.call([godot, "--path", ROOT, "--resolution", "1280x720", "res://tools/art/pipeline/pose_export.tscn", "--", args.id, os.path.abspath(raw), str(args.costume)] + mode)
     if code != 0:
         raise SystemExit(code)
     output = os.path.join(ROOT, "art", "reference", args.id, "poses" + suffix)
     palette = palettes.load(args.palette or args.id)
+    if args.reactions:
+        mannequin.export(raw, ROOT, palette, output, mannequin.REACTION_PLAN)
+        return Report(), output
     mannequin.export(raw, ROOT, palette, output)
     mannequin.arm_reference(os.path.dirname(variant.base_art_path(ROOT, args.id)), palette, output)
     return Report(), output
@@ -245,6 +249,7 @@ def build_parser():
     poses.add_argument("--palette")
     poses.add_argument("--godot")
     poses.add_argument("--costume", type=int, default=0)
+    poses.add_argument("--reactions", action="store_true")
     poses.set_defaults(handler=run_poses)
     anchors_command = commands.add_parser("anchors")
     anchors_command.add_argument("id")
