@@ -388,3 +388,16 @@ Resultado body_dodge_2_v2_01.png: selecionada após inspeção individual e comp
 ## Fechamento task 58
 
 14 geradas / 12 selecionadas / 2 descartadas. Fontes _v2 sem faixas diagonais, sem texto ou símbolos identificados. Cópias _v2 byte a byte verificadas; canônicos atuais preservados. Folha local pilot_b/contact_sheet_v2.html. Nenhum frames executado; integração pelo Claude Code. Aprovação do autor pendente.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,966* na redução em memória. A grade estimada pelo canvas (14,93 px) mediu 0,966, enquanto a automática (13,8 px) mediu 0,801. Barra lisa e dobras verticais.
+
+Referências, em ordem: `art/reference/lynx/poses_reactions/force_body.png`, `assets/characters/lynx_drawn/frames/guard.png`, `art/reference/lynx/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Keep short dark hair, medium warm brown skin, deep gray-green coat, dark trousers and brown boots. Use the guard's subdued narrow vertical folds and a plain unornamented coat hem. Preserve the guard collar shape. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 72?98, occupied x14?65 and y6?91. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Match the slightly bowed backward diagonal, long hanging coat, low split, ankle and toe positions, and the exact silhouette of the close-cropped head. Trace the extended forward leg and the rear boot partly obscured by the long hem. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
