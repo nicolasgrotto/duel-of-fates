@@ -295,3 +295,11 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e có
 **Total:** 24 geradas / 22 selecionadas / 2 descartadas. Os 66 arquivos de entrada abriram e os 17 PNGs das folhas foram verificados. As 22 cópias conferem byte a byte. Nenhum limite do plano foi sinalizado.
 
 * A escala do canvas deu a grade estimada para dois quadros do Espelho, para o Predestinado e para o Lince. As leituras automáticas menores estão nos respectivos arquivos de prompts. Os cantos das fontes selecionadas ficaram a 22 a 45,74 de distância euclidiana RGB de `#FF00FF`, dentro da tolerância 72 do chroma do projeto. A task 119 verifica o chroma no contorno, a grade e paleta finais, as âncoras e as reações no jogo após a aprovação do autor.
+
+### Refação da task 118 (26/11/2026)
+
+manequim só dá a pose; traje e rosto vêm da fonte canônica
+
+| Personagem | Geradas | Selecionadas | Descartadas |
+| --- | ---: | ---: | ---: |
+| mirror | 3 | 3 | 0 |
