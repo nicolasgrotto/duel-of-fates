@@ -275,3 +275,4 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?p
 | Personagem | Geradas | Selecionadas | Descartadas | IoU por pose |
 | --- | ---: | ---: | ---: | --- |
 | heron | 4 | 3 | 1 | force 0,998, held 0,966, shove 0,980 |
+| mirror | 3 | 3 | 0 | force 0,913*, force_toward 0,910, guard_break 0,952* |

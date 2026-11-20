@@ -757,3 +757,36 @@ Resultado body_dodge_103.png: selecionada após inspeção individual, sem capuz
 ## Fechamento task 56
 
 23 geradas / 12 selecionadas / 11 descartadas; IoU 0.856–0.945. Cópias canônicas byte a byte verificadas. Sem frames ou escrita em assets. Folha local pilot_b_c1/contact_sheet.html; docs/art-briefs/_hoodless-review.md contém pendências. Aprovação humana pendente.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,913 na grade estimada de 14,31 px pelo tamanho do canvas; a detecção automática de 12,45 px mediu 0,815. Silhueta do capuz, caimento do casaco e pé dianteiro legíveis.
+
+Referências, em ordem: `art/reference/mirror/poses_reactions/force_body.png`, `assets/characters/mirror_drawn/frames/guard.png`, `art/reference/mirror/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Keep the pale cool-gray hood with the small face opening, full split long coat with subtle cool-gray folds, dark belt, pants and boots. Trace all coat panels; place simple seam accents inside the outline. Keep blank fabric. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 73?105, occupied x13?66 and y6?98. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. The hood and chest lean back and the body remains over its low flared coat. Only the visible forward boot extends far right; the other is largely concealed by the coat. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
+
+### force_toward — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_toward_01.png`. Cópia canônica em `reactions/body_force_toward.png`. IoU 0,910 com grade automática. Pé de apoio atrás, inclinação à frente e painéis do casaco preservados.
+
+Referências, em ordem: `art/reference/mirror/poses_reactions/force_toward_body.png`, `assets/characters/mirror_drawn/frames/guard.png`, `art/reference/mirror/poses_reactions/force_toward_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Keep the pale cool-gray hood with the small face opening, full split long coat with subtle cool-gray folds, dark belt, pants and boots. Trace all coat panels; place simple seam accents inside the outline. Keep blank fabric. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 70?107, occupied x6?52 and y6?100. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. The hood and chest incline forward with the rear boot braced at the left; the split cloak falls in its exact long trailing and front panels. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
+
+### guard_break — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_guard_break_01.png`. Cópia canônica em `reactions/body_guard_break.png`. IoU 0,952 na grade estimada de 15,72 px pelo tamanho do canvas; a detecção automática de 13,97 px mediu 0,755. A perna da frente está mais exposta que no manequim.
+
+Referências, em ordem: `art/reference/mirror/poses_reactions/guard_break_body.png`, `assets/characters/mirror_drawn/frames/guard.png`, `art/reference/mirror/poses_reactions/guard_break_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Keep the pale cool-gray hood with the small face opening, full split long coat with subtle cool-gray folds, dark belt, pants and boots. Trace all coat panels; place simple seam accents inside the outline. Keep blank fabric. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 60?106, occupied x6?53 and y6?99. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Keep the fold forward, the large bent knee at right, staggered elevated soles and the coat pointing downward at the middle. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
