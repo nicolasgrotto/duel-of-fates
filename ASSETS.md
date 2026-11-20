@@ -1287,3 +1287,12 @@ Todo o conteúdo abaixo foi composto ou sintetizado pelo projeto em 07/11/2026, 
 | `art/source/backgrounds/arenas/training_platform/far_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/training_platform/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
 | `art/source/backgrounds/arenas/training_platform/mid_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/training_platform/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
 | `art/source/backgrounds/arenas/training_platform/near_01.png` | OpenAI image_gen integrado, 15/11/2026; sem referência externa, prompt em art/source/backgrounds/arenas/training_platform/prompts.md | Mesmos termos de output do idle do Guardião registrados acima; arte original sem conteúdo externo; fonte local sem retoque, seleção ou descarte no registro; aprovação humana pendente |
+
+
+### Task 118 ? fontes dos corpos de rea??o
+
+| Asset | Origem | Licen?a e estado |
+| --- | --- | --- |
+| `art/source/heron/reactions/body_force.png` | OpenAI image_gen integrado, 26/11/2026, com manequim e guarda pr?prios. Prompt e tentativa em `art/source/heron/prompts.md`. | Mesmos termos de output do idle do Guardi?o registrados neste arquivo. Fonte local original sem retoque, com aprova??o do autor pendente. |
+| `art/source/heron/reactions/body_held.png` | OpenAI image_gen integrado, 26/11/2026, com manequim e guarda pr?prios. Prompt e tentativa em `art/source/heron/prompts.md`. | Mesmos termos de output do idle do Guardi?o registrados neste arquivo. Fonte local original sem retoque, com aprova??o do autor pendente. |
+| `art/source/heron/reactions/body_shove.png` | OpenAI image_gen integrado, 26/11/2026, com manequim e guarda pr?prios. Prompt e tentativa em `art/source/heron/prompts.md`. | Mesmos termos de output do idle do Guardi?o registrados neste arquivo. Fonte local original sem retoque, com aprova??o do autor pendente. |

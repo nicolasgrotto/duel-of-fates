@@ -266,3 +266,12 @@ Pedir somente dobras verticais, áreas chapadas e sombra traseira removeu as fai
 38 geradas / 33 selecionadas / 5 descartadas. Contagens por arena, dimensões, alpha residual e emendas em docs/art-briefs/arenas/_review_task59.md. Índice local art/source/backgrounds/arenas/contact_sheet_task59.html. Uma imagem por pedido; fontes intactas.
 
 Pedir estruturas só no topo de 30–35% deixa margem para o limite da metade superior. Solicitar resolução com folga: o primeiro mid do Santuário veio 1672×940 e foi descartado; mid_02 substitui o canônico, original em mid_01_discard.png. As três primeiras camadas do Neon foram descartadas por descontinuidade de nuvens, janelas parecendo símbolos e degrau no duto lateral; as substitutas deixam faixas laterais livres e evitam janelas acesas. O primeiro far das Salinas criou um retângulo de céu entre margens pretas: as faixas horizontais precisam atravessar toda a largura. Conferir alpha nativo: o gerador deixa resíduos de alpha 1 quase invisíveis. Conferir cada camada repetida, não só a composição; igualdade matemática das bordas não é garantida pela instrução no prompt. Sem retoque para esconder falhas. Paleta/grade e movimento ainda precisam da integração. Aprovação humana pendente. Totais desta fila: 166/133/33.
+
+
+## Task 118 ? corpos de rea??o da R3 (26/11/2026)
+
+Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?pias can?nicas conferidas byte a byte. Folhas locais com manequim, fonte e guarda integrada visualizada na paleta do personagem. IoU medido em mem?ria, sem grava??o em assets.
+
+| Personagem | Geradas | Selecionadas | Descartadas | IoU por pose |
+| --- | ---: | ---: | ---: | --- |
+| heron | 4 | 3 | 1 | force 0,998, held 0,966, shove 0,980 |

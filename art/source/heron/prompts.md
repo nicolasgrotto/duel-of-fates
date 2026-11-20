@@ -221,3 +221,48 @@ Use case: style-transfer. ONE strict low-resolution pixel-art ARMLESS whole body
 | body_walk_202.png | IoU 0,826; introduziu acabamento de gola semelhante a letra e padrão na barra, diferentes do idle. Preservada sem apagar. |
 
 frames heron: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. A guarda manteve mão diante do peito e lâmina para trás na altura do ombro, com rosto/coque livres. walk_2 ficou em0,851, perto do mínimo. Revisar continuidade das pontas do cachecol e do coque em movimento; não foi validada animação do acessório nem variantes de rosto/cabelo. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — descartada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. A redução em memória mediu IoU 0,545: as pernas abriram demais entre os joelhos e os pés, e o pescoço e os pés perderam o alinhamento do manequim.
+
+Referências, em ordem: `art/reference/heron/poses_reactions/force_body.png`, `assets/characters/heron_drawn/frames/guard.png`, `art/source/heron/pilot_b/body_guard.png`.
+
+```text
+Use case: style-transfer. Create exactly one armless full-body pixel-art source sprite for a 2D side-view duel, facing right. Image 1 is the exact target mannequin. Trace its occupied pixel silhouette and match the head angle, shoulder and pelvis positions, knee bends, separated foot locations, soles and toe endpoints. Keep its distinctive backward diagonal: head high and back, pelvis ahead of shoulders, legs bent, both feet sliding in the precise position in reference. Preserve the face angle and neutral expression of the mannequin. Image 2 is the integrated guard identity and outfit, encoded as material-slot colors, and image 3 is the same character's original guard art showing natural colors and block finish. Use their costume cut, face, compact dark bun, tan skin, slate-blue scarf and tunic, subtle pale edging on the short split hem and dark fitted boots. Keep scarf and all fabric within the mannequin contour. Preserve the pose and geometry of image 1 exclusively. Use a visibly uniform coarse square-pixel grid enlarged by an integer, tinted one-cell edges and roughly three flat tones per material, with the minimal face detail of the guard. One whole sprite centered with even padding and every extremity visible. Solid flat #FF00FF background. No arms, forearms or hands, no weapons or blade, no effects, floor, cast shadow, gradient, blade light, antialiasing, painted fine texture, letters, badges, emblems, logos, numbers, insignia or watermark.
+```
+
+
+### force — tentativa 02 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_02.png`, selecionado como `reactions/body_force.png`. IoU 0,998 na redução em memória. Tronco recuado, joelhos sobrepostos e solas alinhadas com o manequim. Traje com acabamento mais simples na gola e na barra.
+
+Referências, em ordem: `art/reference/heron/poses_reactions/force_body.png`, `assets/characters/heron_drawn/frames/guard.png`, `art/reference/heron/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create one pixel-art sprite by directly recoloring Image 1, the original 66×100 logical pixel pose. Image 3 is an exact nearest-neighbor enlargement of Image 1 to make the pixels easy to trace. Use the same canvas, same occupied cells, and same silhouette of Image 1 / Image 3; fill the background with solid #FF00FF. Image 2 is the guard costume in false-color material encoding, for outfit details and coarse pixel finish. Use the natural color palette from Image 1: slate blue scarf and tunic, black-blue leggings and boots, dark brown compact bun and warm tan skin. Add muted pale-blue simple diagonal edging inside the tunic, with subtler single-cell accents at the hem. Keep the original silhouette of Image 1 absolutely fixed as if painting inside a locked alpha channel. The head and neck tilt rightward at the top of a backward-leaning body. Both knees overlap into one small dark mass to the right of the pelvis, then lower legs part near the ankles. The left heel is under the pelvis and the right boot is ahead of it, with toes pointing right and both soles on the same baseline. Preserve the narrow head and limbs and the exact horizontal placement of every part. The figure occupies x11–59 and y6–93 on the 66×100 grid. Render that grid enlarged uniformly, square pixel steps everywhere. One full-length right-facing armless game sprite, no hands, weapons, text, logo, emblems or insignia, no shadows, floor, outline glow, texture, antialiasing or gradients.
+```
+
+
+### held — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_held_01.png`, selecionado como `reactions/body_held.png`. IoU 0,966 na redução em memória. Pernas suspensas e diferença de altura entre as solas preservadas. A barra recebeu debrum mais marcado.
+
+Referências, em ordem: `art/reference/heron/poses_reactions/held_body.png`, `assets/characters/heron_drawn/frames/guard.png`, `art/reference/heron/poses_reactions/held_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Slate-blue short tunic with subdued pale-blue facing at seams, slate scarf snug at neck, tan skin, compact dark bun and dark leather boots. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 48×97, occupied x6–41 and y6–90. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. The body is suspended, torso near vertical with a small backward arch. Both thighs angle forward together and bent lower legs hang back. The boots have offset sole heights as drawn; don't plant them or add neck gestures. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
+
+### shove — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_shove_01.png`, selecionado como `reactions/body_shove.png`. IoU 0,980 na redução em memória. Tronco, joelhos e solas seguem o tick exportado. O pé de trás aparece na altura do outro no manequim desta pose.
+
+Referências, em ordem: `art/reference/heron/poses_reactions/shove_body.png`, `assets/characters/heron_drawn/frames/guard.png`, `art/reference/heron/poses_reactions/shove_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Slate-blue short split tunic with one simple diagonal pale-blue facing, close-fitting plain scarf, dark leggings and boots, dark hair in a compact bun and tan skin. Make the edging follow only garment seams. Use the guard's small, single warm colored eye if the profile shows it. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 51×103, occupied x6–44 and y6–96. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Lean back over the pelvis. Knees are separated with the rear shin angled back and the forward shin almost vertical. Preserve the exact soles even if they look level in this exported tick. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
