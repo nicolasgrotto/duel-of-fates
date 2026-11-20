@@ -306,3 +306,4 @@ manequim só dá a pose; traje e rosto vêm da fonte canônica
 | echo | 1 | 1 | 0 |
 | ember | 3 | 1 | 2 |
 | forge | 1 | 1 | 0 |
+| foretold | 1 | 1 | 0 |
