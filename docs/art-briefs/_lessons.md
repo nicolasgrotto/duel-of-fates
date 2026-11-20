@@ -303,3 +303,4 @@ manequim só dá a pose; traje e rosto vêm da fonte canônica
 | Personagem | Geradas | Selecionadas | Descartadas |
 | --- | ---: | ---: | ---: |
 | mirror | 3 | 3 | 0 |
+| echo | 1 | 1 | 0 |
