@@ -284,3 +284,4 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?p
 | sovereign | 1 | 1 | 0 | force 0,994 |
 | echo | 1 | 1 | 0 | force 1,0 |
 | ember | 1 | 1 | 0 | force 0,997 |
+| wasp | 1 | 1 | 0 | force 0,993 |

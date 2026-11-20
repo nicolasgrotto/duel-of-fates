@@ -354,3 +354,16 @@ frames wasp: saída 0, Erros: 0, sem mudar pipeline ou tolerâncias. O próprio 
 | dodge_2 | 0.986 | 38x76 |
 
 A extração de corpos sem lâmina preserva agora os tons claros. Outros fluxos mantêm o filtro de lâmina; paletas e tolerâncias inalteradas. Correção autorizada e teste em docs/art-briefs/_mirror-pipeline.md; 31 testes passaram. Identidade, juntas e movimento ainda dependem de integração e aprovação humana.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,993 na redução em memória. Mantém o penteado curto preso, a postura baixa e a posição das duas botas.
+
+Referências, em ordem: `art/reference/wasp/poses_reactions/force_body.png`, `assets/characters/wasp_drawn/frames/guard.png`, `art/reference/wasp/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Preserve the short fitted warm ochre-brown tunic, dark belt and underlayer, dark sturdy boots, fair tan profile and compact swept blonde hair. Use subdued gold-brown trim only along garment seams, and soft restrained differences between two or three flat material tones. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 67?94, occupied x14?60 and y6?87. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Match the backward slant, low bent knee positions and both boots' exact placement. Keep the slight turn of the mannequin rather than opening the shoulders or turning to the viewer. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
