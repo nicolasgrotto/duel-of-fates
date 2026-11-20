@@ -268,9 +268,9 @@ Pedir somente dobras verticais, áreas chapadas e sombra traseira removeu as fai
 Pedir estruturas só no topo de 30–35% deixa margem para o limite da metade superior. Solicitar resolução com folga: o primeiro mid do Santuário veio 1672×940 e foi descartado; mid_02 substitui o canônico, original em mid_01_discard.png. As três primeiras camadas do Neon foram descartadas por descontinuidade de nuvens, janelas parecendo símbolos e degrau no duto lateral; as substitutas deixam faixas laterais livres e evitam janelas acesas. O primeiro far das Salinas criou um retângulo de céu entre margens pretas: as faixas horizontais precisam atravessar toda a largura. Conferir alpha nativo: o gerador deixa resíduos de alpha 1 quase invisíveis. Conferir cada camada repetida, não só a composição; igualdade matemática das bordas não é garantida pela instrução no prompt. Sem retoque para esconder falhas. Paleta/grade e movimento ainda precisam da integração. Aprovação humana pendente. Totais desta fila: 166/133/33.
 
 
-## Task 118 ? corpos de rea??o da R3 (26/11/2026)
+## Task 118 — corpos de reação da R3 (26/11/2026)
 
-Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?pias can?nicas conferidas byte a byte. Folhas locais com manequim, fonte e guarda integrada visualizada na paleta do personagem. IoU medido em mem?ria, sem grava??o em assets.
+Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e cópias canônicas conferidas byte a byte. Folhas locais com manequim, fonte e guarda integrada visualizada na paleta do personagem. IoU medido em memória, sem gravação em assets.
 
 | Personagem | Geradas | Selecionadas | Descartadas | IoU por pose |
 | --- | ---: | ---: | ---: | --- |
@@ -290,3 +290,8 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?p
 | lynx | 1 | 1 | 0 | force 0,966* |
 | bastion | 1 | 1 | 0 | force_toward 0,999 |
 | forge | 1 | 1 | 0 | force_toward 0,935 |
+| shadow | 1 | 1 | 0 | force_toward 1,0 |
+
+**Total:** 24 geradas / 22 selecionadas / 2 descartadas. Os 66 arquivos de entrada abriram e os 17 PNGs das folhas foram verificados. As 22 cópias conferem byte a byte. Nenhum limite do plano foi sinalizado.
+
+* A escala do canvas deu a grade estimada para dois quadros do Espelho, para o Predestinado e para o Lince. As leituras automáticas menores estão nos respectivos arquivos de prompts. Os cantos das fontes selecionadas ficaram a 22 a 45,74 de distância euclidiana RGB de `#FF00FF`, dentro da tolerância 72 do chroma do projeto. A task 119 verifica o chroma no contorno, a grade e paleta finais, as âncoras e as reações no jogo após a aprovação do autor.

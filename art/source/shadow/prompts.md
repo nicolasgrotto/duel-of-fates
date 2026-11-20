@@ -381,3 +381,16 @@ Use case: identity-preserve. ONE armless whole-body pixel-art sprite. Image1 is 
 ## Fechamento task 56
 
 13 geradas / 12 selecionadas / 1 descartadas; IoU 0.913–0.998. Cópias canônicas byte a byte verificadas. Sem frames ou escrita em assets. Folha local pilot_b_c1/contact_sheet.html; docs/art-briefs/_hoodless-review.md contém pendências. Aprovação humana pendente.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force_toward — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_toward_01.png`. Cópia canônica em `reactions/body_force_toward.png`. IoU 1,000 na redução em memória. Capuz pontudo visível e cauda do manto, joelho dianteiro e pés seguem o manequim. A contagem de pixels do olho fica para a conferência da task 119.
+
+Referências, em ordem: `art/reference/shadow/poses_reactions/force_toward_body.png`, `assets/characters/shadow_drawn/frames/guard.png`, `art/reference/shadow/poses_reactions/force_toward_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Original near-black navy hood and long dark slate-violet coat, blank cloth with broad muted folds, dark pants and boots, small amber eye and existing tiny face slit. No new mask or accessories, no armor decals or heraldry, use generic facial details inside the hood. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 80?107, occupied x6?63 and y6?100. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Preserve the fixed leading deep knee bend, back leg hidden behind the draped coat, feet resisting, pelvis behind the chest and forward-tilted head. Match the exact pointed hood contour and its position from Image 1, including the narrow opening. The hood must remain visible and fully cover the hair. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
