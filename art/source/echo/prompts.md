@@ -452,3 +452,16 @@ Resultado body_hit03.png: Selecionada após inspeção individual, sem capuz/tex
 ## Fechamento task 56
 
 17 geradas / 12 selecionadas / 5 descartadas; IoU 0.874–0.997. Cópias canônicas byte a byte verificadas. Sem frames ou escrita em assets. Folha local pilot_b_c1/contact_sheet.html; docs/art-briefs/_hoodless-review.md contém pendências. Aprovação humana pendente.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 1,000 na redução em memória. A silhueta reduzida coincide com o manequim, incluindo a base baixa e o capuz.
+
+Referências, em ordem: `art/reference/echo/poses_reactions/force_body.png`, `assets/characters/echo_drawn/frames/guard.png`, `art/reference/echo/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Dark charcoal blue-violet hood and short jacket as in the guard, plain wrap closure, dark trousers and boots. Keep the small patch of neutral skin and understated blocked folds. No printed motif or armor icon. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 66?95, occupied x16?59 and y6?88. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Keep the chest back, pelvis over the forward thighs, compact deeply bent knees and both separated feet with exact soles and heels. Match the short tucked belt hem and the narrowly visible face opening. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```

@@ -282,3 +282,4 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?p
 | foretold | 1 | 1 | 0 | force 0,912* |
 | holster | 2 | 1 | 1 | force 0,952 |
 | sovereign | 1 | 1 | 0 | force 0,994 |
+| echo | 1 | 1 | 0 | force 1,0 |
