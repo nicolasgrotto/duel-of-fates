@@ -1104,3 +1104,17 @@ Folha: `build/inspect/116_family_sheet.png` (antes e depois; um personagem por f
 | 67.9 | Ancião levando golpe forte | Volta à guarda mais devagar que o Guardião, sem passar do fim do atordoamento |
 | 67.10 | Guardião, Corsária e Lince | Iguais a antes |
 | 67.11 | Aprovar, pedir ajuste ou recusar | |
+
+## 68. Corpo desenhado nas reações (task 117, 25/11/2026)
+
+Folhas: `build/inspect/117_reaction_sheet.png` (frio, Estrangular, cambaleio e atordoamento, antes e depois, 13 personagens) e `build/inspect/117_choke_sheet.png` (Estrangular com quadros de ataque × de esquiva). Medida: `build/t117_drawn.txt`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 68.1 | Qualquer personagem levando Congelar | O corpo fica desenhado (traje com sombra e textura) do começo ao fim, sem trocar para o boneco liso |
+| 68.2 | Qualquer personagem levando Estrangular | Sobe com o corpo desenhado e as pernas recolhidas; a Garça ainda aparece no boneco liso |
+| 68.3 | Quebra de guarda (atordoado) | Corpo desenhado; Haste e Espelho ainda no boneco liso |
+| 68.4 | Cambaleio depois de um empurrão | Corpo desenhado na maioria; Garça e Sombra trocam entre os dois |
+| 68.5 | Sombra Desperta e Sombra nos quatro casos | Máscara e capuz sempre visíveis |
+| 68.6 | Nenhum caso com o corpo desenhado e o boneco ao mesmo tempo | Nunca os dois juntos |
+| 68.7 | Decidir a R3 (quadros novos onde o corpo desenhado fica abaixo de 80%) | Ver a recomendação da task 117 |
