@@ -190,6 +190,8 @@ As tasks 92–96 (simulação) não se cruzam com esta fila em arquivo. Com o pl
 
 **Task 109 (22/11/2026):** catálogo registrado em design/ART_DIRECTION.md ("Reações a impacto": 13 categorias, tempos de referência, famílias e identidades por personagem) e design/VFX.md ("Reações a impacto: efeito no corpo", com os arcos do choque da R4 e a receita de efeitos reduzidos). Folha de silhuetas `build/inspect/109_reaction_sheet.png` (P6 × guarda e 13 categorias), poses-chave de protótipo fora do jogo. Na família, Golpeador (Brasa, Eco) e Versáteis (Corsária, Lince), que a §3.4 não citava, entram como "encolhe e devolve o peso para baixo" e "padrão até a 116".
 
+**Decisão do autor (26/11/2026), R3, com a medida da task 117 (`build/t117_drawn.txt`):** quadros novos só onde nenhuma categoria de quadro existente cabe: (1) um quadro de corpo levado pela força para a Repulsão e o Puxão, nos personagens abaixo de 80% (Repulsão: Guardião, Ancião, Predestinado, Coldre, Espelho, Soberano, Haste, Eco, Brasa, Garça, Vespa, Ceifador, Corsária, Lince; Puxão: Bastião, Forja, Espelho, Sombra); (2) Garça presa (Estrangular) e no cambaleio; (3) quebra de guarda de Haste e Espelho. Ficam como estão, aceitos: golpe de lâmina (62–78%), pedra baixa (52–74%) e cambaleio dos outros (52–76%). Desenho na task 118 (Codex, um lote por personagem), integração na 119.
+
 ## 9. Riscos
 
 - **Manequim nas poses novas:** o maior risco; mitigado pelo clipe declarar a categoria, pela medida por categoria e por ajustar o clipe ao quadro antes de pedir quadro novo.
