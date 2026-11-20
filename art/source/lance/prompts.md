@@ -530,3 +530,26 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_walk_403.png | IoU 0.804 abaixo de 0,85; grade/proporção divergente na conversão. |
 
 frames lance: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. Os 12 primeiros corpos foram descartados por botas claras, mesmo quando a pose passou; o conjunto final usa botas escuras. A tentativa09 de guard usou o manequim como única referência geométrica e a paleta no texto; identidade comparada visualmente ao idle. Cabo em haste e alcance dos golpes preservados, sem alteração de dados. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,990 com grade automática. Mantém a diagonal de recuo e a separação dos calcanhares.
+
+Referências, em ordem: `art/reference/lance/poses_reactions/force_body.png`, `assets/characters/lance_drawn/frames/guard.png`, `art/reference/lance/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Keep the fitted deep aubergine tunic, short straight skirt panel, muted violet edge accents, near-black trousers and boots, warm medium-brown skin and short dark hair. Use large dark fabric folds and undecorated seams. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 71?102, occupied x14?64 and y6?95. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Trace the sharply backward-slanted neck and torso, the overlapping knee region and the two diverging lower legs. Both boots point to the right. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
+
+### guard_break — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_guard_break_01.png`. Cópia canônica em `reactions/body_guard_break.png`. IoU 0,970 com grade automática. Mantém o tronco projetado à frente, joelhos flexionados e apoio traseiro.
+
+Referências, em ordem: `art/reference/lance/poses_reactions/guard_break_body.png`, `assets/characters/lance_drawn/frames/guard.png`, `art/reference/lance/poses_reactions/guard_break_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Keep the fitted deep aubergine tunic, short straight skirt panel, muted violet edge accents, near-black trousers and boots, warm medium-brown skin and short dark hair. Use large dark fabric folds and undecorated seams. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 51?93, occupied x6?44 and y6?86. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. The head and torso angle forward over bent knees. Rear leg braces diagonally left and front boot sits closer under the front knee. Keep the precise silhouette including the rectangular short hem. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
