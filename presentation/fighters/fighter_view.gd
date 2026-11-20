@@ -544,7 +544,9 @@ func _process(delta: float) -> void:
 	rig.scale.x = fighter.character.art.dim("scale") * _turn_factor(_pose.turn)
 	rig.position = _pose.pelvis - _pose.pelvis.rotated(_pose.spin) if _pose.spin != 0.0 else Vector2.ZERO
 	var clip_category: StringName = _solver.reactions.frame_category(fighter)
-	rig.body_category = clip_category if clip_category != &"" else BodyFrameSet.category_for(fighter)
+	var state_category: StringName = BodyFrameSet.category_for(fighter)
+	rig.body_category = clip_category if clip_category != &"" else state_category
+	rig.body_reserve = state_category if clip_category != &"" else &""
 	if _finisher != null:
 		_finisher.update(clock, _pose, fighter.facing)
 	rig.apply(_pose, fighter.facing, delta)

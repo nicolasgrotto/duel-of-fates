@@ -23,11 +23,11 @@ func setup(frames: BodyFrameSet, texel_size: float, body_material: Material, par
 	visible = false
 
 
-func update_pose(bones: Dictionary, delta: float = 0.0, category: StringName = &"") -> void:
+func update_pose(bones: Dictionary, delta: float = 0.0, category: StringName = &"", reserve: StringName = &"") -> void:
 	_held += delta
 	var key: PackedFloat32Array = BodyFrameSet.key_from(bones)
-	var pick: int = -1 if blocked else frame_set.nearest(key, current, category)
-	if pick >= 0 and pick != current and _held < frame_set.min_hold_seconds and (frame_set.accepts(current, key, category) or (current < 0 and _left_frame)):
+	var pick: int = -1 if blocked else frame_set.nearest(key, current, category, reserve)
+	if pick >= 0 and pick != current and _held < frame_set.min_hold_seconds and (frame_set.accepts(current, key, category, reserve) or (current < 0 and _left_frame)):
 		pick = current
 	if pick != current:
 		_left_frame = pick < 0 and not blocked

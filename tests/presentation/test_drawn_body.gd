@@ -596,3 +596,17 @@ func test_a_head_cut_clips_the_drawn_head_at_the_neck_instead_of_dropping_the_fr
 	assert_false(rig._drawn.neck_cut)
 	assert_false((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"clip2_enabled"))
 	rig.free()
+
+
+func test_the_reaction_category_comes_first_and_the_state_category_is_the_reserve() -> void:
+	var frames: BodyFrameSet = BodyFrameSet.new()
+	frames.frames.append(_frame(&"guard", PackedFloat32Array([0, 0, 0, 0, 0, 0])))
+	frames.frames.append(_frame(&"hit", PackedFloat32Array([0.5, 0, 0, 0, 0, 0])))
+	var near_both: PackedFloat32Array = PackedFloat32Array([0.4, 0, 0, 0, 0, 0])
+	assert_eq(frames.nearest(near_both, -1, &"guard", &"hit"), 0, "the clip category wins even when the reserve is closer")
+	var far_from_guard: PackedFloat32Array = PackedFloat32Array([1.2, 0, 0, 0, 0, 0])
+	assert_eq(frames.nearest(far_from_guard, -1, &"guard"), -1, "without a reserve the pose falls to the mannequin")
+	assert_eq(frames.nearest(far_from_guard, -1, &"guard", &"hit"), 1, "the state category catches the pose")
+	assert_true(frames.accepts(1, far_from_guard, &"guard", &"hit"))
+	assert_false(frames.accepts(1, far_from_guard, &"guard"))
+	assert_eq(frames.nearest(far_from_guard, -1, &"guard", BodyFrameSet.MANNEQUIN), -1, "a mannequin reserve adds nothing")

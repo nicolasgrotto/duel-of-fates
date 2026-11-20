@@ -63,6 +63,7 @@ var _painted: Array[CanvasItem] = []
 var _cloth_painted: Dictionary = {}
 var _drawn_material: ShaderMaterial
 var body_category: StringName = &""
+var body_reserve: StringName = &""
 
 var chest: Vector2 = Vector2.ZERO
 var head_base: Vector2 = Vector2.ZERO
@@ -320,7 +321,7 @@ func apply(pose: RigPose, facing: int, delta: float) -> void:
 	front_knee = _leg("front", hip_front, pose.front_foot)
 	back_knee = _leg("back", hip_back, pose.back_foot)
 	if _drawn != null:
-		_drawn.update_pose(_bones, delta, body_category)
+		_drawn.update_pose(_bones, delta, body_category, body_reserve)
 	var front_shoulder: Vector2 = shoulder_point(pose, true)
 	var back_shoulder: Vector2 = shoulder_point(pose, false)
 	ArmGeometry.constrain(pose, character, PackedVector2Array([front_shoulder, back_shoulder]))
@@ -595,6 +596,7 @@ func copy_state_from(source: FighterRig) -> void:
 
 func follow_rig(source: FighterRig) -> void:
 	body_category = source.body_category
+	body_reserve = source.body_reserve
 	set_wound(source._wound)
 	if _cuts == source._cuts:
 		return

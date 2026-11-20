@@ -81,17 +81,20 @@ func member_of(index: int, category: StringName) -> StringName:
 	return MANNEQUIN
 
 
-func accepts(index: int, key: PackedFloat32Array, category: StringName) -> bool:
+func accepts(index: int, key: PackedFloat32Array, category: StringName, reserve: StringName = &"") -> bool:
+	if reserve != &"" and accepts(index, key, reserve):
+		return true
 	if category == MANNEQUIN or index < 0 or index >= frames.size():
 		return false
 	var member: StringName = member_of(index, category)
 	return member != MANNEQUIN and distance(key, frames[index].key) <= limit_for(member) + hysteresis
 
 
-func nearest(key: PackedFloat32Array, current: int = -1, category: StringName = &"") -> int:
-	if category == MANNEQUIN:
-		return -1
-	return _nearest_in(key, current, category)
+func nearest(key: PackedFloat32Array, current: int = -1, category: StringName = &"", reserve: StringName = &"") -> int:
+	var pick: int = -1 if category == MANNEQUIN else _nearest_in(key, current, category)
+	if pick < 0 and reserve != &"" and reserve != MANNEQUIN:
+		pick = _nearest_in(key, current, reserve)
+	return pick
 
 
 func _nearest_in(key: PackedFloat32Array, current: int, category: StringName) -> int:

@@ -247,7 +247,26 @@ func frame_category(fighter: FighterState) -> StringName:
 		return _shock.frame_category
 	if posing(fighter):
 		return _posing.frame_category
+	match fighter.state:
+		FighterState.State.HIT:
+			return _declared(_jolt)
+		FighterState.State.STAGGERED:
+			return _declared(_stagger)
+		FighterState.State.STUNNED:
+			return _declared(_stun)
+		FighterState.State.HELD:
+			return _declared(_held_clip(fighter))
 	return &""
+
+
+func _held_clip(fighter: FighterState) -> ReactionClip:
+	if fighter.held_by_choke:
+		return _choke
+	return _extraction if suspended(fighter) else _tremor
+
+
+static func _declared(clip: ReactionClip) -> StringName:
+	return clip.frame_category if clip.frame_category != &"hit" else &""
 
 
 func posing(fighter: FighterState) -> bool:
