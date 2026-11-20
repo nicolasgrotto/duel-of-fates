@@ -830,3 +830,16 @@ Use one uniform coarse pixel grid across the entire image, approximately 95 to 1
 Flat solid magenta background (#FF00FF), no floor, no cast shadow, no glow on the background. Every background pixel, including gaps between limbs and around the blade, must be exactly #FF00FF. No magenta or nearby pink-purple hues anywhere on the fighter. Neutral overhead/front form lighting only, no colored rim lighting or reflected blade lighting on body parts.
 No text, no letters, no logos, no emblems, no insignia, no symbols on clothing, no watermark, no frame.
 ```
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,967 na redução em memória. Conserva a inclinação e a base. Pelo recorte, o debrum e a fivela ficam mais destacados que no manequim.
+
+Referências, em ordem: `art/reference/guardian/poses_reactions/force_body.png`, `assets/characters/guardian_drawn/frames/guard.png`, `art/reference/guardian/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Keep the short dark brown hair and tan face, olive-brown layered short tunic, simple belt, dark trousers and sturdy brown boots. Preserve the two plain overlapping lapels, wide waist sash and split hem of the guard as material details inside the outline. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 73?99, occupied x14?66 and y6?92. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. The chest and head angle back and both knees bend forward; one shin slopes left toward the rear heel and the other reaches the forward right boot. Preserve the mannequin's tilted face and overlap at the knees. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
