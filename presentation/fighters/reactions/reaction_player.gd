@@ -21,8 +21,14 @@ const BOLT: StringName = &"bolt"
 const IMPACTS: ImpactTable = preload("res://data/impacts/impact_table.tres")
 
 var reactions: ReactionSet = DEFAULT_SET
+var identity: ReactionIdentity
 var profiled: bool = false
 var family: MotionFamily
+var give: float = 1.0
+var tremor_amplitude: float = 1.0
+var tremor_rate: float = 1.0
+var recovery: float = 1.0
+var turn_gain: float = 1.0
 var hit_heavy: bool = false
 var hit_line: MoveData.Cut = MoveData.Cut.HORIZONTAL
 var hit_behind: bool = false
@@ -65,10 +71,16 @@ var overlay_lean: float = 0.0
 var _freeze_time: float = 0.0
 
 
-func setup(motion_family: MotionFamily) -> void:
+func setup(motion_family: MotionFamily, character_identity: ReactionIdentity = null) -> void:
 	family = motion_family
+	identity = character_identity
 	profiled = family.reactions != null
 	reactions = family.reactions if profiled else DEFAULT_SET
+	give = identity.give if identity != null else 1.0
+	tremor_amplitude = identity.tremor_amplitude if identity != null else 1.0
+	tremor_rate = identity.tremor_rate if identity != null else 1.0
+	recovery = identity.recovery if identity != null else 1.0
+	turn_gain = identity.turn_gain if identity != null else 1.0
 	_jolt = clip_for(BLADE)
 	_stagger = clip_for(SHOVE)
 	_stun = clip_for(GUARD_BREAK)
@@ -88,7 +100,15 @@ func setup(motion_family: MotionFamily) -> void:
 
 
 func clip_for(category: StringName) -> ReactionClip:
+	if identity != null and identity.clips.has(category):
+		return identity.clips[category]
 	return reactions.clips.get(category, DEFAULT_SET.clips[category])
+
+
+func origin(category: StringName) -> StringName:
+	if identity != null and identity.clips.has(category):
+		return &"character"
+	return &"family" if reactions.clips.has(category) else &"default"
 
 
 func read(reading: ImpactReading) -> void:
@@ -166,8 +186,8 @@ func begin(fighter: FighterState) -> void:
 
 func jolt(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
 	var key: ReactionKey = _jolt.key
-	var decay: float = exp(-Ticks.to_seconds(fighter.state_ticks) * _jolt.decay / reactions.hold(hit_heavy))
-	var power: float = decay * reactions.jolt_scale(hit_heavy)
+	var decay: float = exp(-Ticks.to_seconds(fighter.state_ticks) * _jolt.decay / (reactions.hold(hit_heavy) * recovery))
+	var power: float = decay * reactions.jolt_scale(hit_heavy) * give
 	var lean: float = key.lean * (_jolt.lean_floor + _jolt.lean_gain * power)
 	var crouch: float = key.crouch * power
 	if rebounding:
@@ -207,9 +227,9 @@ func shock(pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
 	_shocking = true
 	var key: ReactionKey = _shock.key
 	var swing: ReactionKey = _shock.swing
-	var weight: float = minf(shock_time / _shock.entry, 1.0) if _shock.entry > 0.0 else 1.0
-	var settle: float = minf(shock_time / _shock.duration, 1.0)
-	var tremor: float = tremor_at(_shock, shock_time) * tremor_scale
+	var weight: float = (minf(shock_time / _shock.entry, 1.0) if _shock.entry > 0.0 else 1.0) * give
+	var settle: float = minf(shock_time / _shock.duration, 1.0) * give
+	var tremor: float = tremor_at(_shock, shock_time * tremor_rate) * tremor_scale * tremor_amplitude
 	pose.grip = guard_grip.lerp(key.grip, weight) + Vector2(0.0, tremor)
 	pose.off_hand = PoseSolver.RELAXED_HAND.lerp(key.off_hand, weight) + Vector2(0.0, -tremor)
 	pose.open_hand = key.open_hand
@@ -236,7 +256,7 @@ func posing(fighter: FighterState) -> bool:
 
 func posed(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip: Vector2) -> Vector2:
 	var key: ReactionKey = _posing.key
-	var weight: float = _envelope(fighter, _posing)
+	var weight: float = _envelope(fighter, _posing) * give
 	_holding_tumble = _posing == _force
 	if not _posing.holds_guard:
 		pose.grip = guard_grip.lerp(key.grip, weight)
@@ -244,7 +264,7 @@ func posed(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip:
 	pose.off_hand = PoseSolver.RELAXED_HAND.lerp(key.off_hand, weight)
 	pose.open_hand = key.open_hand and weight > 0.5
 	pose.front_foot += key.front_foot * weight
-	pose.turn = key.turn * weight
+	pose.turn = key.turn * turn_gain * weight
 	pose.back_foot += key.back_foot * weight
 	head_snap = key.head * weight
 	body_shift = key.shift * weight
@@ -253,8 +273,8 @@ func posed(fighter: FighterState, pose: RigPose, guard_angle: float, guard_grip:
 
 func _envelope(fighter: FighterState, clip: ReactionClip) -> float:
 	var entry: float = minf(clip_time / clip.entry, 1.0) if clip.entry > 0.0 else 1.0
-	var recovery: float = clampf(Ticks.to_seconds(fighter.stun_ticks) / clip.release, 0.0, 1.0) if clip.release > 0.0 else 1.0
-	return minf(entry, recovery)
+	var leaving: float = clampf(Ticks.to_seconds(fighter.stun_ticks) / (clip.release * recovery), 0.0, 1.0) if clip.release > 0.0 else 1.0
+	return minf(entry, leaving)
 
 
 func releasing() -> bool:
@@ -262,20 +282,20 @@ func releasing() -> bool:
 
 
 func release(crouch: float) -> float:
-	return crouch + _shock.key.crouch * release_left / _shock.release
+	return crouch + _shock.key.crouch * give * release_left / _shock.release
 
 
 func stagger(pose: RigPose, guard_angle: float, guard_grip: Vector2, time: float) -> float:
 	var key: ReactionKey = _stagger.key
 	var swing: ReactionKey = _stagger.swing
-	var wobble: float = sin(time * _stagger.rate * reactions.stagger_rate) * reactions.stagger_wobble
-	var lean: float = key.lean + wobble * swing.lean + reactions.stagger_lean
-	pose.grip = guard_grip + Vector2(key.grip.x, key.grip.y + wobble * swing.grip.y)
-	pose.blade_angle = guard_angle + key.blade + wobble * swing.blade
-	pose.front_foot.x += key.front_foot.x
-	pose.back_foot.x += key.back_foot.x
+	var wobble: float = sin(time * _stagger.rate * reactions.stagger_rate) * reactions.stagger_wobble * give
+	var lean: float = key.lean * give + wobble * swing.lean + reactions.stagger_lean
+	pose.grip = guard_grip + Vector2(key.grip.x * give, key.grip.y * give + wobble * swing.grip.y)
+	pose.blade_angle = guard_angle + key.blade * give + wobble * swing.blade
+	pose.front_foot.x += key.front_foot.x * give
+	pose.back_foot.x += key.back_foot.x * give
 	pose.front_foot.y = -maxf(wobble, 0.0) * swing.front_foot.y
-	head_snap = key.head
+	head_snap = key.head * give
 	pose.tremble = key.tremble
 	return lean
 
@@ -384,16 +404,17 @@ func overlay(fighter: FighterState, opponent: FighterState, pose: RigPose) -> vo
 	if fighter.twisted_ticks <= 0:
 		_mind_time = -1.0
 	if _mind_time >= 0.0:
-		var sway: float = sin(_mind_time * TAU * _mind.rate)
+		var sway: float = sin(_mind_time * TAU * _mind.rate) * give
 		overlay_lean += sway * _mind.key.lean
 		head_snap += sway * _mind.key.head
 		if _mind_time < _mind.duration and fighter.is_free():
 			pose.off_hand = _mind.key.off_hand
 			pose.open_hand = _mind.key.open_hand
 	if _drain_weight > 0.0:
-		overlay_crouch += _drain.key.crouch * _drain_weight
-		overlay_lean += _drain.key.lean * _drain_weight
-		head_snap += _drain.key.head * _drain_weight
+		var drained: float = _drain_weight * give
+		overlay_crouch += _drain.key.crouch * drained
+		overlay_lean += _drain.key.lean * drained
+		head_snap += _drain.key.head * drained
 
 
 func overlaying() -> bool:
@@ -408,7 +429,7 @@ static func _category_of(power: PowerData) -> StringName:
 func freeze_shake(fighter: FighterState, delta: float) -> float:
 	var is_frozen: bool = frozen(fighter)
 	_freeze_time = _freeze_time + delta if is_frozen else 0.0
-	return tremor_at(_tremor, _freeze_time) * tremor_scale if is_frozen else 0.0
+	return tremor_at(_tremor, _freeze_time * tremor_rate) * tremor_scale * tremor_amplitude if is_frozen else 0.0
 
 
 static func tremor_at(clip: ReactionClip, time: float) -> float:
@@ -416,4 +437,4 @@ static func tremor_at(clip: ReactionClip, time: float) -> float:
 
 
 func debug_line() -> String:
-	return "reaction set %s  clip %s  shock %.2f  release %.2f  hit %s %s behind %s  tumble %.2f  clash %.2f  break %.2f" % [reactions.resource_path.get_file().get_basename(), category if category != &"" else &"-", shock_time, release_left, "heavy" if hit_heavy else "light", MoveData.Cut.keys()[hit_line].to_lower(), hit_behind, tumble_left, clash_left, break_left]
+	return "reaction set %s  identity %s  clip %s %s  shock %.2f  release %.2f  hit %s %s behind %s  tumble %.2f  clash %.2f  break %.2f" % [reactions.resource_path.get_file().get_basename(), identity.resource_path.get_file().get_basename() if identity != null else "-", category if category != &"" else &"-", origin(category) if DEFAULT_SET.clips.has(category) else &"-", shock_time, release_left, "heavy" if hit_heavy else "light", MoveData.Cut.keys()[hit_line].to_lower(), hit_behind, tumble_left, clash_left, break_left]

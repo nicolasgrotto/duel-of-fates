@@ -201,7 +201,7 @@ func setup(data: CharacterData, art: FighterArt) -> void:
 	character = data
 	family = data.family
 	_weapon_pose = WeaponPoseStrategies.for_weapon(data.weapon)
-	reactions.setup(family)
+	reactions.setup(family, ReactionIdentity.for_character(data.id))
 	guard.configure(family)
 	guard.reverse = family.block_reverse and cos(deg_to_rad(data.guard_angle)) < 0.0
 	if art != null:
