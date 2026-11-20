@@ -210,3 +210,16 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_walk_101.png | Grade detectada incorretamente e conversão com IoU0,475; substituída por walk_102 (0,955). |
 
 frames corsair: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. walk_102 usa o manequim como única referência geométrica e mantém casaco marrom, colete azul, cabelo preso e coldre vazio; identidade comparada ao idle. Arma de fogo só no idle, sem embuti-la nos corpos ou braços; montagem e apontamento ficam na integração. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,986 na redução em memória. Cabelo preso, caimento curto do casaco e as duas botas são reconhecíveis na pose de recuo.
+
+Referências, em ordem: `art/reference/corsair/poses_reactions/force_body.png`, `assets/characters/corsair_drawn/frames/guard.png`, `art/reference/corsair/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Warm tobacco-brown fitted short split coat with muted tan seam edges, dark navy pants, brown high boots and belt, warm tan skin and dark tied-back hair. Preserve blank practical tailoring. No belt-mounted weapon, no buckles with a motif. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 73?99, occupied x13?66 and y6?92. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Match the backward-tilted torso, sharply bent advancing knee, rear shin diagonal, boot endpoints and fluttering short coat panel traced from the mannequin. Preserve the tied hair in exactly its original silhouette. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
