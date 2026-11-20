@@ -278,3 +278,4 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?p
 | mirror | 3 | 3 | 0 | force 0,913*, force_toward 0,910, guard_break 0,952* |
 | lance | 2 | 2 | 0 | force 0,990, guard_break 0,970 |
 | guardian | 1 | 1 | 0 | force 0,967 |
+| elder | 1 | 1 | 0 | force 0,961 |

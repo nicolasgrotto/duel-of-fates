@@ -377,3 +377,16 @@ Resultado body_dodge_2_v2_01.png: selecionada após inspeção individual e comp
 ## Fechamento task 58
 
 14 geradas / 12 selecionadas / 2 descartadas. Fontes _v2 sem faixas diagonais, sem texto ou símbolos identificados. Cópias _v2 byte a byte verificadas; canônicos atuais preservados. Folha local pilot_b/contact_sheet_v2.html. Nenhum frames executado; integração pelo Claude Code. Aprovação do autor pendente.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,961 na redução em memória. O pé à frente, o cabelo branco e a inclinação do casaco seguem a referência.
+
+Referências, em ordem: `art/reference/elder/poses_reactions/force_body.png`, `assets/characters/elder_drawn/frames/guard.png`, `art/reference/elder/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. White hair and neat white beard, older tan face, muted warm khaki-olive long coat with subtle lighter folded lapels, dark olive trousers and dark brown boots. Paint restrained vertical drape and keep the distinct beard and small eye in profile. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 72?102, occupied x13?65 and y6?95. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Trace the elderly fighter's backward lean and the precise cape panel; keep the lead knee and boot visible on the right and the far foot partly hidden by the coat. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
