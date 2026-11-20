@@ -24,6 +24,7 @@ front_foot = Vector2(0, 3)
 script = ExtResource("2_gqoka")
 id = &"stagger"
 shape = 1
+frame_category = &"guard"
 key = SubResource("Resource_1thps")
 swing = SubResource("Resource_7stab")
 rate = 7.0

@@ -6,6 +6,7 @@
 script = ExtResource("1_ean7y")
 id = &"freeze_tremor"
 shape = 6
+frame_category = &"attack"
 policy = 1
 rate = 28.0
 amplitude = 2.0
