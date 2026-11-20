@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="ReactionSet" format=3]
 
-[ext_resource type="Script" path="res://data/reaction_clip.gd" id="1_6glif"]
-[ext_resource type="Script" path="res://data/reaction_set.gd" id="2_0amnq"]
-[ext_resource type="Resource" path="res://data/reactions/clips/blunt_fencer.tres" id="3_blunt"]
-[ext_resource type="Resource" path="res://data/reactions/clips/blunt_low_fencer.tres" id="4_blunt_low"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="1_clip"]
+[ext_resource type="Script" path="res://data/reaction_set.gd" id="2_set"]
+[ext_resource type="Resource" path="res://data/reactions/clips/force_fencer.tres" id="3_force"]
+[ext_resource type="Resource" path="res://data/reactions/clips/blunt_fencer.tres" id="4_blunt"]
+[ext_resource type="Resource" path="res://data/reactions/clips/blunt_low_fencer.tres" id="5_blunt_low"]
 
 [resource]
-script = ExtResource("2_0amnq")
-clips = Dictionary[StringName, ExtResource("1_6glif")]({
-&"blunt": ExtResource("3_blunt"),
-&"blunt_low": ExtResource("4_blunt_low")
+script = ExtResource("2_set")
+clips = Dictionary[StringName, ExtResource("1_clip")]({
+&"force": ExtResource("3_force"),
+&"blunt": ExtResource("4_blunt"),
+&"blunt_low": ExtResource("5_blunt_low")
 })
 light_jolt = 0.8
 heavy_jolt = 1.5

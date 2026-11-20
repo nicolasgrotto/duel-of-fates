@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ReactionClip" format=3]
+
+[ext_resource type="Script" path="res://data/reaction_key.gd" id="1_key"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="2_clip"]
+
+[sub_resource type="Resource" id="Resource_key"]
+script = ExtResource("1_key")
+lean = -10.0
+crouch = 10.0
+head = 0.15
+shift = -8.0
+grip = Vector2(0, -30)
+off_hand = Vector2(-18, -30)
+front_foot = Vector2(10, 0)
+back_foot = Vector2(4, 0)
+blade = 100.0
+open_hand = true
+
+[resource]
+script = ExtResource("2_clip")
+id = &"force_aggressor"
+shape = 8
+frame_category = &"attack"
+key = SubResource("Resource_key")
+entry = 0.05
+release = 0.12

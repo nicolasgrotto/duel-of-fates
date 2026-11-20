@@ -1,10 +1,16 @@
 [gd_resource type="Resource" script_class="ReactionSet" format=3]
 
-[ext_resource type="Script" path="res://data/reaction_clip.gd" id="1_rgwfv"]
-[ext_resource type="Script" path="res://data/reaction_set.gd" id="2_m67jl"]
+[ext_resource type="Script" path="res://data/reaction_clip.gd" id="1_clip"]
+[ext_resource type="Script" path="res://data/reaction_set.gd" id="2_set"]
+[ext_resource type="Resource" path="res://data/reactions/clips/force_agile.tres" id="3_force"]
+[ext_resource type="Resource" path="res://data/reactions/clips/blunt_agile.tres" id="4_blunt"]
 
 [resource]
-script = ExtResource("2_m67jl")
+script = ExtResource("2_set")
+clips = Dictionary[StringName, ExtResource("1_clip")]({
+&"force": ExtResource("3_force"),
+&"blunt": ExtResource("4_blunt")
+})
 light_jolt = 0.9
 heavy_jolt = 1.7
 heavy_hold = 1.6
