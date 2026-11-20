@@ -419,3 +419,16 @@ frames bastion: saída 0, Erros: 0. Peças 28×13, 25×12, 8×7, 10×9. IoU fina
 
 
 
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force_toward — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_toward_01.png`. Cópia canônica em `reactions/body_force_toward.png`. IoU 0,999 na redução em memória. Apoio traseiro longo, base baixa e peitoral largo preservados.
+
+Referências, em ordem: `art/reference/bastion/poses_reactions/force_toward_body.png`, `assets/characters/bastion_drawn/frames/guard.png`, `art/reference/bastion/poses_reactions/force_toward_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Preserve the closely shaven brown head, broad matte desaturated olive-gray chest panel, short layered dark olive skirt panels, charcoal underlayer and boots. Preserve the understated low-contrast guard paneling, with no badge or fixture. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 74?101, occupied x6?59 and y6?94. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. The thick chest is pulled ahead over the bent forward knee, with a broad lowered base and the far leg straining behind. Use the exact head, breastplate, hip, knee, heel and sole shapes in the mannequin. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
