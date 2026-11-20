@@ -56,6 +56,11 @@ Tasks 01 a 18 estão concluídas, com o prefixo `DONE_`.
 | 53 | Ação lateral 1 (era 21) | Codex | 24, 27 |
 | 54 | Ação lateral 2 (era 22) | Codex | 53 |
 | 55 | **Release 1.2** | Claude + autor | todas |
+| 61–68 | Leva 26/11: correções (crash do Combate em plataformas, fluxo e saves da Saga, corpo preto após corte, choque, cabelo do Ceifador, nome do modo) e fechamento da fila | Claude (66: Codex) | ver `build/agent_tasks/00_README.md` |
+| 69–85 | Combate em plataformas: desenho, motor, inimigos, fases longas, Convés, menus (Claude Design) | Claude | 61, 69 |
+| 71, 72, 95–97 | Música híbrida: direção, pipeline, faixas de arenas, chefes e modos, integração | Claude + Codex | 71 |
+| 73–78, 86–94 | Saga completa: roteiro, retrato em camadas, cenas e intro, árvore completa, motor, caçadas, menus, capítulos 1–9 e finais | Claude + Codex | 62, 73 |
+| 98, 99 | Integração dos casacos v2 (58) e do Predestinado Eclipse (60) | Claude | 57 |
 
 A 19 e o áudio (28 a 32) não esperam nada do visual. O restante pode ser lido de cima para baixo.
 
@@ -84,6 +89,7 @@ A 19 e o áudio (28 a 32) não esperam nada do visual. O restante pode ser lido 
 | docs 10 (retratos) | 46 |
 | docs 12, 13, 14 | 49, 50, 51 |
 | novas | 22 (release 1.1.1), 47 (ícones), 48 (fundos), 55 (release 1.2) |
+| Ação lateral (53, 54) | Combate em plataformas (nome para o jogador desde 26/11/2026; código `side_*`) |
 
 ## O que o autor roda
 
