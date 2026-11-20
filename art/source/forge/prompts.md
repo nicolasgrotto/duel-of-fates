@@ -375,3 +375,16 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_walk_403.png | IoU 0.848 abaixo de 0,85; grade detectada/proporções divergentes. |
 
 frames forge: saída0, Erros:0, com12 corpos e4 peças; pipeline inclui correção autorizada a892d98, mesmas paletas e tolerâncias. As tentativas04 de defense/walk_1/walk_2/walk_4 usaram só os manequins como referência geométrica, com identidade e paleta no prompt; comparação visual com idle manteve túnica, avental, barba e botas. As dobras ficaram mais simples nessas quatro fontes para manter a grade. Braços próprios mais grossos que os de Garça/Ceifador; sem trocar proporções. Fontes intactas sem retoque manual; sem texto ou marca reconhecidos nas selecionadas. Não verificados: juntas/IK, trajes, cores de lâmina, pés e trocas de pose no jogo, desempenho e sensação. Revisão e folha HTML locais em pilot_b/, fora do commit. Sem limite do plano sinalizado.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force_toward — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_toward_01.png`. Cópia canônica em `reactions/body_force_toward.png`. IoU 0,935 na redução em memória. Conserva o tronco adiantado e a perna traseira estendida. A sola tem um degrau de um bloco em relação ao manequim.
+
+Referências, em ordem: `art/reference/forge/poses_reactions/force_toward_body.png`, `assets/characters/forge_drawn/frames/guard.png`, `art/reference/forge/poses_reactions/force_toward_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Preserve the broad build, short dark-brown hair, warm brown-tan profile, chestnut-brown heavy fitted chest and waist panels, darker trousers and boots. Plain coarse blocks on broad material surfaces, no ornament or raised fixtures. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 73?103, occupied x6?58 and y6?96. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Keep the torso leaning forward from the pelvis, with one leg reaching back and the other sharply bent under the front thigh. Preserve both boot shapes, the actual angle of feet and the massive chest in the provided silhouette. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```

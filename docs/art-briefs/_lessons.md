@@ -289,3 +289,4 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?p
 | corsair | 1 | 1 | 0 | force 0,986 |
 | lynx | 1 | 1 | 0 | force 0,966* |
 | bastion | 1 | 1 | 0 | force_toward 0,999 |
+| forge | 1 | 1 | 0 | force_toward 0,935 |
