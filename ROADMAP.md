@@ -4,6 +4,8 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 
 ## Ponto de continuidade
 
+- [x] **Aprovações do autor (26/11/2026):** fontes das AT-56, 58, 59 e 60 aprovadas; AT-34, 36, 38, 40, 42, 44, 46, 47, 48, 56, 58, 59 e 60 renomeadas com `DONE_`. Integrações seguem abertas: AT-57, AT-98, AT-99 e 2ª etapa da AT-51 (piloto do Refino ainda sem aprovação).
+
 - [ ] **Leva de 26/11/2026 (AT-61 a AT-99, `build/agent_tasks/00_README.md`).** Auditoria aprovada pelo autor. Defeitos críticos: o Combate em plataformas (antes Ação lateral) quebra em todas as fases (arrays de choque de tamanho 2 no `PowerView`, EM-112; AT-61) e a Saga perde o `SagaMode` ao sair do hub, gravando no save da História (o `progress.cfg` do autor foi sobrescrito em 26/11; AT-62). Decisões: nome Combate em plataformas, retrato em camadas do protagonista, Saga completa (capítulos 1–9) e música híbrida cinematográfica. Próximo: AT-61, AT-62, AT-67 e AT-68 em paralelo; EM-119 espera a AT-66.
 
 - [x] **Task 54 — Fases, inimigos e menu de Ação lateral.** Quatro fases, cinco perfis de inimigo e dois mini-chefes, com tutorial em **Jogar › Modos especiais › Ação lateral**. `SideMode` recebe personagem e equipamento explícitos e devolve o resultado ao chamador. As quatro travessias por intenções passaram. Suíte de **1.215 para 1.222 testes**, zero falhas, e diff vazio contra a t93. Folhas de contato locais em `build/modes-validation/render-54-final-720/contact_sheet.png` e `render-54-final-1080/contact_sheet.png`. Revisão do autor pendente. Garça e Forja também foram vencidas com IA ativa na verificação complementar.
