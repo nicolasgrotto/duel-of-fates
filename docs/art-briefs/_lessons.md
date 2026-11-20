@@ -308,3 +308,4 @@ manequim só dá a pose; traje e rosto vêm da fonte canônica
 | forge | 1 | 1 | 0 |
 | foretold | 1 | 1 | 0 |
 | corsair | 1 | 1 | 0 |
+| lynx | 1 | 1 | 0 |
