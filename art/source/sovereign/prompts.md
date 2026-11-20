@@ -380,3 +380,16 @@ Resultado body_dodge_201.png: Selecionada após inspeção individual, sem capuz
 ## Fechamento task 56
 
 12 geradas / 12 selecionadas / 0 descartadas; IoU 0.898–0.986. Cópias canônicas byte a byte verificadas. Sem frames ou escrita em assets. Folha local pilot_b_c1/contact_sheet.html; docs/art-briefs/_hoodless-review.md contém pendências. Aprovação humana pendente.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,994 na redução em memória. Capuz e barra acompanham o manequim; o âmbar permanece legível em dois pixels diagonais.
+
+Referências, em ordem: `art/reference/sovereign/poses_reactions/force_body.png`, `assets/characters/sovereign_drawn/frames/guard.png`, `art/reference/sovereign/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Preserve the original hooded silhouette, full dark deep-violet robe, blank cool black fabric, folded hanging panels and barely visible tan profile under the hood. Keep the single visible restrained amber eye if shown, with no shine or light on the cloth. Generic original face details. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 71?107, occupied x13?64 and y6?100. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Hold the mannequin's straight backward angle from head to pelvis, long hanging coat, almost hidden rear leg, and lone forward boot jutting right at the exact lower edge. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
