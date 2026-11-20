@@ -279,3 +279,4 @@ Uma imagem por pedido no image_gen integrado. Fontes numeradas sem retoque e c?p
 | lance | 2 | 2 | 0 | force 0,990, guard_break 0,970 |
 | guardian | 1 | 1 | 0 | force 0,967 |
 | elder | 1 | 1 | 0 | force 0,961 |
+| foretold | 1 | 1 | 0 | force 0,912* |

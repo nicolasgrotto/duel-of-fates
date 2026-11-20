@@ -232,3 +232,16 @@ ONE isolated pixel-art UPPER ARM segment ONLY, FIRST LEFTMOST shape of Image1, e
 | body_walk_201.png | IoU0,754: grade/conversão abaixo do mínimo de encaixe. |
 
 frames foretold: saída0, **Erros:0**, 12 corpos e4 peças presentes, IoU 0.912–0.993. Somente traje base. attack_302 e walk_202 usaram os próprios manequins como referência única e materiais no prompt, comparados ao idle areia/azul. Não foram gerados os trajes excluídos pelo autor; variante Eclipse fica para conferência na integração. Fontes intactas, sem edição manual. Selecionadas inspecionadas sem texto ou marcas reconhecidas. Não verificados: juntas/IK, trajes e variantes de rosto/cabelo, lâminas, pés e trocas em movimento, desempenho e sensação no jogo. Pipeline com correção autorizada a892d98, sem mudança de tolerâncias/paletas. Nenhuma integração feita. Sem limite do plano sinalizado.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,912* na redução em memória. A grade de 14,85 px estimada pelo canvas mediu 0,912; a detecção automática de 13,27 px mediu 0,714. O tecido marfim, a inclinação e o apoio foram preservados.
+
+Referências, em ordem: `art/reference/foretold/poses_reactions/force_body.png`, `assets/characters/foretold_drawn/frames/guard.png`, `art/reference/foretold/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Preserve short brown hair, tan skin, light ivory layered tunic with a dark belt, dark blue fitted leggings and sturdy dark boots. Use folded cloth within the silhouette and a neutral generic face. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 72?99, occupied x13?65 and y6?92. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Keep the slim head tilted back, narrow waist ahead of the shoulders, sharp bend in the front knee and both right-facing soles in the exact reference locations. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
