@@ -273,3 +273,26 @@ Edit this mannequin into a finished pixel art sprite WITHOUT changing ANY geomet
 | body_walk_401.png | IoU0,741 abaixo do limite de encaixe. |
 
 frames holster: saída0, **Erros:0**, 12 corpos e4 peças presentes, IoU 0.85–1. Esta seleção final substitui o ponto de parada de17 candidatas. A dependência foi resolvida por Claude no commit94d05be: base de rig lida dos próprios dados de Coldre, sem copiar recursos para uma pasta nova. frames holster repetido após essa correção, saída0 e16 arquivos no relatório. attack_302/hit02/walk_102/walk_402 usam manequins próprios como única referência geométrica, com materiais no prompt, comparados ao idle. walk_2 ficou exatamente em0,850, no limite adotado: conferir transição e pés em movimento. Túnica curta terrosa sem acrescentar capa ou arma de fogo; variantes da História ficam na integração. Fontes intactas, sem edição manual. Selecionadas inspecionadas sem texto ou marcas reconhecidas. Não verificados: juntas/IK, trajes e variantes de rosto/cabelo, lâminas, pés e trocas em movimento, desempenho e sensação no jogo. Pipeline com correção autorizada a892d98, sem mudança de tolerâncias/paletas. Nenhuma integração feita. Sem limite do plano sinalizado.
+
+
+## Task 118 — reações da R3 (26/11/2026)
+
+### force — tentativa 01 — descartada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_01.png`. IoU 0,980. A abertura escura da gola parecia uma letra L e o traje ficou quase sem dobras.
+
+Referências, em ordem: `art/reference/holster/poses_reactions/force_body.png`, `assets/characters/holster_drawn/frames/guard.png`, `art/reference/holster/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Preserve the warm olive-brown short fitted tunic, flat wrap collar, dark brown waist belt and trousers, brown boots, tan profile and short swept brown hair. Keep any belt detail flat and confined to the mannequin contour. Nothing projects from the hip. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 73?98, occupied x14?66 and y6?91. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. The shoulders tilt back behind the hip, the knees stack near each other and the feet diverge with the exact heels and toe positions of the mannequin. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
+
+### force — tentativa 02 — selecionada
+
+OpenAI image_gen integrado. Original sem retoque em `reactions/body_force_02.png`. Cópia canônica em `reactions/body_force.png`. IoU 0,952 na redução em memória. A dobra diagonal fica contínua e a pose conserva os apoios.
+
+Referências, em ordem: `art/reference/holster/poses_reactions/force_body.png`, `assets/characters/holster_drawn/frames/guard.png`, `art/reference/holster/poses_reactions/force_body_x6.png`.
+
+```text
+Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sprite by directly repainting Image 1, the pose mannequin. Image 3 is an exact 6x nearest-neighbor enlargement of Image 1, to trace its grid. Image 2 is the integrated guard outfit in false-color material encoding, for costume cut, seams and block finish. Keep the natural character palette of Image 1 and the costume identity in Image 2. Warm olive-brown wrap tunic, plain sash, subtle layered cloth folds, subdued hem edging, dark trousers and leather boots, short swept brown hair and tan skin. Omit the dark angular slit visible on the front in Image 3; use a continuous plain collar with no isolated marks or glyph-like details. Treat Image 1 and Image 3 as a locked alpha channel. Canvas 73?98, occupied x14?66 and y6?91. Match every silhouette edge, the exact head and shoulder angles, pelvis position, knees, heels, soles and toe endpoints. Trace the torso tilting backward, its tucked rear shin, separated heels and exact silhouette. The clothing overlaps at the neckline along one broad diagonal and continues into flat shaded cloth. Keep zipper, buttons and hooks out of the illustration. Preserve the right-facing profile and the reference expression. Render the same logical canvas magnified uniformly in square pixels. Solid flat #FF00FF background. One body, separate rig arms completely absent, no hands, weapon, blade, floor, shadow, rim lighting, effects, text, logos, emblems, insignia, watermark, gradients, dithering, texture or antialiasing.
+```
