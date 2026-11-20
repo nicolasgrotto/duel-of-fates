@@ -1086,3 +1086,21 @@ Folha: `build/inspect/115_bolt_sheet.png` (antes e depois, disparo do Lince e l�
 | 66.1 | Levar o Tiro de guarda do Lince ou um disparo da Corsária | O ombro atingido torce, a mão livre vai ao ponto, o corpo não é jogado para trás e a lâmina fica na guarda |
 | 66.2 | Levar a lâmina arremessada do Guardião | O tranco de lâmina de sempre |
 | 66.3 | Aprovar, pedir ajuste ou recusar | |
+
+## 67. Reação por família e por personagem (task 116, 25/11/2026)
+
+Folha: `build/inspect/116_family_sheet.png` (antes e depois; um personagem por família e as três identidades; golpe forte, Tempestade, Repulsão e pedra do Arremesso).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 67.1 | Bastião ou Forja levando Raio ou Tempestade | Trava agachado; o tremor é mais lento e mais largo que o do Guardião |
+| 67.2 | Bastião ou Forja levando Repulsão e pedras | Inclina metade, base larga; na pedra encolhe em vez de dobrar inteiro |
+| 67.3 | Garça e Vespa levando Repulsão | O corpo gira de lado (meia-volta) enquanto é levado; a da Garça vai mais longe |
+| 67.4 | Sombra levando Repulsão | Inclina menos que o Guardião, de cabeça baixa; no golpe de lâmina, igual a antes |
+| 67.5 | Sombra Desperta levando golpe, Raio e Repulsão | Mesmo jeito da Sombra, com metade do movimento e do tremor; máscara sempre visível |
+| 67.6 | Espelho, Haste ou Soberano levando Repulsão | O corpo vai para trás, a lâmina fica na linha da guarda |
+| 67.7 | Brasa ou Eco levando Repulsão e pedras | Encolhe e baixa o peso |
+| 67.8 | Ceifador levando Repulsão e pedras | O bastão aponta para o chão, como apoio |
+| 67.9 | Ancião levando golpe forte | Volta à guarda mais devagar que o Guardião, sem passar do fim do atordoamento |
+| 67.10 | Guardião, Corsária e Lince | Iguais a antes |
+| 67.11 | Aprovar, pedir ajuste ou recusar | |
