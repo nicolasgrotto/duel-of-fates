@@ -7,7 +7,7 @@ const TreeNodeData = preload("res://data/story/story_tree_node.gd")
 @export var opening_credits: int = 0
 @export var aurora_tree: Array[TreeNodeData] = []
 @export var eclipse_tree: Array[TreeNodeData] = []
-@export var milestone_chapters: PackedInt32Array = [3, 6]
+@export var milestone_chapters: PackedInt32Array
 
 
 func power_tree(path: int) -> Array[TreeNodeData]:
