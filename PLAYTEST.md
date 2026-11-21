@@ -1131,3 +1131,19 @@ Folhas: `build/inspect/61/sheet_720.png` e `build/inspect/61/sheet_1080.png` (as
 | 69.4 | Inimigos com lâmina perto e longe | Zumbido e passos de cada inimigo (antes só o primeiro soava); anotar se a mistura ficar alta (AT-81) |
 | 69.5 | Um duelo comum com Raio e Tempestade | Igual ao de antes |
 | 69.6 | Batida de plataforma do capítulo 5 da Saga | Abre sem erro (conferir depois da AT-62) |
+
+## 70. Saga do começo, sem cair na História (AT-62, 26/11/2026)
+
+**Antes de jogar:** a campanha da História foi sobrescrita em 26/11/2026 às 15:19 pelo defeito da Saga (o `progress.cfg` ficou com uma campanha nova, sem encontros vencidos) e não há cópia na pasta do jogo. Se você tiver um backup próprio do `progress.cfg`, restaure antes de jogar. A partir desta versão, criar uma campanha nova da História guarda a anterior na chave `campaign_previous` do `progress.cfg`.
+
+Folhas: `build/inspect/62/sheet_blade.png` (Aurora, lâmina) e `build/inspect/62/sheet_armed.png` (Eclipse, pistola).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 70.1 | Jogar › História › Saga › Nova Saga › criar o protagonista | Abre os atributos da Saga; ao sair, volta ao hub da Saga (não ao hub da História) |
+| 70.2 | Hub › Poderes, Arsenal, Hangar e Oficina, e voltar de cada um | Sempre volta ao hub da Saga; créditos e compras ficam na Saga |
+| 70.3 | Continuar Saga › diálogo de abertura | Ao terminar, vai para a próxima batida da Saga (não abre um duelo da História) |
+| 70.4 | Resgate, defesa, voo, plataforma, portão e caçada | Cada resultado volta ao hub da Saga com "Batida concluída" (ou "Tentar de novo" na derrota) |
+| 70.5 | Escolha final do capítulo | "Capítulo concluído" no hub da Saga |
+| 70.6 | Sair da Saga pelo hub e abrir a História | A campanha da História não mudou |
+| 70.7 | Sair da Saga e voltar | Continua do ponto em que parou (`saga.cfg`) |
