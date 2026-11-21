@@ -954,6 +954,8 @@ Folhas: `build/v12_batch6/folha_lote6.png` e `build/v12_batch6/protagonista.png`
 
 ## 55. Bancada de Ação lateral (task 53)
 
+Nota (AT-67, 27/11/2026): o modo passou a se chamar **Combate em plataformas / Platform Combat**. Os registros 55–57 mantêm o nome antigo.
+
 Execute `screens/side/side_screen.tscn` para abrir diretamente o Campo de teste com dois lutadores e uma atiradora. O tutorial fica em Jogar › Modos especiais › Ação lateral.
 
 | Passo | Verificar | Resultado esperado |

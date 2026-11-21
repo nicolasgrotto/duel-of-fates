@@ -164,7 +164,7 @@ Objetivo: fazer da Incursão uma operação de combate completa, sem comprometer
 
 ## Todo modo especial tem tutorial próprio (decisão do autor)
 
-**Regra permanente.** Um modo especial só está pronto quando tem tutorial próprio, jogável, que ensina fazendo. Vale para Infiltração, Incursão e Combate de naves, e para todo modo futuro: Operações roguelite, Saga e Ação lateral, entre outros.
+**Regra permanente.** Um modo especial só está pronto quando tem tutorial próprio, jogável, que ensina fazendo. Vale para Infiltração, Incursão e Combate de naves, e para todo modo futuro: Operações roguelite, Saga e Combate em plataformas, entre outros.
 
 - Curto: de 2 a 4 minutos, com um passo por vez.
 - Cada passo pede uma ação e só avança quando o jogador a faz. As teclas mostradas vêm dos atalhos atuais, nunca de texto fixo.

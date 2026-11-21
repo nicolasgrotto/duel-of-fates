@@ -40,7 +40,7 @@ HUD_KO,K.O.,K.O.
 HUD_WOUND_ARM,Braço ferido,Wounded arm
 HUD_WOUND_LEG,Perna ferida,Wounded leg
 HINT_PAUSE,pausar,pause
-SIDE_ACTION,Ação lateral,Side Action
+SIDE_ACTION,Combate em plataformas,Platform Combat
 SIDE_TUTORIAL,Tutorial,Tutorial
 SIDE_TUTORIAL_BRIEF,Aprenda a atravessar plataformas e enfrentar o fogo cruzado.,Learn to cross platforms and face incoming fire.
 SIDE_TEST_LEVEL,Campo de teste,Proving Ground
