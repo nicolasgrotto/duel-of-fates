@@ -466,9 +466,20 @@ func step_once(command: InfiltrationIntent) -> void:
 	_present_events()
 	if mode != null and sim.mission.outcome != InfiltrationMissionState.Outcome.ACTIVE:
 		_finished = true
+		var lost: bool = mode.external and not _flow_listens()
 		mode.finish(sim)
-		if not mode.external:
+		if lost:
+			push_warning("embedded mission lost the flow that opened it; returning to the main menu")
+			SceneRouter.change(&"menu")
+		elif not mode.external:
 			_begin_closure()
+
+
+func _flow_listens() -> bool:
+	for result in [&"infiltration_finished", &"finished"]:
+		if mode.has_signal(result) and not mode.get_signal_connection_list(result).is_empty():
+			return true
+	return false
 
 
 func _step_aftermath(delta: float) -> void:

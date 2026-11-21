@@ -217,7 +217,7 @@ func _choose(id: StringName) -> void:
 
 func _leave() -> void:
 	if page == SagaMode.Page.HUB:
-		SceneRouter.change(&"menu", {"group": &"story", "focus": &"saga"})
+		mode.exit()
 	else:
 		mode.show_hub()
 

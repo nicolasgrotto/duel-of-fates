@@ -91,6 +91,11 @@ func _ready() -> void:
 
 
 func open(params: Dictionary) -> void:
+	if _lost_flow(params):
+		push_warning("space menu lost the flow that opened it; returning to the main menu without saving")
+		set_process_unhandled_input(false)
+		SceneRouter.change.call_deferred(&"menu")
+		return
 	_progress = params.get("progress", SaveService.space)
 	_persist = params.get("persist", Callable())
 	_back = params.get("back", Callable())
@@ -107,6 +112,15 @@ func open(params: Dictionary) -> void:
 			_show_hangar()
 		_:
 			_show_sector()
+
+
+static func _lost_flow(params: Dictionary) -> bool:
+	if params.has("progress") and params["progress"] == null:
+		return true
+	for key in ["persist", "back"]:
+		if params.has(key) and not (params[key] is Callable and (params[key] as Callable).is_valid()):
+			return true
+	return false
 
 
 func _show_sector() -> void:

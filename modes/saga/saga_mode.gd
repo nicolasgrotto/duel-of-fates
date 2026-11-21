@@ -6,6 +6,10 @@ const PRACTICE_LESSON_PATH: String = "res://data/saga/tutorial_hub.tres"
 
 enum Page { HUB, BRIEFING, RESULT, PRACTICE }
 
+static var session: SagaMode
+
+var navigate: Callable = SceneRouter.change
+var running: RefCounted
 var progress: SagaProgress
 var practice: SagaPractice
 var won: bool = false
@@ -29,8 +33,19 @@ static func practice_lesson() -> LessonData:
 	return load(PRACTICE_LESSON_PATH) as LessonData
 
 
+static func release() -> void:
+	session = null
+
+
 func open(page: Page = Page.HUB, focus: StringName = &"") -> void:
-	SceneRouter.change(&"saga_hub", {"mode": self, "page": page, "focus": focus})
+	session = self
+	running = null
+	navigate.call(&"saga_hub", {"mode": self, "page": page, "focus": focus})
+
+
+func exit() -> void:
+	release()
+	navigate.call(&"menu", {"group": &"story", "focus": &"saga"})
 
 
 func show_hub() -> void:
@@ -40,7 +55,7 @@ func show_hub() -> void:
 
 
 func begin_profile() -> void:
-	SceneRouter.change(&"story_new", {"created": _profile_created, "back": show_hub})
+	navigate.call(&"story_new", {"created": _profile_created, "back": show_hub})
 
 
 func _profile_created(profile: StoryCampaign) -> void:
@@ -54,11 +69,11 @@ func _profile_created(profile: StoryCampaign) -> void:
 
 
 func edit(screen: StringName) -> void:
-	SceneRouter.change(screen, {"profile": progress.profile, "persist": progress.save, "back": open.bind(Page.HUB, screen)})
+	navigate.call(screen, {"profile": progress.profile, "persist": progress.save, "back": open.bind(Page.HUB, screen)})
 
 
 func hangar() -> void:
-	SceneRouter.change(&"space_ships", {"panel": &"ships", "progress": progress.space, "persist": progress.save, "back": open.bind(Page.HUB, &"hangar")})
+	navigate.call(&"space_ships", {"panel": &"ships", "progress": progress.space, "persist": progress.save, "back": open.bind(Page.HUB, &"hangar")})
 
 
 func briefing() -> void:
@@ -81,7 +96,7 @@ func launch(as_training: bool = false) -> void:
 	_attempt += 1
 	var ticket: int = _attempt
 	if beat.kind == SagaBeat.Kind.DIALOGUE:
-		SceneRouter.change(&"dialogue", {"campaign": progress.profile, "encounter": beat.payload, "completed": _dialogue_finished.bind(ticket)})
+		navigate.call(&"dialogue", {"campaign": progress.profile, "encounter": beat.payload, "completed": _dialogue_finished.bind(ticket)})
 		return
 	var prepared: RefCounted = SagaEmbeds.prepare(beat, progress.profile, progress.space, as_training)
 	var result: Callable = _finished.bind(ticket, as_training)
@@ -111,7 +126,7 @@ func practice_action() -> void:
 			practice.inspect()
 			open(Page.PRACTICE)
 		SagaPractice.Step.EQUIP:
-			SceneRouter.change(&"story_arsenal", {"profile": practice.profile, "persist": practice.equipment_changed, "back": open.bind(Page.PRACTICE)})
+			navigate.call(&"story_arsenal", {"profile": practice.profile, "persist": practice.equipment_changed, "back": open.bind(Page.PRACTICE)})
 		SagaPractice.Step.RESUME:
 			practice.resume()
 			var lesson: SagaDuel = SagaDuel.new(LessonMode.new(practice_lesson()), practice.profile)
@@ -128,6 +143,7 @@ func _practice_finished(success: bool) -> void:
 
 
 func _attach(mode: RefCounted, report: Callable, leave: Callable, ticket: int, as_training: bool) -> void:
+	running = mode
 	if mode is BlasterOpsMode:
 		var ops: BlasterOpsMode = mode as BlasterOpsMode
 		ops.finished.connect(func(result: BlasterOpsMissionResult) -> void: report.call(result.won), CONNECT_ONE_SHOT)
@@ -147,7 +163,7 @@ func _attach(mode: RefCounted, report: Callable, leave: Callable, ticket: int, a
 		var side: SideMode = mode as SideMode
 		side.finished.connect(_side_finished.bind(report, ticket, as_training), CONNECT_ONE_SHOT)
 		side.exit_requested.connect(leave, CONNECT_ONE_SHOT)
-		SceneRouter.change(&"side_screen", {"mode": side, "checkpoint": {} if as_training else _checkpoint})
+		navigate.call(&"side_screen", {"mode": side, "checkpoint": {} if as_training else _checkpoint})
 	elif mode is SagaDuel:
 		var duel: SagaDuel = mode as SagaDuel
 		duel.finished.connect(report, CONNECT_ONE_SHOT)

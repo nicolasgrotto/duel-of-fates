@@ -511,11 +511,19 @@ func _finish_replay() -> void:
 	_show_result()
 
 
+func _flow_listens() -> bool:
+	return mode.has_signal(&"finished") and not mode.get_signal_connection_list(&"finished").is_empty()
+
+
 func _show_result() -> void:
 	_finished = true
+	var lost: bool = _embedded and not _flow_listens()
 	mode.finish(sim.match_winner, sim, Ticks.to_seconds(stats.fight_ticks))
 	if _embedded:
 		_runner.set_process(false)
+		if lost:
+			push_warning("embedded duel lost the flow that opened it; returning to the main menu")
+			SceneRouter.change(&"menu")
 		return
 	var unlocked: PackedStringArray = mode.unlock_messages()
 	var against_ai: bool = setup.controllers.size() > 1 and setup.controllers[PLAYER_INDEX] == DuelSetup.ControllerKind.PLAYER and setup.controllers[1] == DuelSetup.ControllerKind.AI

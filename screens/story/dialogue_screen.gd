@@ -25,10 +25,14 @@ var _speaker: Label
 var _text: Label
 var _fade: float = 1.0
 var _completed: Callable
+var _orphaned: bool = false
 
 
 func open(params: Dictionary) -> void:
 	_completed = params.get("completed", Callable())
+	_orphaned = StoryEditorContext.broken_link(params, "completed")
+	if _orphaned:
+		StoryEditorContext.abandon("dialogue")
 	campaign = params.get("campaign")
 	hunt_mode = params.get("hunt_mode")
 	encounter = params["encounter"]
@@ -152,6 +156,9 @@ func _done() -> void:
 	if _index > _lines.size() + 1:
 		return
 	_index = _lines.size() + 2
+	if _orphaned:
+		SceneRouter.change(&"menu")
+		return
 	if _completed.is_valid():
 		_completed.call()
 		return

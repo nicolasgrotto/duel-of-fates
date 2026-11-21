@@ -15,6 +15,7 @@ var incursion_best: Dictionary = {}
 var infiltration_look: Dictionary = {}
 var unlocked: Dictionary = {}
 var campaign: Dictionary = {}
+var campaign_previous: Dictionary = {}
 var space: SpaceProgress = SpaceProgress.new()
 
 
@@ -33,6 +34,7 @@ func reset() -> void:
 	infiltration_look = {}
 	unlocked = {}
 	campaign = {}
+	campaign_previous = {}
 	space = SpaceProgress.new()
 
 
@@ -54,6 +56,7 @@ func load_progress() -> void:
 	infiltration_look = file.get_value(SECTION, "infiltration_look", {})
 	unlocked = file.get_value(SECTION, "unlocked", {})
 	campaign = file.get_value(SECTION, "campaign", {})
+	campaign_previous = file.get_value(SECTION, "campaign_previous", {})
 	space.restore(file.get_value(SECTION, "space", {}))
 
 
@@ -78,6 +81,8 @@ func save_progress() -> void:
 	file.set_value(SECTION, "infiltration_look", infiltration_look)
 	file.set_value(SECTION, "unlocked", unlocked)
 	file.set_value(SECTION, "campaign", campaign)
+	if not campaign_previous.is_empty():
+		file.set_value(SECTION, "campaign_previous", campaign_previous)
 	file.set_value(SECTION, "space", space.capture())
 	file.save(path)
 

@@ -278,11 +278,15 @@ func step_once(command: SpaceIntent) -> void:
 	_present_events()
 	if sim.mission.outcome != SpaceMissionState.Outcome.ACTIVE:
 		finished = true
+		var lost: bool = mode.external and mode.get_signal_connection_list(&"finished").is_empty()
 		if mode.external:
 			_view.animate = false
 			_audio.set_paused(true)
 		mode.finish(sim)
-		if not mode.external:
+		if lost:
+			push_warning("embedded flight lost the flow that opened it; returning to the main menu")
+			SceneRouter.change(&"menu")
+		elif not mode.external:
 			_begin_closure()
 
 

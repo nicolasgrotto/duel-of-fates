@@ -40,6 +40,7 @@ var _fade: Tween
 
 
 func _ready() -> void:
+	SagaMode.release()
 	var backdrop: MenuBackdrop = MenuBackdrop.new()
 	backdrop.reduced = Settings.reduced_effects
 	add_child(backdrop)

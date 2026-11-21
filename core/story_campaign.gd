@@ -52,6 +52,12 @@ func save() -> void:
 	SaveService.save_progress()
 
 
+func save_as_new() -> void:
+	if not SaveService.campaign.is_empty():
+		SaveService.campaign_previous = SaveService.campaign
+	save()
+
+
 static func create(player_name: String, flow_path: int, style_index: int, look_index: int, color_index: int, difficulty_index: int) -> StoryCampaign:
 	var campaign: StoryCampaign = StoryCampaign.new()
 	campaign.name = player_name
