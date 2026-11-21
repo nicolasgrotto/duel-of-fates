@@ -650,6 +650,29 @@ Sem uso na campanha e disponíveis nos modos avulsos: Infiltração `cell_block`
 
 Rota só de lâmina: as sete Incursões terminam só com lâmina no piloto por intenções (`tests/blaster_ops/test_incursions.gd`), e os seis resgates da Infiltração, incluindo `way_back`, terminam com o mesmo piloto (`tests/blaster_ops/test_operations.gd`). A variação da Mina não muda a geometria. Os testes das AT-89 a AT-92 percorrem cada Operação da Saga só com lâmina.
 
+## Árvore de poderes da Saga (AT-78)
+
+Pedido do autor: a árvore da Saga tem **todos os poderes neutros e todos os do lado escolhido**. As árvores da História (12 nós, 26 e 27 pontos) continuam iguais; a Saga tem fonte própria em `data/saga/campaign.tres`. Os custos seguem os da História para o mesmo poder. Ramo 0 é a linha principal; ramo 1, as supremas, que abrem depois do sexto poder da linha (Cura na Aurora, Raio no Eclipse) e exigem a anterior do ramo e o tier.
+
+| # | Aurora | Custo | Pai | Ramo | Tier | Eclipse | Custo | Pai | Ramo | Tier |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Repulsão (inicial) | 0 | — | 0 | I | Puxão (inicial) | 0 | — | 0 | I |
+| 1 | Puxão | 1 | 0 | 0 | I | Repulsão | 1 | 0 | 0 | I |
+| 2 | Barreira | 1 | 1 | 0 | I | Dreno | 1 | 1 | 0 | I |
+| 3 | Arremesso | 2 | 2 | 0 | I | **Arremesso** | 2 | 2 | 0 | I |
+| 4 | Foco | 2 | 3 | 0 | I | Estrangular | 2 | 3 | 0 | I |
+| 5 | Cura | 2 | 4 | 0 | I | Congelar | 2 | 4 | 0 | I |
+| 6 | Absorção | 2 | 5 | 0 | I | Raio | 2 | 5 | 0 | I |
+| 7 | Truque Mental | 2 | 6 | 0 | I | Truque Mental | 2 | 6 | 0 | I |
+| 8 | Repulsão Suprema | 3 | 5 | 1 | II | Ira | 3 | 7 | 0 | II |
+| 9 | Santuário | 3 | 8 | 1 | II | Fratura | 3 | 6 | 1 | II |
+| 10 | **Fratura** | 3 | 9 | 1 | II | **Repulsão Suprema** | 3 | 9 | 1 | II |
+| 11 | Telecinese em Massa | 4 | 10 | 1 | III | Arsenal Telecinético | 3 | 10 | 1 | II |
+| 12 | Instinto Superior | 4 | 11 | 1 | III | Tempestade | 4 | 11 | 1 | III |
+| 13 | — | — | — | — | — | Singularidade Devastadora | 4 | 12 | 1 | III |
+
+Em negrito, os nós que a História não tem. Total: Aurora 13 nós e 29 pontos; Eclipse 14 nós e 32 pontos. Com a Lâmina (10), 39 e 42 pontos, contra os 29 pontos de habilidade da campanha (ver "Economia da campanha"). Os marcos da Saga são os capítulos 3 e 6 (`SagaData.milestone_chapters`), mostrados na tela de poderes como "Capítulo 3" e "Capítulo 6".
+
 ## Entrada e aprendizado
 
 Quando houver Saga jogável, **Jogar › História** abre **História** e **Saga**. Cada opção leva ao seu hub e a volta mantém o foco de origem. A Saga reutiliza as telas de criação, atributos, habilidades, Arsenal e diálogo. O hub mostra capítulo, próxima batida e equipamento. A primeira entrada é **Tutorial da Saga**, disponível na primeira visita e nas seguintes, sem condicionar a campanha. Ele ensina a inspecionar uma batida, trocar um item num conjunto de demonstração e retomar uma campanha de treino. Usa o próprio hub, HUD e simulações, com 2 a 4 minutos, uma ação por vez e dicas de `ControlHints`. Na primeira visita a cada modo ainda não experimentado, o briefing também oferece seu tutorial jogável, com a opção de seguir para a batida. Tutoriais não registram progresso, recompensas, notas ou recordes.
