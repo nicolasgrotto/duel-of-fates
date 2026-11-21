@@ -6,7 +6,65 @@ Segue [DESIGN.md](../DESIGN.md). Som e música são parte da sensação do duelo
 
 ## Direção da versão 1.2 (decisão do autor)
 
+> Substituída pela Direção 1.2b (abaixo) para as faixas novas, por decisão do autor de 26/11/2026.
+
 **Só synth sombrio e atmosférico:** pads, baixos graves, drones, arpejos, coro sintético, percussão e impactos eletrônicos. **Sem camadas orquestrais e sem serviços pagos de música.** Produção por síntese em numpy e, se precisar, MIDI com sons de synth. Material de terceiros só com licença livre (CC0 ou permissiva), com licença e atribuição registradas em `ASSETS.md`; faixa sem licença confirmada não entra. Uma faixa de teste do menu, de cerca de 30 s, passa pelo autor antes das demais. Detalhes por faixa em `docs/art-briefs/audio/_direction.md`.
+
+## Direção 1.2b — híbrida cinematográfica (decisão do autor, 26/11/2026)
+
+**Substitui a "Direção da versão 1.2"** (só synth, sem camadas orquestrais) para toda faixa nova. O autor achou que as trilhas das fases não combinam com a atmosfera das lutas e escolheu, em 26/11/2026, a direção **híbrida cinematográfica**: synth sombrio mais orquestra virtual (cordas graves, metais contidos, coro sem sílabas e percussão grave), renderizada offline a partir de MIDI, com **um tema próprio por arena e por modo**. As faixas 1.2 que o autor aprovou continuam no jogo (abertura, menu, seleções, vitória, derrota, final do Arcade) até serem substituídas por faixas novas listadas no mapa. Proposta registrada na AT-71; aguarda a aprovação do autor (G-4a) antes da produção (AT-72).
+
+**Continua valendo:**
+- Tudo original. Nada da franquia, nem melodia, timbre ou progressão reconhecível. Nenhuma citação de obra existente.
+- Mixagem e níveis da task 32 (Music −8 dB nominal, limitador no Master, prioridade golpes > poderes > corpo > ambiência > música), crossfade de 0,8 s e intensidade por vida.
+- Stems sincronizados base / percussão / tensão, com o mesmo número de amostras e início no sample zero. Onde o modo pedir, um quarto stem de clímax ou de seção de chefe.
+- Abafar no parry perfeito e no K.O.; recuo da música na disputa.
+- Vinhetas de vitória e derrota sem loop.
+
+**Muda:**
+- **Transposição por velocidade deixa de ser variação.** `MusicData.pitch` volta a 1,0 em toda faixa nova; cada arena e cada modo tem composição própria. As faixas 1.2 transpostas saem quando a faixa própria da arena entrar (AT-95, AT-97).
+- **Instrumentação:** além da síntese em numpy, amostras de orquestra de licença livre, tocadas por um renderizador offline a partir de MIDI.
+
+**Licença de material de terceiros:**
+- Só CC0 ou licença permissiva, conferida na página oficial no momento do uso.
+- `ASSETS.md` registra URL, versão (tag ou commit), licença e SHA-256 do arquivo baixado.
+- Sem serviço pago e sem gerador de música por IA. O renderizador e as amostras ficam na produção; o jogo só recebe os OGG renderizados.
+
+**Escolha de amostras e renderizador (conferida em 27/11/2026):**
+
+| Item | Escolha | Licença conferida | Versão e identificação | Uso |
+| --- | --- | --- | --- | --- |
+| Orquestra | **VSCO 2 Community Edition** (Versilian Studios), https://github.com/sgossner/VSCO-2-CE | CC0 1.0 Universal (arquivo `LICENSE` e metadados do repositório) | tag `1.1.0` (17/01/2019), commit `28092772094b2d9f1148d84cea97f4545b8c687d`; o SHA-256 de cada arquivo baixado entra no ASSETS na AT-72 | Cordas graves (Cello Section, Viola Section, Solo Contrabass), metais (F Horn, Tenor Trombone, Tuba), tímpanos, bumbo e gongo |
+| Coro sem sílabas | Síntese própria (parciais com formantes, como na 1.2) | original | — | A biblioteca não tem coro |
+| Renderizador (recomendado) | **Leitor SFZ mínimo em numpy**, dentro de `tools/audio/music/` | original | — | Lê o subconjunto de SFZ da biblioteca (amostra, faixa de notas e de velocidade, nota de referência, envelope de soltura, alternância) e mistura com a síntese atual. Nenhuma dependência nova |
+| Renderizador (alternativa) | sfizz 1.2.3, `sfizz_render`, https://github.com/sfztools/sfizz | BSD 2-Clause | release 1.2.3 (14/01/2024); repositório arquivado em 21/06/2026 | Só se o leitor mínimo não der conta das articulações; executável local, nunca no jogo |
+| Descartado | FluidSynth 2.6.3 | LGPL-2.1 | — | Lê SF2; a biblioteca escolhida é SFZ, e a conversão acrescentaria um passo sem ganho |
+
+As amostras ficam fora do git e do export, em `art/source/audio/samples/` (local), baixando só as pastas usadas. Antes de baixar, conferir o espaço em disco: a biblioteca inteira tem 2,3 GB.
+
+**Orçamento** (medido sobre os OGG atuais: mono, qualidade 3, cerca de 3,2 a 4,3 KB/s por stem):
+- Faixa com laço: 60 a 120 s, média-alvo de 80 s. Stem base estéreo (estimativa 10 KB/s), percussão e tensão mono (4,5 KB/s cada): cerca de 1,5 MiB por faixa.
+- 26 faixas com laço e 5 sem laço (ver o mapa): **até 44 MiB de música nova** em OGG. Hoje a música ocupa 3,28 MiB.
+- **PCK da Web até 64 MiB** (hoje 12,26 MiB; o teto antigo era 160 MiB). A Web baixa o PCK inteiro antes de abrir, por isso o teto é mais baixo que o antigo.
+- Memória: no máximo duas faixas tocando (crossfade), cada uma com 3 ou 4 stems em streaming; o dado comprimido de uma faixa fica abaixo de 2 MiB.
+- A AT-72 mede a faixa de teste e corrige a estimativa. Se o total passar do teto, todos os stems ficam mono, como na 1.2 (cerca de 30 MiB).
+- Os WAV antigos `duel_*`, `boss_*` e `sacred_*` (cerca de 7 MiB, sem uso) saem do projeto na AT-97, depois de conferidas as referências.
+
+**Mapa de faixas:** a tabela completa, uma linha por faixa, está em `docs/art-briefs/audio/_direction.md` ("Direção 1.2b"). É a fonte das AT-95, AT-96 e AT-97.
+
+**Ganchos de dados (criados na AT-97).** Campo `music: MusicData` nos recursos abaixo. Vazio mantém o comportamento atual.
+
+| Recurso | Quando vazio |
+| --- | --- |
+| `SideLevelData` | Música da arena da fase |
+| Seção do Combate em plataformas (recurso de seção da AT-79) | Música da fase; a seção de chefe usa o stem de chefe da fase |
+| `InfiltrationMissionData`, `BlasterOpsMissionData` | Faixa do modo (Infiltração ou Incursão) |
+| `SpaceMissionData` | Faixa de Naves |
+| `HuntData` | Tema do chefe (`CharacterData.theme`) ou faixa de Caçada |
+| `SagaChapter`, `SagaBeat` | Faixa do modo da batida; o hub usa a faixa do hub |
+| Cena da Saga (recurso de cena da AT-76) | Silêncio com ambiência da cena |
+
+O Combate em plataformas passa a calcular a intensidade pelo estado da seção (travessia, encontro, pressão, chefe), e não pela vida de dois lutadores; a ambiência da arena continua tocando; a música para ao sair do modo. O menu do modo e o hub da Saga ganham rota de música.
 
 ## Regras
 

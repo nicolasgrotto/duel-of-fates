@@ -217,4 +217,4 @@ A plataforma móvel (elevador) fica fora, salvo aprovação do autor. A descida 
 | Mini-chefe | tema do chefe | Seção de mini-chefe |
 | Saída | resolução curta | Fim da última seção |
 
-Cada fase usa o tema da sua arena, nunca outro tema transposto. O Convés usa o tema da arena Convés em Voo.
+Cada fase tem faixa própria (mapa da AT-71 em `docs/art-briefs/audio/_direction.md`), que cita o material do tema da sua arena e nunca é outro tema transposto.
