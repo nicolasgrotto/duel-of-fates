@@ -318,9 +318,13 @@ As oito folhas e as dez cópias de seleção foram verificadas. Fontes preservad
 
 manequim só dá a pose; traje e rosto vêm da fonte canônica
 
-Medir o IoU com o manequim ampliado como referência de edição. O limiar de seleção é 0,90, com a identidade visual conferida em paralelo.
+Usar o manequim ampliado para editar e medir com `build/t118_iou.py` antes de copiar a seleção. O limiar é 0,90, com a identidade visual conferida em paralelo.
 
 | Personagem | Geradas | Selecionadas | Descartadas |
 | --- | ---: | ---: | ---: |
 | echo | 1 | 1 | 0 |
 | mirror | 14 | 3 | 11 |
+| lynx | 3 | 1 | 2 |
+| **Total** | **18** | **5** | **13** |
+
+IoU final de 0,903 a 0,940, medido com o script da revisão. As cinco seleções conferem byte a byte com as tentativas numeradas, e as três folhas PNG abriram. A validação no jogo fica para a task 119.
