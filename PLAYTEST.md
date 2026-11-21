@@ -1168,3 +1168,15 @@ Folha: `build/inspect/64_shock_sheet.png` (18 personagens no Raio forte, antes e
 | 72.2 | Tempestade na Vespa | A segunda lâmina acompanha a mão e fica ao lado do corpo |
 | 72.3 | Raio no Bastião ou na Forja | Choque agachado, tremor lento, mão junto ao quadril |
 | 72.4 | Raio na Sombra Desperta | O gesto reduzido continua legível |
+
+## 73. Ceifador com cabelo curto em todos os estados (AT-65, 26/11/2026; portão G-9)
+
+Folhas: `build/inspect/65_reaper_sheet.png` (rig antes e depois nos estados em que ele aparece) e `build/inspect/65_sentinela_frames.png` (os 12 quadros no traje Sentinela, antes e depois).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 73.1 | Duelo contra o Ceifador até o K.O. | Morto no chão, ele mantém o cabelo curto e escuro (não fica careca) |
+| 73.2 | Estrangular no Ceifador | Preso no ar, com o cabelo curto |
+| 73.3 | Golpe que corta a perna do Ceifador | Com a perna cortada, a cabeça continua com o cabelo |
+| 73.4 | Traje Sentinela, andar, atacar e defender | O cabelo tem a mesma cor em todos os movimentos |
+| 73.5 | Repulsão e empurrão no Ceifador | Nenhuma troca entre careca e cabelo durante a reação |

@@ -39,7 +39,7 @@ O terceiro tom entra **no fim da lista** do slot: o tom-base continua o 2º (`pa
 | Coldre | Pele | `#cf966c` (luz) | 5,3% |
 | Coldre | Cabelo | `#653f2a` (luz) | 30,9% |
 
-**Sem tom novo:** pele de Garça (0,8%), Vespa (2,9%), Sombra (2,3%) e Espelho (máscara), cabelo do Ancião (0%) e os cabelos com menos de ~30 px por quadro (Sombra, Brasa, Eco, Sombra Desperta) ou sem cabelo à mostra (Bastião, Espelho, Ceifador, Soberano); o Guardião já tinha 3 tons; o Predestinado Eclipse usa a arte original e fica como está. Total por lutador: 16 a 18 cores.
+**Sem tom novo:** pele de Garça (0,8%), Vespa (2,9%), Sombra (2,3%) e Espelho (máscara), cabelo do Ancião (0%) e os cabelos com menos de ~30 px por quadro (Sombra, Brasa, Eco, Sombra Desperta) ou sem cabelo à mostra (Bastião, Espelho, Soberano; o Ceifador tem cabelo curto e rente desde a AT-65, no slot Cabelo `#111111`); o Guardião já tinha 3 tons; o Predestinado Eclipse usa a arte original e fica como está. Total por lutador: 16 a 18 cores.
 
 ### Personagem novo (task 88, plano 03 §5.4)
 

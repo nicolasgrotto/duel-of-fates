@@ -230,7 +230,7 @@ O desafio vale em qualquer duelo vencido contra a IA (Duelar ou Arcade, qualquer
 - **Habilidade — Roda Dupla**: corpo firme e agachado enquanto o bastão gira duas voltas na frente do corpo; as duas pontas varrem à frente e atrás e acertam dos dois lados.
 - **Sequência**: 3 rápidos (de cima; de baixo para cima com a outra ponta; estocada que fecha com meia volta da arma).
 - **IA**: agressivo e móvel, usa a Roda Dupla quando o oponente tenta cercar.
-- **Visual**: túnica curta escura (`#1c1517`), corpo `#0f0c0d`, acabamento carmesim (`#7a1f24`); sem capuz, cabeça à mostra com os olhos do Eclipse; faixa vermelha no pescoço; faixa carmesim com pontas e braçadeiras. Ombros estreitos, tronco à frente. **Bastão com uma lâmina em cada ponta**, lâminas mais curtas que as do elenco e cabo longo marcado no centro. Original: sem rosto, chifres, marcas ou traje copiados.
+- **Visual**: túnica curta escura (`#1c1517`), corpo `#0f0c0d`, acabamento carmesim (`#7a1f24`); sem capuz, cabeça à mostra com cabelo curto e rente, escuro (`#0c0c0c`–`#111111`), e os olhos do Eclipse; faixa vermelha no pescoço; faixa carmesim com pontas e braçadeiras. Ombros estreitos, tronco à frente. **Bastão com uma lâmina em cada ponta**, lâminas mais curtas que as do elenco e cabo longo marcado no centro. Original: sem rosto, chifres, marcas ou traje copiados.
 - **Família — Ceifador**: guarda com o bastão atravessado à frente, base um pouco baixa, balanço solto. O forte gira o bastão uma volta inteira na preparação antes de descer; o Avanço com corte gira o bastão durante a arrancada.
 - **Trajes**: Viajante (capa `#3a3f47`, capuz); Sentinela (capa `#2e2422`, acabamento `#9a6b4a`, ombreiras).
 

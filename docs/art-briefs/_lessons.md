@@ -328,3 +328,7 @@ Usar o manequim ampliado para editar e medir com `build/t118_iou.py` antes de co
 | **Total** | **18** | **5** | **13** |
 
 IoU final de 0,903 a 0,940, medido com o script da revisão. As cinco seleções conferem byte a byte com as tentativas numeradas, e as três folhas PNG abriram. A validação no jogo fica para a task 119.
+
+## Lição da AT-65 (26/11/2026): rig e quadros têm de concordar antes de pedir imagens
+
+O manequim de pose e de reação é renderizado com a cabeça do rig. O rig do Ceifador era careca, enquanto o brief, o idle e os 12 quadros desenhados têm cabelo curto; o manequim saiu careca e o quadro de reação da EM-118 também. Antes de pedir imagens a partir de manequins, conferir que a cabeça do rig concorda com os quadros desenhados (`build/t65/hair_check.py` compara o topo da cabeça nos 18 personagens).

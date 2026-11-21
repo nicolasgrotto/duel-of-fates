@@ -14,7 +14,7 @@ Herda [_style-base.md](_style-base.md). Referência: `art/reference/reaper/`. Ta
 
 ## Visual atual (`content/CHARACTERS.md`)
 
-túnica curta escura (`#1c1517`), corpo `#0f0c0d`, acabamento carmesim (`#7a1f24`); sem capuz, cabeça à mostra com os olhos do Eclipse; faixa vermelha no pescoço; faixa carmesim com pontas e braçadeiras. Ombros estreitos, tronco à frente. **Bastão com uma lâmina em cada ponta**, lâminas mais curtas que as do elenco e cabo longo marcado no centro. Original: sem rosto, chifres, marcas ou traje copiados.
+túnica curta escura (`#1c1517`), corpo `#0f0c0d`, acabamento carmesim (`#7a1f24`); sem capuz, cabeça à mostra com cabelo curto e rente, escuro (`#0c0c0c`–`#111111`, slot Cabelo), e os olhos do Eclipse; faixa vermelha no pescoço; faixa carmesim com pontas e braçadeiras. Ombros estreitos, tronco à frente. **Bastão com uma lâmina em cada ponta**, lâminas mais curtas que as do elenco e cabo longo marcado no centro. Original: sem rosto, chifres, marcas ou traje copiados.
 
 ## A definir na task
 
