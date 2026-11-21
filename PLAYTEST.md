@@ -1157,3 +1157,14 @@ Folha: `build/inspect/63/sheet_63.png` (replay Vespa × Vespa e galeria, antes e
 | 71.1 | Opções › replay do golpe final ligado; Vespa contra Vespa, vencer com o forte (tesoura, decapita) | No replay a Vespa derrotada aparece com o traje colorido, não preta |
 | 71.2 | Galeria › Execuções › Duas lâminas (ou outra que corta a cabeça), com repetição ligada | Depois de cada execução a Sombra volta em guarda com as cores normais |
 | 71.3 | Após o corte, o golpe que acende (flash) e o carvão nas finalizações de fogo | Continuam aparecendo no corpo decapitado |
+
+## 72. Mão livre no choque (AT-64, 26/11/2026; portão G-8)
+
+Folha: `build/inspect/64_shock_sheet.png` (18 personagens no Raio forte, antes e depois). Medida tick a tick: `build/t64/analysis_v4.txt`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 72.1 | Raio (nível 1 e 4) em qualquer lutador | A mão livre fica junto ao quadril, tensa, com os dedos esticados; nunca jogada para trás na horizontal |
+| 72.2 | Tempestade na Vespa | A segunda lâmina acompanha a mão e fica ao lado do corpo |
+| 72.3 | Raio no Bastião ou na Forja | Choque agachado, tremor lento, mão junto ao quadril |
+| 72.4 | Raio na Sombra Desperta | O gesto reduzido continua legível |
