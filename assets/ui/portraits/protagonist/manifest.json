@@ -1,0 +1,137 @@
+{
+  "base": {
+    "inside": 1.0,
+    "iou": 1.0,
+    "sha256": "3db9ce1388c079ad5cf8545311b8b3e3be29413c2765468040079c2a54eab9fa"
+  },
+  "beard_full": {
+    "inside": 1.0,
+    "iou": 0.4247,
+    "sha256": "98a87f3941edad733b727d23612075ed1f83ad8317fc000f86b7b9e384c5cfbe"
+  },
+  "beard_long": {
+    "inside": 1.0,
+    "iou": 0.5585,
+    "sha256": "2aeff8e04e77ef66d5e3aebf8f62e21fb7ded4c385bbaf1277bc0063ed9340cd"
+  },
+  "beard_mustache": {
+    "inside": 1.0,
+    "iou": 0.0268,
+    "sha256": "ce5864748e447a420557f7a478f00f086a2f9aeac1b419cf1cfd78f5803b5b69"
+  },
+  "beard_short": {
+    "inside": 1.0,
+    "iou": 0.2475,
+    "sha256": "19964a3611ee791f64cbafdc3f8d0033bdc1bf60d29457f8589983c66a6cf3ad"
+  },
+  "hair_bob": {
+    "inside": 1.0,
+    "iou": 0.2489,
+    "sha256": "d83273c7cf2be087d93536afcd88c3013c824ac239714b0a67518dfb27f2091f"
+  },
+  "hair_braid": {
+    "inside": 1.0,
+    "iou": 0.1663,
+    "sha256": "90828e7725368fc8fa73dc762b2227254a077479e3d8d97140147668366eedd0"
+  },
+  "hair_bun": {
+    "inside": 1.0,
+    "iou": 0.1388,
+    "sha256": "aac0a840c09e5b204d61156b346ad3dcfbab8dc668937a5da3dc9584b41a9567"
+  },
+  "hair_high_ponytail": {
+    "inside": 1.0,
+    "iou": 0.1875,
+    "sha256": "8c9474b8d228314bdc3694f7a7252e5191cfe4a3771bb933376761506ba28fd0"
+  },
+  "hair_long": {
+    "inside": 1.0,
+    "iou": 0.3739,
+    "sha256": "9c8f30edbb4ce12e4c733bec60b7ed96029ff05fb0bfc07dc24d7c5d138c8893"
+  },
+  "hair_long_straight": {
+    "inside": 1.0,
+    "iou": 0.286,
+    "sha256": "5b583a176fa540b2647eacd5da3aa4aa968bd3a709ffc49db04115a53bea0a55"
+  },
+  "hair_mid_wavy": {
+    "inside": 1.0,
+    "iou": 0.2129,
+    "sha256": "d0616b6aad1a75eed195f358fbb0850b6e4b74c42a9202286da8e2ecb2a65ac4"
+  },
+  "hair_ponytail": {
+    "inside": 1.0,
+    "iou": 0.1774,
+    "sha256": "faf96dc4b150ef97e04595f737e6d0ad600585fb591bed5e1ab041008c28b379"
+  },
+  "hair_short": {
+    "inside": 1.0,
+    "iou": 0.1155,
+    "sha256": "61eed997b35cb285b8d0c15a3da6032441b9efa5624de43bcdb7cc48d6d21f47"
+  },
+  "hair_side_bangs": {
+    "inside": 1.0,
+    "iou": 0.1367,
+    "sha256": "6505dc4f4fe836da822cfa65cc68900b3a7110f0518ebbb5f0d436d3a2189969"
+  },
+  "hair_wavy": {
+    "inside": 1.0,
+    "iou": 0.2998,
+    "sha256": "a3b92ee334f9545ac5084a51cba8300677eb0208c91ea9fd800bbb12fa542a67"
+  },
+  "outfit_ash": {
+    "inside": 1.0,
+    "iou": 0.6232,
+    "sha256": "1a5e5adcd6dc74fa09008c47d5b47aa5dacd7e3d8b784ca430ae6ae610c0077c"
+  },
+  "outfit_desert": {
+    "inside": 1.0,
+    "iou": 0.6392,
+    "sha256": "10f10bb00a426d30399e13ab0b743c55d3fb859703642badb26fc4a3967e94c6"
+  },
+  "outfit_duelist": {
+    "inside": 1.0,
+    "iou": 0.4127,
+    "sha256": "064db05e4c261d4643fbb4032869fbf77ffdf273aa12797479289c398cbdad9b"
+  },
+  "outfit_layered": {
+    "inside": 1.0,
+    "iou": 0.415,
+    "sha256": "a092799734f1648cd10e5fbb3f10396b2ab913e2079acfe9011e32951e03dd78"
+  },
+  "outfit_noble": {
+    "inside": 1.0,
+    "iou": 0.415,
+    "sha256": "a092799734f1648cd10e5fbb3f10396b2ab913e2079acfe9011e32951e03dd78"
+  },
+  "outfit_pilgrim": {
+    "inside": 1.0,
+    "iou": 0.3883,
+    "sha256": "56bff81d5a66d2c0bd2cf49299ed14f611fd37dd645614f5531df6db0cf8e76b"
+  },
+  "outfit_plate": {
+    "inside": 1.0,
+    "iou": 0.386,
+    "sha256": "74b9b075ea2b90f948f77b2658460ef08f13d47381f8a91d8b224aba9dd3dd05"
+  },
+  "outfit_scout": {
+    "inside": 1.0,
+    "iou": 0.4043,
+    "sha256": "e8db99f49ea11361019cd4bfa389d92919291e90e4df964d069ba5daf6733eb6"
+  },
+  "outfit_sentry": {
+    "inside": 1.0,
+    "iou": 0.3883,
+    "sha256": "798f021e9bea3c79a0a75caf6f65d601fcb7710c88491a2b17fee5c9896ceab5"
+  },
+  "outfit_wanderer": {
+    "inside": 1.0,
+    "iou": 0.4066,
+    "sha256": "1a7ff65ec2ee57de11dd16bb337432222174d58cdaadcbf96f337a6cae772bba"
+  },
+  "outfit_watcher": {
+    "inside": 1.0,
+    "iou": 0.6705,
+    "sha256": "1d9a914e01d215404dc8f3fa43abee7efb7a350bbc1dc85acff2cecb44d3ee11"
+  }
+}

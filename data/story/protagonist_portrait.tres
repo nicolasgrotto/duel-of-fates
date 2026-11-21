@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="ProtagonistPortrait" format=3]
+
+[ext_resource type="Script" path="res://data/story/protagonist_portrait.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/base.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_wanderer.png" id="outfit_wanderer"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_watcher.png" id="outfit_watcher"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_pilgrim.png" id="outfit_pilgrim"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_plate.png" id="outfit_plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_layered.png" id="outfit_layered"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_scout.png" id="outfit_scout"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_noble.png" id="outfit_noble"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_ash.png" id="outfit_ash"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_duelist.png" id="outfit_duelist"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_desert.png" id="outfit_desert"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/outfit_sentry.png" id="outfit_sentry"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_short.png" id="hair_short"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_mid_wavy.png" id="hair_mid_wavy"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_wavy.png" id="hair_wavy"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_long.png" id="hair_long"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_ponytail.png" id="hair_ponytail"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_bun.png" id="hair_bun"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_bob.png" id="hair_bob"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_long_straight.png" id="hair_long_straight"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_braid.png" id="hair_braid"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_high_ponytail.png" id="hair_high_ponytail"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/hair_side_bangs.png" id="hair_side_bangs"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/beard_short.png" id="beard_short"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/beard_full.png" id="beard_full"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/beard_long.png" id="beard_long"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/protagonist/beard_mustache.png" id="beard_mustache"]
+
+[resource]
+script = ExtResource("script")
+base = ExtResource("base")
+outfits = Dictionary[StringName, Texture2D]({
+&"story_wanderer": ExtResource("outfit_wanderer"),
+&"story_watcher": ExtResource("outfit_watcher"),
+&"story_pilgrim": ExtResource("outfit_pilgrim"),
+&"story_plate": ExtResource("outfit_plate"),
+&"story_layered": ExtResource("outfit_layered"),
+&"story_scout": ExtResource("outfit_scout"),
+&"story_noble": ExtResource("outfit_noble"),
+&"story_ash": ExtResource("outfit_ash"),
+&"story_duelist": ExtResource("outfit_duelist"),
+&"story_desert": ExtResource("outfit_desert"),
+&"story_sentry": ExtResource("outfit_sentry")
+})
+hair_styles = Dictionary[String, Texture2D]({
+"hair_short": ExtResource("hair_short"),
+"hair_mid_wavy": ExtResource("hair_mid_wavy"),
+"hair_wavy": ExtResource("hair_wavy"),
+"hair_long": ExtResource("hair_long"),
+"hair_ponytail": ExtResource("hair_ponytail"),
+"hair_bun": ExtResource("hair_bun"),
+"hair_bob": ExtResource("hair_bob"),
+"hair_long_straight": ExtResource("hair_long_straight"),
+"hair_braid": ExtResource("hair_braid"),
+"hair_high_ponytail": ExtResource("hair_high_ponytail"),
+"hair_side_bangs": ExtResource("hair_side_bangs")
+})
+beards = Dictionary[String, Texture2D]({
+"beard_short": ExtResource("beard_short"),
+"beard_full": ExtResource("beard_full"),
+"beard_long": ExtResource("beard_long"),
+"beard_mustache": ExtResource("beard_mustache")
+})
+occlusion = Dictionary[StringName, PackedStringArray]({
+&"story_wanderer": PackedStringArray("long_beard"),
+&"story_watcher": PackedStringArray("hair", "beard"),
+&"story_pilgrim": PackedStringArray(),
+&"story_plate": PackedStringArray(),
+&"story_layered": PackedStringArray("long_beard"),
+&"story_scout": PackedStringArray("long_beard"),
+&"story_noble": PackedStringArray("long_beard"),
+&"story_ash": PackedStringArray("hair"),
+&"story_duelist": PackedStringArray("long_beard"),
+&"story_desert": PackedStringArray("hair", "long_beard"),
+&"story_sentry": PackedStringArray()
+})
+trimmed_beards = Dictionary[String, String]({
+"beard_long": "beard_full"
+})

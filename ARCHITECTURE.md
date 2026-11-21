@@ -808,6 +808,10 @@ Base de História em `data/characters/holster/`, não selecionável, usa recurso
 
 `BoltResolver.flinches` interrompe também o startup exposto de um golpe: `_startup_exposed` exclui postura, armadura e Ira. Golpe no ativo segue. O tempo do tranco é o maior entre `BoltData.flinch` e a recovery que restava, então errar um golpe continua punido. `FighterState.bolt_immunity_ticks` guarda o tranco mais `CombatConfig.bolt_flinch_immunity`: durante esse tempo o disparo fere, mas não trava de novo. A contagem desce em `MatchSimulation`. A Infiltração e as Operações usam regras próprias e não passam por aqui.
 
+### Retrato em camadas do protagonista (AT-74)
+
+`ProtagonistPortrait` (`data/story/protagonist_portrait.gd`, recurso `protagonist_portrait.tres`) guarda a base e as camadas por opção da criação (11 trajes por `CostumeData.id`, 11 cabelos, 4 barbas) e a oclusão por traje (`hair`, `beard`, `long_beard`), derivada das peças visíveis por `occlusion_for` e conferida em teste. `ProtagonistPortraitView` (`ui/widgets/protagonist_portrait_view.gd`) empilha base → barba → traje → cabelo em quatro `TextureRect` com um único `ShaderMaterial` do `fighter_material.gdshader`: as camadas são codificadas por slot (R = tom, G = slot), e a paleta vem de `StoryCampaign.appearance()`, com pele e cabelo da criação. `show_campaign` só troca texturas e o parâmetro `palette`; nada por quadro. Tamanho livre (64 na moldura, 110 no hub). As camadas saem de `tools/art/make_portrait_layers.py` (`mannequin`, `provisional`, `build --verify`), que reduz a tela 1024 × 1024 à grade 64 × 64, classifica cada pixel pelo slot de menor resíduo e valida a fração dentro da máscara da camada. A integração nas telas é a AT-94.
+
 ### Arsenal da História
 
 `BlasterData` descreve o padrão da arma: `shot_count` (0 deixa a técnica decidir, caso da pistola), `shot_interval`, `vigor_multiplier`, `price` e `description_key`. `FighterState.move_shot_count` e `vigor_cost_of` aplicam o padrão só a técnicas de saque, e `AttackState` e `ActionStarter` os consultam. A lista à venda, a árvore de Blaster e os créditos ficam em `CampaignData`.
