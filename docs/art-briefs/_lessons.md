@@ -332,3 +332,7 @@ IoU final de 0,903 a 0,940, medido com o script da revisão. As cinco seleções
 ## Lição da AT-65 (26/11/2026): rig e quadros têm de concordar antes de pedir imagens
 
 O manequim de pose e de reação é renderizado com a cabeça do rig. O rig do Ceifador era careca, enquanto o brief, o idle e os 12 quadros desenhados têm cabelo curto; o manequim saiu careca e o quadro de reação da EM-118 também. Antes de pedir imagens a partir de manequins, conferir que a cabeça do rig concorda com os quadros desenhados (`build/t65/hair_check.py` compara o topo da cabeça nos 18 personagens).
+
+## AT-66 — Repulsão do Ceifador (27/11/2026)
+
+2 geradas / 1 selecionada / 1 descartada. `body_force_02.png`: IoU 0,874135178, abaixo de 0,90. `body_force_03.png`: IoU 0,932372506 e cópia byte a byte para `body_force.png`. A rejeitada original da EM-118 (01, careca e com pele acinzentada) foi arquivada separadamente, fora da contagem da AT-66. A pose veio do manequim com cabelo e sua ampliação 6×. Cabelo curto escuro, pele marrom-escura e olho âmbar foram conferidos contra `pilot_b/body_defense.png`. Folha de quatro colunas verificada. Nenhum limite do plano de imagens foi sinalizado.

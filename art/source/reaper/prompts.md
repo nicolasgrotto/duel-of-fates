@@ -249,3 +249,25 @@ Use case: precise-object-edit. Create exactly ONE armless full-body pixel-art sp
 ## Correção (AT-65, 26/11/2026)
 
 A entrada da EM-118 acima ("gray-brown head surface… fixed gray head silhouette") está errada: o Ceifador tem **cabelo curto e rente, escuro (`#0c0c0c`–`#111111`)**, como no brief, na fonte do idle e nos 12 quadros desenhados. O quadro saiu careca porque o manequim de reação era renderizado com a cabeça careca do rig. A AT-65 deu cabelo curto à cabeça do rig e regravou os manequins (`art/reference/reaper/poses_reactions/`); o quadro `force` é refeito na AT-66. O histórico acima fica como registro.
+
+## AT-66 — Repulsão com cabelo curto (27/11/2026)
+
+OpenAI image_gen integrado, uma imagem por pedido. Referências anexadas em ordem: `art/reference/reaper/poses_reactions/force_body.png` e `force_body_x6.png` para a pose, `art/source/reaper/pilot_b/body_defense.png` para a identidade. A guarda integrada aparece na folha de contato, na codificação de materiais do jogo.
+
+- EM-118, tentativa 01: seleção e original numerado arquivados em `reactions/discarded_bald/`. Descartados por cabeça careca e pele acinzentada.
+- Tentativa 02: IoU 0,874135178. Descartada por silhueta abaixo de 0,90.
+- Tentativa 03: IoU 0,932372506 em `build/t118_iou.py`. Selecionada e copiada byte a byte para `reactions/body_force.png`.
+
+Na 03, conferidos individualmente o cabelo curto rente e quase preto (amostra `#0e0d0c`), a pele marrom-escura quente (amostra `#584439`, comparável a `#574539` da canônica) e o olho âmbar visível. Conferidas a túnica escura, a faixa vermelha no pescoço e a faixa carmesim na cintura. Sem braços, lâmina, chão, sombra projetada, texto, logo ou insígnia. Fundo magenta gerado sem retoque, com distância RGB de até 42,07 de `#FF00FF` nos quatro cantos (tolerância de chroma 72). Grade, chroma de contorno, mapa de materiais e validação no jogo ficam para a EM-119. Folha de quatro colunas em `reactions/sheet.png`.
+
+### Tentativa 02
+
+```text
+Edit the first two images into one production pixel-art source sprite for an original dark science-fiction side-view fighting game. Image 1 is the exact native silhouette and image 2 is the same pose magnified 6x, your primary geometry template. Image 3 supplies exclusively the canonical costume and facial colors. Recolor within image 2's exact pixel-step outline, keeping its portrait canvas proportions, all framing and margins, and absolutely all geometry: head in upper left looking right and tilted backward, torso slanting backward to the upper left, hips centered, knees bent and distinctly staggered, front shin close to vertical, back shin diagonal, both boot shapes and positions. Preserve the shoulder outline without adding limbs. Paint the existing short close-cropped scalp hair as very dark near-black #0c0c0c–#111111, including the crown and back hairline. Copy image 3's warm dark brown skin tones, with the visible small amber-gold eye, dark brown facial shadows, deep charcoal-black tunic with sparse dark cloth folds, red neck wrap and crimson waist sash with short ends inside the silhouette, dark pants and boots. Keep one consistent hard-edged square pixel grid, no antialiasing or rim light. Replace all outer background and the between-legs space with perfectly uniform solid #FF00FF. Output one isolated full body sprite only. No arms, hands, blade, weapon, ground, shadow, text, watermark, logo, or insignia.
+```
+
+### Tentativa 03
+
+```text
+Precision pixel-art recolor of reference 1, shown at 6x in reference 2. Deliver exactly one armless side-view game sprite. The enlarged mannequin is a locked silhouette stencil: replace colors ONLY, and keep every existing opaque pixel, placement, and pixel-grid corner exactly where it is. In particular keep the very narrow torso and neck, the small head, the knee cutouts, and the thin legs and low boots. The native canvas is 60 columns by 97 rows, with the original image-2 margins; use square nearest-neighbor pixel blocks with hard edges. Fill transparent exterior and the gap between the legs with flat pure #FF00FF. Reference 3 gives the original character's identity and color samples: closely cropped near-black #0c0c0c to #111111 hair, warm dark brown skin and darker brown face shadows, tiny amber eye, almost-black dark short tunic, red neck wrap, carmine waist sash within the existing body shape. Preserve reference 2's pose, silhouette and block size; use reference 3 only as a color and costume detail swatch. No arms, blade, floor, shadow, rim light, text, logo, insignia or watermark.
+```
