@@ -313,3 +313,13 @@ manequim só dá a pose; traje e rosto vêm da fonte canônica
 | **Total** | **12** | **10** | **2** |
 
 As oito folhas e as dez cópias de seleção foram verificadas. Fontes preservadas sem retoque; os cantos do magenta gerado ficaram a até 46.36 de #FF00FF em distância RGB, dentro da tolerância 72. A validação em jogo, na grade e nos mapas de material fica para a task 119, após a revisão do autor. Nenhum limite do plano de imagens foi sinalizado.
+
+### Refação de pose da task 118 (27/11/2026)
+
+manequim só dá a pose; traje e rosto vêm da fonte canônica
+
+Medir o IoU com o manequim ampliado como referência de edição. O limiar de seleção é 0,90, com a identidade visual conferida em paralelo.
+
+| Personagem | Geradas | Selecionadas | Descartadas |
+| --- | ---: | ---: | ---: |
+| echo | 1 | 1 | 0 |
