@@ -22,7 +22,8 @@ func record(result: SideResult) -> Error:
 	var data: ConfigFile = _load()
 	var section: String = String(result.level_id)
 	var previous: int = maxi(int(data.get_value(section, "ticks", 0)), 0)
-	data.set_value(section, "ticks", mini(previous, result.ticks) if previous > 0 else result.ticks)
+	if not result.resumed:
+		data.set_value(section, "ticks", mini(previous, result.ticks) if previous > 0 else result.ticks)
 	data.set_value(section, "collected", result.collected or bool(data.get_value(section, "collected", false)))
 	var pending: String = path + ".pending"
 	var error: Error = data.save(pending)

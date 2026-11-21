@@ -26,11 +26,17 @@ static func advance(sim: SideSimulation, fighter: FighterState) -> void:
 static func supporting_platform(sim: SideSimulation, fighter: FighterState, only_one_way: bool = false) -> int:
 	var half: float = sim.config.body_width * 0.5
 	if not only_one_way:
-		for rect in sim.level.platforms:
+		var solids: SideSimulation.RectIndex = sim.solid_index
+		solids.query(fighter.x - half, fighter.x + half)
+		for hit in solids.count:
+			var rect: Rect2 = solids.rects[solids.hits[hit]]
 			if _overlaps_x(rect, fighter.x, half) and absf(fighter.y - rect.end.y) <= EDGE_TOLERANCE:
 				return -2
-	for index in sim.level.one_way_platforms.size():
-		var rect: Rect2 = sim.level.one_way_platforms[index]
+	var ledges: SideSimulation.RectIndex = sim.one_way_index
+	ledges.query(fighter.x - half, fighter.x + half)
+	for hit in ledges.count:
+		var index: int = ledges.hits[hit]
+		var rect: Rect2 = ledges.rects[index]
 		if index != sim.dropped_platform[fighter.index] and _overlaps_x(rect, fighter.x, half) and absf(fighter.y - rect.end.y) <= EDGE_TOLERANCE:
 			return index
 	return -1
@@ -38,7 +44,10 @@ static func supporting_platform(sim: SideSimulation, fighter: FighterState, only
 
 static func wall_side(sim: SideSimulation, fighter: FighterState) -> int:
 	var half: float = sim.config.body_width * 0.5
-	for rect in sim.level.platforms:
+	var solids: SideSimulation.RectIndex = sim.solid_index
+	solids.query(fighter.x - half - EDGE_TOLERANCE, fighter.x + half + EDGE_TOLERANCE)
+	for hit in solids.count:
+		var rect: Rect2 = solids.rects[solids.hits[hit]]
 		if not _overlaps_y(rect, fighter.y, sim.config.body_height):
 			continue
 		if absf(fighter.x + half - rect.position.x) <= EDGE_TOLERANCE:
@@ -65,9 +74,11 @@ static func separate(sim: SideSimulation, first: FighterState, second: FighterSt
 	_move_x(sim, first, -direction * maxf(0.0, overlap - absf(first.x - initial_first) - absf(second.x - initial_second)), false)
 
 
-static func blocks_projectile(level: SideLevelData, from: Vector2, to: Vector2, radius: float) -> bool:
-	for rect in level.platforms:
-		if _sweeps_rect(rect.grow(radius), from, to):
+static func blocks_projectile(sim: SideSimulation, from: Vector2, to: Vector2, radius: float) -> bool:
+	var solids: SideSimulation.RectIndex = sim.solid_index
+	solids.query(minf(from.x, to.x) - radius, maxf(from.x, to.x) + radius)
+	for hit in solids.count:
+		if _sweeps_rect(solids.rects[solids.hits[hit]].grow(radius), from, to):
 			return true
 	return false
 
@@ -97,7 +108,10 @@ static func _move_x(sim: SideSimulation, fighter: FighterState, distance: float,
 	var desired: float = fighter.x + distance
 	var bounds: Rect2 = sim.movement_bounds(fighter)
 	var next: float = clampf(desired, bounds.position.x + half, bounds.end.x - half)
-	for rect in sim.level.platforms:
+	var solids: SideSimulation.RectIndex = sim.solid_index
+	solids.query(minf(fighter.x, desired) - half, maxf(fighter.x, desired) + half)
+	for hit in solids.count:
+		var rect: Rect2 = solids.rects[solids.hits[hit]]
 		if not _overlaps_y(rect, fighter.y, sim.config.body_height):
 			continue
 		if distance > 0.0 and fighter.x + half <= rect.position.x + EDGE_TOLERANCE:
@@ -113,9 +127,12 @@ static func _move_y(sim: SideSimulation, fighter: FighterState, distance: float)
 	var half: float = sim.config.body_width * 0.5
 	var height: float = sim.config.body_height
 	var next: float = fighter.y + distance
+	var solids: SideSimulation.RectIndex = sim.solid_index
+	solids.query(fighter.x - half, fighter.x + half)
 	if distance > 0.0:
 		var desired: float = next
-		for rect in sim.level.platforms:
+		for hit in solids.count:
+			var rect: Rect2 = solids.rects[solids.hits[hit]]
 			if _overlaps_x(rect, fighter.x, half) and fighter.y + height <= rect.position.y + EDGE_TOLERANCE:
 				next = minf(next, rect.position.y - height)
 		if next < desired:
@@ -125,11 +142,15 @@ static func _move_y(sim: SideSimulation, fighter: FighterState, distance: float)
 	if fighter.on_ground:
 		return
 	var landing: float = -INF
-	for rect in sim.level.platforms:
+	for hit in solids.count:
+		var rect: Rect2 = solids.rects[solids.hits[hit]]
 		if _can_land(rect, fighter, next, half):
 			landing = maxf(landing, rect.end.y)
-	for index in sim.level.one_way_platforms.size():
-		var rect: Rect2 = sim.level.one_way_platforms[index]
+	var ledges: SideSimulation.RectIndex = sim.one_way_index
+	ledges.query(fighter.x - half, fighter.x + half)
+	for hit in ledges.count:
+		var index: int = ledges.hits[hit]
+		var rect: Rect2 = ledges.rects[index]
 		if index != sim.dropped_platform[fighter.index] and _can_land(rect, fighter, next, half):
 			landing = maxf(landing, rect.end.y)
 	if landing == -INF:

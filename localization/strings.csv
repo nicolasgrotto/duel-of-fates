@@ -67,6 +67,17 @@ SIDE_NEXT,Próxima,Next level
 SIDE_SAVE_FAILED,Falha ao salvar o resultado.,Could not save the result.
 SIDE_CLEAR,Fase concluída,Level cleared
 SIDE_RESTART,Reiniciar fase,Restart level
+SIDE_OBJ_SECTION,Seção {index} de {total},Section {index} of {total}
+SIDE_OBJ_EXIT,Alcance a saída,Reach the exit
+SIDE_OBJ_REACH,Avance,Push forward
+SIDE_OBJ_CLEAR,Vença os inimigos da área,Defeat the enemies in the area
+SIDE_OBJ_INTERACT,Acione os dispositivos,Trigger the devices
+SIDE_OBJ_DESTROY,Destrua os alvos,Destroy the targets
+SIDE_OBJ_RESCUE,Abra as celas,Open the cells
+SIDE_OBJ_HOLD,Segure a posição,Hold the position
+SIDE_OBJ_ESCAPE,Fuja antes do fim do alarme,Escape before the alarm ends
+SIDE_OBJ_BOSS,Vença {name},Defeat {name}
+SIDE_OBJ_DONE,Seção concluída,Section cleared
 SAGA_TITLE,Saga,Saga
 SAGA_WAY_OUT,A janela de saída,The Way Out
 SAGA_OVERVIEW,Retire os prisioneiros do Anel em um capítulo que passa por seis modos de jogo.,Extract the prisoners from the Ring in one chapter across six game modes.

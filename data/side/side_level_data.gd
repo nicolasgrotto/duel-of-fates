@@ -1,6 +1,9 @@
 class_name SideLevelData
 extends Resource
 
+const SideSectionData = preload("res://data/side/side_section_data.gd")
+const SideDeviceData = preload("res://data/side/side_device_data.gd")
+
 @export var id: StringName
 @export var title_key: StringName
 @export var briefing_key: StringName
@@ -20,3 +23,5 @@ extends Resource
 @export var boss_difficulty: AiDifficultyData
 @export var loot_position: Vector2
 @export var loot_color: Color = Color.TRANSPARENT
+@export var sections: Array[SideSectionData] = []
+@export var devices: Array[SideDeviceData] = []

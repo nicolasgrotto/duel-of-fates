@@ -14,3 +14,5 @@ extends Resource
 @export var camera_response: float = 7.0
 @export var camera_air_follow: float = 0.38
 @export var reflect_pose_seconds: float = 0.18
+@export var max_active_enemies: int = 5
+@export var terrain_cell_width: float = 256.0

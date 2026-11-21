@@ -14,3 +14,5 @@ enum Tactic { BLADE, SHOOTER, SHIELD, TURRET, HEAVY, BOSS }
 @export var sight_range: float = 420.0
 @export var vertical_range: float = 90.0
 @export var attack_interval: float = 1.5
+@export var section: int = 0
+@export var wave: int = 0

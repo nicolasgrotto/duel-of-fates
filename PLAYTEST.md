@@ -1206,3 +1206,14 @@ Gravação: `build/inspect/81/full_720/`, `full_1080/` e `reduced_720/` (quadros
 | 75.3 | Parry perfeito | Clarão curto na tela; com Efeitos reduzidos, sem clarão e com tremor menor |
 | 75.4 | Controle conectado, golpe forte | Vibração (se a opção estiver ligada) |
 | 75.5 | Seção com muitos inimigos | Zumbido e passos só dos mais próximos; o som não satura |
+
+## 76. Motor das fases longas (AT-79, 27/11/2026)
+
+As fases do menu ainda têm uma seção cada (as fases longas entram nas AT-82 a AT-84). Capturas: `build/inspect/79/`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 76.1 | Abrir qualquer fase do menu | Cartão de objetivo no alto ao centro com o nome da fase e "Alcance a saída"; vida, Vigor e Fluxo continuam no canto |
+| 76.2 | Jogar Condutos, Minas, Telhados e Forja | Mesma rota, inimigos e chefes de antes |
+| 76.3 | Chegar ao mini-chefe | O cartão passa a "Vença {nome}" e a barra do chefe aparece |
+| 76.4 | F3 | Linha extra com seção, objetivo, dispositivos e eventos descartados; marcas de início de seção no cenário |

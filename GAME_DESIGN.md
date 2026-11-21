@@ -704,6 +704,7 @@ Regras gerais para as fases do modo. O conteúdo de cada fase, os inimigos novos
 - **Falha.** Vida esgotada e, na fuga, tempo esgotado. Abismo e magma tiram vida e devolvem ao ponto seguro, sem matar direto. Não há escolta: o preso resgatado não pode ser ferido.
 - **Inimigos ativos.** No máximo 5 ao mesmo tempo por seção (4 com atirador de precisão ou granadeiro; mini-chefe conta como 2). Só a seção ativa simula e desenha os seus inimigos.
 - **Rota sem traço.** Toda fase tem rota para quem não tem pulo na parede, verificada com os seis estilos da História e com o piloto de cada personagem jogável.
+- **Implementado no motor (AT-79):** seções, objetivos, dispositivos, ondas da zona, fuga com falha por tempo, retomada do checkpoint fora da Saga e recorde só sem retomada. Inimigos de seções diferentes reaproveitam atores; disputa e pressão do duelo valem para o primeiro chefe da fase (um segundo chefe de outro personagem luta sem disputa). A opção "Do checkpoint" no resultado entra com os menus (AT-85).
 
 ## Saga (task 52)
 

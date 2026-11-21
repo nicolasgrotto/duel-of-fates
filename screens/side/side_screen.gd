@@ -8,6 +8,8 @@ const PRACTICE: SideLevelData = preload("res://data/side/levels/proving_ground.t
 const DEFAULT_CHARACTER: CharacterData = preload("res://data/characters/heron/heron.tres")
 const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/duel.tres")
 const SCREEN_LAYER: int = 30
+const SideObjectiveTracker = preload("res://presentation/side/side_objective_tracker.gd")
+const CARD_TOP: float = 30.0
 
 var sim: SideSimulation
 var mode: SideMode
@@ -17,11 +19,13 @@ var _views: Array[FighterView] = []
 var _debug: SideDebug
 var _debug_label: Label
 var _hint: Label
-var _objective: Label
+var _card: ObjectiveCard
+var _tracker: SideObjectiveTracker = SideObjectiveTracker.new()
 var _bars: Array[HudBar] = []
 var _terrain: SideTerrain
 var _boss_hud: VBoxContainer
 var _boss_health: HudBar
+var _boss_name: Label
 var _result_open: bool = false
 var _hint_step: int = -2
 
@@ -50,12 +54,15 @@ func open(params: Dictionary) -> void:
 	sim = mode.create_simulation(params.get("checkpoint", {}))
 	runner = SideTickRunner.new()
 	var controllers: Array[FighterController] = [PlayerController.new(0)]
-	for enemy in level.enemies:
+	for index in range(1, sim.actor_count):
+		var enemy: SideEnemyData = sim.slot_data(index)
 		if enemy.tactic == SideEnemyData.Tactic.BOSS:
 			controllers.append(AiController.new(level.boss_difficulty, enemy.character.ai_profile, sim.seed_value + controllers.size()))
 		else:
 			controllers.append(SideEnemyController.new(enemy))
 	runner.begin(sim, controllers)
+	runner.objective = _tracker
+	_tracker.announced.connect(_on_announced)
 	add_child(runner)
 	_build_world()
 	_build_hud()
@@ -117,15 +124,16 @@ func _build_fighters(world: Node2D, glow: CanvasLayer) -> void:
 		view.show_finishers = Settings.show_finishers
 		view.reduced_effects = Settings.reduced_effects
 		world.add_child(view)
-		var outfit_index: int = sim.level.enemies[index - 1].outfit_index if index > 0 else 0
+		var template: SideEnemyData = sim.slot_data(index)
+		var outfit_index: int = template.outfit_index if index > 0 else 0
 		var costume: CostumeData = actor.character.costumes[clampi(outfit_index, 0, actor.character.costumes.size() - 1)]
 		if index == 0 and mode.loadout.costume != null:
 			costume = mode.loadout.costume
 		view.setup(actor, sim.opponent_of(actor), runner, EFFECTS, glow, costume, false)
 		if index == 0 and mode.loadout.blade_color.a > 0.0:
 			view.set_blade_color(mode.loadout.blade_color)
-		if index > 0 and sim.level.enemies[index - 1].armored:
-			view.add_armor(sim.level.enemies[index - 1].tactic)
+		if index > 0 and template.armored:
+			view.add_armor(template.tactic)
 		runner.combat_event.connect(view.on_event)
 		_views.append(view)
 	_update_views()
@@ -203,10 +211,14 @@ func _build_hud() -> void:
 	panel.position = Vector2(50.0, 35.0)
 	panel.custom_minimum_size.x = 370.0
 	layer.add_child(panel)
-	_objective = Label.new()
-	_objective.theme_type_variation = &"HintLabel"
-	_objective.text = tr(sim.level.title_key)
-	panel.add_child(_objective)
+	var top: CenterContainer = CenterContainer.new()
+	top.theme = THEME
+	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	top.offset_top = CARD_TOP
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(top)
+	_card = ObjectiveCard.new()
+	top.add_child(_card)
 	for color in [PALETTE.text, PALETTE.accent, PALETTE.aurora]:
 		var bar: HudBar = HudBar.new()
 		bar.custom_minimum_size.y = 10.0
@@ -221,8 +233,15 @@ func _build_hud() -> void:
 	_debug_label.theme_type_variation = &"HintLabel"
 	_debug_label.visible = false
 	panel.add_child(_debug_label)
-	if sim.level.boss_section.has_area():
+	if sim.boss_index() > 0 or _has_boss_section():
 		_build_boss_hud(layer)
+
+
+func _has_boss_section() -> bool:
+	for section in sim.sections:
+		if section.objective != null and section.objective.kind == SideSimulation.SideObjectiveData.Kind.BOSS:
+			return true
+	return false
 
 
 func _build_boss_hud(layer: CanvasLayer) -> void:
@@ -239,6 +258,7 @@ func _build_boss_hud(layer: CanvasLayer) -> void:
 	name_label.theme_type_variation = &"HudNameLabel"
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	name_label.text = tr(sim.fighters[SideSimulation.BOSS_INDEX].character.name_key)
+	_boss_name = name_label
 	_boss_hud.add_child(name_label)
 	_boss_health = HudBar.new()
 	_boss_health.custom_minimum_size.y = 12.0
@@ -276,12 +296,35 @@ func _refresh() -> void:
 	for bar in _bars:
 		bar.queue_redraw()
 	if _boss_hud != null:
-		_boss_hud.visible = sim.boss_engaged
-		_boss_health.ratio = sim.fighters[SideSimulation.BOSS_INDEX].health_ratio()
+		var boss: int = sim.boss_index()
+		_boss_hud.visible = sim.boss_engaged and boss > 0
+		if boss > 0:
+			_boss_name.text = tr(sim.fighters[boss].character.name_key)
+			_boss_health.ratio = sim.fighters[boss].health_ratio()
 		_boss_health.queue_redraw()
+	_refresh_card()
 	_refresh_hint()
 	if _debug_label.visible:
-		_debug_label.text = "%d FPS  tick %d  checkpoint %d  drops %d  falls %d" % [Engine.get_frames_per_second(), sim.tick, sim.checkpoint, sim.platform_drops, sim.pit_falls]
+		_debug_label.text = "%d FPS  tick %d  checkpoint %d  drops %d  falls %d\nsection %d/%d  objective %s  devices %s  overflow %d" % [Engine.get_frames_per_second(), sim.tick, sim.checkpoint, sim.platform_drops, sim.pit_falls, sim.section + 1, sim.sections.size(), _tracker.progress_line(), str(sim.device_on), sim.event_overflows]
+
+
+func _refresh_card() -> void:
+	if _card == null:
+		return
+	if _tracker.text.is_empty():
+		_tracker.on_tick(sim)
+	var tone: ObjectiveCard.Tone = ObjectiveCard.Tone.DANGER if _tracker.urgent else ObjectiveCard.Tone.NORMAL
+	_card.show_objective(_tracker.eyebrow, _tracker.text, _tracker.ratio, "", _tracker.timer, tone)
+
+
+func _on_announced(text_key: String) -> void:
+	if _card != null:
+		_card.flash(tr(text_key), Settings.reduced_effects)
+
+
+func _process(delta: float) -> void:
+	if _card != null:
+		_card.tick(delta)
 
 
 func _refresh_hint() -> void:

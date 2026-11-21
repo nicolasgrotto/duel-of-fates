@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/characters/bastion/bastion.tres" id="bastion"]
 [ext_resource type="Resource" path="res://data/characters/forge/forge.tres" id="forge"]
 [ext_resource type="Resource" path="res://data/balance/ai/difficulty_normal.tres" id="difficulty"]
+[ext_resource type="Script" path="res://data/side/side_section_data.gd" id="section_type"]
 
 [sub_resource type="Resource" id="position_0"]
 script = ExtResource("enemy")
@@ -50,6 +51,10 @@ sight_range = 430.0
 vertical_range = 110.0
 attack_interval = 2.1
 
+[sub_resource type="Resource" id="section_0"]
+script = ExtResource("section_type")
+id = &"main"
+
 [resource]
 script = ExtResource("level")
 id = &"side_rooftops"
@@ -68,3 +73,4 @@ loot_position = Vector2(-46, 347)
 loot_color = Color(0.49, 1, 0.78, 1)
 boss_section = Rect2(630, 0, 808, 415)
 boss_difficulty = ExtResource("difficulty")
+sections = Array[ExtResource("section_type")]([SubResource("section_0")])

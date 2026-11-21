@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="guardian"]
 [ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="corsair"]
 [ext_resource type="Resource" path="res://data/balance/ai/difficulty_hard.tres" id="difficulty"]
+[ext_resource type="Script" path="res://data/side/side_section_data.gd" id="section_type"]
 
 [sub_resource type="Resource" id="position_0"]
 script = ExtResource("enemy")
@@ -64,6 +65,10 @@ sight_range = 430.0
 vertical_range = 110.0
 attack_interval = 2.1
 
+[sub_resource type="Resource" id="section_0"]
+script = ExtResource("section_type")
+id = &"main"
+
 [resource]
 script = ExtResource("level")
 id = &"side_forge"
@@ -82,3 +87,4 @@ loot_position = Vector2(40, 160)
 loot_color = Color(1, 0.57, 0.29, 1)
 boss_section = Rect2(612, 0, 887, 420)
 boss_difficulty = ExtResource("difficulty")
+sections = Array[ExtResource("section_type")]([SubResource("section_0")])

@@ -5,13 +5,10 @@ signal finished(result: SideResult)
 signal exit_requested
 
 const COMBAT: CombatConfig = preload("res://data/balance/combat_config.tres")
+const LEVEL_LIST = preload("res://data/side/side_levels.tres")
 const TUTORIAL: SideLevelData = preload("res://data/side/levels/tutorial.tres")
-const LEVELS: Array[SideLevelData] = [
-	preload("res://data/side/levels/refinery_conduits.tres"),
-	preload("res://data/side/levels/crossfire_mine.tres"),
-	preload("res://data/side/levels/suspended_rooftops.tres"),
-	preload("res://data/side/levels/forge_passage.tres"),
-]
+
+static var LEVELS: Array[SideLevelData] = LEVEL_LIST.levels
 
 var data: SideLevelData
 var character: CharacterData
@@ -24,6 +21,7 @@ var save_error: Error = OK
 var _exited: bool = false
 var _checkpoint_index: int = -1
 var _checkpoint_state: Dictionary = {}
+var _resumed: bool = false
 
 
 func _init(level: SideLevelData, fighter: CharacterData, equipment: SideLoadout, external_flow: bool = false) -> void:
@@ -47,6 +45,7 @@ func create_simulation(checkpoint_state: Dictionary = {}) -> SideSimulation:
 		simulation.player.set_flow_level(loadout.flow_level, simulation.config)
 	_checkpoint_index = -1
 	_checkpoint_state = checkpoint_state
+	_resumed = not checkpoint_state.is_empty()
 	if not checkpoint_state.is_empty():
 		simulation.restore(checkpoint_state)
 		_checkpoint_index = simulation.checkpoint
@@ -54,7 +53,7 @@ func create_simulation(checkpoint_state: Dictionary = {}) -> SideSimulation:
 
 
 func remember_checkpoint(attempt: SideSimulation) -> void:
-	if external and attempt == simulation and not attempt.completed and attempt.checkpoint > _checkpoint_index:
+	if attempt == simulation and not attempt.completed and not attempt.level.tutorial and attempt.checkpoint > _checkpoint_index:
 		_checkpoint_index = attempt.checkpoint
 		_checkpoint_state = attempt.capture()
 
@@ -68,6 +67,9 @@ func finish(attempt: SideSimulation) -> void:
 	result.ticks = attempt.tick
 	result.damage = attempt.damage_taken
 	result.collected = attempt.collected
+	result.resumed = _resumed
+	result.objectives = attempt.objectives_done()
+	result.objective_failed = attempt.objective_failed
 	if not result.won:
 		result.checkpoint_state = _checkpoint_state
 	if result.won and not external and not data.tutorial:

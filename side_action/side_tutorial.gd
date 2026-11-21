@@ -52,6 +52,6 @@ func _satisfied(sim: SideSimulation) -> bool:
 				if event.type == CombatEvent.Type.EVADE_SUCCESS and event.target == 0:
 					return true
 			Step.SHOVE:
-				if event.type == CombatEvent.Type.SHOVE and event.source == 0 and sim.level.enemies[event.target - 1].tactic == SideEnemyData.Tactic.SHIELD:
+				if event.type == CombatEvent.Type.SHOVE and event.source == 0 and sim.slot_data(event.target).tactic == SideEnemyData.Tactic.SHIELD:
 					return true
 	return false

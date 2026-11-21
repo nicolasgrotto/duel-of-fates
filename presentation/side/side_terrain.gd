@@ -11,16 +11,23 @@ var sim: SideSimulation
 var _collected: bool = false
 var _gate_closed: bool = false
 var _boss_engaged: bool = false
+var _devices_on: int = -1
+var _section: int = -1
 
 
 func refresh() -> void:
 	if sim == null:
 		return
 	var closed: bool = sim.gate_closed()
-	if _collected != sim.collected or _gate_closed != closed or _boss_engaged != sim.boss_engaged:
+	var devices_on: int = 0
+	for state in sim.device_on:
+		devices_on += state
+	if _collected != sim.collected or _gate_closed != closed or _boss_engaged != sim.boss_engaged or _devices_on != devices_on or _section != sim.section:
 		_collected = sim.collected
 		_gate_closed = closed
 		_boss_engaged = sim.boss_engaged
+		_devices_on = devices_on
+		_section = sim.section
 		queue_redraw()
 
 
@@ -46,10 +53,37 @@ func _draw() -> void:
 
 	if level.loot_color.a > 0.0 and not _collected:
 		_draw_loot()
+	if sim != null:
+		_draw_devices()
 	if _gate_closed:
-		_draw_gate(level.boss_section.position.x)
-		if _boss_engaged:
-			_draw_gate(level.boss_section.end.x)
+		var area: Rect2 = sim.boss_area() if sim != null else level.boss_section
+		if area.has_area():
+			_draw_gate(area.position.x)
+			if _boss_engaged:
+				_draw_gate(area.end.x)
+		elif sim != null and sim.section + 1 < sim.sections.size():
+			_draw_gate(sim.sections[sim.section + 1].start_x)
+
+
+func _draw_devices() -> void:
+	for index in level.devices.size():
+		var device: SideSimulation.SideDeviceData = level.devices[index]
+		var on: bool = sim.device_on[index] == 1
+		var shape: Rect2 = canvas_rect(device.rect)
+		match device.kind:
+			SideSimulation.SideDeviceData.Kind.DOOR:
+				if not on:
+					draw_rect(shape, PALETTE.tactical_raised)
+					draw_dashed_line(shape.position, shape.position + Vector2(0.0, shape.size.y), PALETTE.danger, 1.5, 13.5)
+			SideSimulation.SideDeviceData.Kind.BRIDGE:
+				if on:
+					draw_rect(shape, PALETTE.tactical_raised)
+					draw_line(shape.position, shape.position + Vector2(shape.size.x, 0.0), PALETTE.accent, 1.5)
+				else:
+					draw_dashed_line(shape.position, shape.position + Vector2(shape.size.x, 0.0), PALETTE.secondary, 1.5, 9.0)
+			_:
+				draw_rect(shape, PALETTE.tactical_line)
+				draw_rect(shape, PALETTE.aurora if on else PALETTE.accent, false, 1.5)
 
 
 func _surface(platform: Rect2) -> void:
@@ -74,7 +108,7 @@ func _draw_loot() -> void:
 
 
 func _draw_gate(x: float) -> void:
-	var y: float = -level.boss_section.position.y
+	var y: float = -level.boss_section.position.y if level.boss_section.has_area() else 0.0
 	draw_rect(Rect2(x - 4.5, y - 187.5, 9.0, 187.5), PALETTE.tactical_raised)
 	draw_dashed_line(Vector2(x, y), Vector2(x, y - 187.5), PALETTE.danger, 1.5, 13.5)
 

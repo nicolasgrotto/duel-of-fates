@@ -8,7 +8,11 @@ const SAVE_TEST_PATH: String = "user://side_progress_test.cfg"
 func test_level_data_has_distinct_arenas_enemies_and_hidden_rewards() -> void:
 	var arenas: Array[StringName] = []
 	var tactics: PackedInt32Array = []
-	assert_eq(SideMode.LEVELS.size(), 4)
+	var listed: Array = load("res://data/side/side_levels.tres").get("levels")
+	assert_false(listed.is_empty())
+	assert_eq(SideMode.LEVELS.size(), listed.size())
+	for index in listed.size():
+		assert_true(SideMode.LEVELS[index] == listed[index], "the menu order comes from data")
 	for level in SideMode.LEVELS:
 		assert_false(level.arena.id in arenas)
 		arenas.append(level.arena.id)

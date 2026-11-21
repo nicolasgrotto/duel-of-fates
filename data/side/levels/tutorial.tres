@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="5"]
 
 [ext_resource type="Resource" path="res://data/characters/bastion/bastion.tres" id="6"]
+[ext_resource type="Script" path="res://data/side/side_section_data.gd" id="section_type"]
 
 [sub_resource type="Resource" id="first"]
 script = ExtResource("2")
@@ -36,6 +37,10 @@ sight_range = 400.0
 attack_interval = 3.2
 armored = true
 
+[sub_resource type="Resource" id="section_0"]
+script = ExtResource("section_type")
+id = &"main"
+
 [resource]
 script = ExtResource("1")
 id = &"side_tutorial"
@@ -51,3 +56,4 @@ enemies = Array[ExtResource("2")]([SubResource("first"), SubResource("shooter"),
 exit_area = Rect2(1650, -10, 140, 135)
 needs_clear = false
 tutorial = true
+sections = Array[ExtResource("section_type")]([SubResource("section_0")])

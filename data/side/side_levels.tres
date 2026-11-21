@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://data/side/side_level_list.gd" id="list"]
+[ext_resource type="Script" path="res://data/side/side_level_data.gd" id="level_type"]
+[ext_resource type="Resource" path="res://data/side/levels/refinery_conduits.tres" id="refinery"]
+[ext_resource type="Resource" path="res://data/side/levels/crossfire_mine.tres" id="crossfire"]
+[ext_resource type="Resource" path="res://data/side/levels/suspended_rooftops.tres" id="rooftops"]
+[ext_resource type="Resource" path="res://data/side/levels/forge_passage.tres" id="forge"]
+[ext_resource type="Resource" path="res://data/side/levels/tutorial.tres" id="tutorial"]
+[ext_resource type="Resource" path="res://data/side/levels/proving_ground.tres" id="practice"]
+
+[resource]
+script = ExtResource("list")
+levels = Array[ExtResource("level_type")]([ExtResource("refinery"), ExtResource("crossfire"), ExtResource("rooftops"), ExtResource("forge")])
+tutorial = ExtResource("tutorial")
+practice = ExtResource("practice")

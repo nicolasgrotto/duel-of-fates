@@ -18,6 +18,7 @@ func step_once() -> void:
 		else:
 			intents[index].clear()
 	side.advance(intents)
+	advance_objective(side, objective)
 	for index in side.event_count:
 		var event: CombatEvent = side.events[index]
 		if event.type != CombatEvent.Type.DEATH or side.boss_engaged:

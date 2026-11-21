@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="corsair"]
 [ext_resource type="Resource" path="res://data/characters/bastion/bastion.tres" id="bastion"]
 [ext_resource type="Resource" path="res://data/characters/lynx/lynx.tres" id="lynx"]
+[ext_resource type="Script" path="res://data/side/side_section_data.gd" id="section_type"]
 
 [sub_resource type="Resource" id="position_0"]
 script = ExtResource("enemy")
@@ -63,6 +64,10 @@ sight_range = 535.0
 vertical_range = 83.0
 attack_interval = 1.8
 
+[sub_resource type="Resource" id="section_0"]
+script = ExtResource("section_type")
+id = &"main"
+
 [resource]
 script = ExtResource("level")
 id = &"side_crossfire"
@@ -79,3 +84,4 @@ exit_area = Rect2(1430, -8, 108, 120)
 surface_index = 1
 loot_position = Vector2(1020, 116)
 loot_color = Color(0.69, 0.59, 1, 1)
+sections = Array[ExtResource("section_type")]([SubResource("section_0")])

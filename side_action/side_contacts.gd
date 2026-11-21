@@ -29,7 +29,7 @@ func _resolve_clashes(sim: SideSimulation) -> void:
 			continue
 		if player.move.is_technique() and enemy.move.is_technique():
 			ClashResolver._technique_clash(sim, player, enemy)
-		elif sim.boss_engaged and index == SideSimulation.BOSS_INDEX and ClashResolver._can_lock(sim, player, enemy, CombatGeometry.gap(sim.config, player, enemy)):
+		elif sim.boss_engaged and index == SideSimulation.BOSS_INDEX and index == sim.boss_index() and ClashResolver._can_lock(sim, player, enemy, CombatGeometry.gap(sim.config, player, enemy)):
 			BladeLockResolver.start(sim, player, enemy)
 		elif player.move.is_heavy() or enemy.move.is_heavy():
 			ClashResolver._heavy_clash(sim, player, enemy)
@@ -54,7 +54,7 @@ func _collect_hits(sim: SideSimulation) -> void:
 			var center: float = sim.config.body_height * 0.5
 			var from: Vector2 = Vector2(attacker.x, attacker.y + center)
 			var to: Vector2 = Vector2(defender.x, defender.y + center)
-			if SideBodyResolver.blocks_projectile(sim.level, from, to, 0.0):
+			if SideBodyResolver.blocks_projectile(sim, from, to, 0.0):
 				continue
 			_attackers[_count] = source
 			_defenders[_count] = target
@@ -87,7 +87,7 @@ func _advance_projectiles(sim: SideSimulation) -> void:
 		ProjectileSystem._move(sim, projectile, owner)
 		if not projectile.active:
 			continue
-		if SideBodyResolver.blocks_projectile(sim.level, from, Vector2(projectile.x, projectile.y), projectile.size):
+		if SideBodyResolver.blocks_projectile(sim, from, Vector2(projectile.x, projectile.y), projectile.size):
 			ProjectileSystem._end(sim, projectile)
 			continue
 		if projectile.hit_done or projectile.evaded:

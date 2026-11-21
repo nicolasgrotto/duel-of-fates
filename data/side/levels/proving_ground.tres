@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://data/arenas/refinery_platform.tres" id="3"]
 [ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="4"]
 [ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="5"]
+[ext_resource type="Script" path="res://data/side/side_section_data.gd" id="section_type"]
 
 [sub_resource type="Resource" id="first"]
 script = ExtResource("2")
@@ -30,6 +31,10 @@ sight_range = 550.0
 attack_interval = 1.9
 health_ratio = 0.35
 
+[sub_resource type="Resource" id="section_0"]
+script = ExtResource("section_type")
+id = &"main"
+
 [resource]
 script = ExtResource("1")
 id = &"side_proving_ground"
@@ -45,3 +50,4 @@ enemies = Array[ExtResource("2")]([SubResource("first"), SubResource("second"), 
 exit_area = Rect2(1650, -10, 140, 135)
 needs_clear = true
 tutorial = false
+sections = Array[ExtResource("section_type")]([SubResource("section_0")])
