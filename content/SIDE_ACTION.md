@@ -33,9 +33,9 @@ Mini-chefes usam um lutador do elenco com IA do duelo. A seção fecha ao inicia
 
 Escolha qualquer lutador jogável do elenco. Poderes vêm ligados com o conjunto do próprio lutador. O resultado informa tempo de simulação, dano acumulado e coleta na tentativa. Cada trecho tem uma cápsula escondida. Concluir a fase com ela desbloqueia uma cor de lâmina selecionável no modo. O menor tempo e as cores coletadas ficam no save do Combate em plataformas, com registros vazios quando ele ainda não existe. A versão embutida recebe personagem e conjunto explícitos e devolve o resultado à campanha que a chamou.
 
-## Fases longas (AT-69, proposta; aguarda o autor no G-2)
+## Fases longas (AT-69; G-2 aprovado pelo autor em 27/11/2026)
 
-As fases atuais acabam cedo demais. Esta seção propõe como elas ganham duração com objetivos, seções e encontros diferentes, sem inflar vida de inimigo nem repetir ondas (DESIGN.md, Atualização 1.1). Nada aqui está implementado: o motor muda na AT-79, os inimigos na AT-80 e as fases nas AT-82 a AT-84.
+As fases atuais acabam cedo demais. Esta seção define como elas ganham duração com objetivos, seções e encontros diferentes, sem inflar vida de inimigo nem repetir ondas (DESIGN.md, Atualização 1.1). O autor aprovou a proposta inteira em 27/11/2026 (G-2). O motor muda na AT-79, os inimigos na AT-80 e as fases nas AT-82 a AT-84.
 
 ### Medida das fases atuais (27/11/2026)
 

@@ -31,7 +31,7 @@ Vida baixa: intensidade 0,75 quando a menor vida chega a 25%; clímax: intensida
 
 A revisão final deve aprovar clima, motivo, identidade Aurora/Eclipse, três intensidades, vinhetas, loops nativo/Web, hierarquia dos contatos e timbres por lutador. As tasks permanecem sem prefixo DONE_ até essa revisão.
 
-## Direção 1.2b — híbrida cinematográfica (proposta de 27/11/2026, AT-71; aguarda G-4a)
+## Direção 1.2b — híbrida cinematográfica (AT-71; G-4a aprovado pelo autor em 27/11/2026)
 
 Decisão do autor de 26/11/2026, registrada em `design/AUDIO.md` ("Direção 1.2b"). Para as faixas novas, substitui a regra "sem gravações, amostras externas ou instrumentos acústicos" desta página. As fichas acima continuam valendo para as faixas 1.2 que ficam no jogo.
 

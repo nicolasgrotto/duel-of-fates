@@ -848,7 +848,7 @@ Os recursos ficam em `data/finishers/<kind>.tres`, gerados por `tools/art/make_f
 
 O recurso próprio `data/audio/runtime_bus_layout.tres` é carregado pelo AudioDirector, sem adicionar `buses/default_bus_layout` em `project.godot`. Ele preserva os filtros e adiciona limitador de proteção no Master (−1,2 dBFS). O diretor compõe níveis nominais e volumes de Settings, inclusive após aplicar opções de idioma/controle; volume zero também silencia o bus. `project.godot` conserva versão 1.1.1 e ícone.
 
-### Música 1.2b: ferramentas offline (AT-71, proposta)
+### Música 1.2b: ferramentas offline (AT-71, aprovada em 27/11/2026)
 
 A direção híbrida (`design/AUDIO.md`, "Direção 1.2b") acrescenta à produção, nunca ao jogo: amostras CC0 da VSCO 2 Community Edition em `art/source/audio/samples/` (local, fora do git e do export) e um leitor SFZ mínimo em numpy em `tools/audio/music/`, que toca o MIDI de cada composição e mistura com a síntese atual. Alternativa só se o leitor não bastar: `sfizz_render` 1.2.3 (BSD-2) como executável local. O jogo continua recebendo só OGG em `assets/audio/music/` e `MusicData`. Os ganchos `music` por fase, seção, missão, caçada, capítulo, batida e cena entram na AT-97, com recaída no comportamento atual.
 

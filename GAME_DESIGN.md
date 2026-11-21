@@ -693,9 +693,9 @@ Revisão do autor: fases de 3 a 5 minutos, sexta missão, quatro naves no Hangar
 
 Modo completo em Jogar › Modos especiais › Combate de naves; a rota técnica temporária deixa o roteador. [content/SPACE.md](content/SPACE.md) define as cinco operações, formações, inimigos, mísseis interceptáveis, detritos, capitais por seções, chefe de três fases, avaliação e melhorias. A secundária passa a ser um míssil por toque. Regras de propulsão, escudo e impulso da task 13 permanecem. Slots de ondas e projéteis são pools; nenhum controlador resolve dano, fase ou objetivo. Resultados e progresso são selados, separados do núcleo; conjunto e resultado explícitos permitem fluxo externo sem salvar ou navegar automaticamente.
 
-## Combate em plataformas: fases longas (AT-69, proposta; aguarda o autor no G-2)
+## Combate em plataformas: fases longas (AT-69; G-2 aprovado pelo autor em 27/11/2026)
 
-Regras gerais para as fases do modo. O conteúdo de cada fase, os inimigos novos, a medida das fases atuais e o orçamento de atores estão em [content/SIDE_ACTION.md](content/SIDE_ACTION.md#fases-longas-at-69-proposta-aguarda-o-autor-no-g-2).
+Regras gerais para as fases do modo. O conteúdo de cada fase, os inimigos novos, a medida das fases atuais e o orçamento de atores estão em [content/SIDE_ACTION.md](content/SIDE_ACTION.md#fases-longas-at-69-g-2-aprovado-pelo-autor-em-27112026).
 
 - **Duração.** Uma primeira jogada cuidadosa leva de 4 a 7 minutos por fase. O tutorial continua com 2 a 4. A duração vem de seções com objetivos e encontros diferentes, nunca de inflar vida de inimigo nem de repetir ondas.
 - **Seções.** De 3 a 5 por fase, cada uma com um objetivo (alcançar, limpar, acionar, destruir, resgatar, segurar, fuga ou mini-chefe), checkpoint no início e uma cápsula escondida. Até 2 seções de mini-chefe por fase. Cada fase tem pelo menos um objetivo além de alcançar e um momento-assinatura.

@@ -12,7 +12,7 @@ Segue [DESIGN.md](../DESIGN.md). Som e música são parte da sensação do duelo
 
 ## Direção 1.2b — híbrida cinematográfica (decisão do autor, 26/11/2026)
 
-**Substitui a "Direção da versão 1.2"** (só synth, sem camadas orquestrais) para toda faixa nova. O autor achou que as trilhas das fases não combinam com a atmosfera das lutas e escolheu, em 26/11/2026, a direção **híbrida cinematográfica**: synth sombrio mais orquestra virtual (cordas graves, metais contidos, coro sem sílabas e percussão grave), renderizada offline a partir de MIDI, com **um tema próprio por arena e por modo**. As faixas 1.2 que o autor aprovou continuam no jogo (abertura, menu, seleções, vitória, derrota, final do Arcade) até serem substituídas por faixas novas listadas no mapa. Proposta registrada na AT-71; aguarda a aprovação do autor (G-4a) antes da produção (AT-72).
+**Substitui a "Direção da versão 1.2"** (só synth, sem camadas orquestrais) para toda faixa nova. O autor achou que as trilhas das fases não combinam com a atmosfera das lutas e escolheu, em 26/11/2026, a direção **híbrida cinematográfica**: synth sombrio mais orquestra virtual (cordas graves, metais contidos, coro sem sílabas e percussão grave), renderizada offline a partir de MIDI, com **um tema próprio por arena e por modo**. As faixas 1.2 que o autor aprovou continuam no jogo (abertura, menu, seleções, vitória, derrota, final do Arcade) até serem substituídas por faixas novas listadas no mapa. Registrada na AT-71 e aprovada pelo autor em 27/11/2026 (G-4a), com o leitor SFZ em numpy e o stem base em estéreo; a produção começa na AT-72.
 
 **Continua valendo:**
 - Tudo original. Nada da franquia, nem melodia, timbre ou progressão reconhecível. Nenhuma citação de obra existente.

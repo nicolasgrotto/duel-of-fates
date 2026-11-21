@@ -65,7 +65,7 @@ Uma tentativa repetida conserva o capítulo e repete só a batida. O hub oferece
 | Aurora | **O Anel em Guarda / The Ring on Guard.** O império cai. O Ancião mantém a Aurora no Anel para proteger as rotas e o protagonista recebe a primeira vigília. | **O Anel Aberto / The Open Ring.** O império cai, e as equipes de resgate e de manutenção reabrem a rota sob responsabilidade comum. O Predestinado do Eclipse deixa o Anel com os rendidos. |
 | Eclipse | **O Selo do Eclipse / The Eclipse Seal.** A Sombra Desperta recebe o santuário em nome do Soberano. O protagonista recebe o comando da vigília e vê os últimos refugiados partirem. | **A Clareira Livre / The Free Glade.** O Ancião perde o comando da ordem. O protagonista garante a autonomia das equipes sobre a rota civil, contrariando a ordem de ocupação. O Predestinado da Aurora sai com os refugiados. |
 
-## Roteiro da campanha completa (AT-73; aguarda o autor no G-5)
+## Roteiro da campanha completa (AT-73; G-5 aprovado pelo autor em 27/11/2026)
 
 Decisão do autor de 26/11/2026: campanha completa, capítulos 1 a 9 e os quatro finais. Este roteiro é a fonte do gerador da Saga (AT-86). O capítulo 5 já existe em `data/saga/the_way_out.tres` e continua igual; aqui só aparecem as falas que dependem da escolha do capítulo 3.
 
