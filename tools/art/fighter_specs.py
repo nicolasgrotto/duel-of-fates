@@ -99,7 +99,7 @@ SPECS = {
     "reaper": dict(
         build=dict(shoulder_half=10.0, waist_half=7.8, hunch=0.1),
         torso=dict(tunic="wrap", belt="plain", belt_slot="trim", buckle=False, neck_sash=True),
-        head=dict(hair=None, eclipse_eyes=True),
+        head=dict(hair="short", eclipse_eyes=True),
         arms=dict(bracer=True, bracer_slot="trim"),
         legs=dict(boot="mid"),
         cloth=[skirt(24.0, top=18.0, bottom=22.0), sash(30.0)],
