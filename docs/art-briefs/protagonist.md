@@ -2,6 +2,10 @@
 
 Herda [_style-base.md](_style-base.md). Referências e paletas: os lutadores dos quatro estilos da campanha, conforme a decisão de 09/11/2026 abaixo. Task 44 em `build/agent_tasks/`. Nenhuma referência própria a exportar.
 
+> Nota de 27/11/2026 (AT-68): a decisão de 09/11 foi revertida pelo autor em 26/11/2026 só para os retratos. O retrato em camadas do protagonista tem brief próprio, escrito na AT-74; os corpos seguem a decisão de 09/11.
+
+> Nota de 27/11/2026 (AT-68): a decisão de 09/11 foi revertida pelo autor em 26/11/2026 só para os retratos. O retrato em camadas do protagonista tem brief próprio, escrito na AT-74; os corpos seguem a decisão de 09/11.
+
 > Antes de levar ao gerador, reescreva em inglês e descreva o personagem como original de ficção científica sombria. Nenhum nome do jogo no prompt.
 
 ## Dados do jogo

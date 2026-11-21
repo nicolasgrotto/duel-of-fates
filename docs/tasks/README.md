@@ -15,52 +15,57 @@ Esta pasta guarda só este índice, a [auditoria](_auditoria.md) e a [proposta c
 
 ## Tabela
 
-Tasks 01 a 18 estão concluídas, com o prefixo `DONE_`.
+Tasks 01 a 18 estão concluídas, com o prefixo `DONE_`. A coluna Situação segue o prefixo dos arquivos; `python build/agent_tasks/check_queue.py` lista as divergências entre os arquivos, esta tabela e a do `00_README.md`.
 
-| Nº | Título | Responsável | Depende de |
-| --- | --- | --- | --- |
-| 19 | Roguelite (Operações) | Codex | — |
-| 20 | Revisão de marcas e imagem de carregamento | Claude | — |
-| 21 | Guia de estilo e grade | Claude | — |
-| 22 | **Release 1.1.1** | Claude + autor | 20 |
-| 23 | Sabres e glow | Claude + autor | — |
-| 24 | Migração para 640×360 | Claude | 21, 22 |
-| 25 | Pipeline de assets | Claude | 21 |
-| 26 | Piloto: frames-chave do Guardião | Codex | 21, 25 |
-| 27 | Piloto: peças, integração e comparação | Claude + autor | 24, 25, 26 |
-| 28 | Áudio: direção | Codex | — |
-| 29 | Áudio: produção e faixa de teste | Codex + autor | 28 |
-| 30 | Áudio: faixas | Codex | 29 |
-| 31 | Áudio: efeitos | Codex | 28 |
-| 32 | Áudio: integração | Codex | 30, 31 |
-| 33 | Mockups no Claude Design | Claude + autor | 21 |
-| 34 | Imagens: Sombra, Bastião e Vespa | Codex | 27 |
-| 35 | Peças e integração: Sombra, Bastião e Vespa | Claude + autor | 34 |
-| 36 | Imagens: Espelho, Haste e Brasa | Codex | 27 |
-| 37 | Peças e integração: Espelho, Haste e Brasa | Claude + autor | 36 |
-| 38 | Imagens: Forja, Garça e Ceifador | Codex | 27 |
-| 39 | Peças e integração: Forja, Garça e Ceifador | Claude + autor | 38 |
-| 40 | Imagens: Eco, Corsária e Lince | Codex | 27 |
-| 41 | Peças e integração: Eco, Corsária e Lince | Claude + autor | 40 |
-| 42 | Imagens: Soberano, Ancião e Predestinado | Codex | 27 |
-| 43 | Peças e integração: Soberano, Ancião e Predestinado | Claude + autor | 42 |
-| 44 | Imagens: Sombra Desperta, Coldre e protagonista | Codex | 27 |
-| 45 | Peças e integração: Sombra Desperta, Coldre e protagonista | Claude + autor | 44 |
-| 46 | Imagens: retratos | Codex | 35 a 45 |
-| 47 | Imagens: ícones 16×16 | Codex | 25 |
-| 48 | Imagens: fundos de menu e arenas | Codex | 33 |
-| 49 | Menu principal | Claude | 23, 33, 48 |
-| 50 | Seleção de lutador | Claude | 33, 46, 47 |
-| 51 | Arenas e HUD | Claude | 24, 33, 48 |
-| 52 | Saga (era 20) | Codex | 24, 27 |
-| 53 | Ação lateral 1 (era 21) | Codex | 24, 27 |
-| 54 | Ação lateral 2 (era 22) | Codex | 53 |
-| 55 | **Release 1.2** | Claude + autor | todas |
-| 61–68 | Leva 26/11: correções (crash do Combate em plataformas, fluxo e saves da Saga, corpo preto após corte, choque, cabelo do Ceifador, nome do modo) e fechamento da fila | Claude (66: Codex) | ver `build/agent_tasks/00_README.md` |
-| 69–85 | Combate em plataformas: desenho, motor, inimigos, fases longas, Convés, menus (Claude Design) | Claude | 61, 69 |
-| 71, 72, 95–97 | Música híbrida: direção, pipeline, faixas de arenas, chefes e modos, integração | Claude + Codex | 71 |
-| 73–78, 86–94 | Saga completa: roteiro, retrato em camadas, cenas e intro, árvore completa, motor, caçadas, menus, capítulos 1–9 e finais | Claude + Codex | 62, 73 |
-| 98, 99 | Integração dos casacos v2 (58) e do Predestinado Eclipse (60) | Claude | 57 |
+| Nº | Título | Responsável | Depende de | Situação |
+| --- | --- | --- | --- | --- |
+| 19 | Roguelite (Operações) | Codex | — | feita |
+| 20 | Revisão de marcas e imagem de carregamento | Claude | — | feita |
+| 21 | Guia de estilo e grade | Claude | — | feita |
+| 22 | **Release 1.1.1** | Claude + autor | 20 | feita |
+| 23 | Sabres e glow | Claude + autor | — | feita |
+| 24 | Migração para 640×360 | Claude | 21, 22 | feita |
+| 25 | Pipeline de assets | Claude | 21 | feita |
+| 26 | Piloto: frames-chave do Guardião | Codex | 21, 25 | feita |
+| 27 | Piloto: peças, integração e comparação | Claude + autor | 24, 25, 26 | feita |
+| 28 | Áudio: direção | Codex | — | feita |
+| 29 | Áudio: produção e faixa de teste | Codex + autor | 28 | feita |
+| 30 | Áudio: faixas | Codex | 29 | feita |
+| 31 | Áudio: efeitos | Codex | 28 | feita |
+| 32 | Áudio: integração | Codex | 30, 31 | feita |
+| 33 | Mockups no Claude Design | Claude + autor | 21 | feita |
+| 34 | Imagens: Sombra, Bastião e Vespa | Codex | 27 | feita |
+| 35 | Peças e integração: Sombra, Bastião e Vespa | Claude + autor | 34 | feita |
+| 36 | Imagens: Espelho, Haste e Brasa | Codex | 27 | feita |
+| 37 | Peças e integração: Espelho, Haste e Brasa | Claude + autor | 36 | feita |
+| 38 | Imagens: Forja, Garça e Ceifador | Codex | 27 | feita |
+| 39 | Peças e integração: Forja, Garça e Ceifador | Claude + autor | 38 | feita |
+| 40 | Imagens: Eco, Corsária e Lince | Codex | 27 | feita |
+| 41 | Peças e integração: Eco, Corsária e Lince | Claude + autor | 40 | feita |
+| 42 | Imagens: Soberano, Ancião e Predestinado | Codex | 27 | feita |
+| 43 | Peças e integração: Soberano, Ancião e Predestinado | Claude + autor | 42 | feita |
+| 44 | Imagens: Sombra Desperta, Coldre e protagonista | Codex | 27 | feita |
+| 45 | Peças e integração: Sombra Desperta, Coldre e protagonista | Claude + autor | 44 | feita |
+| 46 | Imagens: retratos | Codex | 35 a 45 | feita |
+| 47 | Imagens: ícones 16×16 | Codex | 25 | feita |
+| 48 | Imagens: fundos de menu e arenas | Codex | 33 | feita |
+| 49 | Menu principal | Claude | 23, 33, 48 | feita |
+| 50 | Seleção de lutador | Claude | 33, 46, 47 | feita |
+| 51 | Arenas e HUD | Claude | 24, 33, 48 | aberta: 1ª etapa aguarda o autor (PLAYTEST 44); 2ª etapa depois da EM-119 |
+| 52 | Saga (era 20) | Codex | 24, 27 | aberta: integrada em 21/11, revisão do autor pendente |
+| 53 | Ação lateral 1 (era 21) | Codex | 24, 27 | aberta: integrada em 21/11, revisão do autor pendente |
+| 54 | Ação lateral 2 (era 22) | Codex | 53 | aberta: integrada em 21/11, revisão do autor pendente |
+| 55 | **Release 1.2** | Claude + autor | todas | aberta: última |
+| 56 | Imagens: trajes sem capuz | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-57) |
+| 57 | Integração dos trajes sem capuz | Claude | 56, EM-119 | aberta: plano reescrito em 27/11 (AT-68) |
+| 58 | Imagens: casacos v2 do Lince e do Ancião | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-98) |
+| 59 | Imagens: fundos das arenas | Codex | 48 | feita: fontes aprovadas pelo autor em 26/11 (integração na 2ª etapa da 51) |
+| 60 | Imagens: Predestinado Eclipse | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-99) |
+| 61–68 | Leva 26/11: correções (crash do Combate em plataformas, fluxo e saves da Saga, corpo preto após corte, choque, cabelo do Ceifador, nome do modo) e fechamento da fila | Claude (66: Codex) | ver `build/agent_tasks/00_README.md` | 61–65 feitas; 66, 67 e 68 abertas |
+| 69–85 | Combate em plataformas: desenho, motor, inimigos, fases longas, Convés, menus (Claude Design) | Claude | 61, 69 | abertas |
+| 71, 72, 95–97 | Música híbrida: direção, pipeline, faixas de arenas, chefes e modos, integração | Claude + Codex | 71 | abertas |
+| 73–78, 86–94 | Saga completa: roteiro, retrato em camadas, cenas e intro, árvore completa, motor, caçadas, menus, capítulos 1–9 e finais | Claude + Codex | 62, 73 | abertas |
+| 98, 99 | Integração dos casacos v2 (58) e do Predestinado Eclipse (60) | Claude | 57 | abertas |
 
 A 19 e o áudio (28 a 32) não esperam nada do visual. O restante pode ser lido de cima para baixo.
 
@@ -97,13 +102,13 @@ Tudo que depende de GPU real ou de intervenção manual. Cada task diz exatament
 
 | Task | O quê |
 | --- | --- |
-| 22 | Conferir a build 1.1.1 no navegador antes da publicação |
-| 23 | Medir o glow no Chrome com GPU real |
-| 24 | Olhar as capturas de zoom e decidir, se houver alternativa |
+| 22 | Conferir a build 1.1.1 no navegador antes da publicação | feita |
+| 23 | Medir o glow no Chrome com GPU real | feita |
+| 24 | Olhar as capturas de zoom e decidir, se houver alternativa | feita |
 | 26, 34 a 48 | Aprovar imagens e conferir que não há emblema |
 | 27 e 35 a 45 | Retoque no Pixelorama, cronometrado; aprovar jogando |
 | 29 a 32 | Ouvir a faixa de teste e as faixas |
-| 33 | Gerar e aprovar os mockups no Claude Design |
+| 33 | Gerar e aprovar os mockups no Claude Design | feita |
 
 ## Trabalho em paralelo
 
