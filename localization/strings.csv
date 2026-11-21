@@ -83,6 +83,11 @@ SIDE_REFINERY_HANGAR,Limpe o hangar,Clear the hangar
 SIDE_REFINERY_GATE,Saia antes que a comporta feche,Get out before the gate closes
 SIDE_CROSSFIRE_GENERATORS,Destrua os dois geradores,Destroy both generators
 SIDE_CROSSFIRE_CELLS,Abra as celas dos mineiros,Open the miners' cells
+CUTSCENE_NEXT,Avançar,Next
+CUTSCENE_SKIP,Segure para pular,Hold to skip
+CUTSCENE_TEST_1,Uma cena de teste com camadas geradas por código.,A test scene with layers drawn by code.
+CUTSCENE_TEST_2,A câmera desliza devagar; as camadas da frente andam mais.,The camera glides slowly; the front layers travel farther.
+CUTSCENE_TEST_3,Com efeitos reduzidos, nada se move: só a troca com fade.,"With reduced effects nothing moves, only a short fade between panels."
 SAGA_TITLE,Saga,Saga
 SAGA_WAY_OUT,A janela de saída,The Way Out
 SAGA_OVERVIEW,Retire os prisioneiros do Anel em um capítulo que passa por seis modos de jogo.,Extract the prisoners from the Ring in one chapter across six game modes.

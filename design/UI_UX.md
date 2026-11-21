@@ -263,6 +263,10 @@ A visão lateral segue o protagonista, com a área à sua frente aberta e uma fa
 
 O modo usa o **cartão de objetivo** do HUD de missão (ver "HUD de missão (versão 1.1)"), com o widget `ObjectiveCard`: no alto ao centro, rótulo `SEÇÃO 2 DE 5`, o objetivo em uma frase (`Acione as válvulas`), progresso quando há medida (`2/3`, tempo a segurar, presos libertados) e direção e distância do alvo quando ele está fora da câmera. Na fuga, o tempo restante fica à direita do rótulo. Ao concluir a seção, `Seção concluída` pisca por um instante. A instrução do tutorial continua abaixo das barras; fora do tutorial, o título da fase só aparece no início. Dispositivos usam a marca de alvo do HUD de missão quando visíveis. Na derrota, o resultado oferece **Do checkpoint** e **Do início**.
 
+### Cenas narrativas (AT-76)
+
+Tela cheia sem HUD: pranchas na grade de 640 × 360, barras de letterbox que entram em meio segundo, legenda em Oxanium (estilo de linha de informação) e falante acima dela, dentro da barra de baixo, fora da grade. Dica no canto superior direito com os atalhos atuais (`ControlHints`): confirmar avança, segurar cancelar pula a cena. Toque avança. Com efeitos reduzidos, a câmera e as camadas ficam paradas e a troca é só um fade curto.
+
 ### Saga (task 52)
 
 Quando a campanha estiver jogável, **Jogar › História** abre um submenu com **História** e **Saga** na mesma composição de lista. Voltar devolve o foco a História em Jogar. A Saga volta a esse submenu com Saga em foco.

@@ -1,7 +1,7 @@
 class_name SagaBeat
 extends Resource
 
-enum Kind { DIALOGUE, INFILTRATION, INCURSION, SPACE, SIDE, DUEL, HUNT, CHOICE }
+enum Kind { DIALOGUE, INFILTRATION, INCURSION, SPACE, SIDE, DUEL, HUNT, CHOICE, CUTSCENE }
 
 @export var id: StringName
 @export var kind: Kind

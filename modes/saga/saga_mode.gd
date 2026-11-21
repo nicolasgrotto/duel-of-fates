@@ -90,13 +90,16 @@ func launch(as_training: bool = false) -> void:
 	var beat: SagaBeat = progress.beat()
 	if beat == null or beat.kind == SagaBeat.Kind.CHOICE or (as_training and beat.tutorial == null):
 		return
-	if beat.kind != SagaBeat.Kind.DIALOGUE and progress.record_visit(beat.kind) != OK:
+	if beat.kind != SagaBeat.Kind.DIALOGUE and beat.kind != SagaBeat.Kind.CUTSCENE and progress.record_visit(beat.kind) != OK:
 		briefing()
 		return
 	_attempt += 1
 	var ticket: int = _attempt
 	if beat.kind == SagaBeat.Kind.DIALOGUE:
 		navigate.call(&"dialogue", {"campaign": progress.profile, "encounter": beat.payload, "completed": _dialogue_finished.bind(ticket)})
+		return
+	if beat.kind == SagaBeat.Kind.CUTSCENE:
+		navigate.call(&"cutscene", {"data": beat.payload, "completed": _dialogue_finished.bind(ticket), "flow": self})
 		return
 	var prepared: RefCounted = SagaEmbeds.prepare(beat, progress.profile, progress.space, as_training)
 	var result: Callable = _finished.bind(ticket, as_training)

@@ -1243,3 +1243,14 @@ Capturas por seção: `build/inspect/82/`. Duração estimada de uma primeira jo
 | 78.5 | Minas, celas e Corsária | Um golpe abre cada cela; depois a câmara fecha com a Corsária (disputa de lâminas vale) |
 | 78.6 | Cápsulas | Uma por seção; a cor da lâmina sai com todas |
 | 78.7 | Saga, capítulo 5 | A batida do hangar é a fase longa dos Condutos nos dois caminhos |
+
+## 79. Cenas narrativas (AT-76, 27/11/2026)
+
+Cena de teste: `data/cutscenes/cutscene_test.tres` (rota `cutscene`). Capturas `build/inspect/76/{full_720,full_1080,reduced_720}/`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 79.1 | Abrir a cena de teste | Barras de letterbox entram; três pranchas com legenda embaixo e dica no alto |
+| 79.2 | Confirmar e tocar | Avança uma prancha por vez; na última, a cena termina |
+| 79.3 | Segurar cancelar | Pula a cena inteira uma vez só |
+| 79.4 | Efeitos reduzidos | Nada desliza; só fade entre pranchas |

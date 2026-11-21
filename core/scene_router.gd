@@ -26,6 +26,7 @@ const SCREENS: Dictionary = {
 	&"story_gallery": "res://screens/story/story_gallery.tscn",
 	&"dialogue": "res://screens/story/dialogue_screen.tscn",
 	&"ending": "res://screens/story/ending_screen.tscn",
+	&"cutscene": "res://screens/cutscene/cutscene_screen.tscn",
 	&"hunts": "res://screens/hunts/hunt_screen.tscn",
 	&"infiltration_training": "res://screens/infiltration/infiltration_screen.tscn",
 	&"infiltration": "res://screens/infiltration/infiltration_menu.tscn",

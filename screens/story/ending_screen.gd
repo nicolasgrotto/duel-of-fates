@@ -9,6 +9,7 @@ const BAR_HEIGHT: float = 110.0
 var ending: EndingData
 var campaign: StoryCampaign
 var gallery: bool = false
+var _leave: Callable
 
 var _labels: Array[Label] = []
 var _time: float = 0.0
@@ -19,6 +20,7 @@ func open(params: Dictionary) -> void:
 	ending = params["ending"]
 	campaign = params.get("campaign")
 	gallery = params.get("gallery", false)
+	_leave = params.get("leave", Callable())
 	_build()
 
 
@@ -89,4 +91,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _time < _labels.size() * LINE_DELAY:
 			_time = _labels.size() * LINE_DELAY
 			return
-		SceneRouter.change(&"story_gallery" if gallery else &"story_hub")
+		if _leave.is_valid():
+			_leave.call()
+		else:
+			SceneRouter.change(&"story_gallery" if gallery else &"story_hub")

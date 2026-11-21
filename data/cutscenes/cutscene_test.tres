@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://data/cutscenes/cutscene_data.gd" id="data"]
+[ext_resource type="Script" path="res://data/cutscenes/cutscene_panel.gd" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_1_far.png" id="p1_far"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_1_middle.png" id="p1_middle"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_1_front.png" id="p1_front"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_2_far.png" id="p2_far"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_2_middle.png" id="p2_middle"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_2_front.png" id="p2_front"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_3_far.png" id="p3_far"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_3_middle.png" id="p3_middle"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/test/panel_3_front.png" id="p3_front"]
+
+[sub_resource type="Resource" id="panel_1"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p1_far"), ExtResource("p1_middle"), ExtResource("p1_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(-20, 0)
+camera_to = Vector2(20, -6)
+seconds = 4.0
+caption_key = "CUTSCENE_TEST_1"
+
+[sub_resource type="Resource" id="panel_2"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p2_far"), ExtResource("p2_middle"), ExtResource("p2_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(0, 10)
+camera_to = Vector2(-24, 0)
+seconds = 4.0
+caption_key = "CUTSCENE_TEST_2"
+
+[sub_resource type="Resource" id="panel_3"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p3_far"), ExtResource("p3_middle"), ExtResource("p3_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(10, -8)
+camera_to = Vector2(-10, 8)
+seconds = 4.0
+caption_key = "CUTSCENE_TEST_3"
+
+[resource]
+script = ExtResource("data")
+id = &"cutscene_test"
+panels = Array[ExtResource("panel")]([SubResource("panel_1"), SubResource("panel_2"), SubResource("panel_3")])
