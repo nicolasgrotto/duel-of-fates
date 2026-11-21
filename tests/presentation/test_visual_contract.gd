@@ -65,7 +65,7 @@ const KNOWN_METAL_BY_SKIN: Dictionary = {
 }
 const DARK_EYE_RED_MAX: int = 13
 const KNOWN_DULL_EYES: Dictionary = {
-	"reaper": {"origin": "A13", "texels": 10},
+	"reaper": {"origin": "A13", "texels": 5},
 }
 const KNOWN_REFLECTION_ORDER: Dictionary = {
 	"bastion": {"origin": "09: tie of z_index in the reflection", "inverted": ["hand_front:hand>hand_back:hand"]},
