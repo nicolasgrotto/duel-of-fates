@@ -1147,3 +1147,13 @@ Folhas: `build/inspect/62/sheet_blade.png` (Aurora, lâmina) e `build/inspect/62
 | 70.5 | Escolha final do capítulo | "Capítulo concluído" no hub da Saga |
 | 70.6 | Sair da Saga pelo hub e abrir a História | A campanha da História não mudou |
 | 70.7 | Sair da Saga e voltar | Continua do ponto em que parou (`saga.cfg`) |
+
+## 71. Corpo colorido depois do corte da cabeça (AT-63, 26/11/2026)
+
+Folha: `build/inspect/63/sheet_63.png` (replay Vespa × Vespa e galeria, antes e depois).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 71.1 | Opções › replay do golpe final ligado; Vespa contra Vespa, vencer com o forte (tesoura, decapita) | No replay a Vespa derrotada aparece com o traje colorido, não preta |
+| 71.2 | Galeria › Execuções › Duas lâminas (ou outra que corta a cabeça), com repetição ligada | Depois de cada execução a Sombra volta em guarda com as cores normais |
+| 71.3 | Após o corte, o golpe que acende (flash) e o carvão nas finalizações de fogo | Continuam aparecendo no corpo decapitado |
