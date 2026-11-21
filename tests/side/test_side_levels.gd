@@ -25,7 +25,7 @@ func test_level_data_has_distinct_arenas_enemies_and_hidden_rewards() -> void:
 				tactics.append(enemy.tactic)
 			assert_true(enemy.character != null)
 			assert_true(enemy.armored or enemy.tactic == SideEnemyData.Tactic.BOSS)
-	assert_eq(tactics.size(), SideEnemyData.Tactic.size())
+	assert_eq(tactics.size(), SideEnemyData.Tactic.BOSS + 1, "the menu levels use the six original profiles; the new ones enter with the long levels")
 
 
 func test_all_four_levels_can_be_cleared_by_intents() -> void:

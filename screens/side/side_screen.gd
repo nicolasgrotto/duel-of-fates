@@ -10,6 +10,8 @@ const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/duel.tres")
 const SCREEN_LAYER: int = 30
 const SideObjectiveTracker = preload("res://presentation/side/side_objective_tracker.gd")
 const CARD_TOP: float = 30.0
+const SideTelegraphs = preload("res://presentation/side/side_telegraphs.gd")
+const TELEGRAPH_DEPTH: int = 24
 
 var sim: SideSimulation
 var mode: SideMode
@@ -109,6 +111,10 @@ func _build_world() -> void:
 	stage.rig = _camera
 	_build_fighters(world, glow)
 	_build_effects(world, glow, ambient)
+	var telegraphs: SideTelegraphs = SideTelegraphs.new()
+	telegraphs.sim = sim
+	telegraphs.z_index = TELEGRAPH_DEPTH
+	world.add_child(telegraphs)
 	_debug = SideDebug.new()
 	_debug.z_index = 26
 	_debug.sim = sim

@@ -1217,3 +1217,15 @@ As fases do menu ainda têm uma seção cada (as fases longas entram nas AT-82 a
 | 76.2 | Jogar Condutos, Minas, Telhados e Forja | Mesma rota, inimigos e chefes de antes |
 | 76.3 | Chegar ao mini-chefe | O cartão passa a "Vença {nome}" e a barra do chefe aparece |
 | 76.4 | F3 | Linha extra com seção, objetivo, dispositivos e eventos descartados; marcas de início de seção no cenário |
+
+## 77. Inimigos novos do Combate em plataformas (AT-80, 27/11/2026)
+
+Folhas: `build/inspect/80/720/` e `1080/` (preparação, ataque e reação de cada um). Os inimigos novos entram nas fases nas AT-82 a AT-84.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 77.1 | Atirador de precisão | Linha de mira vermelha antes do disparo, mais forte no fim da carga; parry no tempo devolve o disparo |
+| 77.2 | Granadeiro | Marca no chão antes da queda; ficar na marca fere, pular por cima escapa |
+| 77.3 | Acrobata | Pula entre os pontos marcados e golpeia do alto; guarda ou esquiva no pouso |
+| 77.4 | Adepto | Preparação do poder antes do efeito; um golpe na preparação interrompe |
+| 77.5 | Fases do menu | Guardas andam pela área e voltam; atirador recua quando o jogador chega perto; torre fica parada |

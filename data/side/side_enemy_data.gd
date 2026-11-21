@@ -1,7 +1,7 @@
 class_name SideEnemyData
 extends Resource
 
-enum Tactic { BLADE, SHOOTER, SHIELD, TURRET, HEAVY, BOSS }
+enum Tactic { BLADE, SHOOTER, SHIELD, TURRET, HEAVY, BOSS, SNIPER, GRENADIER, ACROBAT, ADEPT }
 
 @export var character: CharacterData
 @export var tactic: Tactic
@@ -16,3 +16,13 @@ enum Tactic { BLADE, SHOOTER, SHIELD, TURRET, HEAVY, BOSS }
 @export var attack_interval: float = 1.5
 @export var section: int = 0
 @export var wave: int = 0
+@export var patrol_range: float = 0.0
+@export var retreat_range: float = 0.0
+@export var aim_seconds: float = 1.2
+@export var lock_seconds: float = 0.3
+@export var grenade_delay: float = 0.9
+@export var grenade_radius: float = 40.0
+@export var grenade_damage: float = 12.0
+@export var jump_cooldown: float = 1.6
+@export var jump_points: PackedVector2Array
+@export var powers: Array[PowerData] = []

@@ -36,6 +36,7 @@ attack_range = 98.0
 sight_range = 380.0
 vertical_range = 135.0
 attack_interval = 2.7
+patrol_range = 120.0
 
 [sub_resource type="Resource" id="position_2"]
 script = ExtResource("enemy")
@@ -50,6 +51,7 @@ attack_range = 112.0
 sight_range = 430.0
 vertical_range = 110.0
 attack_interval = 2.1
+patrol_range = 120.0
 
 [sub_resource type="Resource" id="section_0"]
 script = ExtResource("section_type")

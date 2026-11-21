@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="PowerData" format=3]
+
+[ext_resource type="Script" path="res://data/powers/power_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/powers/tables/basic.tres" id="2_table"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/powers/mass_telekinesis.png" id="power_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/powers16/mass_telekinesis.png" id="power_small_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"side_grenade"
+icon = ExtResource("power_icon")
+small_icon = ExtResource("power_small_icon")
+name_key = "POWER_MASS_TELEKINESIS"
+description_key = "POWER_MASS_TELEKINESIS_TEXT"
+path = 1
+kind = 11
+cost = 75.0
+high_cost = true
+mark_color = Color(1.0000, 0.6039, 0.2902, 1)
+min_level = 7
+startup = 0.8
+recovery = 0.4
+cinematic_freeze = 1.05
+rain_schedule = PackedFloat32Array(0.0, 0.35, 0.95, 1.1, 1.7, 2.3, 2.45)
+tier_values = PackedFloat32Array(5.0, 5.0, 6.0, 7.0)
+damage = 12.0
+strength = 260.0
+reach = 360.0
+guard_vigor = 8.0
+absorb_gain = 10.0
+interaction = ExtResource("2_table")

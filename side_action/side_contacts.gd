@@ -174,6 +174,7 @@ func _hazard_hit(sim: SideSimulation, hazard: Hazard, owner: FighterState, defen
 	impact.source_x = hazard.x
 	impact.flow_level = hazard.flow_level
 	impact.damage = hazard.damage
+	impact.grounded_only = hazard.power == sim.settings.grenade_power
 	match hazard.kind:
 		Hazard.Kind.EXTRACTION:
 			impact.grounded_only = true

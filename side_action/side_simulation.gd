@@ -38,6 +38,8 @@ var device_health: PackedFloat32Array
 var objective_ticks: int = 0
 var objective_failed: bool = false
 var event_overflows: int = 0
+var aim_ticks: PackedInt32Array
+var grenade_armed: PackedByteArray
 var solids: Array[Rect2] = []
 var solid_index: RectIndex = RectIndex.new()
 var one_way_index: RectIndex = RectIndex.new()
@@ -144,6 +146,8 @@ func _prepare_sections() -> void:
 		if slot_template[enemy_slot[index]] == NO_ENEMY:
 			slot_template[enemy_slot[index]] = index
 	enemy_spawned.resize(level.enemies.size())
+	aim_ticks.resize(actor_count)
+	grenade_armed.resize(actor_count)
 	section_done.resize(sections.size())
 	device_on.resize(level.devices.size())
 	device_struck.resize(level.devices.size())
@@ -198,6 +202,8 @@ func start_match() -> void:
 	section_done.fill(0)
 	enemy_spawned.fill(0)
 	slot_enemy.fill(NO_ENEMY)
+	aim_ticks.fill(0)
+	grenade_armed.fill(0)
 	device_on.fill(0)
 	device_struck.fill(0)
 	for index in level.devices.size():
@@ -232,6 +238,11 @@ func _spawn(enemy_index: int) -> void:
 	enemy_spawned[enemy_index] = 1
 	_place(enemy, data.spawn, data.facing)
 	enemy.health = maxf(1.0, enemy.max_health * data.health_ratio)
+	aim_ticks[slot] = 0
+	grenade_armed[slot] = 0
+	if not data.powers.is_empty():
+		enemy.equip_powers(data.powers)
+		enemy.flow = config.flow.maximum
 
 
 func _enter_section(index: int) -> void:
@@ -321,12 +332,15 @@ func advance(intents: Array[Intent]) -> void:
 		if fighter.twisted_ticks > 0:
 			input.move_x = -input.move_x
 		fighter.input_idle = input.held == 0 and input.move_x == 0
+		if index > 0:
+			_aim_rule(index, fighter, input)
 		_prepare_movement(fighter, input)
 		ActionStarter.update_buffer(self, fighter, input)
 	for index in actor_count:
 		var fighter: FighterState = fighters[index]
 		if combatant_active(index):
 			_step_fighter(fighter, _inputs[index])
+	_throw_grenades()
 	for first in actor_count:
 		if not combatant_active(first):
 			continue
@@ -574,6 +588,43 @@ func _set_boss_engaged(enabled: bool) -> void:
 		BladePress.reset(self)
 
 
+func _aim_rule(index: int, fighter: FighterState, input: Intent) -> void:
+	var data: SideEnemyData = occupant(index)
+	if data == null or data.tactic != SideEnemyData.Tactic.SNIPER:
+		return
+	var ready: bool = aim_ticks[index] >= Ticks.from_seconds(data.aim_seconds)
+	if input.was_pressed(Intent.Command.SPECIAL) and ready and fighter.is_free():
+		aim_ticks[index] = 0
+		return
+	input.pressed &= ~Intent.Command.SPECIAL
+	if input.is_held(Intent.Command.SPECIAL) and fighter.is_free() and fighter.on_ground:
+		aim_ticks[index] += 1
+		input.move_x = 0
+	else:
+		aim_ticks[index] = 0
+
+
+func aim_locked(index: int) -> bool:
+	var data: SideEnemyData = occupant(index)
+	return data != null and aim_ticks[index] >= Ticks.from_seconds(maxf(data.aim_seconds - data.lock_seconds, 0.0))
+
+
+func _throw_grenades() -> void:
+	for index in range(1, actor_count):
+		var data: SideEnemyData = occupant(index)
+		if data == null or data.tactic != SideEnemyData.Tactic.GRENADIER or not combatant_active(index):
+			continue
+		var thrower: FighterState = fighters[index]
+		if not thrower.is_active():
+			grenade_armed[index] = 0
+			continue
+		if grenade_armed[index] == 1:
+			continue
+		grenade_armed[index] = 1
+		var target: float = player.x + (player.vx * settings.grenade_lead_seconds if player.on_ground else player.vx * settings.grenade_lead_seconds * 2.0)
+		spawn_hazard(Hazard.Kind.ROCK_DROP, thrower, target, data.grenade_radius, data.grenade_delay, next_hazard_group(), data.grenade_damage, settings.grenade_power)
+
+
 func _prepare_movement(fighter: FighterState, input: Intent) -> void:
 	if fighter.freeze_ticks > 0:
 		return
@@ -771,6 +822,8 @@ func capture() -> Dictionary:
 	snapshot["side_objective_ticks"] = objective_ticks
 	snapshot["side_objective_failed"] = objective_failed
 	snapshot["side_overflows"] = event_overflows
+	snapshot["side_aim"] = aim_ticks.duplicate()
+	snapshot["side_grenades"] = grenade_armed.duplicate()
 	return snapshot
 
 
@@ -801,4 +854,6 @@ func restore(snapshot: Dictionary) -> void:
 		objective_ticks = snapshot["side_objective_ticks"]
 		objective_failed = snapshot["side_objective_failed"]
 		event_overflows = snapshot["side_overflows"]
+		aim_ticks = snapshot["side_aim"].duplicate()
+		grenade_armed = snapshot["side_grenades"].duplicate()
 	_rebuild_solids()

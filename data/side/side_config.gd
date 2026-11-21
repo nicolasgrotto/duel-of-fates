@@ -16,3 +16,5 @@ extends Resource
 @export var reflect_pose_seconds: float = 0.18
 @export var max_active_enemies: int = 5
 @export var terrain_cell_width: float = 256.0
+@export var grenade_power: PowerData = preload("res://data/side/grenade_power.tres")
+@export var grenade_lead_seconds: float = 0.35

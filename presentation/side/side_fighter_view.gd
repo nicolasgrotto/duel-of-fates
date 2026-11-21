@@ -16,7 +16,8 @@ func add_armor(tactic: SideEnemyData.Tactic) -> void:
 	_armor = Sprite2D.new()
 	_armor.texture = PLATES
 	_armor.region_enabled = true
-	_armor.region_rect = Rect2(float(tactic) * PLATE_SIZE.x, 0.0, PLATE_SIZE.x, PLATE_SIZE.y)
+	var plate: int = int(tactic) if tactic < SideEnemyData.Tactic.BOSS else int(tactic) - 1
+	_armor.region_rect = Rect2(float(plate) * PLATE_SIZE.x, 0.0, PLATE_SIZE.x, PLATE_SIZE.y)
 	_armor.scale = Vector2.ONE * PLATE_SCALE
 	_armor.z_index = 14
 	add_child(_armor)
