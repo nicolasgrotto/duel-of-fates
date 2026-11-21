@@ -1118,3 +1118,16 @@ Folhas: `build/inspect/117_reaction_sheet.png` (frio, Estrangular, cambaleio e a
 | 68.5 | Sombra Desperta e Sombra nos quatro casos | Máscara e capuz sempre visíveis |
 | 68.6 | Nenhum caso com o corpo desenhado e o boneco ao mesmo tempo | Nunca os dois juntos |
 | 68.7 | Decidir a R3 (quadros novos onde o corpo desenhado fica abaixo de 80%) | Ver a recomendação da task 117 |
+
+## 69. Combate em plataformas sem erro com vários inimigos (AT-61, 26/11/2026)
+
+Folhas: `build/inspect/61/sheet_720.png` e `build/inspect/61/sheet_1080.png` (as 6 fases no quadro 600, pilotadas por intenções).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 69.1 | Jogar › Modos especiais › Combate em plataformas › Tutorial | A fase abre e segue jogável; disparos, perigos e explosões aparecem |
+| 69.2 | Campo de teste e as quatro fases (Condutos, Telhados, Minas, Forja) | Nenhuma trava nem efeito sumindo com 3 ou 4 inimigos na tela |
+| 69.3 | Raio ou Tempestade num inimigo que não seja o primeiro | Arcos elétricos no corpo do inimigo atingido |
+| 69.4 | Inimigos com lâmina perto e longe | Zumbido e passos de cada inimigo (antes só o primeiro soava); anotar se a mistura ficar alta (AT-81) |
+| 69.5 | Um duelo comum com Raio e Tempestade | Igual ao de antes |
+| 69.6 | Batida de plataforma do capítulo 5 da Saga | Abre sem erro (conferir depois da AT-62) |
