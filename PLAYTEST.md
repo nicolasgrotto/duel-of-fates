@@ -1182,3 +1182,15 @@ Folhas: `build/inspect/65_reaper_sheet.png` (rig antes e depois nos estados em q
 | 73.3 | Golpe que corta a perna do Ceifador | Com a perna cortada, a cabeça continua com o cabelo |
 | 73.4 | Traje Sentinela, andar, atacar e defender | O cabelo tem a mesma cor em todos os movimentos |
 | 73.5 | Repulsão e empurrão no Ceifador | Nenhuma troca entre careca e cabelo durante a reação |
+
+## 74. Árvore completa da Saga (AT-78, 27/11/2026)
+
+Capturas: `build/inspect/78/720/` e `build/inspect/78/1080/` (`saga_aurora`, `saga_eclipse`; `story_*` idênticas às de `build/inspect/78_before/`).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 74.1 | Saga Aurora › Habilidades › Poderes | 13 nós, com Fratura entre Santuário e Telecinese em Massa; nenhum nó ou linha sobreposto |
+| 74.2 | Saga Eclipse › Habilidades › Poderes | 14 nós, com Arremesso depois do Dreno e Repulsão Suprema depois da Fratura |
+| 74.3 | Comprar Arremesso no Eclipse sem o Dreno | Recusado; depois do Dreno, compra e equipa |
+| 74.4 | Rótulos de marco na Saga | "Capítulo 3" e "Capítulo 6" |
+| 74.5 | História › Habilidades nos dois caminhos | 12 nós, a mesma tela de antes |

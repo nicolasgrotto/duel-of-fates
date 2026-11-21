@@ -22,8 +22,11 @@ class PowerNode extends RefCounted:
 var blade: bool = false
 var blaster: bool = false
 var campaign: StoryCampaign
+const MIN_COLUMNS: int = 4
+const MIN_ROWS: int = 3
+
 var nodes: Array[PowerNode] = []
-var milestones: Array[EncounterData] = []
+var milestone_chapters: PackedInt32Array = []
 
 
 func _init(story: StoryCampaign, blade_tab: bool = false, blaster_tab: bool = false) -> void:
@@ -35,10 +38,11 @@ func _init(story: StoryCampaign, blade_tab: bool = false, blaster_tab: bool = fa
 
 func rebuild() -> void:
 	nodes.clear()
-	milestones.clear()
-	for encounter in campaign.route():
-		if encounter.milestone:
-			milestones.append(encounter)
+	milestone_chapters = campaign.milestone_chapters.duplicate()
+	if milestone_chapters.is_empty():
+		for encounter in campaign.route():
+			if encounter.milestone:
+				milestone_chapters.append(encounter.chapter)
 	var definitions: Array[TreeNodeData] = _definitions()
 	var owned: Array[StringName] = campaign.blade_bought if blade else (campaign.blaster_bought if blaster else campaign.learned)
 	var character: CharacterData = campaign.style_character()
@@ -83,6 +87,35 @@ func rebuild() -> void:
 		elif definition.parent < 0 or owned.has(definitions[definition.parent].node_id()):
 			node.state = State.AFFORDABLE if campaign.skill_points >= definition.cost else State.EXPENSIVE
 		nodes.append(node)
+
+
+func grid() -> Dictionary:
+	return layout(_definitions())
+
+
+static func layout(definitions: Array[TreeNodeData]) -> Dictionary:
+	var sizes: Dictionary[int, int] = {}
+	for definition in definitions:
+		sizes[definition.branch] = sizes.get(definition.branch, 0) + 1
+	var branches: Array[int] = sizes.keys()
+	branches.sort()
+	var columns: int = MIN_COLUMNS
+	for branch in branches:
+		columns = maxi(columns, ceili(sizes[branch] / 2.0) if branch == branches[0] else sizes[branch])
+	var first_row: Dictionary[int, int] = {}
+	var row: int = 0
+	for branch in branches:
+		first_row[branch] = row
+		row += ceili(float(sizes[branch]) / columns)
+	var placed: Dictionary[int, int] = {}
+	var cells: Array[Vector2i] = []
+	for definition in definitions:
+		var order: int = placed.get(definition.branch, 0)
+		placed[definition.branch] = order + 1
+		var line: int = first_row[definition.branch] + order / columns
+		var column: int = order % columns
+		cells.append(Vector2i(columns - 1 - column if line % 2 == 1 else column, line))
+	return {"cells": cells, "columns": columns, "rows": maxi(row, MIN_ROWS)}
 
 
 func _definitions() -> Array[TreeNodeData]:

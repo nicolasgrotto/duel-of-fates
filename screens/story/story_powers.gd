@@ -24,6 +24,9 @@ class NodeButton extends Button:
 class TreeGraph extends Control:
 	var buttons: Array[NodeButton] = []
 	var tree: StoryPowerTree
+	var cells: Array[Vector2i] = []
+	var columns: int = StoryPowerTree.MIN_COLUMNS
+	var rows: int = StoryPowerTree.MIN_ROWS
 
 	func _notification(what: int) -> void:
 		if what == NOTIFICATION_RESIZED:
@@ -31,10 +34,9 @@ class TreeGraph extends Control:
 
 	func arrange() -> void:
 		for index in buttons.size():
-			var column: int = index if index < 4 else (7 - index if index < 8 else index - 8)
-			var row: int = 0 if index < 4 else (1 if index < 8 else 2)
-			var center: Vector2 = Vector2((column + 0.5) / 4.0, (row + 0.5) / 3.0) * size
-			buttons[index].size = Vector2(minf(190.0, size.x / 4.0 - 24.0), minf(178.0, size.y / 3.0 - 20.0))
+			var cell: Vector2i = cells[index]
+			var center: Vector2 = Vector2((cell.x + 0.5) / columns, (cell.y + 0.5) / rows) * size
+			buttons[index].size = Vector2(minf(190.0, size.x / columns - 24.0), minf(178.0, size.y / rows - 20.0))
 			buttons[index].position = center - buttons[index].size * 0.5
 		queue_redraw()
 
@@ -147,6 +149,10 @@ func _build() -> void:
 		_tabs.add_child(panel)
 		_graph = TreeGraph.new()
 		_graph.tree = tree
+		var layout: Dictionary = tree.grid()
+		_graph.cells.assign(layout["cells"])
+		_graph.columns = layout["columns"]
+		_graph.rows = layout["rows"]
 		_graph.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		panel.add_child(_graph)
 		_graph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -164,9 +170,8 @@ func _build() -> void:
 	_badges.assign(_tab_badges[0])
 	_icons = []
 	_icons.assign(_tab_icons[0])
-	for index in tree.milestones.size():
-		var milestone: EncounterData = tree.milestones[index]
-		graph_column.add_child(_label(tr("TREE_MILESTONE").format({"slot": tr(SLOT_KEYS[index + 1]), "chapter": milestone.chapter, "state": tr("TREE_OPEN" if index + 1 < campaign.slots_open else "TREE_LOCKED")}), &"HintLabel"))
+	for index in tree.milestone_chapters.size():
+		graph_column.add_child(_label(tr("TREE_MILESTONE").format({"slot": tr(SLOT_KEYS[index + 1]), "chapter": tree.milestone_chapters[index], "state": tr("TREE_OPEN" if index + 1 < campaign.slots_open else "TREE_LOCKED")}), &"HintLabel"))
 	_detail_scroll = ScrollContainer.new()
 	_detail_scroll.follow_focus = true
 	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

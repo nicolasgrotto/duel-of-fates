@@ -40,6 +40,7 @@ func open_profile(value: StoryCampaign) -> Error:
 	if profile != null:
 		return ERR_ALREADY_IN_USE
 	profile = value
+	data.apply_trees(profile)
 	profile.credits += data.opening_credits
 	var status: Error = save()
 	if status != OK:
@@ -131,6 +132,8 @@ func capture() -> Dictionary:
 func restore(state: Dictionary) -> void:
 	var saved: Dictionary = state.get("profile", {})
 	profile = StoryCampaign.from_dict(saved) if not saved.is_empty() else null
+	if profile != null:
+		data.apply_trees(profile)
 	space.restore(state.get("space", {}))
 	choices.assign(state.get("choices", {}))
 	visited = state.get("visited", PackedInt32Array())

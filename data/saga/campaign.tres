@@ -3,8 +3,222 @@
 [ext_resource type="Script" path="res://data/saga/saga_data.gd" id="data"]
 [ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="chapter_type"]
 [ext_resource type="Resource" path="res://data/saga/the_way_out.tres" id="chapter"]
+[ext_resource type="Script" path="res://data/story/story_tree_node.gd" id="tree_node"]
+[ext_resource type="Resource" path="res://data/powers/absorption.tres" id="power_absorption"]
+[ext_resource type="Resource" path="res://data/powers/arsenal.tres" id="power_arsenal"]
+[ext_resource type="Resource" path="res://data/powers/barrier.tres" id="power_barrier"]
+[ext_resource type="Resource" path="res://data/powers/choke.tres" id="power_choke"]
+[ext_resource type="Resource" path="res://data/powers/drain.tres" id="power_drain"]
+[ext_resource type="Resource" path="res://data/powers/focus.tres" id="power_focus"]
+[ext_resource type="Resource" path="res://data/powers/fracture.tres" id="power_fracture"]
+[ext_resource type="Resource" path="res://data/powers/freeze.tres" id="power_freeze"]
+[ext_resource type="Resource" path="res://data/powers/heal.tres" id="power_heal"]
+[ext_resource type="Resource" path="res://data/powers/higher_instinct.tres" id="power_higher_instinct"]
+[ext_resource type="Resource" path="res://data/powers/lightning.tres" id="power_lightning"]
+[ext_resource type="Resource" path="res://data/powers/mass_telekinesis.tres" id="power_mass_telekinesis"]
+[ext_resource type="Resource" path="res://data/powers/mind_twist.tres" id="power_mind_twist"]
+[ext_resource type="Resource" path="res://data/powers/pull.tres" id="power_pull"]
+[ext_resource type="Resource" path="res://data/powers/repulse.tres" id="power_repulse"]
+[ext_resource type="Resource" path="res://data/powers/sanctuary.tres" id="power_sanctuary"]
+[ext_resource type="Resource" path="res://data/powers/singularity.tres" id="power_singularity"]
+[ext_resource type="Resource" path="res://data/powers/storm.tres" id="power_storm"]
+[ext_resource type="Resource" path="res://data/powers/supreme_push.tres" id="power_supreme_push"]
+[ext_resource type="Resource" path="res://data/powers/throw.tres" id="power_throw"]
+[ext_resource type="Resource" path="res://data/powers/wrath.tres" id="power_wrath"]
+
+[sub_resource type="Resource" id="aurora_0"]
+script = ExtResource("tree_node")
+power = ExtResource("power_repulse")
+cost = 0
+parent = -1
+branch = 0
+
+[sub_resource type="Resource" id="aurora_1"]
+script = ExtResource("tree_node")
+power = ExtResource("power_pull")
+cost = 1
+parent = 0
+branch = 0
+
+[sub_resource type="Resource" id="aurora_2"]
+script = ExtResource("tree_node")
+power = ExtResource("power_barrier")
+cost = 1
+parent = 1
+branch = 0
+
+[sub_resource type="Resource" id="aurora_3"]
+script = ExtResource("tree_node")
+power = ExtResource("power_throw")
+cost = 2
+parent = 2
+branch = 0
+
+[sub_resource type="Resource" id="aurora_4"]
+script = ExtResource("tree_node")
+power = ExtResource("power_focus")
+cost = 2
+parent = 3
+branch = 0
+
+[sub_resource type="Resource" id="aurora_5"]
+script = ExtResource("tree_node")
+power = ExtResource("power_heal")
+cost = 2
+parent = 4
+branch = 0
+
+[sub_resource type="Resource" id="aurora_6"]
+script = ExtResource("tree_node")
+power = ExtResource("power_absorption")
+cost = 2
+parent = 5
+branch = 0
+
+[sub_resource type="Resource" id="aurora_7"]
+script = ExtResource("tree_node")
+power = ExtResource("power_mind_twist")
+cost = 2
+parent = 6
+branch = 0
+
+[sub_resource type="Resource" id="aurora_8"]
+script = ExtResource("tree_node")
+power = ExtResource("power_supreme_push")
+cost = 3
+parent = 5
+branch = 1
+
+[sub_resource type="Resource" id="aurora_9"]
+script = ExtResource("tree_node")
+power = ExtResource("power_sanctuary")
+cost = 3
+parent = 8
+branch = 1
+
+[sub_resource type="Resource" id="aurora_10"]
+script = ExtResource("tree_node")
+power = ExtResource("power_fracture")
+cost = 3
+parent = 9
+branch = 1
+
+[sub_resource type="Resource" id="aurora_11"]
+script = ExtResource("tree_node")
+power = ExtResource("power_mass_telekinesis")
+cost = 4
+parent = 10
+branch = 1
+
+[sub_resource type="Resource" id="aurora_12"]
+script = ExtResource("tree_node")
+power = ExtResource("power_higher_instinct")
+cost = 4
+parent = 11
+branch = 1
+
+[sub_resource type="Resource" id="eclipse_0"]
+script = ExtResource("tree_node")
+power = ExtResource("power_pull")
+cost = 0
+parent = -1
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_1"]
+script = ExtResource("tree_node")
+power = ExtResource("power_repulse")
+cost = 1
+parent = 0
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_2"]
+script = ExtResource("tree_node")
+power = ExtResource("power_drain")
+cost = 1
+parent = 1
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_3"]
+script = ExtResource("tree_node")
+power = ExtResource("power_throw")
+cost = 2
+parent = 2
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_4"]
+script = ExtResource("tree_node")
+power = ExtResource("power_choke")
+cost = 2
+parent = 3
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_5"]
+script = ExtResource("tree_node")
+power = ExtResource("power_freeze")
+cost = 2
+parent = 4
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_6"]
+script = ExtResource("tree_node")
+power = ExtResource("power_lightning")
+cost = 2
+parent = 5
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_7"]
+script = ExtResource("tree_node")
+power = ExtResource("power_mind_twist")
+cost = 2
+parent = 6
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_8"]
+script = ExtResource("tree_node")
+power = ExtResource("power_wrath")
+cost = 3
+parent = 7
+branch = 0
+
+[sub_resource type="Resource" id="eclipse_9"]
+script = ExtResource("tree_node")
+power = ExtResource("power_fracture")
+cost = 3
+parent = 6
+branch = 1
+
+[sub_resource type="Resource" id="eclipse_10"]
+script = ExtResource("tree_node")
+power = ExtResource("power_supreme_push")
+cost = 3
+parent = 9
+branch = 1
+
+[sub_resource type="Resource" id="eclipse_11"]
+script = ExtResource("tree_node")
+power = ExtResource("power_arsenal")
+cost = 3
+parent = 10
+branch = 1
+
+[sub_resource type="Resource" id="eclipse_12"]
+script = ExtResource("tree_node")
+power = ExtResource("power_storm")
+cost = 4
+parent = 11
+branch = 1
+
+[sub_resource type="Resource" id="eclipse_13"]
+script = ExtResource("tree_node")
+power = ExtResource("power_singularity")
+cost = 4
+parent = 12
+branch = 1
 
 [resource]
 script = ExtResource("data")
 chapters = Array[ExtResource("chapter_type")]([ExtResource("chapter")])
 opening_credits = 150
+aurora_tree = Array[ExtResource("tree_node")]([SubResource("aurora_0"), SubResource("aurora_1"), SubResource("aurora_2"), SubResource("aurora_3"), SubResource("aurora_4"), SubResource("aurora_5"), SubResource("aurora_6"), SubResource("aurora_7"), SubResource("aurora_8"), SubResource("aurora_9"), SubResource("aurora_10"), SubResource("aurora_11"), SubResource("aurora_12")])
+eclipse_tree = Array[ExtResource("tree_node")]([SubResource("eclipse_0"), SubResource("eclipse_1"), SubResource("eclipse_2"), SubResource("eclipse_3"), SubResource("eclipse_4"), SubResource("eclipse_5"), SubResource("eclipse_6"), SubResource("eclipse_7"), SubResource("eclipse_8"), SubResource("eclipse_9"), SubResource("eclipse_10"), SubResource("eclipse_11"), SubResource("eclipse_12"), SubResource("eclipse_13")])
+milestone_chapters = PackedInt32Array(3, 6)

@@ -39,6 +39,9 @@ var equipped: Array[StringName] = [&"", &"", &""]
 var slots_open: int = 1
 var secret_pending: bool = false
 var ending: StringName = &""
+var aurora_powers: Array[TreeNodeData] = CAMPAIGN.aurora_tree
+var eclipse_powers: Array[TreeNodeData] = CAMPAIGN.eclipse_tree
+var milestone_chapters: PackedInt32Array = []
 
 
 static func current() -> StoryCampaign:
@@ -90,7 +93,13 @@ func power_list() -> Array[StringName]:
 
 
 func power_tree() -> Array[TreeNodeData]:
-	return CAMPAIGN.aurora_tree if path == 0 else CAMPAIGN.eclipse_tree
+	return aurora_powers if path == 0 else eclipse_powers
+
+
+func use_power_trees(aurora: Array[TreeNodeData], eclipse: Array[TreeNodeData], milestones: PackedInt32Array) -> void:
+	aurora_powers = aurora
+	eclipse_powers = eclipse
+	milestone_chapters = milestones
 
 
 func can_buy(node: TreeNodeData) -> bool:

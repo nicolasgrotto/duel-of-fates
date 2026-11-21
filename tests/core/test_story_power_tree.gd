@@ -73,8 +73,8 @@ func test_encounters_no_longer_teach_powers_and_milestones_still_open_slots() ->
 	for path in 2:
 		var story: StoryCampaign = _story(path)
 		var tree: StoryPowerTree = StoryPowerTree.new(story)
-		assert_eq(tree.milestones[0].chapter, 3)
-		assert_eq(tree.milestones[1].chapter, 6)
+		assert_eq(tree.milestone_chapters[0], 3)
+		assert_eq(tree.milestone_chapters[1], 6)
 		for encounter in story.route():
 			story.complete(encounter, 0.5)
 		assert_eq(story.learned.size(), 1)
