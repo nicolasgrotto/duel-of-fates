@@ -348,7 +348,7 @@ Cada tipo de impacto move o corpo de um jeito próprio, legível em silhueta, se
 | --- | --- | --- | --- |
 | `blade` | golpe de lâmina | tranco mais contido que o de hoje: o rápido sacode tronco e cabeça; o forte dá o passo atrás; a linha do corte decide o eixo (de cima afunda, de baixo ergue o queixo, estocada empurra o quadril) | tronco para trás, lâmina baixa à frente |
 | `bolt` | disparo | golpe pontual: o ombro atingido torce para trás, a mão livre vai ao ponto, o corpo quase não sai do lugar | mão aberta no ombro, tronco torcido |
-| `shock` | Raio, raios da Tempestade | corpo rígido e ereto, braços travados e abertos, dedos esticados, tremor fino e rápido de pouca amplitude, joelhos cedendo aos poucos; ao soltar, um afrouxar curto | ereto, braços abertos para os dois lados, joelhos dobrando |
+| `shock` | Raio, raios da Tempestade | corpo rígido e ereto, braço da lâmina travado, a mão livre contida junto ao quadril com os dedos esticados (tensa, nunca jogada para trás), tremor fino e rápido de pouca amplitude, joelhos cedendo aos poucos; ao soltar, um afrouxar curto | ereto, mão livre junto ao quadril, joelhos dobrando |
 | `force` | Repulsão, Repulsão Suprema, Puxão | corpo levado inteiro na direção do empurrão, pés arrastando, braços para trás (para a frente no Puxão); o rolamento de hoje é o fim do clipe | inclinado para trás, lâmina arrastada atrás |
 | `blunt` | Arremesso, Telecinese em Massa, Fratura, Arsenal | contusão: dobra no ponto do impacto (tronco; pernas na Fratura), perde o equilíbrio e se recupera pesado | dobrado para a frente, lâmina baixa |
 | `cold` | Congelar | travado no meio do movimento, tremor de esforço, sem tranco | pose do instante (lâmina erguida, passo no meio) |
@@ -378,6 +378,8 @@ Bloqueios (`BLOCK`, `POWER_BLOCKED`, `BOLT_BLOCKED`) ficam com o recuo de guarda
 **Regras de qualidade** (plano 05 §4): nada de estalo entre ticks (até 8° de inclinação, 45° de lâmina e 12 px de mão fora do impacto); máscara, capuz e peças de cobertura presentes em 100% dos ticks; corpo desenhado com a categoria de quadro que o clipe declara, sem duas representações.
 
 **Choque implementado (task 112):** o corpo desenhado usa o quadro de **guarda** durante o choque (o clipe declara a categoria, C3), porque a pose ereta e rígida fica perto dele e longe do quadro `hit`; por isso, com quadro desenhado, os braços aparecem na posição de guarda e não abertos como no protótipo. A leitura vem do corpo ereto e parado, do tremor fino e dos arcos elétricos. Braços travados e abertos dependem de quadro novo por personagem (R3, tasks 117 e 118).
+
+**Mão livre no choque (AT-64, 26/11/2026):** a mão de trás fica junto ao quadril, abaixo do ombro e no máximo 14 u atrás dele em todo o clipe (medido pelos pontos do rig nos 18 personagens); antes ela ia quase na horizontal para trás. Clipe padrão `off_hand` (−3, −28), Colosso (−10, −26). Na Vespa a segunda lâmina acompanha a mão e fica ao lado do corpo.
 
 **Força e contusão implementadas (task 113):** a Repulsão leva o corpo para trás com braços e lâmina ficando para trás, o Puxão o leva para a frente com os braços estendidos para quem puxa, as pedras dobram o tronco e a Fratura dobra os joelhos. O corpo desenhado usa os quadros de **ataque**, os mais próximos dessas poses (o quadro `hit` é o do tranco para trás); o rolamento da Repulsão vem depois do empurrão.
 
