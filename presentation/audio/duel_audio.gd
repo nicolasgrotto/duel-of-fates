@@ -94,6 +94,7 @@ var _was_frozen: Array[bool] = [false, false]
 var _sanctuary_ticks: PackedInt32Array = [0, 0]
 var _wrath_armor: PackedInt32Array = [0, 0]
 var _lit: PackedFloat32Array = [0.0, 0.0, 0.0, 0.0]
+var _count: int = 2
 
 
 func setup(simulation: MatchSimulation, fighter_views: Array[FighterView], local_player: int) -> void:
@@ -103,34 +104,8 @@ func setup(simulation: MatchSimulation, fighter_views: Array[FighterView], local
 		if not view.finisher_cue.is_connected(_on_finisher_cue):
 			view.finisher_cue.connect(_on_finisher_cue)
 	player_index = local_player
-	if _hums.is_empty():
-		for i in 2:
-			var hum: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
-			hum.stream = AudioDirector.stream(&"blade_hum")
-			hum.bus = &"Blades"
-			hum.attenuation = AudioDirector.ATTENUATION
-			hum.max_distance = AudioDirector.MAX_DISTANCE
-			add_child(hum)
-			_hums.append(hum)
-			var detuned: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
-			detuned.stream = hum.stream
-			detuned.bus = hum.bus
-			detuned.attenuation = hum.attenuation
-			detuned.max_distance = hum.max_distance
-			add_child(detuned)
-			_detuned_hums.append(detuned)
-		_lock_loop = AudioStreamPlayer2D.new()
-		_lock_loop.stream = AudioDirector.stream(&"lock_loop")
-		_lock_loop.bus = &"Effects"
-		add_child(_lock_loop)
-		for i in 2:
-			var channel: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
-			channel.bus = &"Effects"
-			channel.volume_db = CHANNEL_DB
-			add_child(channel)
-			_channels.append(channel)
-	_hum_pitch.resize(2)
-	for i in 2:
+	resize_fighters(mini(views.size(), sim.fighters.size()))
+	for i in _count:
 		var weapon: WeaponData = sim.fighters[i].character.weapon
 		_hum_pitch[i] = weapon.hum_pitch
 		_hums[i].pitch_scale = weapon.hum_pitch
@@ -141,6 +116,52 @@ func setup(simulation: MatchSimulation, fighter_views: Array[FighterView], local
 		_detuned_hums[i].pitch_scale = weapon.hum_pitch * (1.0 + weapon.hum_detune)
 		if weapon.hum_detune > 0.0 and not _detuned_hums[i].playing:
 			_detuned_hums[i].play()
+
+
+func resize_fighters(count: int) -> void:
+	if _lock_loop == null:
+		_lock_loop = AudioStreamPlayer2D.new()
+		_lock_loop.stream = AudioDirector.stream(&"lock_loop")
+		_lock_loop.bus = &"Effects"
+		add_child(_lock_loop)
+	while _hums.size() < count:
+		var hum: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+		hum.stream = AudioDirector.stream(&"blade_hum")
+		hum.bus = &"Blades"
+		hum.attenuation = AudioDirector.ATTENUATION
+		hum.max_distance = AudioDirector.MAX_DISTANCE
+		add_child(hum)
+		_hums.append(hum)
+		var detuned: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+		detuned.stream = hum.stream
+		detuned.bus = hum.bus
+		detuned.attenuation = hum.attenuation
+		detuned.max_distance = hum.max_distance
+		add_child(detuned)
+		_detuned_hums.append(detuned)
+		var channel: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+		channel.bus = &"Effects"
+		channel.volume_db = CHANNEL_DB
+		add_child(channel)
+		_channels.append(channel)
+	_hum_pitch.resize(count)
+	if _count == count:
+		return
+	_count = count
+	_was_active.resize(count)
+	_was_active.fill(false)
+	_step_timers.resize(count)
+	_step_timers.fill(0.0)
+	_channel_ids.resize(count)
+	_channel_ids.fill(&"")
+	_was_frozen.resize(count)
+	_was_frozen.fill(false)
+	_sanctuary_ticks.resize(count)
+	_sanctuary_ticks.fill(0)
+	_wrath_armor.resize(count)
+	_wrath_armor.fill(0)
+	_lit.resize(count * 2)
+	_lit.fill(0.0)
 
 
 func _exit_tree() -> void:
@@ -170,7 +191,7 @@ func _on_finisher_cue(cue: FinisherCue, at: Vector2) -> void:
 
 
 func on_ticked() -> void:
-	for i in 2:
+	for i in _count:
 		var fighter: FighterState = sim.fighters[i]
 		var active: bool = fighter.is_active()
 		if active and not _was_active[i] and fighter.move != null and fighter.move.is_blade():
@@ -294,7 +315,7 @@ func _process(delta: float) -> void:
 	if sim == null:
 		return
 	var lowest: float = 1.0
-	for i in 2:
+	for i in _count:
 		var fighter: FighterState = sim.fighters[i]
 		_update_ignition(i)
 		_update_hum(i, fighter, delta)

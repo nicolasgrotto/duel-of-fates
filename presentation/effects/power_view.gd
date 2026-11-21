@@ -27,7 +27,11 @@ const SHOCK: StringName = &"shock"
 
 enum Burst { WAVE, RING_IN, RING_OUT, BOLT, FLASH, SHOCKWAVE, PULL_ORB, FREEZE_RIPPLE, FREEZE_RELEASE }
 
-var sim: MatchSimulation
+var sim: MatchSimulation:
+	set(value):
+		sim = value
+		if value != null:
+			resize_fighters(value.fighters.size())
 var views: Array[FighterView] = []
 var blade_colors: Array[Color] = [Color.WHITE, Color.WHITE]
 var ambient: CanvasModulate
@@ -84,6 +88,27 @@ func _ready() -> void:
 	_wave_from_body.resize(POOL)
 	_wave_ends.resize(POOL)
 	_lives.fill(0.0)
+
+
+func resize_fighters(count: int) -> void:
+	if _shock_left.size() == count:
+		return
+	blade_colors.resize(count)
+	blade_colors.fill(Color.WHITE)
+	_meteor_seen.resize(count)
+	_meteor_seen.fill(-1.0)
+	_was_frozen.resize(count)
+	_was_frozen.fill(false)
+	_shock_left.resize(count)
+	_shock_left.fill(0.0)
+	_shock_pulse.resize(count)
+	_shock_pulse.fill(0)
+	_shock_tier.resize(count)
+	_shock_tier.fill(0)
+
+
+func shock_fade(index: int) -> float:
+	return ceilf(_shock_left[index] / vfx.shock_arc_hold * FADE_STEPS) / FADE_STEPS
 
 
 func on_sky_flash(strength: float) -> void:
@@ -247,13 +272,17 @@ func _freeze_color(fighter: FighterState) -> Color:
 func _update_meteors() -> void:
 	if debris == null:
 		return
-	for i in 2:
+	for i in _meteor_slots():
 		var progress: float = debris.meteor_progress(i)
 		if progress >= 1.0 and _meteor_seen[i] < 1.0:
 			var color: Color = tier_color(sim.fighters[i].flow_tier)
 			_burst(Burst.FLASH, debris.meteors[i], 0.0, 0.25, vfx.meteor_radius * 2.0, color)
 			_burst(Burst.RING_OUT, debris.meteors[i], 0.0, 0.3, vfx.meteor_radius * 3.0, color)
 		_meteor_seen[i] = progress
+
+
+func _meteor_slots() -> int:
+	return mini(_meteor_seen.size(), debris.meteor_times.size())
 
 
 func _update_storm(delta: float) -> void:
@@ -291,7 +320,7 @@ func _draw() -> void:
 		if hazard.active:
 			_draw_hazard(hazard)
 	if debris != null:
-		for i in 2:
+		for i in _meteor_slots():
 			_draw_meteor(i)
 	_draw_bursts()
 
@@ -303,7 +332,7 @@ func _draw_fighter(fighter: FighterState) -> void:
 	var color: Color = tier_color(fighter.flow_tier)
 	var center: Vector2 = view.body_center()
 	if fighter.state == FighterState.State.BLADE_LOCK and fighter.character.lock_style == CharacterData.LockStyle.FLOW_HOLD:
-		_draw_flow_hold(view, views[1 - fighter.index], color)
+		_draw_flow_hold(view, views[sim.opponent_of(fighter).index], color)
 	if fighter.state == FighterState.State.CASTING and fighter.power_phase == FighterState.Phase.STARTUP and fighter.power != null:
 		var progress: float = clampf(float(fighter.power_ticks) / maxf(fighter.power.startup_ticks(), 1.0), 0.0, 1.0)
 		var hand: Vector2 = view.hand_position(false)
@@ -351,12 +380,12 @@ func _draw_fighter(fighter: FighterState) -> void:
 		draw_circle(neck, 7.0 + 2.0 * sin(_time * 12.0), Color(color, 0.5))
 	if fighter.arsenal_count > 0:
 		_draw_arsenal(fighter, view, color)
-	if _shock_left[fighter.index] > 0.0:
-		_draw_shock_arcs(fighter.index, view)
+	var shock: float = shock_fade(fighter.index)
+	if shock > 0.0:
+		_draw_shock_arcs(fighter.index, view, shock)
 
 
-func _draw_shock_arcs(index: int, view: FighterView) -> void:
-	var fade: float = ceilf(_shock_left[index] / vfx.shock_arc_hold * FADE_STEPS) / FADE_STEPS
+func _draw_shock_arcs(index: int, view: FighterView, fade: float) -> void:
 	var color: Color = tier_color(_shock_tier[index])
 	var chest: Vector2 = view.chest_position()
 	var ends: PackedVector2Array = [view.hand_position(true), view.hand_position(false), view.head_position(), view.foot_position(true)]

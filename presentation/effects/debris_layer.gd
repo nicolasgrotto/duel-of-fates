@@ -18,7 +18,11 @@ const STEP_DISTANCE: float = 26.0
 const STEAM_INTERVAL: float = 0.14
 
 var config: PowerVfxConfig
-var sim: MatchSimulation
+var sim: MatchSimulation:
+	set(value):
+		sim = value
+		if value != null:
+			resize_fighters(value.fighters.size())
 var reduced: bool = false
 var floor_y: float = 0.0
 var meteors: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
@@ -67,6 +71,21 @@ func _ready() -> void:
 	_mark_ages.fill(INF)
 	_mark_kinds.resize(MARK_POOL)
 	_shape.resize(CHUNK_POINTS)
+
+
+func resize_fighters(count: int) -> void:
+	if meteor_times.size() == count:
+		return
+	meteors.resize(count)
+	meteors.fill(Vector2.ZERO)
+	meteor_times.resize(count)
+	meteor_times.fill(-1.0)
+	meteor_facing.resize(count)
+	meteor_facing.fill(1)
+	_hover.resize(count)
+	_hover.fill(0.0)
+	_last_step.resize(count)
+	_last_step.fill(0.0)
 
 
 func on_event(event: CombatEvent) -> void:

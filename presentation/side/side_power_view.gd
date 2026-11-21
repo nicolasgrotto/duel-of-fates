@@ -4,10 +4,6 @@ extends PowerView
 
 func attach(side: SideSimulation) -> void:
 	sim = side
-	_was_frozen.resize(side.fighters.size())
-	_was_frozen.fill(false)
-	_meteor_seen.resize(side.fighters.size())
-	_meteor_seen.fill(-1.0)
 
 
 func _on_power_active(event: CombatEvent) -> void:
