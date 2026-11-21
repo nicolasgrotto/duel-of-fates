@@ -309,3 +309,7 @@ manequim só dá a pose; traje e rosto vêm da fonte canônica
 | foretold | 1 | 1 | 0 |
 | corsair | 1 | 1 | 0 |
 | lynx | 1 | 1 | 0 |
+| bastion | 1 | 1 | 0 |
+| **Total** | **12** | **10** | **2** |
+
+As oito folhas e as dez cópias de seleção foram verificadas. Fontes preservadas sem retoque; os cantos do magenta gerado ficaram a até 46.36 de #FF00FF em distância RGB, dentro da tolerância 72. A validação em jogo, na grade e nos mapas de material fica para a task 119, após a revisão do autor. Nenhum limite do plano de imagens foi sinalizado.
