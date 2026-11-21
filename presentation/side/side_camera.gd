@@ -3,8 +3,15 @@ extends Camera2D
 
 var sim: SideSimulation
 var follow_target: Vector2
+var config: EffectsConfig
+var base_zoom: float = 1.0
 var _last_facing: int = 1
 var _ground_height: float = 0.0
+var _shake: float = 0.0
+var _shake_left: float = 0.0
+var _shake_duration: float = 0.0
+var _punch: float = 0.0
+var _punch_left: float = 0.0
 
 
 func start(simulation: SideSimulation) -> void:
@@ -22,6 +29,32 @@ func _process(delta: float) -> void:
 		return
 	_update_target()
 	position = position.lerp(follow_target, 1.0 - exp(-delta * sim.settings.camera_response))
+	_apply_impulse(delta)
+
+
+func impulse(shake: float, duration: float, punch_in: float, _focus: Vector2) -> void:
+	if shake > _shake * (_shake_left / maxf(_shake_duration, 0.001)):
+		_shake = shake
+		_shake_duration = duration
+		_shake_left = duration
+	if punch_in > 0.0 and config != null:
+		_punch = maxf(_punch, punch_in)
+		_punch_left = config.punch_in_return
+
+
+func _apply_impulse(delta: float) -> void:
+	offset = Vector2.ZERO
+	if _shake_left > 0.0:
+		var strength: float = _shake * (_shake_left / maxf(_shake_duration, 0.001))
+		offset = Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
+		_shake_left = maxf(_shake_left - delta, 0.0)
+	var punch: float = 0.0
+	if _punch_left > 0.0 and config != null:
+		punch = _punch * (_punch_left / maxf(config.punch_in_return, 0.001))
+		_punch_left = maxf(_punch_left - delta, 0.0)
+	else:
+		_punch = 0.0
+	zoom = Vector2.ONE * base_zoom * (1.0 + punch)
 
 
 func _update_target() -> void:

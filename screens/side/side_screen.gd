@@ -7,6 +7,7 @@ const THEME: Theme = preload("res://ui/theme/main_theme.tres")
 const PRACTICE: SideLevelData = preload("res://data/side/levels/proving_ground.tres")
 const DEFAULT_CHARACTER: CharacterData = preload("res://data/characters/heron/heron.tres")
 const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/duel.tres")
+const SCREEN_LAYER: int = 30
 
 var sim: SideSimulation
 var mode: SideMode
@@ -92,7 +93,9 @@ func _build_world() -> void:
 	glow.follow_viewport_enabled = true
 	stage.viewport.add_child(glow)
 	_camera = SideCamera.new()
-	_camera.zoom = Vector2.ONE * get_viewport_rect().size.y / (EFFECTS.units_per_pixel * EFFECTS.neutral_grid_height)
+	_camera.base_zoom = get_viewport_rect().size.y / (EFFECTS.units_per_pixel * EFFECTS.neutral_grid_height)
+	_camera.zoom = Vector2.ONE * _camera.base_zoom
+	_camera.config = EFFECTS
 	add_child(_camera)
 	_camera.make_current()
 	_camera.start(sim)
@@ -132,6 +135,7 @@ func _build_effects(world: Node2D, glow: CanvasLayer, ambient: CanvasModulate) -
 	var colors: Array[Color] = []
 	for view in _views:
 		colors.append(view.blade.color)
+	colors.append(colors[0])
 	var debris: DebrisLayer = DebrisLayer.new()
 	debris.config = POWER_VFX
 	debris.reduced = Settings.reduced_effects
@@ -143,25 +147,46 @@ func _build_effects(world: Node2D, glow: CanvasLayer, ambient: CanvasModulate) -
 	powers.ambient = ambient
 	powers.base_ambient = ambient.color
 	powers.attach(sim)
-	powers.views.assign(_views)
-	powers.views.append(_views[0])
 	powers.blade_colors.assign(colors)
-	powers.blade_colors.append(colors[0])
 	glow.add_child(powers)
-	runner.combat_event.connect(powers.on_event)
 	var hits: EffectsDirector = EffectsDirector.new()
 	hits.config = EFFECTS
 	hits.sim = sim
 	hits.reduced = Settings.reduced_effects
-	hits.views.assign(_views)
 	hits.blade_colors.assign(colors)
 	hits.z_index = 20
 	glow.add_child(hits)
-	runner.combat_event.connect(hits.on_event)
+	var screen: ScreenEffects = ScreenEffects.new()
+	screen.layer = SCREEN_LAYER
+	add_child(screen)
+	screen.setup(EFFECTS)
+	var rumble: DuelRumble = DuelRumble.new()
+	add_child(rumble)
+	rumble.setup([DuelSetup.ControllerKind.PLAYER], [0])
 	var audio: DuelAudio = DuelAudio.new()
 	add_child(audio)
-	audio.setup(sim, _views, 0)
+	var consumers: Array[FighterView] = link_layers(sim, runner, _views, debris, powers, hits, _camera, screen, rumble, audio)
+	audio.setup(sim, consumers, 0, sim.actor_count)
 	runner.combat_event.connect(_play_event.bind(audio))
+
+
+static func link_layers(simulation: SideSimulation, ticks: SideTickRunner, views: Array[FighterView], debris: DebrisLayer, powers: SidePowerView, hits: EffectsDirector, camera: SideCamera, screen: ScreenEffects, rumble: DuelRumble, audio: DuelAudio) -> Array[FighterView]:
+	var consumers: Array[FighterView] = views.duplicate()
+	consumers.append(views[0])
+	debris.arena = simulation.level.arena
+	debris.views = consumers
+	debris.sim = simulation
+	powers.views.assign(consumers)
+	hits.views.assign(consumers)
+	audio.views = consumers
+	ticks.combat_event.connect(debris.on_event)
+	ticks.combat_event.connect(powers.on_event)
+	ticks.combat_event.connect(hits.on_event)
+	ticks.ticked.connect(audio.on_ticked)
+	hits.camera_impulse.connect(camera.impulse)
+	hits.screen_flash.connect(screen.flash)
+	hits.rumbled.connect(rumble.on_rumbled)
+	return consumers
 
 
 func _play_event(event: CombatEvent, audio: DuelAudio) -> void:

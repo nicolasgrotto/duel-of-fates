@@ -1194,3 +1194,15 @@ Capturas: `build/inspect/78/720/` e `build/inspect/78/1080/` (`saga_aurora`, `sa
 | 74.3 | Comprar Arremesso no Eclipse sem o Dreno | Recusado; depois do Dreno, compra e equipa |
 | 74.4 | Rótulos de marco na Saga | "Capítulo 3" e "Capítulo 6" |
 | 74.5 | História › Habilidades nos dois caminhos | 12 nós, a mesma tela de antes |
+
+## 75. Efeitos e som no Combate em plataformas (AT-81, 27/11/2026)
+
+Gravação: `build/inspect/81/full_720/`, `full_1080/` e `reduced_720/` (quadros da Passagem da Forja com 4 inimigos, piloto por intenções; `frames.log` com tremor, zoom e clarão por quadro). Folha `build/inspect/81/81_sheet.png`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 75.1 | Andar e pousar perto dos inimigos | Poeira e pegadas no chão, como no duelo |
+| 75.2 | Receber ou bloquear um golpe forte | A câmera treme e aproxima um pouco; volta sozinha |
+| 75.3 | Parry perfeito | Clarão curto na tela; com Efeitos reduzidos, sem clarão e com tremor menor |
+| 75.4 | Controle conectado, golpe forte | Vibração (se a opção estiver ligada) |
+| 75.5 | Seção com muitos inimigos | Zumbido e passos só dos mais próximos; o som não satura |

@@ -8,6 +8,7 @@ const HUM_FOLLOW: float = 12.0
 const HEARTBEAT_RATIO: float = 0.25
 const HEARTBEAT_INTERVAL: float = 0.9
 const STEP_INTERVAL: float = 0.32
+const MAX_FIGHTER_VOICES: int = 4
 const KNOCKOUT_MUFFLE: float = 1.1
 const LOCK_DUCK: float = 0.5
 const PITCH_JITTER: float = 0.05
@@ -95,16 +96,18 @@ var _sanctuary_ticks: PackedInt32Array = [0, 0]
 var _wrath_armor: PackedInt32Array = [0, 0]
 var _lit: PackedFloat32Array = [0.0, 0.0, 0.0, 0.0]
 var _count: int = 2
+var _audible: PackedByteArray = [1, 1]
+var _distances: PackedFloat32Array = [0.0, 0.0]
 
 
-func setup(simulation: MatchSimulation, fighter_views: Array[FighterView], local_player: int) -> void:
+func setup(simulation: MatchSimulation, fighter_views: Array[FighterView], local_player: int, fighter_count: int = -1) -> void:
 	sim = simulation
 	views = fighter_views
 	for view in views:
 		if not view.finisher_cue.is_connected(_on_finisher_cue):
 			view.finisher_cue.connect(_on_finisher_cue)
 	player_index = local_player
-	resize_fighters(mini(views.size(), sim.fighters.size()))
+	resize_fighters(fighter_count if fighter_count >= 0 else mini(views.size(), sim.fighters.size()))
 	for i in _count:
 		var weapon: WeaponData = sim.fighters[i].character.weapon
 		_hum_pitch[i] = weapon.hum_pitch
@@ -162,6 +165,9 @@ func resize_fighters(count: int) -> void:
 	_wrath_armor.fill(0)
 	_lit.resize(count * 2)
 	_lit.fill(0.0)
+	_audible.resize(count)
+	_audible.fill(1)
+	_distances.resize(count)
 
 
 func _exit_tree() -> void:
@@ -315,6 +321,7 @@ func _process(delta: float) -> void:
 	if sim == null:
 		return
 	var lowest: float = 1.0
+	_update_audible()
 	for i in _count:
 		var fighter: FighterState = sim.fighters[i]
 		_update_ignition(i)
@@ -326,6 +333,30 @@ func _process(delta: float) -> void:
 		AudioDirector.duck_music(LOCK_DUCK)
 	AudioDirector.set_music_intensity(AudioMusicPolicy.intensity(lowest, intensity_floor))
 	_update_heartbeat(delta)
+
+
+func _update_audible() -> void:
+	if _count <= MAX_FIGHTER_VOICES:
+		return
+	var origin: Vector2 = views[player_index].global_position
+	for i in _count:
+		_audible[i] = 0
+		_distances[i] = origin.distance_squared_to(views[i].global_position) if sim.fighters[i].is_alive() else INF
+	for voice in MAX_FIGHTER_VOICES:
+		var nearest: int = -1
+		for i in _count:
+			if _audible[i] == 0 and _distances[i] < INF and (nearest < 0 or _distances[i] < _distances[nearest]):
+				nearest = i
+		if nearest < 0:
+			return
+		_audible[nearest] = 1
+
+
+func audible_voices() -> int:
+	var total: int = 0
+	for i in _count:
+		total += _audible[i]
+	return total
 
 
 func _update_ignition(i: int) -> void:
@@ -347,7 +378,7 @@ func _update_hum(i: int, fighter: FighterState, delta: float) -> void:
 	hum.global_position = view.blade.center()
 	var lit: float = view.blade.length_ratio
 	var active: bool = fighter.is_active()
-	var target_db: float = (HUM_ACTIVE_DB if active else HUM_DB) if lit > 0.0 else AudioDirector.SILENT_DB
+	var target_db: float = (HUM_ACTIVE_DB if active else HUM_DB) if lit > 0.0 and _audible[i] == 1 else AudioDirector.SILENT_DB
 	var target_pitch: float = _hum_pitch[i] * (HUM_ACTIVE_PITCH if active else 1.0) * lerpf(0.6, 1.0, lit)
 	var weight: float = 1.0 - exp(-HUM_FOLLOW * delta)
 	hum.volume_db = lerpf(hum.volume_db, target_db, weight)
@@ -384,7 +415,7 @@ func _update_flow(i: int, fighter: FighterState) -> void:
 
 
 func _update_steps(i: int, fighter: FighterState, delta: float) -> void:
-	if fighter.state != FighterState.State.WALKING:
+	if fighter.state != FighterState.State.WALKING or _audible[i] == 0:
 		_step_timers[i] = 0.0
 		return
 	_step_timers[i] -= delta
