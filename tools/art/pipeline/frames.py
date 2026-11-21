@@ -28,6 +28,7 @@ ARM_THICKNESS_MARGIN = 3
 GRIP_PART = "hand"
 DARK_EYE_SHADE = 0.05
 METAL_ON_SKIN = ("echo", "mirror", "awakened_shadow")
+HAIR_CAP = ("reaper",)
 ECLIPSE_GLYPH_WIDTH = 2
 DARK_GLYPH_MAX = 2
 EMISSIVE_EYE_RED = 173
@@ -70,6 +71,8 @@ def body_frame(path, mannequin, entry, palette, block=None):
     pelvis = entry["anchors"]["pelvis"]
     neck_row = anchors.neck_row(mannequin[..., 3] > 0, (pelvis[0], pelvis[1]))
     rules = extract.body_rules(regions, pelvis[1], neck_row, palette.name in METAL_ON_SKIN)
+    if palette.name in HAIR_CAP:
+        rules = extract.hair_cap_rules(aligned, regions, rules)
     quantized = extract.quantize_by_region(aligned, palette, BODY_SLOTS, regions, forbidden=rules)
     placed = clean(quantized, palette, extract.face_lines(quantized, palette, neck_row))
     cropped, pivot = extract.crop(placed, (pelvis[0], pelvis[1]))

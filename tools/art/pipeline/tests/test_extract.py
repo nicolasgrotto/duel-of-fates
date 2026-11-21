@@ -159,6 +159,24 @@ class ExtractTest(unittest.TestCase):
         self.assertNotEqual(table[tuple(result[6, 2, :3])][0], "hair", "no hair on the legs and boots")
         self.assertEqual(table[tuple(result[7, 0, :3])][0], "hair", "a head rolled below the pelvis keeps its hair")
 
+    def test_a_dark_cap_on_a_bald_mannequin_head_goes_to_the_hair_slot(self):
+        reference = np.zeros((8, 4, 4), np.uint8)
+        reference[:, :] = (*SLOTS["cloak"][1], 255)
+        reference[:3, :] = (*SLOTS["skin"][1], 255)
+        drawn = np.zeros((8, 4, 4), np.uint8)
+        drawn[:, :] = (*SLOTS["cloak"][0], 255)
+        drawn[0, :] = (14, 14, 14, 255)
+        drawn[1, :] = (*SLOTS["skin"][0], 255)
+        drawn[2, 0] = (170, 40, 40, 255)
+        regions = extract.region_map(reference, PALETTE, list(SLOTS), (4, 8))
+        table = PALETTE.lookup()
+        rules = extract.hair_cap_rules(drawn, regions, extract.body_rules(regions, 1.0, 2))
+        result = extract.quantize_by_region(drawn, PALETTE, list(SLOTS), regions, forbidden=rules)
+        self.assertEqual(table[tuple(result[0, 1, :3])][0], "hair", "the near-black cap on the skull is hair, even below the pelvis row")
+        self.assertEqual(table[tuple(result[1, 1, :3])][0], "skin", "the face stays skin")
+        self.assertNotEqual(table[tuple(result[2, 0, :3])][0], "hair", "a coloured sash on the neck is not hair")
+        self.assertEqual(table[tuple(result[6, 1, :3])][0], "cloak", "the body outside the head is untouched")
+
     def test_region_map_reaches_pixels_outside_the_reference(self):
         reference = np.zeros((4, 4, 4), np.uint8)
         reference[1, 1] = (*SLOTS["skin"][1], 255)

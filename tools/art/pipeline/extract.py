@@ -24,6 +24,10 @@ STRICT_SLOTS = {"eyes": 80.0}
 REGION_PENALTY = 3000.0
 REGION_FREE = ("eyes", "metal")
 REGION_KIN = {}
+HAIR_CAP_SLOTS = ("cloak", "body", "trim", "leather", "skin", "metal")
+HAIR_CAP_LUMA = 0.16
+HAIR_CAP_CHROMA = 0.08
+LUMA_WEIGHTS = (0.2126, 0.7152, 0.0722)
 BACK_SHADE = (0.68, 0.68, 0.72)
 
 
@@ -474,6 +478,19 @@ def region_map(reference, palette, slots, size):
             shifted[max(0, dy):max(0, dy) + source.shape[0], max(0, dx):max(0, dx) + source.shape[1]] = source
             grown = np.where((grown < 0) & (shifted >= 0), shifted, grown)
     return grown
+
+
+def hair_cap_rules(color, regions, rules):
+    rgb = color[..., :3].astype(float) / 255.0
+    luma = rgb @ np.array(LUMA_WEIGHTS)
+    chroma = rgb.max(axis=-1) - rgb.min(axis=-1)
+    cap = (regions == palette_module.SLOT_INDEX["skin"]) & (color[..., 3] > 0) & (luma < HAIR_CAP_LUMA) & (chroma < HAIR_CAP_CHROMA)
+    merged = dict(rules)
+    for slot in HAIR_CAP_SLOTS:
+        merged[slot] = merged[slot] | cap if slot in merged else cap
+    if "hair" in merged:
+        merged["hair"] = merged["hair"] & ~cap
+    return merged
 
 
 def body_rules(regions, pelvis_row, neck_row, metal_on_skin=False):

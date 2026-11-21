@@ -190,6 +190,7 @@ eye = Vector2(4.68, 41.70)
 shoulder_front = Vector2(17.75, 41.01)
 shoulder_back = Vector2(19.68, 43.49)
 eye_visible = true
+eye_glyph = true
 
 [sub_resource type="Resource" id="f_dodge_2"]
 script = ExtResource("frame_script")
