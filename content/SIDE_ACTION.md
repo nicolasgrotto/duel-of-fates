@@ -126,6 +126,8 @@ Arena Plataforma de Refino. Saga, capítulo 5: "alcançar a saída do hangar".
 
 Momento-assinatura: a ponte de duto cede depois que o jogador passa (seção 3) e a comporta desce durante a fuga. Total: cerca de 5 min. Rota sem traço: degraus de mão única ao lado de cada parede. Mini-chefe: nenhum (fase de entrada).
 
+**Implementada na AT-82** (`tools/side/make_long_levels.py`): 5 seções, 17 inimigos em 8 atores, válvulas que formam a ponte de vapor, hangar fechado com dois encontros (ondas), fuga de 45 s. Encontros acrescentados à ficha para chegar à duração: um atirador no patamar da seção 1, um escudo na sala das válvulas e uma dupla de lâmina na comporta. A ponte que cede ficou só na ficha: o motor não tem plataforma que some (registrado para a AT-84). Os vãos têm 110 u para a rota sem traço.
+
 #### Minas Cruzadas / Crossfire Mine
 
 Arena Mina de Cristal.
@@ -139,6 +141,8 @@ Arena Mina de Cristal.
 | 5. Câmara do cristal | Mini-chefe: Corsária | — | — | 90 s |
 
 Momento-assinatura: a descida do poço sob as granadas. Total: cerca de 6 min. Rota sem traço: escadas de mão única nos patamares dos atiradores.
+
+**Implementada na AT-82**: 5 seções, 12 inimigos em 10 atores, geradores com vida, três celas, câmara da Corsária. A seção 1 separa o escudo dos dois atiradores de patamar (mais lentos e sem recuo, para não cair do patamar): juntos, eles derrubavam o protagonista em 6 s. O poço é horizontal, com patamares; a descida vertical fica para a revisão da fase.
 
 #### Telhados Suspensos / Suspended Rooftops
 

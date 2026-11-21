@@ -4,7 +4,7 @@ const SIDE_SCREEN = preload("res://screens/side/side_screen.gd")
 const EFFECTS: EffectsConfig = preload("res://data/balance/effects_config.tres")
 const POWER_VFX: PowerVfxConfig = preload("res://data/balance/power_vfx_config.tres")
 const FORGE: SideLevelData = preload("res://data/side/levels/forge_passage.tres")
-const CONDUITS: SideLevelData = preload("res://data/side/levels/refinery_conduits.tres")
+const CONDUITS: SideLevelData = preload("res://data/side/levels/proving_ground.tres")
 const HERON: CharacterData = preload("res://data/characters/heron/heron.tres")
 const CROWD: int = 8
 

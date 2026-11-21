@@ -1,6 +1,8 @@
 class_name SideRoutePilot
 extends RefCounted
 
+const DEVICE_REACH: float = 34.0
+
 var jumps: int = 0
 var attacks: int = 0
 var _retreating: bool = false
@@ -23,12 +25,13 @@ func plan(sim: SideSimulation, intent: Intent) -> void:
 	intent.move_x = 1
 	if _commit_gaps and _cross_gap(sim, intent):
 		return
+	if nearest != null and absf(nearest.x - player.x) < 137.0 and absf(nearest.y - player.y) < 200.0:
+		_fight(sim, intent, nearest, nearest.x - player.x, nearest.y - player.y)
+		return
+	if _work_objective(sim, intent):
+		return
 	if nearest != null:
 		var dx: float = nearest.x - player.x
-		var dy: float = nearest.y - player.y
-		if absf(dx) < 137.0 and absf(dy) < 200.0:
-			_fight(sim, intent, nearest, dx, dy)
-			return
 		var boundary: float = sim.movement_bounds(player).end.x - sim.config.body_width * 0.5
 		if dx >= 0.0:
 			_retreating = false
@@ -42,6 +45,39 @@ func plan(sim: SideSimulation, intent: Intent) -> void:
 	elif player.state == FighterState.State.JUMPING and player.vy < 94.0 and player.jumps_used == 1:
 		intent.press(Intent.Command.JUMP)
 		jumps += 1
+
+
+func _work_objective(sim: SideSimulation, intent: Intent) -> bool:
+	var objective: SideSimulation.SideObjectiveData = sim.current_objective()
+	if objective == null or sim.section_done[sim.section] == 1:
+		return false
+	var kinds: Array[int] = objective.device_kinds()
+	if kinds.is_empty():
+		return false
+	var player: FighterState = sim.player
+	var best: int = -1
+	var best_distance: float = INF
+	for index in sim.level.devices.size():
+		var device: SideSimulation.SideDeviceData = sim.level.devices[index]
+		if device.section != sim.section or not kinds.has(device.kind) or sim.device_on[index] == 1:
+			continue
+		var distance: float = absf(device.rect.get_center().x - player.x)
+		if distance < best_distance:
+			best = index
+			best_distance = distance
+	if best < 0:
+		return false
+	var dx: float = sim.level.devices[best].rect.get_center().x - player.x
+	intent.move_x = int(signf(dx)) if dx != 0.0 else player.facing
+	if absf(dx) > DEVICE_REACH:
+		if player.on_ground and _at_edge_or_wall(sim, intent.move_x):
+			intent.press(Intent.Command.JUMP)
+			jumps += 1
+		return true
+	if player.is_free():
+		intent.press(Intent.Command.LIGHT)
+		attacks += 1
+	return true
 
 
 func _cross_gap(sim: SideSimulation, intent: Intent) -> bool:
@@ -134,11 +170,11 @@ func _at_edge_or_wall(sim: SideSimulation, direction: int) -> bool:
 	var lead: float = 62.0 if _commit_gaps else 115.0
 	var look: float = p.x + lead * direction
 	var safe: bool = false
-	for platform in sim.level.platforms:
+	for platform in sim.solids:
 		if look < platform.position.x or look > platform.end.x:
 			continue
-		if platform.end.y > p.y + 0.1:
+		if platform.end.y > p.y + 0.1 and platform.position.y < p.y + sim.config.body_height:
 			return true
-		if absf(platform.end.y - p.y) < 0.1:
+		if platform.end.y <= p.y + 0.1:
 			safe = true
 	return not safe and p.x > sim.level.world_bounds.position.x + 120.0 and p.x < sim.level.world_bounds.end.x - 120.0

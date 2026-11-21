@@ -1229,3 +1229,17 @@ Folhas: `build/inspect/80/720/` e `1080/` (preparação, ataque e reação de ca
 | 77.3 | Acrobata | Pula entre os pontos marcados e golpeia do alto; guarda ou esquiva no pouso |
 | 77.4 | Adepto | Preparação do poder antes do efeito; um golpe na preparação interrompe |
 | 77.5 | Fases do menu | Guardas andam pela área e voltam; atirador recua quando o jogador chega perto; torre fica parada |
+
+## 78. Condutos do Refino e Minas Cruzadas longas (AT-82, 27/11/2026)
+
+Capturas por seção: `build/inspect/82/`. Duração estimada de uma primeira jogada: 3,5 a 4,5 min por fase (piloto de 36 a 117 s × 3,5–4,5).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 78.1 | Condutos, seção 2 | Cartão "Gire as três válvulas da ponte" com progresso; a terceira válvula forma a ponte de vapor; não dá para seguir antes |
+| 78.2 | Condutos, hangar | A seção fecha; depois do escudo e do pesado entram dois de lâmina e o adepto |
+| 78.3 | Condutos, comporta | Cartão em vermelho com contagem de 45 s; o atirador de precisão no alto; sair a tempo vence |
+| 78.4 | Minas, geradores | Os dois geradores aguentam vários golpes; a torre segue fixa |
+| 78.5 | Minas, celas e Corsária | Um golpe abre cada cela; depois a câmara fecha com a Corsária (disputa de lâminas vale) |
+| 78.6 | Cápsulas | Uma por seção; a cor da lâmina sai com todas |
+| 78.7 | Saga, capítulo 5 | A batida do hangar é a fase longa dos Condutos nos dois caminhos |

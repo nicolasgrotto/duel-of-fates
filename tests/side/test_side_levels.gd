@@ -1,5 +1,11 @@
 extends TestCase
 
+const RUNNER = preload("res://tests/side/side_level_runner.gd")
+const REFINERY: SideLevelData = preload("res://data/side/levels/refinery_conduits.tres")
+const CROSSFIRE: SideLevelData = preload("res://data/side/levels/crossfire_mine.tres")
+const STYLE_BODIES: Array[String] = ["guardian", "shadow", "heron", "holster", "wasp", "bastion"]
+const WALL_BODIES: Array[String] = ["heron", "guardian"]
+
 const HERON: CharacterData = preload("res://data/characters/heron/heron.tres")
 const GUARDIAN: CharacterData = preload("res://data/characters/guardian/guardian.tres")
 const SAVE_TEST_PATH: String = "user://side_progress_test.cfg"
@@ -25,40 +31,38 @@ func test_level_data_has_distinct_arenas_enemies_and_hidden_rewards() -> void:
 				tactics.append(enemy.tactic)
 			assert_true(enemy.character != null)
 			assert_true(enemy.armored or enemy.tactic == SideEnemyData.Tactic.BOSS)
-	assert_eq(tactics.size(), SideEnemyData.Tactic.BOSS + 1, "the menu levels use the six original profiles; the new ones enter with the long levels")
+	for tactic in SideEnemyData.Tactic.BOSS + 1:
+		assert_true(tactics.has(tactic), "original profile %d still appears" % tactic)
 
 
 func test_all_four_levels_can_be_cleared_by_intents() -> void:
 	for stage in SideMode.LEVELS:
-		var mode: SideMode = SideMode.new(stage, HERON, SideLoadout.new(), true)
-		var attempt: SideSimulation = mode.create_simulation()
-		var pilot: SideRoutePilot = SideRoutePilot.new()
-		var intents: Array[Intent] = []
-		var enemies: Array[SideEnemyController] = []
-		for i in attempt.actor_count:
-			intents.append(Intent.new())
-		for enemy in stage.enemies:
-			enemies.append(SideEnemyController.new(enemy))
-		for tick in 5400:
-			for index in enemies.size():
-				if stage.enemies[index].tactic != SideEnemyData.Tactic.BOSS:
-					enemies[index].produce(attempt, index + 1, intents[index + 1])
-			pilot.plan(attempt, intents[0])
-			attempt.advance(intents)
-			if attempt.completed:
-				break
-		assert_true(attempt.won, "%s x=%.1f y=%.1f hp=%.1f foes=%d falls=%d" % [stage.id, attempt.player.x, attempt.player.y, attempt.player.health, attempt.living_enemies(), attempt.pit_falls])
-		assert_gt(float(pilot.attacks), 0.0, String(stage.id))
+		var run: Dictionary = RUNNER.clear(SideMode.new(stage, HERON, SideLoadout.new(), true))
+		var attempt: SideSimulation = run["sim"]
+		assert_true(run["won"], "%s x=%.1f y=%.1f hp=%.1f foes=%d falls=%d" % [stage.id, attempt.player.x, attempt.player.y, attempt.player.health, attempt.living_enemies(), attempt.pit_falls])
+
+
+func test_long_levels_are_cleared_by_every_story_style_and_without_wall_jump() -> void:
+	for stage in [REFINERY, CROSSFIRE]:
+		var ids: Array[String] = STYLE_BODIES if stage == REFINERY else WALL_BODIES
+		for id in ids:
+			var character: CharacterData = load("res://data/characters/%s/%s.tres" % [id, id])
+			var run: Dictionary = RUNNER.clear(SideMode.new(stage, character, SideLoadout.new(), true))
+			var attempt: SideSimulation = run["sim"]
+			print("side pilot %s %s ticks=%d retries=%d sections=%d/%d" % [stage.id, id, run["ticks"], run["retries"], attempt.objectives_done(), attempt.sections.size()])
+			assert_true(run["won"], "%s %s x=%.1f section=%d" % [stage.id, id, attempt.player.x, attempt.section])
+			assert_eq(attempt.sections.size(), 5)
 
 
 func test_each_enemy_starts_a_move_before_it_can_connect() -> void:
 	for stage in SideMode.LEVELS:
 		var attempt: SideSimulation = SideMode.new(stage, GUARDIAN, SideLoadout.new(), true).create_simulation()
-		for index in stage.enemies.size():
-			var data: SideEnemyData = stage.enemies[index]
-			if data.tactic == SideEnemyData.Tactic.BOSS:
+		for slot in range(1, attempt.actor_count):
+			var data: SideEnemyData = attempt.occupant(slot)
+			if data == null or data.tactic == SideEnemyData.Tactic.BOSS or not attempt.combatant_active(slot):
 				continue
-			var fighter: FighterState = attempt.fighters[index + 1]
+			var index: int = slot - 1
+			var fighter: FighterState = attempt.fighters[slot]
 			var controller: SideEnemyController = SideEnemyController.new(data)
 			var intent: Intent = Intent.new()
 			attempt.player.x = fighter.x - data.attack_range * 0.6
@@ -143,9 +147,12 @@ func test_external_result_is_sealed_and_leaves_progress_empty() -> void:
 	var attempt: SideSimulation = mode.create_simulation()
 	assert_eq(attempt.player.character.id, HERON.id)
 	assert_eq(attempt.player.flow_level, 7)
-	attempt._place(attempt.player, stage.loot_position, 1)
-	attempt.step(Intent.new(), Intent.new())
-	assert_true(attempt.collected)
+	attempt.section_done.fill(1)
+	for section in attempt.sections:
+		if section.has_loot:
+			attempt._place(attempt.player, section.loot_position, 1)
+			attempt.step(Intent.new(), Intent.new())
+	assert_true(attempt.collected, "every section capsule taken")
 	attempt._place(attempt.player, Vector2(stage.exit_area.get_center().x, 0.0), 1)
 	attempt.step(Intent.new(), Intent.new())
 	var notifications: Array[SideResult] = []

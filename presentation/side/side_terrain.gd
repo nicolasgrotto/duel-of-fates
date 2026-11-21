@@ -19,7 +19,7 @@ func refresh() -> void:
 	if sim == null:
 		return
 	var closed: bool = sim.gate_closed()
-	var devices_on: int = 0
+	var devices_on: int = sim.capsules_taken() * 100
 	for state in sim.device_on:
 		devices_on += state
 	if _collected != sim.collected or _gate_closed != closed or _boss_engaged != sim.boss_engaged or _devices_on != devices_on or _section != sim.section:
@@ -51,10 +51,11 @@ func _draw() -> void:
 	var exit_point: Vector2 = Vector2(level.exit_area.get_center().x, -level.exit_area.position.y - 72.0)
 	draw_polyline(PackedVector2Array([exit_point + Vector2(-12.0, -12.0), exit_point + Vector2(0.0, -12.0), exit_point + Vector2(12.0, 0.0), exit_point + Vector2(0.0, 12.0), exit_point + Vector2(-12.0, 12.0)]), PALETTE.accent, 3.0)
 
-	if level.loot_color.a > 0.0 and not _collected:
+	if level.loot_color.a > 0.0 and not _collected and (sim == null or not sim.has_section_loot()):
 		_draw_loot()
 	if sim != null:
 		_draw_devices()
+		_draw_capsules()
 	if _gate_closed:
 		var area: Rect2 = sim.boss_area() if sim != null else level.boss_section
 		if area.has_area():
@@ -63,6 +64,16 @@ func _draw() -> void:
 				_draw_gate(area.end.x)
 		elif sim != null and sim.section + 1 < sim.sections.size():
 			_draw_gate(sim.sections[sim.section + 1].start_x)
+
+
+func _draw_capsules() -> void:
+	for index in sim.sections.size():
+		var data: SideSimulation.SideSectionData = sim.sections[index]
+		if not data.has_loot or sim.capsules[index] == 1:
+			continue
+		var at: Vector2 = Vector2(data.loot_position.x, -data.loot_position.y - 12.0)
+		var edges: PackedVector2Array = [at + Vector2(0.0, -6.0), at + Vector2(6.0, 0.0), at + Vector2(0.0, 6.0), at + Vector2(-6.0, 0.0), at + Vector2(0.0, -6.0)]
+		draw_polyline(edges, level.loot_color.darkened(0.28), 1.5)
 
 
 func _draw_devices() -> void:

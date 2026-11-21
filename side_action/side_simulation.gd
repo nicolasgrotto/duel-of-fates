@@ -39,6 +39,7 @@ var objective_ticks: int = 0
 var objective_failed: bool = false
 var event_overflows: int = 0
 var aim_ticks: PackedInt32Array
+var capsules: PackedByteArray
 var grenade_armed: PackedByteArray
 var solids: Array[Rect2] = []
 var solid_index: RectIndex = RectIndex.new()
@@ -149,6 +150,7 @@ func _prepare_sections() -> void:
 	aim_ticks.resize(actor_count)
 	grenade_armed.resize(actor_count)
 	section_done.resize(sections.size())
+	capsules.resize(sections.size())
 	device_on.resize(level.devices.size())
 	device_struck.resize(level.devices.size())
 	device_health.resize(level.devices.size())
@@ -200,6 +202,7 @@ func start_match() -> void:
 	objective_failed = false
 	event_overflows = 0
 	section_done.fill(0)
+	capsules.fill(0)
 	enemy_spawned.fill(0)
 	slot_enemy.fill(NO_ENEMY)
 	aim_ticks.fill(0)
@@ -488,6 +491,7 @@ func _update_objective() -> void:
 		SideObjectiveData.Kind.REACH:
 			done = objective.area.has_area() and objective.area.has_point(at)
 		SideObjectiveData.Kind.CLEAR:
+			_next_wave()
 			done = _section_cleared(section)
 		SideObjectiveData.Kind.INTERACT, SideObjectiveData.Kind.DESTROY, SideObjectiveData.Kind.RESCUE:
 			done = _devices_done(objective.device_kinds())
@@ -539,6 +543,52 @@ func _spawn_waves(objective: SideObjectiveData) -> void:
 			continue
 		if objective_ticks >= Ticks.from_seconds(objective.wave_seconds[data.wave - 1]):
 			_spawn(index)
+
+
+func _next_wave() -> void:
+	var pending: int = 0
+	for index in level.enemies.size():
+		var data: SideEnemyData = level.enemies[index]
+		if data.section != section or enemy_spawned[index] == 0:
+			continue
+		var slot: int = enemy_slot[index]
+		if slot_enemy[slot] == index and fighters[slot].is_alive():
+			return
+	for index in level.enemies.size():
+		var data: SideEnemyData = level.enemies[index]
+		if data.section == section and data.wave > 0 and enemy_spawned[index] == 0 and (pending == 0 or data.wave == pending):
+			pending = data.wave
+			_spawn(index)
+
+
+func _collect_capsules() -> void:
+	var at: Vector2 = Vector2(player.x, player.y)
+	var radius: float = settings.loot_radius * settings.loot_radius
+	var any: bool = false
+	var all: bool = true
+	for index in sections.size():
+		if not sections[index].has_loot:
+			continue
+		any = true
+		if capsules[index] == 0 and at.distance_squared_to(sections[index].loot_position) <= radius:
+			capsules[index] = 1
+		all = all and capsules[index] == 1
+	if any:
+		collected = all
+
+
+func has_section_loot() -> bool:
+	for data in sections:
+		if data.has_loot:
+			return true
+	return false
+
+
+func capsules_taken() -> int:
+	var total: int = 0
+	for taken in capsules:
+		total += taken
+	return total
 
 
 func _section_cleared(index: int) -> bool:
@@ -733,6 +783,7 @@ func _resolve_level() -> void:
 	_reach_checkpoint()
 	if level.loot_color.a > 0.0 and not collected:
 		collected = Vector2(player.x, player.y).distance_squared_to(level.loot_position) <= settings.loot_radius * settings.loot_radius
+	_collect_capsules()
 	if tutorial != null and tutorial.step != SideTutorial.Step.EXIT:
 		_restore_practice_target()
 		return
@@ -823,6 +874,7 @@ func capture() -> Dictionary:
 	snapshot["side_objective_failed"] = objective_failed
 	snapshot["side_overflows"] = event_overflows
 	snapshot["side_aim"] = aim_ticks.duplicate()
+	snapshot["side_capsules"] = capsules.duplicate()
 	snapshot["side_grenades"] = grenade_armed.duplicate()
 	return snapshot
 
@@ -855,5 +907,6 @@ func restore(snapshot: Dictionary) -> void:
 		objective_failed = snapshot["side_objective_failed"]
 		event_overflows = snapshot["side_overflows"]
 		aim_ticks = snapshot["side_aim"].duplicate()
+		capsules = snapshot["side_capsules"].duplicate()
 		grenade_armed = snapshot["side_grenades"].duplicate()
 	_rebuild_solids()

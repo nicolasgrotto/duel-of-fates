@@ -7,6 +7,7 @@ const ORDER: Array[SagaBeat.Kind] = [
 ]
 const MISSION_LIMIT: int = 60000
 const SIDE_LIMIT: int = 5400
+const SIDE_RUNNER = preload("res://tests/side/side_level_runner.gd")
 
 
 func _profile(path: int = 0, style: int = 0, armed: bool = false) -> StoryCampaign:
@@ -163,27 +164,20 @@ func _play_operations(mode: InfiltrationMode, incursion: bool) -> BlasterOpsSimu
 
 
 func test_the_hangar_level_is_clearable_for_each_story_style() -> void:
+	var runs: Array = []
 	for style in StoryCampaign.CAMPAIGN.styles.size():
-		var profile: StoryCampaign = _profile(0, style)
+		runs.append([0, style, false])
+	runs.append([1, 0, false])
+	runs.append([1, 0, true])
+	runs.append([0, 0, true])
+	for run_spec in runs:
+		var profile: StoryCampaign = _profile(run_spec[0], run_spec[1], run_spec[2])
 		var state: SagaProgress = _state(profile)
-		var mode: SideMode = SagaEmbeds.prepare(state.chapter().aurora[4], profile, state.space) as SideMode
-		var attempt: SideSimulation = mode.create_simulation()
-		var pilot: SideRoutePilot = SideRoutePilot.new(true)
-		var intents: Array[Intent] = []
-		var opponents: Array[SideEnemyController] = []
-		for index in attempt.actor_count:
-			intents.append(Intent.new())
-		for enemy in mode.data.enemies:
-			opponents.append(SideEnemyController.new(enemy))
-		for tick in SIDE_LIMIT:
-			for index in opponents.size():
-				opponents[index].produce(attempt, index + 1, intents[index + 1])
-			pilot.plan(attempt, intents[0])
-			attempt.advance(intents)
-			mode.remember_checkpoint(attempt)
-			if attempt.completed:
-				break
-		assert_true(attempt.won, "style %d x=%.1f y=%.1f hp=%.1f" % [style, attempt.player.x, attempt.player.y, attempt.player.health])
+		var beats: Array[SagaBeat] = state.chapter().beats(run_spec[0])
+		var mode: SideMode = SagaEmbeds.prepare(beats[4], profile, state.space) as SideMode
+		var run: Dictionary = SIDE_RUNNER.clear(mode)
+		var attempt: SideSimulation = run["sim"]
+		assert_true(run["won"], "path %d style %d armed %s x=%.1f y=%.1f hp=%.1f" % [run_spec[0], run_spec[1], run_spec[2], attempt.player.x, attempt.player.y, attempt.player.health])
 
 
 func test_practice_walks_every_step_without_touching_a_save() -> void:

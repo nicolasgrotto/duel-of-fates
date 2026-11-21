@@ -82,15 +82,15 @@ func _play(stage: Stage) -> void:
 	var level: SideLevelData = stage.sim.level
 	var pilot: SideRoutePilot = SideRoutePilot.new()
 	var enemies: Array[SideEnemyController] = []
-	for enemy in level.enemies:
-		enemies.append(SideEnemyController.new(enemy))
+	for index in range(1, stage.sim.actor_count):
+		enemies.append(SideEnemyController.new(stage.sim.slot_data(index)))
 	var intents: Array[Intent] = []
 	for index in stage.sim.actor_count:
 		intents.append(Intent.new())
 	var delta: float = 1.0 / 60.0
 	for tick in TICKS:
 		for index in enemies.size():
-			if level.enemies[index].tactic != SideEnemyData.Tactic.BOSS:
+			if stage.sim.slot_data(index + 1).tactic != SideEnemyData.Tactic.BOSS:
 				enemies[index].produce(stage.sim, index + 1, intents[index + 1])
 		pilot.plan(stage.sim, intents[0])
 		stage.sim.advance(intents)

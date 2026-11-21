@@ -46,9 +46,9 @@ SIDE_TUTORIAL_BRIEF,Aprenda a atravessar plataformas e enfrentar o fogo cruzado.
 SIDE_TEST_LEVEL,Campo de teste,Proving Ground
 SIDE_TEST_BRIEF,Atravesse o refino e vença os guardas.,Cross the refinery and defeat the guards.
 SIDE_REFINERY,Condutos do Refino,Refinery Conduits
-SIDE_REFINERY_BRIEF,Use os dutos para cruzar os dois vãos. Vença a patrulha antes da saída.,Use the conduits to cross the two gaps. Defeat the patrol before reaching the exit.
+SIDE_REFINERY_BRIEF,Atravesse os dutos, gire as válvulas da ponte, limpe o hangar e saia antes que a comporta feche.,"Cross the conduits, turn the bridge valves, clear the hangar and get out before the gate closes."
 SIDE_CROSSFIRE,Minas Cruzadas,Crossfire Mine
-SIDE_CROSSFIRE_BRIEF,Passe pelos patamares e vire o fogo dos atiradores contra eles.,Use the platforms and turn the shooters' fire against them.
+SIDE_CROSSFIRE_BRIEF,"Vire o fogo dos atiradores contra eles, destrua os geradores, liberte os mineiros e enfrente a Corsária na câmara do cristal.","Turn the shooters' fire against them, destroy the generators, free the miners and face the Corsair in the crystal chamber."
 SIDE_ROOFTOPS,Telhados Suspensos,Suspended Rooftops
 SIDE_ROOFTOPS_BRIEF,Suba pelos telhados e encontre a Garça no último terraço.,Climb the rooftops and meet the Heron on the last terrace.
 SIDE_FORGE,Passagem da Forja,Forge Passage
@@ -78,6 +78,11 @@ SIDE_OBJ_HOLD,Segure a posição,Hold the position
 SIDE_OBJ_ESCAPE,Fuja antes do fim do alarme,Escape before the alarm ends
 SIDE_OBJ_BOSS,Vença {name},Defeat {name}
 SIDE_OBJ_DONE,Seção concluída,Section cleared
+SIDE_REFINERY_VALVES,Gire as três válvulas da ponte,Turn the three bridge valves
+SIDE_REFINERY_HANGAR,Limpe o hangar,Clear the hangar
+SIDE_REFINERY_GATE,Saia antes que a comporta feche,Get out before the gate closes
+SIDE_CROSSFIRE_GENERATORS,Destrua os dois geradores,Destroy both generators
+SIDE_CROSSFIRE_CELLS,Abra as celas dos mineiros,Open the miners' cells
 SAGA_TITLE,Saga,Saga
 SAGA_WAY_OUT,A janela de saída,The Way Out
 SAGA_OVERVIEW,Retire os prisioneiros do Anel em um capítulo que passa por seis modos de jogo.,Extract the prisoners from the Ring in one chapter across six game modes.
