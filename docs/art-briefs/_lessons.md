@@ -323,3 +323,4 @@ Medir o IoU com o manequim ampliado como referência de edição. O limiar de se
 | Personagem | Geradas | Selecionadas | Descartadas |
 | --- | ---: | ---: | ---: |
 | echo | 1 | 1 | 0 |
+| mirror | 14 | 3 | 11 |
