@@ -594,8 +594,69 @@ func test_a_head_cut_clips_the_drawn_head_at_the_neck_instead_of_dropping_the_fr
 	copy.free()
 	rig.restore()
 	assert_false(rig._drawn.neck_cut)
-	assert_false((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"clip2_enabled"))
+	assert_true(rig._drawn.material == rig.shader_material, "restore hands the shared body material back")
+	assert_ne((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"clip2_enabled"), true)
 	rig.free()
+
+
+func _assert_body_colors(rig: FighterRig, label: String) -> void:
+	var drawn: ShaderMaterial = rig._drawn.material as ShaderMaterial
+	for parameter in [&"palette", &"ramp", &"ramp_slots"]:
+		assert_eq(drawn.get_shader_parameter(parameter), rig.shader_material.get_shader_parameter(parameter), "%s: %s" % [label, parameter])
+	assert_true(drawn.get_shader_parameter(&"palette") != null, label)
+
+
+func _behead(rig: FighterRig, label: String) -> void:
+	rig.sever(MoveData.Limb.HEAD, true)
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_true(rig._drawn.neck_cut, label)
+	_assert_body_colors(rig, label + " cut")
+	rig.restore()
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	assert_true(rig.drawn_body_shown(), label + " the drawn body is back")
+	assert_true(rig._drawn.material == rig.shader_material, label)
+	_assert_body_colors(rig, label + " restored")
+
+
+func test_a_head_cut_keeps_the_palette_and_ramp_of_the_drawn_body() -> void:
+	var rig: FighterRig = _caped_rig({})
+	_behead(rig, "live cut")
+	rig.free()
+
+
+func test_the_replay_shows_the_beheaded_fighter_in_colour_again() -> void:
+	var rig: FighterRig = _caped_rig({})
+	rig.sever(MoveData.Limb.HEAD, true)
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	rig.set_flash(0.5)
+	assert_almost((rig._drawn.material as ShaderMaterial).get_shader_parameter(&"flash"), 0.5, 0.001, "the neck material follows the body while cut")
+	rig.set_flash(0.0)
+	rig.restore()
+	rig.apply(RigPose.new(), 1, 1.0 / 60.0)
+	_assert_body_colors(rig, "replay")
+	var copy: FighterRig = FighterRig.new()
+	copy.build(rig.character, rig.costume)
+	rig.sever(MoveData.Limb.HEAD, true)
+	copy.follow_rig(rig)
+	_assert_body_colors(copy, "a rig following a beheaded one")
+	copy.free()
+	rig.free()
+
+
+func test_two_gallery_executions_in_a_row_keep_the_victim_in_colour() -> void:
+	var rig: FighterRig = _caped_rig({})
+	_behead(rig, "first execution")
+	_behead(rig, "second execution")
+	rig.free()
+
+
+func test_no_fighter_script_copies_the_body_material() -> void:
+	var folder: String = "res://presentation/fighters/"
+	for file in DirAccess.get_files_at(folder):
+		if not file.ends_with(".gd"):
+			continue
+		var source: String = FileAccess.get_file_as_string(folder + file)
+		assert_false(source.contains("shader_material.duplicate("), "%s builds body materials with _body_material, never by copy" % file)
 
 
 func test_the_reaction_category_comes_first_and_the_state_category_is_the_reserve() -> void:

@@ -25,6 +25,7 @@ const BEARD_PREFIX: String = "beard_"
 const HAIR_DEPTH: int = 8
 const BEARD_DEPTH: int = 9
 const EYE_OFFSET: Vector2 = Vector2(6.0, -15.3)
+const DYNAMIC_PARAMETERS: Array[StringName] = [&"flash", &"clip_enabled", &"clip_point", &"clip_normal", &"charred", &"xray"]
 
 var art: FighterArt
 var character: CharacterData
@@ -634,9 +635,16 @@ func _cut_drawn_head() -> void:
 	if _drawn.neck_cut:
 		return
 	if _drawn_material == shader_material:
-		_drawn_material = shader_material.duplicate() as ShaderMaterial
+		_drawn_material = _neck_material()
 		_drawn.material = _drawn_material
 	_drawn.neck_cut = true
+
+
+func _neck_material() -> ShaderMaterial:
+	var neck: ShaderMaterial = _body_material(false)
+	for parameter in DYNAMIC_PARAMETERS:
+		neck.set_shader_parameter(parameter, shader_material.get_shader_parameter(parameter))
+	return neck
 
 
 func lost_main_hand() -> bool:
@@ -655,7 +663,8 @@ func restore() -> void:
 		_drawn.blocked = false
 		if art.drawn_head and _drawn.neck_cut:
 			_drawn.neck_cut = false
-			_drawn_material.set_shader_parameter(&"clip2_enabled", false)
+			_drawn_material = shader_material
+			_drawn.material = shader_material
 	_hilt.visible = true
 	refresh_visibility()
 
