@@ -1,4 +1,4 @@
-"""Long platform levels (AT-82, AT-83): writes data/side/levels/<id>.tres from the approved sheets in content/SIDE_ACTION.md."""
+"""Long platform levels (AT-82, AT-83, AT-84): writes data/side/levels/<id>.tres from the approved sheets in content/SIDE_ACTION.md."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,7 +19,7 @@ ENEMY_KINDS = {
 }
 
 
-BOSSES = {"boss_corsair": ("corsair", 0.7), "boss_heron": ("heron", 0.67), "boss_forge": ("forge", 0.86)}
+BOSSES = {"boss_corsair": ("corsair", 0.7), "boss_heron": ("heron", 0.67), "boss_forge": ("forge", 0.86), "boss_lynx": ("lynx", 0.75)}
 
 
 def ground(x0, x1):
@@ -159,6 +159,42 @@ FORGE = dict(
 )
 
 
+DECK = dict(
+    file="skyborne_deck", id="side_deck", title="SIDE_DECK", briefing="SIDE_DECK_BRIEF", arena="skyborne_deck",
+    surface=4, loot_color="Color(0.95, 0.86, 0.45, 1)", start=(-1550.0, 0.0), bounds=(-1700.0, -255.0, 8000.0, 1100.0),
+    exit=(6090.0, -8.0, 108.0, 120.0), needs_clear=False, boss_difficulty="hard",
+    platforms=[ground(-1700, 2500), ground(2610, 6300), block(-900, -780, 70), block(-200, -60, 80), block(3000, 3120, 200)],
+    one_way=[ledge(-1300, 200, 60), ledge(1450, 200, 129), ledge(1600, 150, 190), ledge(2100, 200, 140),
+             ledge(2900, 100, 50), ledge(2900, 100, 100), ledge(2900, 100, 150),
+             ledge(3120, 100, 150), ledge(3120, 100, 100), ledge(3120, 100, 50)],
+    checkpoints=[(740.0, 0.0), (2650.0, 0.0), (3740.0, 0.0), (4990.0, 0.0)],
+    sections=[
+        dict(id="cargo_ramp", start=-1.0e9, loot=(-740.0, 0.0), cue=0),
+        dict(id="deck_towers", start=700.0, kind=3, title="SIDE_DECK_TOWERS", loot=(1675.0, 190.0), cue=1),
+        dict(id="mast", start=2600.0, loot=(3060.0, 200.0), cue=1),
+        dict(id="command_bridge", start=3700.0, kind=2, title="SIDE_DECK_LOCKS", loot=(4300.0, 0.0), cue=2),
+        dict(id="gate_control", start=4950.0, kind=7, arena=(5050.0, -35.0, 1000.0, 420.0), cue=3),
+    ],
+    devices=[
+        dict(kind=2, section=1, rect=(1200.0, 0.0, 40.0, 110.0), health=50.0),
+        dict(kind=2, section=1, rect=(1900.0, 0.0, 40.0, 110.0), health=50.0),
+        dict(kind=1, section=3, rect=(3850.0, 0.0, 30.0, 80.0), opens=[5]),
+        dict(kind=1, section=3, rect=(4050.0, 0.0, 30.0, 80.0), opens=[6]),
+        dict(kind=1, section=3, rect=(4250.0, 0.0, 30.0, 80.0), opens=[7]),
+        dict(kind=4, section=3, rect=(4900.0, 0.0, 30.0, 70.0)),
+        dict(kind=4, section=3, rect=(4900.0, 70.0, 30.0, 70.0)),
+        dict(kind=4, section=3, rect=(4900.0, 140.0, 30.0, 90.0)),
+    ],
+    enemies=[
+        ("boss_lynx", 4, 5600.0, 0.0),
+        ("blade", 0, -500.0, 0.0), ("blade", 0, 300.0, 0.0), ("shooter", 0, 550.0, 0.0),
+        ("turret", 1, 1550.0, 129.0), ("sniper", 1, 2200.0, 140.0), ("blade", 1, 2350.0, 0.0),
+        ("acrobat", 2, 2800.0, 0.0, 0, dict(jump_points=[(3060.0, 200.0), (2700.0, 0.0), (3400.0, 0.0)])), ("grenadier", 2, 3500.0, 0.0),
+        ("blade", 3, 4500.0, 0.0), ("adept", 3, 4650.0, 0.0), ("shield", 3, 4800.0, 0.0),
+    ],
+)
+
+
 def vec(values):
     return ", ".join(f"{v:g}" for v in values)
 
@@ -246,7 +282,7 @@ def write(level):
 
 
 def main():
-    for level in (REFINERY, MINE, ROOFTOPS, FORGE):
+    for level in (REFINERY, MINE, ROOFTOPS, FORGE, DECK):
         write(level)
         print(f'{level["file"]}: {len(level["sections"])} seções, {len(level["enemies"])} inimigos, {len(level["devices"])} dispositivos')
 

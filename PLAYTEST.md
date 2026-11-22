@@ -1280,3 +1280,17 @@ Capturas por seção: `build/inspect/83/`. Duração estimada de uma primeira jo
 | 81.7 | Forja, fundição | A segunda alavanca forma a ponte sobre o canal |
 | 81.8 | Forja, pátio | A seção fecha; nenhum inimigo sai do pátio; depois do primeiro grupo entram dois de lâmina e um atirador |
 | 81.9 | Forja, câmara | A Forja luta com a IA do duelo; vencer abre a saída |
+
+## 82. Convés em Voo (AT-84, 28/11/2026)
+
+Capturas por seção: `build/inspect/84/`. Duração estimada: de 3 a 5,4 min (piloto de 51 a 72 s × 3,5–4,5), abaixo do alvo de 5,5 min da ficha; avaliar no G-11.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 82.1 | Menu do modo | Convés em Voo aparece depois da Passagem da Forja e abre |
+| 82.2 | Rampa de carga | Contêineres pulam com um salto; a cápsula fica atrás do primeiro |
+| 82.3 | Torres do convés | Duas torres com vida; a torre armada fica num patamar e o atirador de precisão mira do alto |
+| 82.4 | Mastro | Degraus tracejados dos dois lados; a cápsula fica no topo |
+| 82.5 | Ponte de comando | Cada terminal abre um segmento do portão, de baixo para cima; o escudo guarda o portão |
+| 82.6 | Controle do portão | A Lince luta com a IA do duelo; vencer abre a saída |
+| 82.7 | Save antigo | Um `side_action.cfg` de antes abre com as outras fases como estavam e o Convés novo |

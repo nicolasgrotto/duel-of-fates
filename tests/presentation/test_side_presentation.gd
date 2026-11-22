@@ -109,7 +109,7 @@ func _play(stage: Stage) -> void:
 
 func test_every_level_runs_the_presentation_with_all_actors() -> void:
 	var levels: Array[SideLevelData] = _levels()
-	assert_eq(levels.size(), 6, "tutorial, proving ground and the four levels")
+	assert_eq(levels.size(), 7, "tutorial, proving ground and the five levels")
 	for level in levels:
 		var stage: Stage = _stage(level)
 		assert_gt(float(stage.sim.fighters.size()), float(DUEL_FIGHTERS), String(level.id))

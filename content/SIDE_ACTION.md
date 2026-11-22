@@ -26,6 +26,7 @@ O tutorial usa Garça e a própria simulação do modo. Uma ação por etapa, co
 | Minas Cruzadas / Crossfire Mine | Trilhos laterais e patamares que permitem chegar às costas de dois atiradores | Atiradores, guarda de escudo e torre | Lâmina cristal |
 | Telhados Suspensos / Suspended Rooftops | Uma subida com desvios junto às paredes e aterrissagem no terraço de duelo | Guarda de escudo, pesado e a Garça como mini-chefe | Lâmina neon |
 | Passagem da Forja / Forge Passage | Percurso com plataformas interrompidas, checkpoint e seção final fechada durante o confronto | Patrulha mista e a Forja como mini-chefe | Lâmina brasa |
+| Convés em Voo / Skyborne Deck | Rampa de carga, torres, mastro com degraus e ponte de comando com o portão em três travas | Torre, atirador de precisão, acrobata, granadeiro, escudo, adepto e a Lince como mini-chefe | Lâmina ouro pálido |
 
 O lutador de lâmina encurta a distância. O atirador aponta o primeiro disparo antes de liberar a rajada. A torre acopla a arma ao posto e dispara sem perseguir. O guarda de escudo mantém a guarda de frente. Use empurrão ou passe por cima para abrir a defesa. O pesado arma um forte lento. Poses e avisos de preparação vêm do golpe real. Os cinco inimigos têm bases distintas do elenco e placas de armadura originais de perfil, na grade do jogo.
 
@@ -188,6 +189,8 @@ Arena Convés em Voo. Saga, capítulo 7: "atravessar o convés e alcançar o con
 | 5. Controle do portão | Mini-chefe: Lince | — | — | 80 s |
 
 Momento-assinatura: o portão abre por etapas a cada trava e revela a Lince no controle. Total: cerca de 5,5 min. Rota sem traço: o mastro tem degraus de mão única dos dois lados.
+
+**Implementada na AT-84** (`data/side/levels/skyborne_deck.tres`, id `side_deck`): 5 seções, 12 inimigos, superfície de metal de casco no atlas. As torres do convés são dispositivos com vida, guardados pela torre armada num patamar e por um atirador de precisão. O mastro tem 200 u, com três degraus de mão única de cada lado. Na ponte de comando, três terminais abrem cada um um segmento do portão (três portas empilhadas). A Lince fica no controle, na dificuldade difícil. Cor de lâmina: ouro pálido. Acréscimo à ficha: uma lâmina nas torres. O vento continua só na apresentação.
 
 #### Tutorial e Campo de teste
 

@@ -6,11 +6,12 @@
 [ext_resource type="Resource" path="res://data/side/levels/crossfire_mine.tres" id="crossfire"]
 [ext_resource type="Resource" path="res://data/side/levels/suspended_rooftops.tres" id="rooftops"]
 [ext_resource type="Resource" path="res://data/side/levels/forge_passage.tres" id="forge"]
+[ext_resource type="Resource" path="res://data/side/levels/skyborne_deck.tres" id="deck"]
 [ext_resource type="Resource" path="res://data/side/levels/tutorial.tres" id="tutorial"]
 [ext_resource type="Resource" path="res://data/side/levels/proving_ground.tres" id="practice"]
 
 [resource]
 script = ExtResource("list")
-levels = Array[ExtResource("level_type")]([ExtResource("refinery"), ExtResource("crossfire"), ExtResource("rooftops"), ExtResource("forge")])
+levels = Array[ExtResource("level_type")]([ExtResource("refinery"), ExtResource("crossfire"), ExtResource("rooftops"), ExtResource("forge"), ExtResource("deck")])
 tutorial = ExtResource("tutorial")
 practice = ExtResource("practice")

@@ -5,6 +5,7 @@ const REFINERY: SideLevelData = preload("res://data/side/levels/refinery_conduit
 const CROSSFIRE: SideLevelData = preload("res://data/side/levels/crossfire_mine.tres")
 const ROOFTOPS: SideLevelData = preload("res://data/side/levels/suspended_rooftops.tres")
 const FORGE: SideLevelData = preload("res://data/side/levels/forge_passage.tres")
+const DECK: SideLevelData = preload("res://data/side/levels/skyborne_deck.tres")
 const NORMAL: AiDifficultyData = preload("res://data/balance/ai/difficulty_normal.tres")
 const STYLE_BODIES: Array[String] = ["guardian", "shadow", "heron", "holster", "wasp", "bastion"]
 const WALL_BODIES: Array[String] = ["heron", "guardian"]
@@ -67,6 +68,52 @@ func test_rooftops_and_forge_are_cleared_against_the_duel_ai_boss() -> void:
 			print("side pilot %s %s ticks=%d retries=%d sections=%d/%d" % [stage.id, id, run["ticks"], run["retries"], attempt.objectives_done(), attempt.sections.size()])
 			assert_true(run["won"], "%s %s x=%.1f section=%d" % [stage.id, id, attempt.player.x, attempt.section])
 			assert_eq(attempt.sections.size(), 4 if stage == ROOFTOPS else 5)
+
+
+func test_deck_is_cleared_by_every_story_style_against_the_duel_ai_boss() -> void:
+	assert_eq(SideMode.LEVELS.find(DECK), 4, "the Deck comes after the Forge")
+	for id in STYLE_BODIES:
+		var character: CharacterData = load("res://data/characters/%s/%s.tres" % [id, id])
+		var run: Dictionary = RUNNER.clear(SideMode.new(DECK, character, SideLoadout.new(), true), true, NORMAL)
+		var attempt: SideSimulation = run["sim"]
+		print("side pilot %s %s ticks=%d retries=%d sections=%d/%d" % [DECK.id, id, run["ticks"], run["retries"], attempt.objectives_done(), attempt.sections.size()])
+		assert_true(run["won"], "%s %s x=%.1f section=%d" % [DECK.id, id, attempt.player.x, attempt.section])
+
+
+func test_deck_gate_opens_one_segment_per_lock() -> void:
+	var attempt: SideSimulation = SideMode.new(DECK, GUARDIAN, SideLoadout.new(), true).create_simulation()
+	var doors: Array[int] = []
+	for index in DECK.devices.size():
+		if DECK.devices[index].kind == SideSimulation.SideDeviceData.Kind.DOOR:
+			doors.append(index)
+	assert_eq(doors.size(), 3)
+	var opened: int = 0
+	for index in DECK.devices.size():
+		if DECK.devices[index].kind != SideSimulation.SideDeviceData.Kind.TERMINAL:
+			continue
+		attempt._switch_device(index)
+		opened += 1
+		var open_doors: int = 0
+		for door in doors:
+			open_doors += attempt.device_on[door]
+		assert_eq(open_doors, opened)
+
+
+func test_old_side_save_loads_without_the_deck() -> void:
+	var progress: SideProgress = SideProgress.new()
+	progress.path = SAVE_TEST_PATH
+	DirAccess.remove_absolute(SAVE_TEST_PATH)
+	var result: SideResult = SideResult.new()
+	result.level_id = &"side_refinery"
+	result.won = true
+	result.ticks = 4000
+	assert_eq(progress.record(result), OK)
+	var reloaded: SideProgress = SideProgress.new()
+	reloaded.path = SAVE_TEST_PATH
+	assert_eq(reloaded.best_time(&"side_refinery"), 4000)
+	assert_eq(reloaded.best_time(DECK.id), 0)
+	assert_false(reloaded.has_color(DECK.id))
+	DirAccess.remove_absolute(SAVE_TEST_PATH)
 
 
 func test_each_enemy_starts_a_move_before_it_can_connect() -> void:

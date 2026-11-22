@@ -87,6 +87,10 @@ SIDE_ROOFTOPS_EMITTERS,Destrua os três emissores,Destroy the three emitters
 SIDE_ROOFTOPS_CONSOLE,Segure o console de sinal,Hold the signal console
 SIDE_FORGE_LEVERS,Puxe as duas alavancas do canal,Pull both channel levers
 SIDE_FORGE_YARD,Limpe o pátio,Clear the yard
+SIDE_DECK,Convés em Voo,Skyborne Deck
+SIDE_DECK_BRIEF,"Suba a rampa de carga, derrube as torres do convés, escale o mastro, solte as travas do portão e enfrente a Lince no controle.","Climb the cargo ramp, bring down the deck towers, scale the mast, release the gate locks and face the Lynx at the controls."
+SIDE_DECK_TOWERS,Destrua as duas torres,Destroy both towers
+SIDE_DECK_LOCKS,Solte as três travas do portão,Release the three gate locks
 CUTSCENE_NEXT,Avançar,Next
 CUTSCENE_SKIP,Segure para pular,Hold to skip
 CUTSCENE_TEST_1,Uma cena de teste com camadas geradas por código.,A test scene with layers drawn by code.
