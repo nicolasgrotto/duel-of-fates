@@ -349,3 +349,8 @@ O manequim de pose e de reação é renderizado com a cabeça do rig. O rig do C
 ## AT-75 — Prova de conversão para o G-6b (30/11/2026)
 
 4 geradas / 3 selecionadas / 1 descartada, mais a base reaproveitada. Vizinhança mais próxima em tela inteira preservou a geometria melhor que o corte central. Guias pintados na área exata (mesma tela e sem máscara aplicada depois) deram IoU 1,0 no traje, cabelo curto e bigode. Testar as camadas empilhadas encontrou uma fresta de ombro no primeiro traje, corrigida na segunda geração com o guia contínuo.
+
+
+## AT-77 — Prova de paralaxe para G-7 (30/11/2026)
+
+5 geradas / 5 selecionadas / 0 descartadas, mais o fundo de Aurora reaproveitado. Guias em tela inteira mantiveram as três camadas registradas. Corte 1664 × 936 comum e vizinho mais próximo mantiveram as margens; escolher tons próprios para o fundo evitou ruído do terminador de Aurora na quantização. Em Eclipse, as rotas fazem parte da camada do Anel e as naves passam na frente.
