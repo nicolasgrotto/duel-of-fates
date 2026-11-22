@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MusicData" format=3]
+
+[ext_resource type="Script" path="res://data/audio/music_data.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_elder_base.ogg" id="base"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_elder_percussion.ogg" id="percussion"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_elder_tension.ogg" id="tension"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/boss_elder_climax.ogg" id="climax"]
+
+[resource]
+script = ExtResource("script")
+base = ExtResource("base")
+percussion = ExtResource("percussion")
+tension = ExtResource("tension")
+pitch = 1.0
+metadata/climax = ExtResource("climax")
