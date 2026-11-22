@@ -1,0 +1,59 @@
+{
+  "base": {
+    "pixels": 1695,
+    "target_pixels": 1684,
+    "inside": 0.99351,
+    "iou": 0.99351,
+    "iou_family": 0.99351,
+    "source": "g6b/sources/base_01.png",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "5a9547e09c17f1cb2982a6850b99f92fa18a32c347438c466447138ffda81aee",
+    "encoded_sha256": "759672081d1dad3914db72a8eef016be497b2b1c5f15537118510e42efa74d82"
+  },
+  "outfit_wanderer": {
+    "pixels": 1108,
+    "target_pixels": 1108,
+    "inside": 1.0,
+    "iou": 1.0,
+    "iou_family": 0.422578,
+    "source": "g6b/sources/outfit_wanderer_02.png",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "41b008741bc1752d7b0a936a6e2a1304d330ae86e8b06ffc9fb1e9b0dbc5a5b6",
+    "encoded_sha256": "f07b78804b52aa1650fac23aecd5782bfbbcccb6eb3a2a0623aa73080b46e04f",
+    "exposed_shoulder_pixels": 0
+  },
+  "hair_short": {
+    "pixels": 218,
+    "target_pixels": 218,
+    "inside": 1.0,
+    "iou": 1.0,
+    "iou_family": 0.115466,
+    "source": "g6b/sources/hair_short_01.png",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "294dec2399aae652c5ccce4381dd78cb81fc9b23e9fbf8d5182b659684bb77ee",
+    "encoded_sha256": "3d0b554e1dc000ea0925ae4e8e4f5fbd89ff35ee0164297b23e1841ac02e899c"
+  },
+  "beard_mustache": {
+    "pixels": 14,
+    "target_pixels": 14,
+    "inside": 1.0,
+    "iou": 1.0,
+    "iou_family": 0.023411,
+    "source": "g6b/sources/beard_mustache_01.png",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "621e4686584df40b6daf393f7db0e8e1187be609bb3ccf67ac2c062570eb245b",
+    "encoded_sha256": "f816e3b0bde137b32c0afaeabf5de74a4cb61e7cd8d28f3a31363be60034c62f"
+  }
+}

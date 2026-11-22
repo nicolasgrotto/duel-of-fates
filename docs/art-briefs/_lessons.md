@@ -344,3 +344,8 @@ O manequim de pose e de reação é renderizado com a cabeça do rig. O rig do C
 ## AT-77 — Prova da primeira prancha (29/11/2026)
 
 1 gerada / 0 selecionadas / 1 descartada. O fundo orbital preservou a direção visual e saiu em resolução inferior ao formato 4× do brief. O original foi guardado em `art/source/saga_intro/aurora/discarded/`.
+
+
+## AT-75 — Prova de conversão para o G-6b (30/11/2026)
+
+4 geradas / 3 selecionadas / 1 descartada, mais a base reaproveitada. Vizinhança mais próxima em tela inteira preservou a geometria melhor que o corte central. Guias pintados na área exata (mesma tela e sem máscara aplicada depois) deram IoU 1,0 no traje, cabelo curto e bigode. Testar as camadas empilhadas encontrou uma fresta de ombro no primeiro traje, corrigida na segunda geração com o guia contínuo.
