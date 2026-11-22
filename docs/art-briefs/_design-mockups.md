@@ -179,7 +179,7 @@ Use estes valores, não texto de exemplo:
 
 # Leva de 26/11/2026: menus do Combate em plataformas e da Saga (AT-70)
 
-Mesmas regras de cima ("Regras para todos os mockups"). As pranchas desta leva saem no Claude como artefato do tipo Design; os links ficam em "Entrega das pranchas da AT-70". Portão **G-3**: as AT-85 (Plataformas) e AT-88 (Saga) só implementam depois da aprovação. Nenhum código muda nesta task.
+Mesmas regras de cima ("Regras para todos os mockups"). As pranchas desta leva saem no Claude como artefato do tipo Design; os links ficam em "Entrega das pranchas da AT-70". Portão **G-3**: **aprovado pelo autor em 28/11/2026**, com os ícones de modo provisórios. As AT-85 (Plataformas) e AT-88 (Saga) implementam a partir das pranchas. Nenhum código muda nesta task.
 
 **Base reaproveitada.**
 

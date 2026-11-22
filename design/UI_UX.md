@@ -323,9 +323,9 @@ Tabela de duas colunas (ação e teclas atuais). Combinações com `+`; ações 
 
 > Implementada na fase 6 (`screens/controls/controls_screen.gd`, em Aprender › Controles), lida do InputMap atual: ações à direita alinhadas em cor secundária, teclas à esquerda em cor principal, com Aparar (tocar), Empurrão, Técnicas e Outros poderes (frente ou trás +), Quarto poder.
 
-### Menus do Combate em plataformas e da Saga (AT-70, proposta; aguarda o G-3)
+### Menus do Combate em plataformas e da Saga (AT-70; G-3 aprovado em 28/11/2026)
 
-As pranchas estão em [docs/art-briefs/_design-mockups.md](../docs/art-briefs/_design-mockups.md), telas 6 a 13. As decisões abaixo só valem depois do G-3 e são implementadas nas AT-85 e AT-88.
+As pranchas estão em [docs/art-briefs/_design-mockups.md](../docs/art-briefs/_design-mockups.md), telas 6 a 13. O autor aprovou a estrutura em 28/11/2026. Os ícones de modo do mapa continuam provisórios e são desenhados em pixel art na AT-88. As decisões abaixo são implementadas nas AT-85 e AT-88.
 
 - **Menu de Plataformas:** estende o console tático de Operações (`TacticalList` com estado por fase, cartão de prévia com o traçado das seções sobre a miniatura da arena, objetivos e inimigos da fase).
 - **Estado das fases:** escrito em texto ("nova", "concluída", cápsulas `n/total`), nunca só cor.
