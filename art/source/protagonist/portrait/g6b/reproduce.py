@@ -38,6 +38,15 @@ def shape_paint(name):
         exposed_shoulders = occupancy(source, solid) & np.all(sample == portrait.MAGENTA, axis=-1)
         exposed_shoulders[:44] = False
         sample[exposed_shoulders] = portrait.key_slots(name)[portrait.SLOTS['body']]
+    if name in portrait.HAIR_STYLES:
+        hairline = Image.new('1', (64, 64))
+        ImageDraw.Draw(hairline).polygon(
+            [(21, 16), (42, 16), (42, 23), (41, 27), (40, 25), (40, 21),
+             (38, 19), (36, 18), (34, 20), (32, 19), (30, 20), (28, 21),
+             (26, 19), (24, 21), (23, 24), (23, 27), (22, 26), (21, 22)],
+            fill=1)
+        permitted = portrait.mask_for(name)
+        sample[np.asarray(hairline) & permitted] = portrait.KEY_HAIR
     if name == 'beard_mustache':
         sample = np.roll(sample, 3, axis=1)
         sample[30, 31] = portrait.MAGENTA
@@ -56,7 +65,7 @@ def prepare(folder):
         if (mask & ~portrait.mask_for(name)).any():
             raise ValueError(f'{name}: target outside the family mask')
         targets[name] = {str(y): np.flatnonzero(row).tolist() for y, row in enumerate(mask) if row.any()}
-        if name in SAMPLES and name != 'base':
+        if name == 'hair_short':
             Image.fromarray(sample).resize(SOURCE_SIZE, NEAREST).save(guides / f'{name}.png')
     rows = [f'  {json.dumps(name)}: {json.dumps(matrix, separators=(",", ":"))}'
             for name, matrix in targets.items()]
@@ -155,6 +164,7 @@ def sheets(layers, targets, values, directory):
     put(sheet, composite(all_layers), 595, 627, 110)
     put(sheet, composite(clean), 740, 627, 110)
     put(sheet, composite(all_layers), 908, 650, 64)
+    put(sheet, composite(clean), 980, 650, 64)
     title(paint, (24, 837), 'Com bigode', 15)
     title(paint, (300, 837), 'Sem bigode', 15)
     title(paint, (595, 746), '110 px  /  hub', 15)
@@ -201,6 +211,11 @@ def main():
             parser.error('the sheets require all four layer classes')
         base = np.asarray(layers['base'])[44:, :, 3] != 0
         outfit = np.asarray(layers['outfit_wanderer'])[44:, :, 3] != 0
+        hair = np.asarray(layers['hair_short'])[..., 3] != 0
+        values['hair_short']['temples_last_row'] = [int(np.nonzero(hair[:, x:y])[0].max())
+                                                  for x, y in ((20, 25), (39, 44))]
+        values['hair_short']['forehead_last_rows'] = [int(np.nonzero(hair[:, x])[0].max())
+                                                     for x in range(26, 39)]
         values['outfit_wanderer']['exposed_shoulder_pixels'] = int((base & ~outfit).sum())
         sheets(layers, targets, values, args.out)
         (args.out / 'metrics.json').write_text(json.dumps(values, indent=2) + '\n', encoding='utf-8')

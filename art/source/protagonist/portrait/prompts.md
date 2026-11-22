@@ -51,3 +51,11 @@ Referências: `art/reference/protagonist/portrait/bust_1024.png`, `art/source/pr
 ```text
 Use case: precise-object-edit. Output exactly one independent square garment layer. Edit the second reference, a slate and magenta color template, keeping its exact pixel footprint. The first gray mannequin is an alignment guide only. Leave the second image's magenta region perfectly intact, including the continuous stepped shoulder edge rising from both sides all the way to the square neckerchief. Paint no gaps in that continuous silhouette. Only shade the nonmagenta cells. Draw a dark original sci-fi travel cloak: subtle broad diagonal folds in the slate blue side fabric #3e4a5e, graphite closed undercoat #1d222b, small muted blue-grey seam #7f90aa and a dark brown cloth scarf #3a2c22 with one asymmetric fold. Shape, position, proportions and cropping are locked. Flat color steps with crisp square pixel blocks and three shades per material. Flat #FF00FF over the rest of the image. No face, skin, hands, extra fabric silhouette, stitching patterns, crests, smooth gradients, edge bloom, text, letters, numbers, emblems, symbols, logos or watermark.
 ```
+
+## Cabelo curto 02 — condição do G-6b
+
+OpenAI image_gen integrado. Referências: art/reference/protagonist/portrait/bust_1024.png, art/source/protagonist/portrait/g6b/targets_temples/guides/hair_short.png. Original `g6b/sources/hair_short_02.png`, selecionado para conferência.
+
+```text
+Precisely edit the SECOND image, a registered square magenta isolated haircut guide. The first gray mannequin is solely an alignment aid. Keep the second image's exact full canvas, margins, silhouette and brown footprint at every edge. This is short natural brown hair on a three-quarter bust: preserve BOTH tapering sideburns reaching ear level and the varied uneven lower hairline steps above the forehead. Shade only inside the given brown shape, using three flat values around #5a3d26, short locks angled toward screen right, tangible irregular hair texture drawn with relatively small square pixels and visible stepped tufts. Make it read as hair, with no continuous dark horizontal band across the forehead. No skin, face, eyes, hat, accessory, shadows, blur, gradients, text, logos, insignia, marks or symbols. Solid pure #FF00FF everywhere outside the template footprint. Output one complete square image.
+```

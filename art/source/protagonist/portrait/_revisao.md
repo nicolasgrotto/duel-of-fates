@@ -46,3 +46,7 @@ python art/source/protagonist/portrait/g6b/reproduce.py sheet base=g6b/sources/b
 ```
 
 Recomendação para o G-6b: aprovar a reamostragem da tela inteira e os alvos individuais, mantendo 95% de contenção e IoU 0,85. Aprovação do critério permite completar as demais 23 camadas. A AT-94 depende desse lote e da sua aprovação.
+
+## Conferência da condição do G-6b — 30/11/2026
+
+O novo alvo do cabelo curto tem 287 células, ante 218. As duas têmporas chegam à linha 27 da grade 64 × 64 (índices a partir de zero); na testa, a borda termina entre as linhas 18 e 21. O mesmo contorno de implantação foi aplicado aos alvos das 11 variantes, preservando as extensões específicas de cada estilo e a máscara permitida. A geração `hair_short_02.png` atingiu IoU 1,000 e contenção 100%. A folha em `art/source/protagonist/portrait/g6b/preview_temples/folha_composta.png` mostra as quatro combinações de tamanho e bigode. `metrics.json` registra a geometria. Godot com APPDATA isolado: retrato 5/5 e ouros 3/3. Aguardando conferência antes das outras 23 camadas e da AT-94.

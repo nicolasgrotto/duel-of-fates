@@ -47,7 +47,7 @@ Fica para a integração (task 45, Claude Code): conferir no jogo as combinaçõ
 ### Enquadramento
 
 - Busto: cabeça inteira, pescoço e ombros, base do quadro cortando o peito, como os retratos da task 46. Cabeça levemente em três quartos (cerca de 20°) voltada para a direita, olhar à frente, expressão neutra e firme.
-- Grade final 64 × 64; leitura conferida também em 110 × 110 (hub). A fonte é desenhada numa tela de **1024 × 1024** (16 px de fonte por pixel final), alinhada ao manequim.
+- Grade final 64 × 64; leitura conferida também em 110 × 110 (hub). A fonte quadrada é preservada no tamanho de origem e reamostrada por vizinho mais próximo em tela inteira para **1024 × 1024** (16 px por pixel final), alinhada ao manequim, conforme o G-6b de 30/11/2026.
 - Manequim e âncoras: `art/reference/protagonist/portrait/` (`bust_1024.png`, `bust_64.png`, `layout.json` com topo da cabeça, linha dos olhos, queixo, base do pescoço e ombros; `mask_<camada>_1024.png` e `_64.png` com a área onde cada camada pode desenhar).
 - Rosto sem traço de pessoa ou personagem conhecido. O protagonista é personalizável: o rosto é neutro e serve a qualquer combinação.
 
@@ -100,8 +100,8 @@ Por isso o capuz é desenhado inteiro na camada do traje (sem buraco para cabelo
 
 ### Entrega para a AT-75
 
-- Uma imagem por pedido, fundo magenta #FF00FF puro, tela 1024 × 1024 alinhada a `bust_1024.png` (anexar o manequim e a máscara da camada a cada pedido).
-- Cada camada só desenha dentro da sua máscara. O pipeline exige 95% dos pixels dentro dela.
+- Uma imagem por pedido, fundo magenta #FF00FF puro, tela quadrada alinhada a `bust_1024.png` (anexar o manequim e a máscara da camada a cada pedido).
+- Na grade 64 × 64, exigir contenção ≥ 95% na máscara permitida da AT-74 e IoU ≥ 0,85 contra o alvo da variante, medido antes de qualquer recorte pela máscara. O cabelo curto e as demais variantes em forma de calota têm contorno irregular na testa e descem pelas têmporas até a linha da orelha. A folha da correção é conferida antes do lote restante.
 - Sem texto, letra, emblema, insígnia, logo ou símbolo, inclusive em placas, golas e fivelas. Imagem com símbolo é descartada, nunca apagada depois.
 - Registrar prompts, descartes e seleção em `art/source/protagonist/portrait/prompts.md`, `_revisao.md` e `docs/art-briefs/_lessons.md`.
 - Conversão: `python tools/art/make_portrait_layers.py build --verify` grava `assets/ui/portraits/protagonist/` e o `manifest.json` com a fração dentro da máscara, o IoU e o hash de cada camada. Duas execuções iguais.

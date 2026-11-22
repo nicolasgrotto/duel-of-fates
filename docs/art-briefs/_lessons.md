@@ -354,3 +354,7 @@ O manequim de pose e de reação é renderizado com a cabeça do rig. O rig do C
 ## AT-77 — Prova de paralaxe para G-7 (30/11/2026)
 
 5 geradas / 5 selecionadas / 0 descartadas, mais o fundo de Aurora reaproveitado. Guias em tela inteira mantiveram as três camadas registradas. Corte 1664 × 936 comum e vizinho mais próximo mantiveram as margens; escolher tons próprios para o fundo evitou ruído do terminador de Aurora na quantização. Em Eclipse, as rotas fazem parte da camada do Anel e as naves passam na frente.
+
+## AT-75 — Implantação do cabelo
+
+Uma geração curta com guia de têmporas e frente irregular, selecionada. O controle visual da folha composta é o próximo passo.
