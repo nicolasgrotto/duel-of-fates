@@ -1369,3 +1369,20 @@ Capturas dos briefings: `build/inspect/91/` (720p e 1080p, PT e EN, Aurora e Ecl
 | 87.6 | "O convés", fase | É o Convés real (rampa, torres, mastro, ponte de comando, Lince), não a Forja; morrer volta ao último checkpoint |
 | 87.7 | "A última defesa" | Caçada da Brasa no Anel Orbital (Aurora) ou da Garça na Floresta Lumínica (Eclipse), com a condição de tempo no cartão |
 | 87.8 | "O chamado ao Anel" / "A ordem de seguir" | A fala do meio muda com a lista pública ou sigilosa do capítulo 5 |
+
+## 88. Saga: capítulos 8 e 9, finais e campanha completa (AT-92, 29/11/2026)
+
+Capturas: `build/inspect/92/full_720` e `full_1080` (hub no capítulo 9, briefings dos capítulos 8 e 9, escolha com a opção das equipes bloqueada, os finais e o hub da Saga concluída; PT e EN; Aurora e Eclipse). O piloto percorre a campanha inteira por caminho em cerca de 35 minutos de jogo simulado.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 88.1 | Capítulo 8, "A proposta" / "A interceptação" | Conversa com o Soberano no Anel Orbital (Aurora) ou com o Ancião na Floresta Lumínica (Eclipse) |
+| 88.2 | Duelo do capítulo 8 | Soberano no Anel Orbital ou Ancião na Floresta Lumínica, com o tema de chefe atual |
+| 88.3 | "O Predestinado …" | A fala do meio muda com a lista pública ou sigilosa (Aurora) |
+| 88.4 | Capítulo 9, duelo | Predestinado do Eclipse (Aurora) ou da Aurora (Eclipse) no Santuário Alagado |
+| 88.5 | "Quem responde pelo …" | Com rotas divididas e vigia conjunta, a Eco (ou o Ceifador) diz que as equipes podem cuidar disto; senão, diz o que faltou |
+| 88.6 | "O destino da vitória" | "Confiar às equipes" só fica disponível com rotas divididas no capítulo 3 e vigia conjunta no 6; bloqueada, mostra o que exige e não avança |
+| 88.7 | Epílogo | Toca o final certo (Anel em Guarda, Anel Aberto, Selo do Eclipse ou Clareira Livre), com a linha de testemunho conforme a lista do capítulo 5 |
+| 88.8 | Hub depois do final | Cabeçalho "Saga concluída", cartão com o título do final e as quatro escolhas feitas; "Nova Saga" começa outra campanha |
+| 88.9 | Campanha completa | Do capítulo 1 ao 9 em cada caminho, sem desvio para a História e sem tocar no save da História |
+| 88.10 | Caçada do capítulo 5 no Eclipse | Bastião com Fluxo 8 e condição de aparar três fortes: conferir se a dificuldade está boa para uma pessoa (a IA do duelo vence cerca de 4 em 12 e não cumpre a condição) |
