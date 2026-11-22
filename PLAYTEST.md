@@ -1309,3 +1309,21 @@ Capturas: `build/inspect/85/` (1080p e 720p, efeitos completos e reduzidos, PT e
 | 83.6 | Perder na fuga dos Condutos | Motivo em vermelho: "O tempo da fuga acabou"; objetivos pendentes marcados |
 | 83.7 | Pegar parte das cápsulas numa vitória e o resto em outra | A contagem soma; a cor sai quando todas foram pegas |
 | 83.8 | Dentro da Saga (capítulo 5, hangar) | A pausa mostra só Continuar e Voltar |
+
+## 84. Menus da Saga e tutorial (AT-88, 28/11/2026)
+
+Capturas: `build/inspect/88/` (1080p, 720p e efeitos reduzidos; PT e EN; os dois caminhos). Roteiro pela interface, de Nova Saga até o fim do capítulo 5.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 84.1 | Jogar › História › Saga | Hub com o mapa dos 9 capítulos, todos bloqueados com o motivo, e o cartão da Saga; Tutorial da Saga é a primeira entrada |
+| 84.2 | Tutorial da Saga | O hub do tutorial explica o mapa e o cartão; "Ver a próxima batida" mostra modo, vitória e recompensa; "Equipamento (opcional)" abre o Arsenal e volta ao tutorial |
+| 84.3 | Iniciar batida no tutorial e vencer o duelo de treino | Resultado com "Próxima batida"; depois, "Tutorial concluído" e volta ao hub; nenhum save muda; de 2 a 4 minutos |
+| 84.4 | Nova Saga | A criação diz "NOVA SAGA"; ao terminar, abre Atributos; Esc volta ao Equipamento |
+| 84.5 | No hub, ← e → na linha Continuar Saga | O cartão mostra as outras batidas do capítulo: as feitas como concluídas, as futuras como bloqueadas |
+| 84.6 | Continuar Saga em cada batida do capítulo 1 até o fim do capítulo 5 | Cada briefing mostra o modo certo, a vitória e o equipamento; cada batida abre seu modo e volta ao resultado ou ao briefing da Saga |
+| 84.7 | Perder uma batida | O resultado mostra o motivo em vermelho, "Tentar de novo" e Equipamento |
+| 84.8 | Escolha do capítulo 3 | Cada opção mostra a consequência ao ganhar foco; depois, o capítulo 5 traz a fala que depende dela |
+| 84.9 | Equipamento | Atributos, Poderes, Arsenal e Hangar com resumo; cada um volta ao Equipamento |
+| 84.10 | Nova Saga com uma Saga em andamento | A linha vira "Confirmar nova Saga" e o cartão avisa que a atual será substituída |
+| 84.11 | Caminho Eclipse | Números do mapa e destaque no tom do Eclipse, sem mudar o significado |

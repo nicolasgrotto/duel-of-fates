@@ -28,6 +28,7 @@ var _back: Callable
 var _orphaned: bool = false
 var _list: MenuList
 var _subtitle: Label
+var _title: Label
 var _preview: FighterPreview
 var _input: LineEdit
 var _campaign_data: CampaignData = StoryCampaign.CAMPAIGN
@@ -36,6 +37,7 @@ var _campaign_data: CampaignData = StoryCampaign.CAMPAIGN
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var title: Label = _label(tr("STORY_NEW_TITLE"), &"ScreenTitleLabel")
+	_title = title
 	title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	title.offset_top = TITLE_TOP
 	add_child(title)
@@ -134,6 +136,7 @@ func _add_options(keys: PackedStringArray) -> void:
 
 
 func open(params: Dictionary) -> void:
+	_title.text = tr(params.get("title_key", "STORY_NEW_TITLE"))
 	_created = params.get("created", Callable())
 	_back = params.get("back", Callable())
 	_orphaned = StoryEditorContext.broken_link(params, "created") or StoryEditorContext.broken_link(params, "back")

@@ -4,7 +4,7 @@ extends RefCounted
 const CAMPAIGN_PATH: String = "res://data/saga/campaign.tres"
 const PRACTICE_LESSON_PATH: String = "res://data/saga/tutorial_hub.tres"
 
-enum Page { HUB, BRIEFING, RESULT, PRACTICE }
+enum Page { HUB, BRIEFING, RESULT, PRACTICE, EQUIPMENT }
 
 static var session: SagaMode
 
@@ -59,7 +59,7 @@ func begin_profile(confirmed: bool = false) -> bool:
 	if progress.has_progress() and not progress.has_finished() and not confirmed:
 		return false
 	_replace = confirmed
-	navigate.call(&"story_new", {"created": _profile_created, "back": show_hub})
+	navigate.call(&"story_new", {"created": _profile_created, "back": show_hub, "title_key": "SAGA_UI_NEW_TITLE"})
 	return true
 
 
@@ -74,12 +74,17 @@ func _profile_created(profile: StoryCampaign) -> void:
 		show_hub()
 
 
+func equipment() -> void:
+	if progress.profile != null:
+		open(Page.EQUIPMENT)
+
+
 func edit(screen: StringName) -> void:
-	navigate.call(screen, {"profile": progress.profile, "persist": progress.save, "back": open.bind(Page.HUB, screen)})
+	navigate.call(screen, {"profile": progress.profile, "persist": progress.save, "back": open.bind(Page.EQUIPMENT, screen)})
 
 
 func hangar() -> void:
-	navigate.call(&"space_ships", {"panel": &"ships", "progress": progress.space, "persist": progress.save, "back": open.bind(Page.HUB, &"hangar")})
+	navigate.call(&"space_ships", {"panel": &"ships", "progress": progress.space, "persist": progress.save, "back": open.bind(Page.EQUIPMENT, &"hangar")})
 
 
 func briefing() -> void:
@@ -158,20 +163,23 @@ func start_practice() -> void:
 	open(Page.PRACTICE)
 
 
-func practice_action() -> void:
-	match practice.step:
-		SagaPractice.Step.INSPECT:
+func practice_action(action: StringName) -> void:
+	match action:
+		&"practice_see":
 			practice.inspect()
 			open(Page.PRACTICE)
-		SagaPractice.Step.EQUIP:
-			navigate.call(&"story_arsenal", {"profile": practice.profile, "persist": practice.equipment_changed, "back": open.bind(Page.PRACTICE)})
-		SagaPractice.Step.RESUME:
-			practice.resume()
-			var lesson: SagaDuel = SagaDuel.new(LessonMode.new(practice_lesson()), practice.profile)
-			lesson.finished.connect(_practice_finished, CONNECT_ONE_SHOT)
-			lesson.exit_requested.connect(_practice_finished.bind(false), CONNECT_ONE_SHOT)
-			lesson.start()
-		SagaPractice.Step.DONE:
+		&"practice_equip":
+			navigate.call(&"story_arsenal", {"profile": practice.profile, "persist": func() -> void: pass, "back": open.bind(Page.PRACTICE)})
+		&"practice_start":
+			if practice.start():
+				var lesson: SagaDuel = SagaDuel.new(LessonMode.new(practice_lesson()), practice.profile)
+				lesson.finished.connect(_practice_finished, CONNECT_ONE_SHOT)
+				lesson.exit_requested.connect(_practice_finished.bind(false), CONNECT_ONE_SHOT)
+				lesson.start()
+		&"practice_next":
+			practice.next()
+			open(Page.PRACTICE)
+		&"practice_done":
 			show_hub()
 
 

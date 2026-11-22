@@ -349,6 +349,22 @@ As pranchas estão em [docs/art-briefs/_design-mockups.md](../docs/art-briefs/_d
 - **Variação comum nova:** `TacticalDangerLabel`.
 - **Regras de texto e retrato:** os textos vêm de `SIDE_MENU_*`, e as regras de exibição ficam em `side_menu_model.gd`. O retrato pequeno é uma imagem em escala 1 dentro de `TacticalChip`, porque o `PortraitFrame` é feito para cerca de 200 px.
 
+**Estado final da Saga (AT-88, 28/11/2026):**
+
+- **Hub (`screens/saga/saga_hub.gd`):** console tático.
+  - Mapa dos 9 capítulos em faixas, com número no tom do caminho, título, estado escrito e batidas como chips de duas letras (provisórios até os ícones em pixel art).
+  - À direita: nome, caminho e equipamento, o protagonista em `FighterPreview` (metade da escala), o cartão da batida e a lista.
+  - ← → na linha "Continuar Saga" inspeciona as outras batidas do capítulo atual.
+- **Páginas:**
+  - Briefing com modo, vitória, equipamento e recompensa; nas escolhas, a opção bloqueada fica esmaecida e mostra o motivo, e a consequência da opção em foco aparece no cartão.
+  - Resultado com "Próxima batida" ou o motivo da falha em `TacticalDangerLabel`, "Tentar de novo" e Equipamento.
+  - Equipamento (Atributos, Poderes, Arsenal, Hangar) com o resumo de cada um.
+  - Epílogo com o final e as escolhas feitas.
+  - Tutorial no próprio hub.
+- **Criação:** "NOVA SAGA" por parâmetro (`title_key`); a História mantém "NOVA CAMPANHA".
+- **Tema:** nenhuma variação nova; a Saga usa as comuns da AT-85.
+- **Regras de exibição:** ficam em `saga_hub_model.gd`.
+
 ## Acessibilidade
 
 - Não depender só de cor: vida baixa pisca; o desequilíbrio aparece na lâmina e na pose.

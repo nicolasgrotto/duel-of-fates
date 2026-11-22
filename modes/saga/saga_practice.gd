@@ -1,9 +1,10 @@
 class_name SagaPractice
 extends RefCounted
 
-enum Step { INSPECT, EQUIP, RESUME, FIGHT, DONE }
+enum Step { HUB, BRIEFING, FIGHT, RESULT, DONE }
 
-var step: Step = Step.INSPECT
+var step: Step = Step.HUB
+var won: bool = false
 var profile: StoryCampaign = StoryCampaign.create(StoryCampaign.CAMPAIGN.names[0], 0, 0, 0, 0, 1)
 
 
@@ -12,20 +13,23 @@ func _init() -> void:
 
 
 func inspect() -> void:
-	if step == Step.INSPECT:
-		step = Step.EQUIP
+	if step == Step.HUB:
+		step = Step.BRIEFING
 
 
-func equipment_changed() -> void:
-	if step == Step.EQUIP and profile.blaster_equipped():
-		step = Step.RESUME
-
-
-func resume() -> void:
-	if step == Step.RESUME:
+func start() -> bool:
+	if step == Step.BRIEFING or (step == Step.RESULT and not won):
 		step = Step.FIGHT
+		return true
+	return false
 
 
-func finish(won: bool) -> void:
+func finish(success: bool) -> void:
 	if step == Step.FIGHT:
-		step = Step.DONE if won else Step.RESUME
+		won = success
+		step = Step.RESULT
+
+
+func next() -> void:
+	if step == Step.RESULT and won:
+		step = Step.DONE

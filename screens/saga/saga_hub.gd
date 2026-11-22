@@ -1,80 +1,149 @@
 extends Control
 
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
-const EDITORS: Dictionary[StringName, String] = {
-	&"story_attributes": "STORY_ATTRIBUTES_TITLE",
-	&"story_powers": "STORY_POWERS",
-	&"story_arsenal": "ARSENAL_TITLE",
-}
-const PRACTICE_LABELS: PackedStringArray = ["SAGA_INSPECT", "ARSENAL_TITLE", "SAGA_RESUME_PRACTICE", "SAGA_RESUME_PRACTICE", "MENU_BACK"]
-const PRACTICE_HINTS: PackedStringArray = ["SAGA_PRACTICE_INSPECT", "SAGA_PRACTICE_EQUIP", "SAGA_PRACTICE_RESUME", "SAGA_PRACTICE_RESUME", "SAGA_PRACTICE_DONE"]
+const MODEL = preload("res://screens/saga/saga_hub_model.gd")
+const ROOT_MARGIN: Vector2 = Vector2(56.0, 40.0)
+const ROOT_GAP: int = 14
+const COLUMN_GAP: int = 16
+const SIDE_WIDTH: float = 640.0
+const CARD_GAP: int = 10
+const ROW_GAP: int = 8
+const CHAPTER_ROW_HEIGHT: float = 70.0
+const CHAPTER_NUMBER_WIDTH: float = 44.0
+const CHAPTER_TITLE_WIDTH: float = 360.0
+const BEAT_SIZE: Vector2 = Vector2(48.0, 44.0)
+const PREVIEW_HOLDER: Vector2 = Vector2(240.0, 250.0)
+const PREVIEW_SCALE: float = 0.5
+const EDITORS: Array[StringName] = [&"story_attributes", &"story_powers", &"story_arsenal"]
 
 var mode: SagaMode
 var page: SagaMode.Page
-var _heading: Label
-var _list: MenuList
-var _subtitle: Label
-var _title: Label
-var _detail: Label
-var _status: Label
-var _preview: TextureRect
+var _model: MODEL
+var _header: TacticalHeader
+var _map: VBoxContainer
+var _name: Label
+var _equipment: Label
+var _preview: FighterPreview
+var _card_heading: Label
+var _card_title: Label
+var _card_kind: Label
+var _card_brief: Label
+var _card_facts: VBoxContainer
+var _card_reward: Label
+var _card_status: Label
+var _list: TacticalList
+var _footer: KeyFooter
+var _inspect: int = 0
+var _confirm_new: bool = false
 
 
 func _ready() -> void:
-	var backdrop: ColorRect = ColorRect.new()
-	backdrop.color = PALETTE.background
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(backdrop)
-	var center: CenterContainer = CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var ground: ColorRect = ColorRect.new()
+	ground.color = PALETTE.tactical_ground
+	ground.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(ground)
 	var root: VBoxContainer = VBoxContainer.new()
-	root.add_theme_constant_override(&"separation", 28)
-	center.add_child(root)
-	_heading = _label(root, &"TitleLabel", HORIZONTAL_ALIGNMENT_CENTER)
-	_subtitle = _label(root, &"SubtitleLabel", HORIZONTAL_ALIGNMENT_CENTER)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.offset_left = ROOT_MARGIN.x
+	root.offset_right = -ROOT_MARGIN.x
+	root.offset_top = ROOT_MARGIN.y
+	root.offset_bottom = -ROOT_MARGIN.y
+	root.add_theme_constant_override(&"separation", ROOT_GAP)
+	add_child(root)
+	_header = TacticalHeader.new()
+	root.add_child(_header)
 	var columns: HBoxContainer = HBoxContainer.new()
-	columns.add_theme_constant_override(&"separation", 76)
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	columns.add_theme_constant_override(&"separation", COLUMN_GAP)
 	root.add_child(columns)
-	_list = MenuList.new()
-	_list.custom_minimum_size.x = 530.0
+	var map_panel: PanelContainer = PanelContainer.new()
+	map_panel.theme_type_variation = &"TacticalPanel"
+	map_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_map = VBoxContainer.new()
+	_map.add_theme_constant_override(&"separation", ROW_GAP)
+	map_panel.add_child(_map)
+	columns.add_child(map_panel)
+	columns.add_child(_build_side())
+	_footer = KeyFooter.new()
+	root.add_child(_footer)
+
+
+func _build_side() -> VBoxContainer:
+	var side: VBoxContainer = VBoxContainer.new()
+	side.custom_minimum_size.x = SIDE_WIDTH
+	side.add_theme_constant_override(&"separation", CARD_GAP)
+	var identity: HBoxContainer = HBoxContainer.new()
+	identity.add_theme_constant_override(&"separation", CARD_GAP)
+	side.add_child(identity)
+	var names: VBoxContainer = VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.size_flags_vertical = Control.SIZE_SHRINK_END
+	_name = _label(&"TacticalNameLabel")
+	names.add_child(_name)
+	_equipment = _label(&"TacticalNoteLabel")
+	_equipment.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	names.add_child(_equipment)
+	identity.add_child(names)
+	var holder: Control = Control.new()
+	holder.custom_minimum_size = PREVIEW_HOLDER
+	_preview = FighterPreview.new()
+	_preview.scale = Vector2.ONE * PREVIEW_SCALE
+	_preview.position = Vector2(PREVIEW_HOLDER.x * 0.5, PREVIEW_HOLDER.y)
+	holder.add_child(_preview)
+	identity.add_child(holder)
+	var card: PanelContainer = PanelContainer.new()
+	card.theme_type_variation = &"TacticalDetailPanel"
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var column: VBoxContainer = VBoxContainer.new()
+	column.add_theme_constant_override(&"separation", CARD_GAP)
+	card.add_child(column)
+	_card_heading = _label(&"TacticalGroupLabel")
+	column.add_child(_card_heading)
+	var title_row: HBoxContainer = HBoxContainer.new()
+	title_row.add_theme_constant_override(&"separation", CARD_GAP)
+	_card_title = _label(&"TacticalNameLabel")
+	_card_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_card_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title_row.add_child(_card_title)
+	var pill: PanelContainer = PanelContainer.new()
+	pill.theme_type_variation = &"TacticalPill"
+	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_card_kind = _label(&"TacticalValueLabel")
+	pill.add_child(_card_kind)
+	title_row.add_child(pill)
+	column.add_child(title_row)
+	_card_brief = _label(&"TacticalBodyLabel")
+	_card_brief.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_card_brief)
+	_card_facts = VBoxContainer.new()
+	column.add_child(_card_facts)
+	_card_reward = _label(&"TacticalAmberLabel")
+	_card_reward.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_card_reward)
+	_card_status = _label(&"TacticalNoteLabel")
+	_card_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_card_status)
+	side.add_child(card)
+	_list = TacticalList.new()
 	_list.chosen.connect(_choose)
 	_list.highlighted.connect(_highlight)
-	columns.add_child(_list)
-	var card: VBoxContainer = VBoxContainer.new()
-	card.custom_minimum_size = Vector2(680.0, 300.0)
-	card.add_theme_constant_override(&"separation", 16)
-	columns.add_child(card)
-	_preview = TextureRect.new()
-	_preview.custom_minimum_size = Vector2(110.0, 110.0)
-	_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_preview.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	card.add_child(_preview)
-	_title = _label(card, &"HuntSubtitleLabel")
-	_detail = _label(card, &"HuntBodyLabel")
-	_status = _label(card, &"HuntHintLabel")
-	var footer: Label = _label(root, &"HintLabel", HORIZONTAL_ALIGNMENT_CENTER)
-	footer.text = ControlHints.line(PackedStringArray([ControlHints.hint(&"ui_accept", "HINT_CONFIRM"), ControlHints.hint(&"ui_cancel", "HINT_BACK")]))
+	_list.adjusted.connect(_adjust)
+	side.add_child(_list)
+	return side
 
 
 func open(params: Dictionary) -> void:
 	mode = params["mode"]
 	page = params.get("page", SagaMode.Page.HUB)
 	var progress: SagaProgress = mode.progress
-	var chapter: SagaChapter = progress.chapter()
-	var profile: StoryCampaign = progress.profile
-	_heading.text = tr("SAGA_PRACTICE" if page == SagaMode.Page.PRACTICE else "SAGA_TITLE")
-	if chapter != null and page != SagaMode.Page.PRACTICE:
-		_subtitle.text = tr("STORY_BANNER").format({"chapter": chapter.number, "title": tr(chapter.title_key)})
-	_subtitle.visible = not _subtitle.text.is_empty()
-	var shown: StoryCampaign = mode.practice.profile if page == SagaMode.Page.PRACTICE else profile
-	_preview.visible = shown != null
-	if shown != null:
-		_preview.texture = shown.style_character().portrait
-	if progress.error != OK:
-		_status.text = tr("SAGA_SAVE_ERROR")
+	if page == SagaMode.Page.PRACTICE:
+		progress = SagaProgress.new(progress.data, "")
+		progress.profile = mode.practice.profile
+	_model = MODEL.new(progress)
+	_inspect = progress.beat_index
+	_show_identity(progress.profile)
+	_show_map()
 	match page:
 		SagaMode.Page.HUB:
 			_show_hub()
@@ -84,108 +153,260 @@ func open(params: Dictionary) -> void:
 			_show_result()
 		SagaMode.Page.PRACTICE:
 			_show_practice()
+		SagaMode.Page.EQUIPMENT:
+			_show_equipment()
+	if mode.progress.error != OK:
+		_card_status.text = tr("SAGA_SAVE_ERROR")
 	var focus: StringName = params.get("focus", &"")
 	if focus != &"":
 		_list.select_id(focus)
 	_highlight(_list.current_id())
+	_set_footer()
+	_hide_empty()
+
+
+func _show_identity(profile: StoryCampaign) -> void:
+	var chapter: SagaChapter = mode.progress.chapter()
+	var side: String = tr("SAGA_WAY_OUT")
+	if page == SagaMode.Page.PRACTICE:
+		side = tr("SAGA_PRACTICE")
+	elif chapter != null and mode.progress.profile != null:
+		side = tr("STORY_BANNER").format({"chapter": chapter.number, "title": tr(chapter.title_key)})
+	_header.set_content(tr("SAGA_TITLE").to_upper(), side)
+	_name.text = profile.name if profile != null else ""
+	_equipment.text = ""
+	if profile != null:
+		var path: String = tr("PATH_AURORA" if profile.path == 0 else "PATH_ECLIPSE")
+		_equipment.text = path + ControlHints.SEPARATOR + _model.equipment(profile)
+		var hero: CharacterData = profile.protagonist()
+		_preview.show_fighter(hero, hero.costumes[0], hero.blade_colors[0])
+	else:
+		_preview.show_fighter(null, null, Color.TRANSPARENT)
+
+
+func _accent() -> Color:
+	var profile: StoryCampaign = _model.progress.profile
+	return PALETTE.eclipse if profile != null and profile.path == 1 else PALETTE.aurora
+
+
+func _show_map() -> void:
+	for row in _model.chapters():
+		_map.add_child(_chapter_row(row))
+
+
+func _chapter_row(row: Dictionary) -> PanelContainer:
+	var panel: PanelContainer = PanelContainer.new()
+	panel.theme_type_variation = &"TacticalRowSelected" if row["state"] == &"current" else &"TacticalRow"
+	panel.custom_minimum_size.y = CHAPTER_ROW_HEIGHT
+	var cells: HBoxContainer = HBoxContainer.new()
+	cells.add_theme_constant_override(&"separation", CARD_GAP)
+	panel.add_child(cells)
+	var locked: bool = row["state"] == &"locked"
+	var number: Label = _label(&"TacticalRowDimLabel" if locked else &"TacticalNameLabel", str(row["number"]))
+	number.custom_minimum_size.x = CHAPTER_NUMBER_WIDTH
+	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if not locked:
+		number.add_theme_color_override(&"font_color", _accent())
+	cells.add_child(number)
+	var names: VBoxContainer = VBoxContainer.new()
+	names.custom_minimum_size.x = CHAPTER_TITLE_WIDTH
+	names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	names.add_child(_label(&"TacticalRowDimLabel" if locked else &"TacticalRowLabel", row["title"]))
+	names.add_child(_label(&"TacticalMutedLabel", row["note"]))
+	cells.add_child(names)
+	var beats: HBoxContainer = HBoxContainer.new()
+	beats.add_theme_constant_override(&"separation", ROW_GAP)
+	beats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for beat in row["beats"]:
+		beats.add_child(_beat_chip(beat))
+	cells.add_child(beats)
+	return panel
+
+
+func _beat_chip(beat: Dictionary) -> PanelContainer:
+	var chip: PanelContainer = PanelContainer.new()
+	var state: StringName = beat["state"]
+	chip.theme_type_variation = &"TacticalPill" if state == &"current" else (&"TacticalChip" if state == &"done" else &"TacticalRow")
+	chip.custom_minimum_size = BEAT_SIZE
+	var code: Label = _label(&"TacticalRowDimLabel" if state == &"locked" else &"TacticalValueLabel", _model.kind_code(beat["kind"]))
+	code.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	code.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	chip.add_child(code)
+	return chip
+
+
+func _show_card(card: Dictionary) -> void:
+	_card_heading.text = card.get("heading", "")
+	_card_title.text = card.get("title", "")
+	_card_kind.text = card.get("kind", "")
+	_card_kind.get_parent().visible = not _card_kind.text.is_empty()
+	_card_brief.text = card.get("brief", "")
+	_card_reward.text = card.get("reward", "")
+	for child in _card_facts.get_children():
+		_card_facts.remove_child(child)
+		child.queue_free()
+	for line in card.get("facts", PackedStringArray()):
+		var fact: Label = _label(&"TacticalNoteLabel", line)
+		fact.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_card_facts.add_child(fact)
 
 
 func _show_hub() -> void:
 	var state: SagaProgress = mode.progress
-	var beat: SagaBeat = state.beat()
-	_item(&"practice", "SAGA_PRACTICE")
+	_add(&"practice", tr("SAGA_PRACTICE"))
 	if state.profile == null:
-		_item(&"new", "SAGA_NEW")
-		_title.text = tr("SAGA_WAY_OUT")
-		_detail.text = tr("SAGA_OVERVIEW")
+		_show_card({"heading": tr("SAGA_TITLE").to_upper(), "title": tr("SAGA_WAY_OUT"), "brief": tr("SAGA_OVERVIEW")})
+		_add(&"new", tr("SAGA_NEW"))
+	elif state.beat() == null:
+		_show_epilogue()
+		_add(&"equipment", tr("SAGA_UI_EQUIPMENT"))
+		_add(&"new", tr("SAGA_NEW"))
 	else:
-		_title.text = state.profile.name
-		_detail.text = _equipment(state.profile)
-		if beat != null:
-			_item(&"brief", "SAGA_CONTINUE")
-			_detail.text += "\n" + tr("SAGA_NEXT_BEAT").format({"beat": tr(beat.title_key)})
-			_list.select_id(&"brief")
-		else:
-			_item(&"new", "SAGA_NEW")
-			var ending: SagaOption = state.closing_option()
-			_detail.text += "\n" + tr("SAGA_CHAPTER_CLEARED")
-			if ending != null:
-				_detail.text += "\n" + tr(ending.response_key)
-		for screen in EDITORS:
-			_item(screen, EDITORS[screen])
-		_item(&"hangar", "SPACE_HANGAR_TITLE")
-	_item(&"back", "MENU_BACK")
+		_show_card(_model.beat_card(_inspect))
+		_add(&"brief", tr("SAGA_CONTINUE"))
+		_list.set_item_adjustable(&"brief")
+		_add(&"equipment", tr("SAGA_UI_EQUIPMENT"))
+		_add(&"new", tr("SAGA_NEW"))
+		_list.select_id(&"brief")
+	_add(&"back", tr("MENU_BACK"))
+
+
+func _show_epilogue() -> void:
+	var ending: SagaOption = mode.progress.closing_option()
+	var lines: PackedStringArray = _model.epilogue()
+	_show_card({
+		"heading": tr("SAGA_UI_EPILOGUE"),
+		"title": tr("SAGA_CHAPTER_CLEARED"),
+		"brief": tr(ending.response_key) if ending != null else "",
+		"facts": PackedStringArray([tr("SAGA_UI_CHOICES")]) + lines,
+	})
 
 
 func _show_briefing() -> void:
 	var beat: SagaBeat = mode.progress.beat()
-	_title.text = tr(beat.title_key)
-	_detail.text = tr(beat.brief_key)
+	var card: Dictionary = _model.beat_card(mode.progress.beat_index)
+	_show_card(card)
 	if beat.kind == SagaBeat.Kind.CHOICE:
-		for option in (beat.payload as SagaChoice).options:
-			_item(option.id, option.title_key)
+		_card_reward.text = ""
+		for option in _model.options(beat):
+			_add(option["id"], option["title"], not option["available"])
 	else:
 		if mode.tutorial_available():
-			_item(&"tutorial", "SAGA_MODE_TUTORIAL")
-		_item(&"launch", "SAGA_ENTER")
-		if _status.text.is_empty() and beat.has_ground_reward():
-			_status.text = _equipment(mode.progress.profile)
-	_item(&"hub", "SAGA_BACK_HUB")
+			_add(&"tutorial", tr("SAGA_MODE_TUTORIAL"))
+		_add(&"launch", tr("SAGA_ENTER"))
+		_list.select_id(&"launch")
+		_add(&"equipment", tr("SAGA_UI_EQUIPMENT"))
+	_add(&"hub", tr("SAGA_BACK_HUB"))
 
 
 func _show_result() -> void:
-	_title.text = tr("SAGA_BEAT_CLEARED" if mode.won else "SAGA_BEAT_FAILED")
-	if mode.last_beat != null:
-		_detail.text = tr(mode.last_beat.title_key)
+	var title: String = tr(mode.last_beat.title_key) if mode.last_beat != null else ""
 	if mode.progress.has_finished():
-		_title.text = tr("SAGA_CHAPTER_CLEARED")
-		var ending: SagaOption = mode.progress.closing_option()
-		if ending != null:
-			_detail.text = tr(ending.response_key)
+		_show_epilogue()
 	elif mode.won:
-		_item(&"brief", "SAGA_CONTINUE")
+		_show_card({"heading": tr("SAGA_BEAT_CLEARED").to_upper(), "title": title, "brief": tr("SAGA_UI_RESULT_WON"), "reward": _model.reward(mode.last_beat) if mode.last_beat != null and not mode.training else ""})
+		_add(&"brief", tr("SAGA_UI_NEXT_BEAT_ITEM"))
 	else:
-		_item(&"retry", "RESULT_RETRY")
-	_item(&"hub", "SAGA_BACK_HUB")
+		_show_card({"heading": tr("SAGA_BEAT_FAILED").to_upper(), "title": title})
+		_card_status.theme_type_variation = &"TacticalDangerLabel"
+		_card_status.text = tr("SAGA_UI_FAIL_REASON")
+		_add(&"retry", tr("RESULT_RETRY"))
+		_add(&"equipment", tr("SAGA_UI_EQUIPMENT"))
+	_add(&"hub", tr("SAGA_BACK_HUB"))
+
+
+func _show_equipment() -> void:
+	_show_card({"heading": tr("SAGA_UI_EQUIPMENT").to_upper()})
+	for row in _model.equipment_rows(mode.progress.profile):
+		_add(row["id"], row["title"])
+	_add(&"hub", tr("SAGA_BACK_HUB"))
 
 
 func _show_practice() -> void:
 	var step: SagaPractice.Step = mode.practice.step
-	_title.text = tr("SAGA_WAY_OUT" if step <= SagaPractice.Step.EQUIP else "SAGA_PRACTICE")
-	_detail.text = tr(PRACTICE_HINTS[step])
-	if step == SagaPractice.Step.EQUIP:
-		_status.text = tr("SAGA_AURORA_BRIEF")
-	_item(&"practice_action", PRACTICE_LABELS[step])
+	var card: Dictionary = {"heading": tr("SAGA_PRACTICE").to_upper(), "title": tr("SAGA_UI_PRACTICE_BEAT"), "kind": _model.kind_name(SagaBeat.Kind.DUEL)}
+	match step:
+		SagaPractice.Step.HUB:
+			card["brief"] = tr("SAGA_UI_PRACTICE_HUB")
+			_add(&"practice_see", tr("SAGA_UI_PRACTICE_SEE"))
+		SagaPractice.Step.BRIEFING, SagaPractice.Step.FIGHT:
+			card["brief"] = tr("SAGA_UI_PRACTICE_BRIEF")
+			card["facts"] = PackedStringArray([tr("SAGA_UI_WIN").format({"text": tr("SAGA_UI_PRACTICE_WIN")}), _model.equipment(mode.practice.profile)])
+			card["reward"] = tr("SAGA_UI_PRACTICE_REWARD")
+			_add(&"practice_start", tr("SAGA_ENTER"))
+			_add(&"practice_equip", tr("SAGA_UI_PRACTICE_EQUIP"))
+		SagaPractice.Step.RESULT:
+			card["heading"] = tr("SAGA_BEAT_CLEARED" if mode.practice.won else "SAGA_BEAT_FAILED").to_upper()
+			card["brief"] = tr("SAGA_UI_PRACTICE_WON" if mode.practice.won else "SAGA_UI_PRACTICE_LOST")
+			_add(&"practice_next" if mode.practice.won else &"practice_start", tr("SAGA_UI_NEXT_BEAT_ITEM" if mode.practice.won else "RESULT_RETRY"))
+		SagaPractice.Step.DONE:
+			card["brief"] = tr("SAGA_UI_PRACTICE_DONE")
+			_add(&"practice_done", tr("SAGA_BACK_HUB"))
+	_show_card(card)
 	if step != SagaPractice.Step.DONE:
-		_item(&"hub", "SAGA_BACK_HUB")
+		_add(&"hub", tr("SAGA_UI_PRACTICE_EXIT"))
 
 
-func _equipment(profile: StoryCampaign) -> String:
-	var weapon: String = tr(profile.blaster_data().name_key if profile.blaster_equipped() else "OPS_WEAPON_BLADE")
-	var path: String = tr("PATH_AURORA" if profile.path == 0 else "PATH_ECLIPSE")
-	return tr("SAGA_EQUIPMENT").format({"path": path, "weapon": weapon})
+func _hide_empty() -> void:
+	for label in [_card_heading, _card_brief, _card_reward, _card_status, _name, _equipment]:
+		label.visible = not label.text.is_empty()
+	_card_facts.visible = _card_facts.get_child_count() > 0
 
 
-func _label(parent: Container, variation: StringName, alignment: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+func _label(variation: StringName, text: String = "") -> Label:
 	var label: Label = Label.new()
-	label.horizontal_alignment = alignment
 	label.theme_type_variation = variation
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	parent.add_child(label)
+	label.text = text
 	return label
 
 
-func _item(id: StringName, key: String) -> void:
-	_list.add_item(id, tr(key))
+func _add(id: StringName, text: String, dimmed: bool = false) -> void:
+	_list.add_row(id, text, StatusGlyph.State.NONE, "", "", dimmed)
 
 
 func _highlight(id: StringName) -> void:
-	if mode == null or page != SagaMode.Page.BRIEFING:
+	if mode == null:
 		return
-	var beat: SagaBeat = mode.progress.beat()
-	if beat.kind == SagaBeat.Kind.CHOICE:
-		var option: SagaOption = (beat.payload as SagaChoice).find(id)
-		_status.text = tr(option.response_key) if option != null else ""
+	match page:
+		SagaMode.Page.BRIEFING:
+			var beat: SagaBeat = mode.progress.beat()
+			if beat != null and beat.kind == SagaBeat.Kind.CHOICE:
+				_card_status.text = ""
+				for option in _model.options(beat):
+					if option["id"] == id:
+						_card_status.text = option["detail"]
+		SagaMode.Page.EQUIPMENT:
+			_card_status.text = ""
+			for row in _model.equipment_rows(mode.progress.profile):
+				if row["id"] == id:
+					_card_title.text = row["title"]
+					_card_brief.text = row["detail"]
+			_card_brief.visible = not _card_brief.text.is_empty()
+		SagaMode.Page.HUB:
+			if id == &"new" and _confirm_new:
+				_card_status.text = tr("SAGA_UI_REPLACE")
+	_card_status.visible = not _card_status.text.is_empty()
+
+
+func _adjust(id: StringName, step: int) -> void:
+	if id != &"brief" or page != SagaMode.Page.HUB:
+		return
+	var beats: Array[SagaBeat] = _model.current_beats()
+	if beats.is_empty():
+		return
+	_inspect = clampi(_inspect + step, 0, beats.size() - 1)
+	_show_card(_model.beat_card(_inspect))
+	_hide_empty()
+
+
+func _set_footer() -> void:
+	var hints: Array[Dictionary] = [{"keys": PackedStringArray(["↑", "↓"]), "text": tr("HINT_CHANGE")}]
+	if page == SagaMode.Page.HUB and mode.progress.beat() != null and mode.progress.profile != null:
+		hints.append({"keys": PackedStringArray(["←", "→"]), "text": tr("SAGA_UI_INSPECT_HINT"), "touch": [
+			TouchActionBar.entry(&"ui_left", "‹  " + tr("SAGA_UI_INSPECT_HINT")), TouchActionBar.entry(&"ui_right", tr("SAGA_UI_INSPECT_HINT") + "  ›")]})
+	hints.append({"keys": PackedStringArray([ControlHints.key_label(&"ui_accept")]), "text": tr("HINT_CONFIRM")})
+	hints.append({"keys": PackedStringArray([ControlHints.key_label(&"ui_cancel")]), "text": tr("HINT_BACK"), "touch": [TouchActionBar.entry(&"ui_cancel", tr("HINT_BACK"))]})
+	_footer.set_hints(hints)
 
 
 func _choose(id: StringName) -> void:
@@ -198,13 +419,15 @@ func _choose(id: StringName) -> void:
 		&"hub":
 			mode.show_hub()
 		&"new":
-			mode.begin_profile()
+			_new_saga()
 		&"hangar":
 			mode.hangar()
+		&"equipment":
+			mode.equipment()
 		&"practice":
 			mode.start_practice()
-		&"practice_action":
-			mode.practice_action()
+		&"practice_see", &"practice_start", &"practice_equip", &"practice_next", &"practice_done":
+			mode.practice_action(id)
 		&"brief":
 			mode.briefing()
 		&"launch", &"retry":
@@ -213,6 +436,14 @@ func _choose(id: StringName) -> void:
 			mode.launch(true)
 		_:
 			mode.choose(id)
+
+
+func _new_saga() -> void:
+	if mode.begin_profile(_confirm_new):
+		return
+	_confirm_new = true
+	_list.set_item_text(&"new", tr("SAGA_UI_CONFIRM_NEW"))
+	_highlight(&"new")
 
 
 func _leave() -> void:

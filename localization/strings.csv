@@ -117,6 +117,71 @@ SIDE_MENU_ENEMY_SNIPER,Atirador de precisão,Sniper
 SIDE_MENU_ENEMY_GRENADIER,Granadeiro,Grenadier
 SIDE_MENU_ENEMY_ACROBAT,Acrobata,Acrobat
 SIDE_MENU_ENEMY_ADEPT,Adepto,Adept
+SAGA_UI_KIND_DIALOGUE,Conversa,Talk
+SAGA_UI_KIND_INFILTRATION,Operação,Operation
+SAGA_UI_KIND_INCURSION,Incursão,Incursion
+SAGA_UI_KIND_SPACE,Naves,Ships
+SAGA_UI_KIND_SIDE,Plataformas,Platforms
+SAGA_UI_KIND_DUEL,Duelo,Duel
+SAGA_UI_KIND_HUNT,Caçada,Hunt
+SAGA_UI_KIND_CHOICE,Escolha,Choice
+SAGA_UI_KIND_CUTSCENE,Cena,Scene
+SAGA_UI_CODE_DIALOGUE,Co,Ta
+SAGA_UI_CODE_INFILTRATION,Op,Op
+SAGA_UI_CODE_INCURSION,In,In
+SAGA_UI_CODE_SPACE,Na,Sh
+SAGA_UI_CODE_SIDE,Pl,Pl
+SAGA_UI_CODE_DUEL,Du,Du
+SAGA_UI_CODE_HUNT,Ca,Hu
+SAGA_UI_CODE_CHOICE,Es,Ch
+SAGA_UI_CODE_CUTSCENE,Ce,Sc
+SAGA_UI_WIN_DIALOGUE,ouvir a conversa até o fim,hear the conversation to the end
+SAGA_UI_WIN_INFILTRATION,cumprir o objetivo da operação e chegar à extração,complete the operation's objective and reach extraction
+SAGA_UI_WIN_INCURSION,cumprir as etapas da incursão,complete the incursion's stages
+SAGA_UI_WIN_SPACE,cumprir a missão de voo,complete the flight mission
+SAGA_UI_WIN_SIDE,alcançar a saída da última seção,reach the exit of the last section
+SAGA_UI_WIN_DUEL,vencer o duelo,win the duel
+SAGA_UI_WIN_HUNT,vencer a caçada,win the hunt
+SAGA_UI_WIN_CHOICE,escolher um caminho,choose a way forward
+SAGA_UI_WIN_CUTSCENE,assistir à cena,watch the scene
+SAGA_UI_WIN,Vitória · {text},Win · {text}
+SAGA_UI_GEAR,Equipamento · {weapon} · {powers} poderes,Equipment · {weapon} · {powers} powers
+SAGA_UI_REWARD_SKILL,Recompensa · 1 ponto de habilidade na primeira vitória em solo,Reward · 1 skill point on the first ground victory
+SAGA_UI_REWARD_PROGRESS,Recompensa · avanço na campanha,Reward · campaign progress
+SAGA_UI_NEXT,PRÓXIMA BATIDA,NEXT BEAT
+SAGA_UI_INSPECT,BATIDA {index} DE {total},BEAT {index} OF {total}
+SAGA_UI_INSPECT_HINT,ver batidas,view beats
+SAGA_UI_DONE_BEAT,Concluída.,Completed.
+SAGA_UI_LOCKED_BEAT,Bloqueada: conclua as batidas anteriores.,Locked: complete the earlier beats.
+SAGA_UI_CHAPTER_DONE,Concluído,Completed
+SAGA_UI_CHAPTER_CURRENT,Em andamento · batida {index} de {total},In progress · beat {index} of {total}
+SAGA_UI_CHAPTER_LOCKED,Conclua o capítulo {number},Complete chapter {number}
+SAGA_UI_MILESTONE,marco,milestone
+SAGA_UI_EQUIPMENT,Equipamento,Equipment
+SAGA_UI_EQUIP_ATTRIBUTES,Pontos de atributo livres · {points},Free attribute points · {points}
+SAGA_UI_EQUIP_POWERS,{count} poderes equipados · {points} pontos de habilidade,{count} powers equipped · {points} skill points
+SAGA_UI_EQUIP_ARSENAL,Arma · {weapon},Weapon · {weapon}
+SAGA_UI_EQUIP_HANGAR,Naves e equipamento do Combate de naves,Ships and gear for ship combat
+SAGA_UI_RESULT_WON,A campanha avançou. A próxima batida já está no mapa.,The campaign moved on. The next beat is on the map.
+SAGA_UI_FAIL_REASON,A batida terminou sem cumprir o objetivo. As recompensas já recebidas continuam.,The beat ended without meeting its objective. Rewards already earned are kept.
+SAGA_UI_NEXT_BEAT_ITEM,Próxima batida,Next beat
+SAGA_UI_NEW_TITLE,NOVA SAGA,NEW SAGA
+SAGA_UI_EPILOGUE,EPÍLOGO,EPILOGUE
+SAGA_UI_CHOICES,Escolhas feitas:,Choices made:
+SAGA_UI_REQUIRES,Indisponível pelas escolhas anteriores.,Unavailable after earlier choices.
+SAGA_UI_CONFIRM_NEW,Confirmar nova Saga,Confirm new Saga
+SAGA_UI_REPLACE,Já existe uma Saga em andamento. Começar outra substitui a atual.,A Saga is already in progress. Starting another replaces it.
+SAGA_UI_PRACTICE_BEAT,Duelo de treino,Training duel
+SAGA_UI_PRACTICE_HUB,Este é o hub da Saga. O mapa mostra os nove capítulos e as batidas de cada um; o cartão mostra a próxima batida.,This is the Saga hub. The map shows the nine chapters and their beats; the card shows the next beat.
+SAGA_UI_PRACTICE_SEE,Ver a próxima batida,View the next beat
+SAGA_UI_PRACTICE_BRIEF,"Cada batida diz o modo, o objetivo, como vencer e a recompensa. Trocar o equipamento é opcional.","Each beat names the mode, the objective, how to win and the reward. Changing equipment is optional."
+SAGA_UI_PRACTICE_WIN,vencer o boneco de treino,defeat the training dummy
+SAGA_UI_PRACTICE_REWARD,Recompensa · nenhuma: o tutorial não grava nada,Reward · none: the tutorial saves nothing
+SAGA_UI_PRACTICE_EQUIP,Equipamento (opcional),Equipment (optional)
+SAGA_UI_PRACTICE_WON,"Batida vencida. Do resultado, siga para a próxima batida.","Beat won. From the result, go on to the next beat."
+SAGA_UI_PRACTICE_LOST,A tentativa terminou. Tente de novo do início da batida.,The attempt ended. Try again from the start of the beat.
+SAGA_UI_PRACTICE_DONE,Tutorial concluído. Continue a Saga pelo hub.,Tutorial complete. Continue the Saga from the hub.
+SAGA_UI_PRACTICE_EXIT,Sair do tutorial,Leave the tutorial
 CUTSCENE_NEXT,Avançar,Next
 CUTSCENE_SKIP,Segure para pular,Hold to skip
 CUTSCENE_TEST_1,Uma cena de teste com camadas geradas por código.,A test scene with layers drawn by code.
