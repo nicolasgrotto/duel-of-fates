@@ -1,0 +1,9 @@
+# AT-77 — Prompts da intro da Saga
+
+## Aurora 1, fundo 01 — 29/11/2026
+
+OpenAI image_gen integrado, uma imagem. Referência de planeta e luz `art/source/backgrounds/arenas/orbital_ring/composite_review.png`. Original `aurora/discarded/aurora_1_far_01.png`. Descartada pelas dimensões de origem. Consulte [_revisao.md](_revisao.md).
+
+```text
+Use case: illustration-story. Asset type: exactly one 16:9 far background layer for an original dark science-fiction pixel-art story sequence. Render on a native exact 2816 by 1584 pixel canvas, as a full-bleed 704 by 396 pixel grid with each square exactly 4 by 4 pixels. Reference image is solely the visual reference for its indigo planet and low light. Show a distant near-black blue space field with a large midnight-blue planet on the left, approximately centered at x=29%, y=39%, spanning about 43% of the image height. A thin controlled dark-blue terminator and a few broad, angular cold-blue atmospheric planes give it volume. Only occasional tiny subdued stars in sparse irregular placements. Leave center and right open for the immense industrial ring and cyan route trails to be composited later, so the star field reads against them. This image contains only the background planet and stars: no ring, orbit lines, trails, structures, characters, ships or ground. Pixel art with one uniform fine grid, crisp square corners, flat slabs of indigo, navy and near-black, at most twelve swatches, no smooth gradient, noise, smoothing, haze or bloom. All star and planet pixels dim relative to the future bright cyan trails. Opaque navy background to all edges, no chroma key, no letterbox. Preserve 32 pixels horizontal and 18 pixels vertical of world framing margin inside the final target. No text, letters, numbers, signage, logos, emblems, insignia, icons, symbols, frames or watermark anywhere. One image.
+```

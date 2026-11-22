@@ -340,3 +340,7 @@ O manequim de pose e de reação é renderizado com a cabeça do rig. O rig do C
 ## AT-75 — Base do retrato (29/11/2026)
 
 1 gerada / 0 selecionadas / 1 descartada. Arquivo original fora da dimensão exigida. A máscara de contenção é mais ampla que a silhueta dos estilos curtos. Diagnóstico em `art/source/protagonist/portrait/_revisao.md`.
+
+## AT-77 — Prova da primeira prancha (29/11/2026)
+
+1 gerada / 0 selecionadas / 1 descartada. O fundo orbital preservou a direção visual e saiu em resolução inferior ao formato 4× do brief. O original foi guardado em `art/source/saga_intro/aurora/discarded/`.
