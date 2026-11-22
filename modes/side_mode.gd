@@ -70,6 +70,10 @@ func finish(attempt: SideSimulation) -> void:
 	result.resumed = _resumed
 	result.objectives = attempt.objectives_done()
 	result.objective_failed = attempt.objective_failed
+	result.capsule_mask = SideProgress.capsule_mask(attempt.sections, attempt.capsules)
+	result.capsule_full = SideProgress.capsule_mask(attempt.sections)
+	result.sections_done = attempt.section_done.duplicate()
+	result.previous_best = progress.best_time(data.id)
 	if not result.won:
 		result.checkpoint_state = _checkpoint_state
 	if result.won and not external and not data.tutorial:

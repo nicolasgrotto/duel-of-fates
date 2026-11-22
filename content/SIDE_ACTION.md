@@ -92,7 +92,7 @@ Escolta fica fora desta versão: o preso resgatado não morre, para que a falha 
 
 - De 3 a 5 seções por fase, com 60 a 100 s de alvo cada numa primeira jogada cuidadosa.
 - Checkpoint no início de cada seção. Ele restaura a vida uma vez por tentativa, como hoje.
-- Uma cápsula escondida por seção. A cor da lâmina da fase sai ao concluir a fase com todas as cápsulas coletadas, em uma ou mais tentativas. A coleta parcial fica salva por cápsula quando a fase é concluída.
+- Uma cápsula escondida por seção. A cor da lâmina da fase sai ao concluir a fase com todas as cápsulas coletadas, em uma ou mais tentativas. A coleta parcial fica salva por cápsula quando a fase é concluída (implementado na AT-85: máscara por fase no save do modo).
 - Pelo menos um objetivo além de alcançar e um momento-assinatura por fase.
 - Até 2 seções de mini-chefe por fase.
 

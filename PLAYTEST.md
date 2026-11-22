@@ -1294,3 +1294,18 @@ Capturas por seção: `build/inspect/84/`. Duração estimada: de 3 a 5,4 min (p
 | 82.5 | Ponte de comando | Cada terminal abre um segmento do portão, de baixo para cima; o escudo guarda o portão |
 | 82.6 | Controle do portão | A Lince luta com a IA do duelo; vencer abre a saída |
 | 82.7 | Save antigo | Um `side_action.cfg` de antes abre com as outras fases como estavam e o Convés novo |
+
+## 83. Menus do Combate em plataformas (AT-85, 28/11/2026)
+
+Capturas: `build/inspect/85/` (1080p e 720p, efeitos completos e reduzidos, PT e EN).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 83.1 | Jogar › Modos especiais › Combate em plataformas | Cabeçalho com fases concluídas e cores; lista com Tutorial e as cinco fases, cada uma com estado, cápsulas `n/total` e melhor tempo ou "Nova" |
+| 83.2 | Percorrer as fases | Prévia da arena com o traçado; objetivos numerados; chips de inimigo; mini-chefe com retrato nas fases que têm um |
+| 83.3 | Lutador e Cor da lâmina com ← → (e com toque nas setas) | O lutador troca, com retrato e poderes; a cor mostra a amostra; sem cor liberada, a fase em foco diz "Libera: todas as cápsulas de …" |
+| 83.4 | Pausar numa fase longa | "Seção n de m" e o objetivo atual; Continuar, Reiniciar fase, Fases |
+| 83.5 | Concluir uma fase | Tempo, dano, cápsulas por seção, objetivos feitos e a comparação com o melhor tempo; "Próxima" quando houver |
+| 83.6 | Perder na fuga dos Condutos | Motivo em vermelho: "O tempo da fuga acabou"; objetivos pendentes marcados |
+| 83.7 | Pegar parte das cápsulas numa vitória e o resto em outra | A contagem soma; a cor sai quando todas foram pegas |
+| 83.8 | Dentro da Saga (capítulo 5, hangar) | A pausa mostra só Continuar e Voltar |

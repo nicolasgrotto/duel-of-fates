@@ -91,6 +91,32 @@ SIDE_DECK,Convés em Voo,Skyborne Deck
 SIDE_DECK_BRIEF,"Suba a rampa de carga, derrube as torres do convés, escale o mastro, solte as travas do portão e enfrente a Lince no controle.","Climb the cargo ramp, bring down the deck towers, scale the mast, release the gate locks and face the Lynx at the controls."
 SIDE_DECK_TOWERS,Destrua as duas torres,Destroy both towers
 SIDE_DECK_LOCKS,Solte as três travas do portão,Release the three gate locks
+SIDE_MENU_DONE,Fases concluídas · {done} de {total},Levels cleared · {done} of {total}
+SIDE_MENU_COLORS,Cores de lâmina · {done} de {total},Blade tints · {done} of {total}
+SIDE_MENU_NEW,Nova,New
+SIDE_MENU_CLEARED,Concluída,Cleared
+SIDE_MENU_OBJECTIVES,Objetivos,Objectives
+SIDE_MENU_ENEMIES,Inimigos,Enemies
+SIDE_MENU_CAPSULES,Cápsulas,Capsules
+SIDE_MENU_PLAY,Jogar,Play
+SIDE_MENU_COLOR_LOCKED,Libera: todas as cápsulas de {level},Unlocks: every capsule of {level}
+SIDE_MENU_STATS,Tempo · {time} s    Dano · {damage},Time · {time} s    Damage · {damage}
+SIDE_MENU_RECORD,Novo melhor tempo · antes {time} s,New best time · was {time} s
+SIDE_MENU_FIRST_TIME,Primeiro tempo registrado,First recorded time
+SIDE_MENU_RESUMED,Retomada do checkpoint: o tempo não vale como recorde,Resumed from a checkpoint: the time does not count as a record
+SIDE_MENU_FAIL_ESCAPE,O tempo da fuga acabou,The escape timer ran out
+SIDE_MENU_FAIL_DOWN,O lutador caiu,The fighter went down
+SIDE_MENU_DONE_MARK,feito,done
+SIDE_MENU_PENDING_MARK,pendente,missed
+SIDE_MENU_ENEMY_BLADE,Lâmina,Blade
+SIDE_MENU_ENEMY_SHOOTER,Atirador,Shooter
+SIDE_MENU_ENEMY_SHIELD,Escudo,Shield
+SIDE_MENU_ENEMY_TURRET,Torre,Turret
+SIDE_MENU_ENEMY_HEAVY,Pesado,Heavy
+SIDE_MENU_ENEMY_SNIPER,Atirador de precisão,Sniper
+SIDE_MENU_ENEMY_GRENADIER,Granadeiro,Grenadier
+SIDE_MENU_ENEMY_ACROBAT,Acrobata,Acrobat
+SIDE_MENU_ENEMY_ADEPT,Adepto,Adept
 CUTSCENE_NEXT,Avançar,Next
 CUTSCENE_SKIP,Segure para pular,Hold to skip
 CUTSCENE_TEST_1,Uma cena de teste com camadas geradas por código.,A test scene with layers drawn by code.

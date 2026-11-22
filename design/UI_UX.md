@@ -333,6 +333,22 @@ As pranchas estão em [docs/art-briefs/_design-mockups.md](../docs/art-briefs/_d
 - **Tema do caminho:** Aurora `#5aa2ff` e Eclipse `#ff4458`, só em moldura, traço de foco e números. O texto fica nos tokens neutros.
 - **Opção bloqueada da Saga:** fica visível, em `tactical_dim`, com "Exige: …" escrito.
 
+**Estado final do Combate em plataformas (AT-85, 28/11/2026):**
+
+- **Menu do modo (`screens/side/side_menu.gd`):** console tático.
+  - Cabeçalho com fases concluídas e cores liberadas.
+  - `TacticalList` com estado, cápsulas `n/total` e melhor tempo de cada fase.
+  - Prévia com a miniatura da arena e o traçado das plataformas e seções.
+  - Objetivos por seção, chips de inimigo com a placa de armadura e o mini-chefe com retrato de 64 px.
+  - Lutador com retrato e ícones de poder.
+  - Linha de cor com amostra; a cor bloqueada diz "Libera: …".
+  - `KeyFooter`.
+- **Pausa e resultado (`side_overlay.gd`):** `TacticalList` centralizada.
+  - A pausa mostra a seção e o objetivo atual.
+  - O resultado mostra tempo, dano, cápsulas por seção, objetivos (feito ou pendente), a comparação com o melhor tempo e o motivo da falha.
+- **Variação comum nova:** `TacticalDangerLabel`.
+- **Regras de texto e retrato:** os textos vêm de `SIDE_MENU_*`, e as regras de exibição ficam em `side_menu_model.gd`. O retrato pequeno é uma imagem em escala 1 dentro de `TacticalChip`, porque o `PortraitFrame` é feito para cerca de 200 px.
+
 ## Acessibilidade
 
 - Não depender só de cor: vida baixa pisca; o desequilíbrio aparece na lâmina e na pose.
