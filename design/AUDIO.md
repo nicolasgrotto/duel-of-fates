@@ -66,6 +66,10 @@ As amostras ficam fora do git e do export, em `art/source/audio/samples/` (local
 
 O Combate em plataformas passa a calcular a intensidade pelo estado da seção (travessia, encontro, pressão, chefe), e não pela vida de dois lutadores; a ambiência da arena continua tocando; a música para ao sair do modo. O menu do modo e o hub da Saga ganham rota de música.
 
+### Produção 1.2b — faixa de teste da AT-72
+
+Refino híbrido em 80 s, três stems a 44,1 kHz, base estéreo. Vorbis qualidade 2, 1,43 MiB no piloto. A soma de escuta em intensidade máxima mira −20 LUFS integrados e pico verdadeiro abaixo de −1,2 dBTP antes do bus de música. Medições do piloto: −20,03 LUFS, −6,15 dBTP e salto de emenda 0,00018114. A composição, os comandos, os hashes e a comparação de escuta estão em [Produção de áudio](../docs/art-briefs/audio/_production.md). G-4b aguarda a escuta do autor.
+
 ## Regras
 
 - **Tudo original**: efeitos gravados, desenhados ou sintetizados para o jogo, ou bibliotecas com licença compatível registrada em [ASSETS.md](../ASSETS.md). Nenhum som ou música da franquia, nem imitação reconhecível deles (o zumbido, a ignição e os temas clássicos não podem ser copiados nem "quase copiados").

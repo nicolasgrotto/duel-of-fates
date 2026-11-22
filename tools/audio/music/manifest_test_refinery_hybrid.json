@@ -1,0 +1,60 @@
+[
+  {
+    "id": "test_refinery_hybrid_base",
+    "samples": 3528000,
+    "channels": 2,
+    "rate": 44100,
+    "loop": true,
+    "peak_dbfs": -7.6584,
+    "seam_delta": 0.0001811373804230243,
+    "ogg_bytes": 737539,
+    "midi_sha256": "78aa56a4a0b8070a103a7d0e811cf6768bc56db4d3fcf5adf95e4b7683c65da7",
+    "wav_sha256": "479e33dca8532a72acdf49138f0d666febe358b106d619a77a66e2ad3226be0b",
+    "ogg_sha256": "da7446431c7f146768e5bf6c0d1c99ab59c224853127c7523f39bf4d4b8591b7"
+  },
+  {
+    "id": "test_refinery_hybrid_percussion",
+    "samples": 3528000,
+    "channels": 1,
+    "rate": 44100,
+    "loop": true,
+    "peak_dbfs": -11.9263,
+    "seam_delta": 2.0288817292879457e-09,
+    "ogg_bytes": 441135,
+    "midi_sha256": "0eab28f1dc199c082dd496434e33f0dc8a88bc644560d8fa3ab4c7c8932661f5",
+    "wav_sha256": "d0c0edb825c7b6d8915e2a43ae3150c9a0b10909c0f14e6bfc7d4957fcf5b021",
+    "ogg_sha256": "428aab77f131b084a043693f0087289d0e390309925e6c27792dbe103db7de81"
+  },
+  {
+    "id": "test_refinery_hybrid_tension",
+    "samples": 3528000,
+    "channels": 1,
+    "rate": 44100,
+    "loop": true,
+    "peak_dbfs": -21.4323,
+    "seam_delta": 0.0,
+    "ogg_bytes": 323081,
+    "midi_sha256": "eb8d878c96d5db093f89a53cbd35f8f8004d15004c8b49000256e717636b18b6",
+    "wav_sha256": "c701e6c2ef43b2a133086ec7fe9d454d13709dc0eb967a5bd5e79075675de3dc",
+    "ogg_sha256": "028df0ffc310fca6c25e96b7006485962fd2621ebea505dcef87c2ce1633c0dc"
+  },
+  {
+    "id": "test_refinery_hybrid_mix",
+    "samples": 3528000,
+    "channels": 2,
+    "rate": 44100,
+    "lufs": -20.03,
+    "peak_dbtp": -6.15,
+    "seam_delta": 0.00018113535770680755,
+    "wav_sha256": "a6a7c25dca11fb30247f681e79baa73eb593e43df63aeb8296531a0c97621576"
+  },
+  {
+    "id": "test_refinery_hybrid_comparison",
+    "samples": 3528000,
+    "channels": 2,
+    "rate": 44100,
+    "lufs": -20.03,
+    "peak_dbtp": -9.39,
+    "wav_sha256": "35c9950e7f710262222e4cd23167aa07df627022a5d30eff606e515dcb15e0d5"
+  }
+]
