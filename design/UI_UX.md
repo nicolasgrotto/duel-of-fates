@@ -323,6 +323,16 @@ Tabela de duas colunas (ação e teclas atuais). Combinações com `+`; ações 
 
 > Implementada na fase 6 (`screens/controls/controls_screen.gd`, em Aprender › Controles), lida do InputMap atual: ações à direita alinhadas em cor secundária, teclas à esquerda em cor principal, com Aparar (tocar), Empurrão, Técnicas e Outros poderes (frente ou trás +), Quarto poder.
 
+### Menus do Combate em plataformas e da Saga (AT-70, proposta; aguarda o G-3)
+
+As pranchas estão em [docs/art-briefs/_design-mockups.md](../docs/art-briefs/_design-mockups.md), telas 6 a 13. As decisões abaixo só valem depois do G-3 e são implementadas nas AT-85 e AT-88.
+
+- **Menu de Plataformas:** estende o console tático de Operações (`TacticalList` com estado por fase, cartão de prévia com o traçado das seções sobre a miniatura da arena, objetivos e inimigos da fase).
+- **Estado das fases:** escrito em texto ("nova", "concluída", cápsulas `n/total`), nunca só cor.
+- **Hub da Saga:** um mapa dos 9 capítulos, uma faixa por capítulo, com as batidas como ícones de modo em três estados (concluída, atual, bloqueada). O cartão da próxima batida mostra modo, objetivo, vitória, equipamento e recompensa.
+- **Tema do caminho:** Aurora `#5aa2ff` e Eclipse `#ff4458`, só em moldura, traço de foco e números. O texto fica nos tokens neutros.
+- **Opção bloqueada da Saga:** fica visível, em `tactical_dim`, com "Exige: …" escrito.
+
 ## Acessibilidade
 
 - Não depender só de cor: vida baixa pisca; o desequilíbrio aparece na lâmina e na pose.
