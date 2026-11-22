@@ -44,7 +44,10 @@ func equipment(profile: StoryCampaign) -> String:
 
 
 func reward(beat: SagaBeat) -> String:
-	return tr("SAGA_UI_REWARD_SKILL" if beat.has_ground_reward() else "SAGA_UI_REWARD_PROGRESS")
+	var chapter: SagaChapter = progress.chapter()
+	if beat.has_ground_reward() and chapter != null and not String(chapter.id) in progress.rewarded:
+		return tr("SAGA_UI_REWARD_SKILL").format({"points": StoryCampaign.CAMPAIGN.skill_points_win})
+	return tr("SAGA_UI_REWARD_PROGRESS")
 
 
 func chapters() -> Array[Dictionary]:

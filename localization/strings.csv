@@ -146,7 +146,7 @@ SAGA_UI_WIN_CHOICE,escolher um caminho,choose a way forward
 SAGA_UI_WIN_CUTSCENE,assistir à cena,watch the scene
 SAGA_UI_WIN,Vitória · {text},Win · {text}
 SAGA_UI_GEAR,Equipamento · {weapon} · {powers} poderes,Equipment · {weapon} · {powers} powers
-SAGA_UI_REWARD_SKILL,Recompensa · 1 ponto de habilidade na primeira vitória em solo,Reward · 1 skill point on the first ground victory
+SAGA_UI_REWARD_SKILL,Recompensa · {points} pontos de habilidade na primeira vitória em solo do capítulo,Reward · {points} skill points on the chapter's first ground victory
 SAGA_UI_REWARD_PROGRESS,Recompensa · avanço na campanha,Reward · campaign progress
 SAGA_UI_NEXT,PRÓXIMA BATIDA,NEXT BEAT
 SAGA_UI_INSPECT,BATIDA {index} DE {total},BEAT {index} OF {total}
