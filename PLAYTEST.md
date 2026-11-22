@@ -1354,3 +1354,18 @@ Capturas dos briefings: `build/inspect/90/` (720p, PT e EN, Aurora e Eclipse).
 | 86.4 | Capítulo 4, "Os retransmissores" | Incursão com título e briefing da Saga; o mapa ainda é o da missão base (visual da Mina pendente) |
 | 86.5 | "O comboio" | Missão de naves concluída leva à conversa do próximo comboio |
 | 86.6 | Capítulo 5, primeira conversa | Com "Dividir as rotas", as equipes já marcaram a saída; com "Lacrar", o Ancião (ou a Sombra Desperta) definiu a ordem |
+
+## 87. Saga: capítulos 6 e 7 (AT-91, 29/11/2026)
+
+Capturas dos briefings: `build/inspect/91/` (720p e 1080p, PT e EN, Aurora e Eclipse).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 87.1 | Capítulo 6, "A mesma linha" | Com "Dividir as rotas" no capítulo 3, a Eco (ou o Ceifador) diz que as equipes pediram para ficar; com "Lacrar", que o Ancião (ou a Sombra Desperta) quer a linha sob comando |
+| 87.2 | "A equipe de manutenção" | Incursão `ally_corridor` com o visual da facção; termina só com a lâmina e também com blaster |
+| 87.3 | "A linha civil" | As duas opções mostram a consequência; ao fim do capítulo, o marco dá pontos de habilidade e abre um espaço de poder |
+| 87.4 | Capítulo 7, "As defesas do cruzador" | Naves `tide_iron`: os pontos fracos abrem e a missão conclui |
+| 87.5 | "O convés", cartão do hub | O briefing termina com "A equipe de manutenção abriu a escotilha de serviço para você." (vigia conjunta) ou "O comando trancou a escotilha de serviço. Use a rampa de carga." (comando) |
+| 87.6 | "O convés", fase | É o Convés real (rampa, torres, mastro, ponte de comando, Lince), não a Forja; morrer volta ao último checkpoint |
+| 87.7 | "A última defesa" | Caçada da Brasa no Anel Orbital (Aurora) ou da Garça na Floresta Lumínica (Eclipse), com a condição de tempo no cartão |
+| 87.8 | "O chamado ao Anel" / "A ordem de seguir" | A fala do meio muda com a lista pública ou sigilosa do capítulo 5 |
