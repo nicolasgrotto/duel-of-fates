@@ -339,6 +339,8 @@ SAGA_C7_CRUISER_TITLE_A,As defesas do cruzador,The Cruiser's Defenses
 SAGA_C7_CRUISER_BRIEF_A,Abra o acesso ao Anel Orbital: ataque os pontos fracos do cruzador quando eles abrirem.,Open the way to the Orbital Ring: strike the cruiser's weak points when they open.
 SAGA_C7_DECK_TITLE_A,O convés,The Deck
 SAGA_C7_DECK_BRIEF_A,Atravesse o convés e alcance o controle do portão.,Cross the deck and reach the gate control.
+SAGA_C7_DECK_JOINT_A,A equipe de manutenção abriu a escotilha de serviço para você.,The maintenance crew opened the service hatch for you.
+SAGA_C7_DECK_COMMAND_A,O comando trancou a escotilha de serviço. Use a rampa de carga.,Command sealed the service hatch. Use the cargo ramp.
 SAGA_C7_LAST_DEFENSE_TITLE_A,A última defesa,The Last Defense
 SAGA_C7_LAST_DEFENSE_BRIEF_A,A Brasa comanda a última defesa do portão. Vença-a cumprindo a condição da caçada.,Ember commands the gate's last defense. Defeat her and meet the hunt's condition.
 SAGA_C7_SUMMONS_TITLE_A,O chamado ao Anel,The Summons to the Ring
@@ -352,6 +354,8 @@ SAGA_C7_CRUISER_TITLE_E,As defesas do cruzador,The Cruiser's Defenses
 SAGA_C7_CRUISER_BRIEF_E,Abra o acesso à Floresta Lumínica: ataque os pontos fracos do cruzador quando eles abrirem.,Open the way to the Luminous Forest: strike the cruiser's weak points when they open.
 SAGA_C7_DECK_TITLE_E,O convés,The Deck
 SAGA_C7_DECK_BRIEF_E,Atravesse o convés e alcance o controle do portão.,Cross the deck and reach the gate control.
+SAGA_C7_DECK_JOINT_E,A equipe de manutenção abriu a escotilha de serviço para você.,The maintenance crew opened the service hatch for you.
+SAGA_C7_DECK_COMMAND_E,O comando trancou a escotilha de serviço. Use a rampa de carga.,Command sealed the service hatch. Use the cargo ramp.
 SAGA_C7_LAST_DEFENSE_TITLE_E,A última defesa,The Last Defense
 SAGA_C7_LAST_DEFENSE_BRIEF_E,A Garça comanda a última defesa do portão. Vença-a cumprindo a condição da caçada.,Heron commands the gate's last defense. Defeat her and meet the hunt's condition.
 SAGA_C7_SUMMONS_TITLE_E,A ordem de seguir,The Order to Press On

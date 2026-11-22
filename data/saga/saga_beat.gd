@@ -7,6 +7,7 @@ enum Kind { DIALOGUE, INFILTRATION, INCURSION, SPACE, SIDE, DUEL, HUNT, CHOICE, 
 @export var kind: Kind
 @export var title_key: String
 @export var brief_key: String
+@export var brief_notes: Dictionary[String, String] = {}
 @export var payload: Resource
 @export var tutorial: Resource
 @export var faction_look: InfiltrationFactionLook

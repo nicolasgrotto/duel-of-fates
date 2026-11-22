@@ -42,7 +42,7 @@ CONTENT_PATHS = {
     "side": "res://data/side/levels/%s.tres",
     "hunt": "res://data/saga/hunts/%s.tres",
 }
-PROVISIONAL = {"breach_line_mine": "breach_line", "skyborne_deck": "forge_passage"}
+PROVISIONAL = {"breach_line_mine": "breach_line"}
 FACTION = {"A": ("1, 0.62, 0.73, 1", "0.7, 0.95, 1, 1"), "E": ("0.67, 0.9, 1, 1", "1, 0.75, 0.85, 1")}
 DIALOGUE_ARENAS = {
     1: ("luminous_forest", "eclipse_citadel"), 2: ("refinery_platform", "refinery_platform"), 3: ("neon_rooftop", "neon_rooftop"),
@@ -51,6 +51,8 @@ DIALOGUE_ARENAS = {
 }
 FLAG_BEATS = {"c3_routes": "routes", "c5_names": "names", "c6_line": "civil_line", "c9_fate": "fate"}
 MILESTONES = (3, 6)
+BRIEF_NOTE = re.compile(r"^O briefing d[oa] .+?\(chaves `SAGA_C\d_([A-Z]+)_[A-Z]+_A`")
+BRIEF_NOTE_FLAG = re.compile(r'com `(\w+)=(\w+)`, "([^"]+)" / "([^"]+)"')
 
 
 def table(lines, start):
@@ -77,7 +79,7 @@ def parse():
         heading = re.match(r"^### Capítulo (\d) · (.+?) / (.+?)(?: \(sem mudança\))?$", line)
         if heading:
             current = int(heading.group(1))
-            chapters[current] = {"pt": heading.group(2), "en": heading.group(3), "beats": {}, "lines": {}, "choices": {}}
+            chapters[current] = {"pt": heading.group(2), "en": heading.group(3), "beats": {}, "lines": {}, "choices": {}, "notes": {}}
             continue
         if line.startswith("### Finais") or line.startswith("### Economia"):
             current = None
@@ -92,6 +94,10 @@ def parse():
         choice = re.match(r"^#### Escolha · (\S+)$", line)
         if choice and current:
             chapters[current]["choices"][choice.group(1)] = table(lines, index + 1)
+            continue
+        note = BRIEF_NOTE.match(line)
+        if note and current:
+            chapters[current]["notes"][note.group(1).lower()] = BRIEF_NOTE_FLAG.findall(line)
             continue
         final = re.match(r"^#### Final · (\S+) · (.+?) / (.+)$", line)
         if final:
@@ -162,6 +168,9 @@ def chapter_resource(number, data, economy, strings):
             strings.append((f"{key}_TITLE_{path}", title_pt, title_en))
             strings.append((f"{key}_BRIEF_{path}", brief_pt, brief_en))
             fields = [f'script = {script["beat"]}', f'id = &"{ident}"', f"kind = {KINDS[kind]}", f'title_key = "{key}_TITLE_{path}"', f'brief_key = "{key}_BRIEF_{path}"']
+            notes = brief_notes(key, path, data["notes"].get(ident, []), strings)
+            if notes:
+                fields.append(f"brief_notes = Dictionary[String, String]({{{notes}}})")
             payload = payload_for(writer, script, number, path, ident, kind, content, data, strings)
             if payload:
                 fields.append(f"payload = {payload}")
@@ -177,6 +186,15 @@ def chapter_resource(number, data, economy, strings):
                       f'eclipse = Array[{script["beat"]}]([' + ", ".join(lists["E"]) + "])",
                       f"attribute_points = PackedInt32Array({points})", f'milestone = {"true" if number in MILESTONES else "false"}'])
     return writer.text('[gd_resource type="Resource" script_class="SagaChapter" format=3]', body)
+
+
+def brief_notes(key, path, notes, strings):
+    entries = []
+    for flag, value, text_pt, text_en in notes:
+        note_key = f"{key}_{value.upper()}_{path}"
+        strings.append((note_key, text_pt, text_en))
+        entries.append(f'"{flag}={value}": "{note_key}"')
+    return ", ".join(entries)
 
 
 def payload_for(writer, script, number, path, ident, kind, content, data, strings):

@@ -67,7 +67,7 @@ Uma tentativa repetida conserva o capítulo e repete só a batida. O hub oferece
 
 ## Roteiro da campanha completa (AT-73; G-5 aprovado pelo autor em 27/11/2026)
 
-Gerado em dados pela AT-86 (`tools/saga/make_saga.py`). Provisórios até as fases e variações existirem: a Linha de ruptura da Mina usa a missão base (o visual da Mina de Cristal precisa de um tileset de Operações que ainda não existe; título e briefing já são os da Saga) e o Convés usa a Passagem da Forja até a AT-91. Os Telhados sem terraço existem desde a AT-90 (`suspended_rooftops_saga`).
+Gerado em dados pela AT-86 (`tools/saga/make_saga.py`). Provisório até a variação existir: a Linha de ruptura da Mina usa a missão base (o visual da Mina de Cristal precisa de um tileset de Operações que ainda não existe; título e briefing já são os da Saga). Os Telhados sem terraço existem desde a AT-90 (`suspended_rooftops_saga`), e o Convés real (`skyborne_deck`, AT-84) está no capítulo 7 desde a AT-91. A frase do briefing do Convés que depende da escolha do capítulo 6 vai para `SagaBeat.brief_notes` (bandeira → chave), e o cartão do hub a acrescenta quando a bandeira vale.
 
 Decisão do autor de 26/11/2026: campanha completa, capítulos 1 a 9 e os quatro finais. Este roteiro é a fonte do gerador da Saga (AT-86). O capítulo 5 já existe em `data/saga/the_way_out.tres` e continua igual; aqui só aparecem as falas que dependem da escolha do capítulo 3.
 

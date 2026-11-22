@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
 [ext_resource type="Resource" path="res://data/space/missions/tide_iron.tres" id="r7"]
 [ext_resource type="Resource" path="res://data/space/missions/training_flight.tres" id="r8"]
-[ext_resource type="Resource" path="res://data/side/levels/forge_passage.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/side/levels/skyborne_deck.tres" id="r9"]
 [ext_resource type="Resource" path="res://data/side/levels/tutorial.tres" id="r10"]
 [ext_resource type="Resource" path="res://data/saga/hunts/ember_gate.tres" id="r11"]
 [ext_resource type="Resource" path="res://data/saga/tutorial_hunt.tres" id="r12"]
@@ -37,6 +37,7 @@ id = &"deck"
 kind = 4
 title_key = "SAGA_C7_DECK_TITLE_A"
 brief_key = "SAGA_C7_DECK_BRIEF_A"
+brief_notes = Dictionary[String, String]({"c6_line=joint": "SAGA_C7_DECK_JOINT_A", "c6_line=command": "SAGA_C7_DECK_COMMAND_A"})
 payload = ExtResource("r9")
 tutorial = ExtResource("r10")
 
@@ -113,6 +114,7 @@ id = &"deck"
 kind = 4
 title_key = "SAGA_C7_DECK_TITLE_E"
 brief_key = "SAGA_C7_DECK_BRIEF_E"
+brief_notes = Dictionary[String, String]({"c6_line=joint": "SAGA_C7_DECK_JOINT_E", "c6_line=command": "SAGA_C7_DECK_COMMAND_E"})
 payload = ExtResource("r9")
 tutorial = ExtResource("r10")
 

@@ -77,6 +77,15 @@ func current_beats() -> Array[SagaBeat]:
 	return chapter.beats(progress.profile.path if progress.profile != null else 0)
 
 
+func brief(beat: SagaBeat) -> String:
+	var text: String = tr(beat.brief_key)
+	var held: Dictionary = progress.flags()
+	for flag in beat.brief_notes:
+		if held.has(flag):
+			text += " " + tr(beat.brief_notes[flag])
+	return text
+
+
 func beat_card(index: int) -> Dictionary:
 	var beats: Array[SagaBeat] = current_beats()
 	if index < 0 or index >= beats.size():
@@ -91,7 +100,7 @@ func beat_card(index: int) -> Dictionary:
 		&"locked":
 			card["brief"] = tr("SAGA_UI_LOCKED_BEAT")
 		_:
-			card["brief"] = tr(beat.brief_key)
+			card["brief"] = brief(beat)
 			var facts: PackedStringArray = [tr("SAGA_UI_WIN").format({"text": win_condition(beat)})]
 			if not beat.kind in STORY_KINDS:
 				facts.append(equipment(progress.profile))
