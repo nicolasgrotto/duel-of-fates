@@ -39,3 +39,46 @@ Por instrução expressa do autor, a aprovação do teste de menu e da direção
 ## Verificação
 
 `godot --headless --path . res://tools/audio/test_audio.tscn`: 64 verificações, zero falhas. Cobre intensidade e resultado, alinhamento dos stems, flags de loop, trocas rápidas, pausa, volumes, filtros e limitador. A suíte completa, matriz e execução nativa/Web são registradas em `_validation.md`; logs e capturas permanecem em `C:/dev/dof-audio/build/`.
+
+## Produção híbrida 1.2b — AT-72
+
+O teste da Plataforma de Refino dura 80 s a 96 BPM em Ré menor. A seção A apresenta baixo de motor, violoncelos e um fragmento com os intervalos 0, 7, 10 e 2. A seção B aumenta a pressão com síncopes, mais ataques de tímpano, trompa grave e coro de formantes. A transição de 20 s rarefaz os ataques e prepara a volta para A. Em comparação com os 20 s de synth da faixa atual, a base ganha espaço estéreo e a percussão e a tensão variam com o arranjo.
+
+A composição em `tools/audio/music/compositions.json` descreve BPM, tônica MIDI, instrumentos, compassos, raízes e células por seção. Cada nota da célula tem `[tempo no compasso, intervalo em semitons, duração em tempos, velocidade MIDI]`. O leitor SFZ em numpy lê as regiões das três articulações aprovadas, com ataque, soltura, volume, transposição e alternância dos tímpanos. O renderizador cria um MIDI por stem e o relê para produzir o PCM, misturado com a síntese própria. Base estéreo, percussão e tensão mono, 44,1 kHz. Os arquivos do jogo usam Vorbis qualidade 2. A janela de 20 ms protege a emenda.
+
+### Reprodução
+
+Execute no worktree de áudio. A primeira preparação da biblioteca usa os caminhos exatos do [manifesto](../../../tools/audio/music/vsco2ce_manifest.json). As amostras e os SFZ ficam locais. Em PowerShell:
+
+```powershell
+$bank = 'art/source/audio/samples/vsco2ce-1.1.0'
+$manifest = Get-Content tools/audio/music/vsco2ce_manifest.json -Raw | ConvertFrom-Json
+if ([System.IO.DriveInfo]::new((Get-Location).Drive.Name).AvailableFreeSpace -lt (1GB + 128MB)) {
+    throw 'Espaço insuficiente para a biblioteca e a reserva de 1 GB'
+}
+foreach ($entry in $manifest.files.PSObject.Properties) {
+    $file = Join-Path $bank $entry.Name
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $file) | Out-Null
+    $encoded = ($entry.Name.Split('/') | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
+    curl.exe -fsSL --retry 2 "$($manifest.url)/$encoded" -o $file
+    if ($LASTEXITCODE -or (Get-FileHash -LiteralPath $file).Hash -ne $entry.Value) {
+        throw "Falha ao obter ou conferir $($entry.Name)"
+    }
+}
+New-Item -ItemType File -Force -Path (Join-Path (Split-Path -Parent $bank) '.gdignore') | Out-Null
+python tools/audio/music/render.py --track test_refinery_hybrid --verify
+```
+
+O comando de renderização funciona offline e verifica todos os hashes da biblioteca antes de decodificar as amostras. `--samples` aceita outro caminho local para a mesma biblioteca. O catálogo padrão sem `--track` reproduz o lote synth 1.2. O teste híbrido tem id explícito.
+
+### Entrega para G-4b
+
+- Escuta em intensidade máxima, no worktree: `art/source/audio/test_refinery_hybrid_mix.wav`.
+- Comparação de 80 s: `art/source/audio/test_refinery_hybrid_comparison.wav`. Quatro voltas dos stems da faixa atual do Refino, com o mesmo balanço de intensidade máxima e o loudness igualado ao teste.
+- Stems de jogo: `assets/audio/music/test_refinery_hybrid_{base,percussion,tension}.ogg`. Recurso: `data/audio/test_refinery_hybrid_music.tres`. A integração de músicas por arena é da AT-97.
+
+Os três stems têm 3.528.000 amostras. A mixagem reconstruída dos OGG em intensidade máxima mediu −20,03 LUFS integrados, −6,15 dBTP e salto de emenda de 0,00018114. A comparação mediu −20,03 LUFS. O renderizador exige −20 ± 2 LUFS e pico verdadeiro abaixo de −1,2 dBTP na mixagem, pico abaixo de −1 dBFS por stem e um salto de no máximo 0,004. São métricas de arquivo, antes do ganho do jogo. O total comprimido do teste é de 1.501.755 bytes (1,43 MiB), dentro da estimativa de 1,5 MiB por faixa da AT-71. A projeção de 26 laços com três stems desse tamanho ocupa cerca de 37,2 MiB. A AT-95 e a AT-96 ainda precisam pesar as faixas reais, os stems extras e as vinhetas para fechar o orçamento de 44 MiB.
+
+O modo `--verify` repetiu MIDI, WAV, Vorbis e as duas versões de escuta byte a byte. Os manifestos synth de `test_menu` e `arena_industrial` também foram reproduzidos em uma pasta temporária e conferidos sem diferenças. A escuta do balanço e da emenda é o G-4b.
+
+Godot 4.7.2 no worktree de áudio, com APPDATA isolado: 68 testes de áudio passaram. A sonda do MusicData confirmou pitch 1,0, duração de 80 s e laço no sample zero nos três OGG. Os logs estão em `build/at72/` no worktree.

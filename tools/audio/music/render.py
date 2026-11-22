@@ -3,6 +3,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -10,9 +11,18 @@ import wave
 
 import numpy as np
 
+import hybrid
+
 ROOT = Path(__file__).resolve().parents[3]
 RATE = 44100
 LAYERS = ('base', 'percussion', 'tension')
+CLIMAX_TENSION_GAIN = 10 ** (-3 / 20)
+TARGET_LUFS = -20
+MAX_PEAK = 0.65
+MAX_TRUE_PEAK_DB = -1.2
+MAX_SEAM_DELTA = 0.004
+HYBRID_VORBIS_QUALITY = 2
+BANK_MANIFEST = Path(__file__).with_name('vsco2ce_manifest.json')
 
 
 def oscillator(frequency, seconds, brightness=0.25):
@@ -85,14 +95,14 @@ def compose(track):
 def wav(path, signal):
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), 'wb') as output:
-        output.setnchannels(1)
+        output.setnchannels(signal.shape[1] if signal.ndim == 2 else 1)
         output.setsampwidth(2)
         output.setframerate(RATE)
         output.writeframes(np.rint(np.clip(signal, -1, 1) * 32767).astype('<i2').tobytes())
 
 
-def encode(source, target):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-fflags', '+bitexact', '-i', str(source), '-map_metadata', '-1', '-c:a', 'libvorbis', '-q:a', '3', '-flags:a', '+bitexact', str(target)], check=True)
+def encode(source, target, quality=3):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-fflags', '+bitexact', '-i', str(source), '-map_metadata', '-1', '-c:a', 'libvorbis', '-q:a', str(quality), '-flags:a', '+bitexact', str(target)], check=True)
     data = bytearray(target.read_bytes())
     serial = hashlib.sha256(source.read_bytes()).digest()[:4]
     table = []
@@ -149,6 +159,114 @@ def generate(track, folder, masters):
     return records
 
 
+def loudness(path):
+    report = subprocess.run(
+        ['ffmpeg', '-hide_banner', '-nostats', '-i', str(path),
+         '-af', 'loudnorm=print_format=json', '-f', 'null', '-'],
+        check=True, capture_output=True, text=True
+    ).stderr
+    metrics, _ = json.JSONDecoder().raw_decode(report[report.rfind('{'):])
+    return float(metrics['input_i']), float(metrics['input_tp'])
+
+
+def climax_mix(stems):
+    return stems['base'] + stems['percussion'] + CLIMAX_TENSION_GAIN * stems['tension']
+
+
+def mastering_gain(signal, probe, target=TARGET_LUFS):
+    wav(probe, signal)
+    lufs, _ = loudness(probe)
+    return min(10 ** ((target - lufs) / 20), MAX_PEAK / np.max(np.abs(signal)))
+
+
+def generate_hybrid(track, folder, masters, bank):
+    folder.mkdir(parents=True, exist_ok=True)
+    masters.mkdir(parents=True, exist_ok=True)
+    approved = json.loads(BANK_MANIFEST.read_text(encoding='utf-8'))['files']
+    hybrid.checked_inputs(track, bank, LAYERS, approved)
+    stems = hybrid.compose(track, bank, LAYERS, masters, RATE, note)
+
+    with tempfile.TemporaryDirectory() as temporary:
+        probe = Path(temporary) / 'mix.wav'
+        gain = mastering_gain(climax_mix(stems), probe)
+        return export_hybrid(track, folder, masters, stems, gain, probe)
+
+
+def export_hybrid(track, folder, masters, stems, gain, probe):
+    records = []
+    rendered = {}
+    for layer in LAYERS:
+        signal = stems[layer] * gain
+        name = f'{track["id"]}_{layer}'
+        source = masters / f'{name}.wav'
+        target = folder / f'{name}.ogg'
+        wav(source, signal)
+        encode(source, target, HYBRID_VORBIS_QUALITY)
+        game = decoded(target).reshape(-1, signal.shape[1])
+        peak = float(np.max(np.abs(game)))
+        seam = float(np.max(np.abs(game[0] - game[-1])))
+        if game.shape != signal.shape or not 0 < peak < 10 ** (-1 / 20) or seam > MAX_SEAM_DELTA:
+            raise ValueError(f'{name}: wrong duration, excessive peak or loop discontinuity')
+        rendered[layer] = game
+        records.append({
+            'id': name, 'samples': len(game), 'channels': game.shape[1], 'rate': RATE,
+            'loop': track['loop'], 'peak_dbfs': round(20 * math.log10(peak), 4),
+            'seam_delta': seam, 'ogg_bytes': target.stat().st_size,
+            'midi_sha256': digest(masters / f'{name}.mid'), 'wav_sha256': digest(source),
+            'ogg_sha256': digest(target)
+        })
+
+    mix = climax_mix(rendered)
+    mix_seam = float(np.max(np.abs(mix[0] - mix[-1])))
+    if mix_seam > MAX_SEAM_DELTA:
+        raise ValueError(f'Mix loop discontinuity: {mix_seam}')
+    preview = masters / f'{track["id"]}_mix.wav'
+    wav(preview, mix)
+    lufs, true_peak = loudness(preview)
+    if not TARGET_LUFS - 2 <= lufs <= TARGET_LUFS + 2 or true_peak >= MAX_TRUE_PEAK_DB:
+        raise ValueError(f'{preview.name}: {lufs} LUFS, {true_peak} dBTP')
+    records.append({'id': preview.stem, 'samples': len(mix), 'channels': mix.shape[1],
+                    'rate': RATE, 'lufs': lufs, 'peak_dbtp': true_peak, 'seam_delta': mix_seam,
+                    'wav_sha256': digest(preview)})
+
+    if 'comparison' in track:
+        legacy = {}
+        for layer in LAYERS:
+            source = ROOT / 'assets/audio/music' / f'{track["comparison"]}_{layer}.ogg'
+            legacy[layer] = np.resize(decoded(source), len(mix))[:, None]
+        signal = np.repeat(climax_mix(legacy), 2, axis=1)
+        comparison = masters / f'{track["id"]}_comparison.wav'
+        wav(comparison, signal * mastering_gain(signal, probe, target=lufs))
+        lufs, true_peak = loudness(comparison)
+        records.append({'id': comparison.stem, 'samples': len(signal), 'channels': 2,
+                        'rate': RATE, 'lufs': lufs, 'peak_dbtp': true_peak,
+                        'wav_sha256': digest(comparison)})
+    return records
+
+
+def publish_hybrid(track, folder, masters, bank, verify):
+    with tempfile.TemporaryDirectory(prefix='dof-hybrid-') as staging:
+        stage = Path(staging)
+        records = generate_hybrid(track, stage / 'ogg', stage / 'masters', bank)
+        if verify:
+            repeat = generate_hybrid(track, stage / 'repeat_ogg', stage / 'repeat_masters', bank)
+            if repeat != records:
+                raise ValueError('Hybrid audio is not reproducible')
+        for source, destination in ((stage / 'ogg', folder), (stage / 'masters', masters)):
+            destination.mkdir(parents=True, exist_ok=True)
+            for path in sorted(source.iterdir()):
+                target = destination / path.name
+                if not target.is_file() or digest(target) != digest(path):
+                    with tempfile.NamedTemporaryFile(dir=destination, suffix='.tmp', delete=False) as handle:
+                        temporary = Path(handle.name)
+                    try:
+                        shutil.copyfile(path, temporary)
+                        temporary.replace(target)
+                    finally:
+                        temporary.unlink(missing_ok=True)
+    return records
+
+
 def resource(track):
     name = track['id']
     lines = ['[gd_resource type="Resource" script_class="MusicData" format=3]', '', '[ext_resource type="Script" path="res://data/audio/music_data.gd" id="script"]']
@@ -163,17 +281,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--track', default='all')
     parser.add_argument('--verify', action='store_true')
+    default_bank = ROOT / 'art/source/audio/samples/vsco2ce-1.1.0'
+    parser.add_argument('--samples', type=Path, default=default_bank)
     args = parser.parse_args()
     catalog = json.loads(Path(__file__).with_name('compositions.json').read_text(encoding='utf-8'))
-    tracks = [t for t in catalog if args.track == 'all' or t['id'] == args.track]
-    assert tracks, args.track
+    tracks = [t for t in catalog if (args.track == 'all' and 'sections' not in t) or t['id'] == args.track]
+    if not tracks:
+        parser.error(f'unknown track: {args.track}')
     records = []
     for track in tracks:
         masters = ROOT / ('assets/audio/music' if track['id'] == 'test_menu' else 'art/source/audio')
-        records.extend(generate(track, ROOT / 'assets/audio/music', masters))
+        if 'sections' in track:
+            records.extend(publish_hybrid(track, ROOT / 'assets/audio/music', masters, args.samples, args.verify))
+        else:
+            records.extend(generate(track, ROOT / 'assets/audio/music', masters))
         if track['id'] != 'test_menu':
             resource(track)
-    if args.verify:
+    if args.verify and all('sections' not in track for track in tracks):
         with tempfile.TemporaryDirectory() as temp:
             repeats = []
             for track in tracks:
@@ -181,7 +305,7 @@ def main():
             assert records == repeats, 'Audio is not reproducible'
     report = ROOT / 'tools/audio/music' / ('manifest_' + args.track + '.json')
     report.write_text(json.dumps(records, indent=2) + '\n', encoding='utf-8')
-    print(f'{len(records)} outputs; exact hashes verified: {args.verify}; OGG {sum(r["ogg_bytes"] for r in records)} bytes')
+    print(f'{len(records)} outputs; exact hashes verified: {args.verify}; OGG {sum(r.get("ogg_bytes", 0) for r in records)} bytes')
 
 
 if __name__ == '__main__':
