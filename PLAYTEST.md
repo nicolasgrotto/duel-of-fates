@@ -1327,3 +1327,17 @@ Capturas: `build/inspect/88/` (1080p, 720p e efeitos reduzidos; PT e EN; os dois
 | 84.9 | Equipamento | Atributos, Poderes, Arsenal e Hangar com resumo; cada um volta ao Equipamento |
 | 84.10 | Nova Saga com uma Saga em andamento | A linha vira "Confirmar nova Saga" e o cartão avisa que a atual será substituída |
 | 84.11 | Caminho Eclipse | Números do mapa e destaque no tom do Eclipse, sem mudar o significado |
+
+## 85. Saga: capítulos 1 e 2 (AT-89, 28/11/2026)
+
+Capturas dos briefings: `build/inspect/89/` (720p, PT e EN, Aurora e Eclipse).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 85.1 | Nova Saga em Aurora, Continuar | Capítulo 1: a cena da intro passa direto (pranchas na AT-93); conversa de ordens |
+| 85.2 | Duelo de prova | Guardião na Plataforma de Refino; o briefing oferece o tutorial de duelo na primeira vez; perder mostra o motivo e "Tentar de novo" |
+| 85.3 | Vencer o duelo | 3 pontos de habilidade (uma vez por capítulo); conversa do rastro; fim do capítulo com os pontos de atributo |
+| 85.4 | Capítulo 2: resgate | Operação com o visual dos aliados da Aurora; dá para vencer só com a lâmina e também com a pistola do Arsenal |
+| 85.5 | Escolta da evacuação | Missão de naves; vencer leva à conversa do manifesto |
+| 85.6 | Repetir 85.1 a 85.5 em Eclipse | Ceifador nas Salinas de Vidro; agentes do Eclipse no resgate |
+| 85.7 | Save da História | O `progress.cfg` da História não muda |
