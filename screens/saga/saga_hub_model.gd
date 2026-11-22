@@ -120,6 +120,16 @@ func options(beat: SagaBeat) -> Array[Dictionary]:
 	return lines
 
 
+func ending_title() -> String:
+	var path: int = progress.profile.path if progress.profile != null else 0
+	for beat in progress.data.chapters.back().beats(path):
+		var endings: SagaEndingSet = beat.payload as SagaEndingSet
+		var ending: SagaEnding = endings.pick(path, progress.flags()) if endings != null else null
+		if ending != null:
+			return tr(ending.title_key)
+	return tr("SAGA_CHAPTER_CLEARED")
+
+
 func epilogue() -> PackedStringArray:
 	var lines: PackedStringArray = []
 	for chapter in progress.data.chapters:

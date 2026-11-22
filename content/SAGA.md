@@ -1,6 +1,6 @@
 # Saga
 
-Design da parte A da task 52, proposto para revisão. **Saga** é o nome do modo em português e em inglês. A campanha segue [DESIGN.md](../DESIGN.md) e o mundo, o elenco e a criação de [História](STORY.md). A História continua sendo o percurso de duelos entre diálogos e tem seu próprio progresso.
+Design da parte A da task 52. **Implementado:** capítulo 5 (task 52), motor e campanha de nove capítulos em dados (AT-86, 27/11/2026), capítulos 1 a 4 (AT-89 e AT-90, 28/11/2026), capítulos 6 a 9 e os quatro finais (AT-91 e AT-92, 29/11/2026); o playtest da campanha completa é o G-11. **Saga** é o nome do modo em português e em inglês. A campanha segue [DESIGN.md](../DESIGN.md) e o mundo, o elenco e a criação de [História](STORY.md). A História continua sendo o percurso de duelos entre diálogos e tem seu próprio progresso.
 
 ## Caminhos
 
@@ -65,7 +65,7 @@ Uma tentativa repetida conserva o capítulo e repete só a batida. O hub oferece
 | Aurora | **O Anel em Guarda / The Ring on Guard.** O império cai. O Ancião mantém a Aurora no Anel para proteger as rotas e o protagonista recebe a primeira vigília. | **O Anel Aberto / The Open Ring.** O império cai, e as equipes de resgate e de manutenção reabrem a rota sob responsabilidade comum. O Predestinado do Eclipse deixa o Anel com os rendidos. |
 | Eclipse | **O Selo do Eclipse / The Eclipse Seal.** A Sombra Desperta recebe o santuário em nome do Soberano. O protagonista recebe o comando da vigília e vê os últimos refugiados partirem. | **A Clareira Livre / The Free Glade.** O Ancião perde o comando da ordem. O protagonista garante a autonomia das equipes sobre a rota civil, contrariando a ordem de ocupação. O Predestinado da Aurora sai com os refugiados. |
 
-## Roteiro da campanha completa (AT-73; G-5 aprovado pelo autor em 27/11/2026)
+## Roteiro da campanha completa (AT-73; G-5 aprovado pelo autor em 27/11/2026; implementado em 29/11/2026)
 
 Gerado em dados pela AT-86 (`tools/saga/make_saga.py`). Provisório até a variação existir: a Linha de ruptura da Mina usa a missão base (o visual da Mina de Cristal precisa de um tileset de Operações que ainda não existe; título e briefing já são os da Saga). Os Telhados sem terraço existem desde a AT-90 (`suspended_rooftops_saga`), e o Convés real (`skyborne_deck`, AT-84) está no capítulo 7 desde a AT-91. A frase do briefing do Convés que depende da escolha do capítulo 6 vai para `SagaBeat.brief_notes` (bandeira → chave), e o cartão do hub a acrescenta quando a bandeira vale.
 

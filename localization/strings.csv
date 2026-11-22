@@ -168,6 +168,7 @@ SAGA_UI_FAIL_REASON,A batida terminou sem cumprir o objetivo. As recompensas já
 SAGA_UI_NEXT_BEAT_ITEM,Próxima batida,Next beat
 SAGA_UI_NEW_TITLE,NOVA SAGA,NEW SAGA
 SAGA_UI_EPILOGUE,EPÍLOGO,EPILOGUE
+SAGA_UI_FINISHED,Saga concluída,Saga complete
 SAGA_UI_CHOICES,Escolhas feitas:,Choices made:
 SAGA_UI_REQUIRES,Indisponível pelas escolhas anteriores.,Unavailable after earlier choices.
 SAGA_UI_CONFIRM_NEW,Confirmar nova Saga,Confirm new Saga

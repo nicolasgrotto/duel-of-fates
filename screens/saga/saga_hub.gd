@@ -170,6 +170,8 @@ func _show_identity(profile: StoryCampaign) -> void:
 	var side: String = tr("SAGA_WAY_OUT")
 	if page == SagaMode.Page.PRACTICE:
 		side = tr("SAGA_PRACTICE")
+	elif mode.progress.has_finished():
+		side = tr("SAGA_UI_FINISHED")
 	elif chapter != null and mode.progress.profile != null:
 		side = tr("STORY_BANNER").format({"chapter": chapter.number, "title": tr(chapter.title_key)})
 	_header.set_content(tr("SAGA_TITLE").to_upper(), side)
@@ -276,7 +278,7 @@ func _show_epilogue() -> void:
 	var lines: PackedStringArray = _model.epilogue()
 	_show_card({
 		"heading": tr("SAGA_UI_EPILOGUE"),
-		"title": tr("SAGA_CHAPTER_CLEARED"),
+		"title": _model.ending_title(),
 		"brief": tr(ending.response_key) if ending != null else "",
 		"facts": PackedStringArray([tr("SAGA_UI_CHOICES")]) + lines,
 	})
