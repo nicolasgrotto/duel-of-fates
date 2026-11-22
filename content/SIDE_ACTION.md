@@ -157,6 +157,8 @@ Arena Telhado Neon. Saga, capítulo 3: "alcançar o posto pelo Telhado Neon".
 
 Momento-assinatura: o letreiro apaga por setores enquanto o console segura o sinal (seção 3). Total: cerca de 4,5 min. Rota sem traço: obrigatória nesta ficha, porque hoje o piloto sem pulo na parede não sobe; cada parede da subida ganha degraus de mão única.
 
+**Implementada na AT-83** (`tools/side/make_long_levels.py`): 4 seções, 11 inimigos. A subida tem um degrau de mão única ao pé de cada parede e a cápsula no letreiro acima da segunda. Três emissores com vida nas antenas. Na ponte de cabos, o console aceita o tempo só com o protagonista na zona (30 s), com três ondas fixas aos 0, 9 e 18 s; a cápsula fica embaixo da ponte tracejada. Garça no terraço, com a IA do duelo na dificuldade normal. Acréscimo à ficha: uma lâmina nas antenas. O letreiro que apaga por setores fica para a apresentação (sem peça própria nesta task).
+
 #### Passagem da Forja / Forge Passage
 
 Arena Forja de Magma.
@@ -170,6 +172,8 @@ Arena Forja de Magma.
 | 5. Câmara da Forja | Mini-chefe: Forja | — | — | 80 s |
 
 Momento-assinatura: o canal de magma esfria e a ponte se forma enquanto o pesado protege as alavancas. O magma conta como abismo (dano e retorno ao ponto seguro, nunca morte direta). As prensas são cenário, sem dano. Total: cerca de 5,5 min. Rota sem traço: as duas paredes da linha das prensas ganham apoio de mão única.
+
+**Implementada na AT-83**: 5 seções, 15 inimigos. Três vãos de magma nas plataformas partidas; a segunda alavanca forma a ponte sobre o canal de 150 u. Duas prensas de 90 u com apoio de mão única. Pátio fechado com uma segunda onda (2 de lâmina e atirador), acrescentada para a duração. Forja na câmara, com a dificuldade difícil de antes. Correção de motor registrada: inimigos de uma seção com arena fechada ficam presos a ela (o adepto recuava para fora do pátio e travava o objetivo).
 
 #### Convés / Skyborne Deck (fase nova)
 

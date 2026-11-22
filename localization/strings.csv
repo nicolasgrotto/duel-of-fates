@@ -50,9 +50,9 @@ SIDE_REFINERY_BRIEF,Atravesse os dutos, gire as válvulas da ponte, limpe o hang
 SIDE_CROSSFIRE,Minas Cruzadas,Crossfire Mine
 SIDE_CROSSFIRE_BRIEF,"Vire o fogo dos atiradores contra eles, destrua os geradores, liberte os mineiros e enfrente a Corsária na câmara do cristal.","Turn the shooters' fire against them, destroy the generators, free the miners and face the Corsair in the crystal chamber."
 SIDE_ROOFTOPS,Telhados Suspensos,Suspended Rooftops
-SIDE_ROOFTOPS_BRIEF,Suba pelos telhados e encontre a Garça no último terraço.,Climb the rooftops and meet the Heron on the last terrace.
+SIDE_ROOFTOPS_BRIEF,"Suba pelos telhados, derrube os emissores das antenas, segure o sinal na ponte de cabos e enfrente a Garça no terraço.","Climb the rooftops, bring down the antenna emitters, hold the signal on the cable bridge and face the Heron on the terrace."
 SIDE_FORGE,Passagem da Forja,Forge Passage
-SIDE_FORGE_BRIEF,Atravesse a patrulha. A Forja guarda a última passagem.,Cross the patrol. The Forge guards the last passage.
+SIDE_FORGE_BRIEF,"Cruze as plataformas partidas, puxe as alavancas que esfriam o canal, limpe o pátio e enfrente a Forja na câmara.","Cross the broken platforms, pull the levers that cool the channel, clear the yard and face the Forge in its chamber."
 SIDE_CHARACTER,Lutador · {name},Fighter · {name}
 SIDE_COLOR,Cor da lâmina · {name},Blade tint · {name}
 SIDE_COLOR_DEFAULT,Padrão,Default
@@ -83,6 +83,10 @@ SIDE_REFINERY_HANGAR,Limpe o hangar,Clear the hangar
 SIDE_REFINERY_GATE,Saia antes que a comporta feche,Get out before the gate closes
 SIDE_CROSSFIRE_GENERATORS,Destrua os dois geradores,Destroy both generators
 SIDE_CROSSFIRE_CELLS,Abra as celas dos mineiros,Open the miners' cells
+SIDE_ROOFTOPS_EMITTERS,Destrua os três emissores,Destroy the three emitters
+SIDE_ROOFTOPS_CONSOLE,Segure o console de sinal,Hold the signal console
+SIDE_FORGE_LEVERS,Puxe as duas alavancas do canal,Pull both channel levers
+SIDE_FORGE_YARD,Limpe o pátio,Clear the yard
 CUTSCENE_NEXT,Avançar,Next
 CUTSCENE_SKIP,Segure para pular,Hold to skip
 CUTSCENE_TEST_1,Uma cena de teste com camadas geradas por código.,A test scene with layers drawn by code.

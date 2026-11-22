@@ -1265,3 +1265,18 @@ Capturas das fases: `build/inspect/87/<caçada>_<720|1080>/`. As caçadas entram
 | 80.2 | A última dança (Garça, Floresta Lumínica) | Fases a 60% e 30%; Repulsão e Arremesso; vencer em até 120 s |
 | 80.3 | Menu Caçada a chefes | As duas não aparecem no menu avulso |
 
+## 81. Telhados Suspensos e Passagem da Forja longos (AT-83, 28/11/2026)
+
+Capturas por seção: `build/inspect/83/`. Duração estimada de uma primeira jogada: Telhados de 5 a 7 min, Forja de 3,6 a 4,9 min (piloto × 3,5–4,5).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 81.1 | Telhados, subida, com um lutador sem pulo na parede (Guardião) | Cada parede tem um degrau tracejado ao pé; dá para subir sem o traço |
+| 81.2 | Telhados, antenas | Cartão "Destrua os três emissores"; cada emissor aguenta vários golpes |
+| 81.3 | Telhados, ponte de cabos | Cartão "Segure o console de sinal" com barra; o tempo só corre dentro da zona; entram três grupos aos 0, 9 e 18 s |
+| 81.4 | Telhados, cápsula da ponte | Descer pela ponte tracejada leva à cápsula embaixo; dá para voltar pulando |
+| 81.5 | Telhados, terraço | A Garça luta com a IA do duelo; a seção fecha e a câmera enquadra |
+| 81.6 | Forja, plataformas partidas | Cair no magma tira vida e devolve ao checkpoint, sem morte direta |
+| 81.7 | Forja, fundição | A segunda alavanca forma a ponte sobre o canal |
+| 81.8 | Forja, pátio | A seção fecha; nenhum inimigo sai do pátio; depois do primeiro grupo entram dois de lâmina e um atirador |
+| 81.9 | Forja, câmara | A Forja luta com a IA do duelo; vencer abre a saída |

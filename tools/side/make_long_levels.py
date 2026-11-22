@@ -1,4 +1,4 @@
-"""Long platform levels (AT-82): writes data/side/levels/<id>.tres from the approved sheets in content/SIDE_ACTION.md."""
+"""Long platform levels (AT-82, AT-83): writes data/side/levels/<id>.tres from the approved sheets in content/SIDE_ACTION.md."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,8 +19,15 @@ ENEMY_KINDS = {
 }
 
 
+BOSSES = {"boss_corsair": ("corsair", 0.7), "boss_heron": ("heron", 0.67), "boss_forge": ("forge", 0.86)}
+
+
 def ground(x0, x1):
     return (x0, -GROUND, x1 - x0, GROUND)
+
+
+def block(x0, x1, top):
+    return (x0, -GROUND, x1 - x0, top + GROUND)
 
 
 def ledge(x0, width, top):
@@ -64,7 +71,7 @@ MINE = dict(
     platforms=[(-1600.0, -42.0, 7400.0, 42.0)],
     one_way=[ledge(-1030, 310, 105), ledge(-250, 210, 120), ledge(700, 260, 129), ledge(1850, 220, 110), ledge(2300, 200, 150), ledge(3700, 220, 145), ledge(4100, 160, 110)],
     checkpoints=[(40.0, 0.0), (1540.0, 0.0), (2940.0, 0.0), (4340.0, 0.0)],
-    boss_difficulty=True,
+    boss_difficulty="hard",
     sections=[
         dict(id="rails", start=-1.0e9, loot=(-880.0, 105.0), cue=1),
         dict(id="generators", start=0.0, kind=3, title="SIDE_CROSSFIRE_GENERATORS", loot=(830.0, 129.0), cue=1),
@@ -89,6 +96,69 @@ MINE = dict(
 )
 
 
+ROOFTOPS = dict(
+    file="suspended_rooftops", id="side_rooftops", title="SIDE_ROOFTOPS", briefing="SIDE_ROOFTOPS_BRIEF", arena="neon_rooftop",
+    surface=2, loot_color="Color(0.49, 1, 0.78, 1)", start=(-1580.0, 0.0), bounds=(-1750.0, -255.0, 7800.0, 1100.0),
+    exit=(5840.0, -8.0, 108.0, 120.0), needs_clear=False, boss_difficulty="normal",
+    platforms=[ground(-1750, -850), block(-850, -510, 85), block(-510, -148, 158), block(-148, 242, 232), block(242, 512, 143),
+               ground(512, 2900), ground(3010, 3600), ground(3850, 6050)],
+    one_way=[ledge(-930, 80, 45), ledge(-590, 80, 122), ledge(-228, 80, 196), ledge(-653, 125, 219),
+             ledge(1500, 200, 120), ledge(2050, 220, 125), (3600.0, -15.0, 250.0, 15.0), ledge(3650, 150, -90)],
+    checkpoints=[(1040.0, 0.0), (3060.0, 0.0), (4740.0, 0.0)],
+    sections=[
+        dict(id="climb", start=-1.0e9, loot=(-590.0, 219.0), cue=0),
+        dict(id="antennas", start=1000.0, kind=3, title="SIDE_ROOFTOPS_EMITTERS", loot=(1905.0, 0.0), cue=1),
+        dict(id="cable_bridge", start=3000.0, kind=5, title="SIDE_ROOFTOPS_CONSOLE", area=(4250.0, -20.0, 440.0, 220.0), seconds=30.0,
+             waves=[0.0, 9.0, 18.0], loot=(3725.0, -90.0), cue=2),
+        dict(id="terrace", start=4700.0, kind=7, arena=(4800.0, -35.0, 1000.0, 420.0), cue=3),
+    ],
+    devices=[
+        dict(kind=2, section=1, rect=(1300.0, 0.0, 40.0, 90.0), health=40.0),
+        dict(kind=2, section=1, rect=(1850.0, 0.0, 40.0, 90.0), health=40.0),
+        dict(kind=2, section=1, rect=(2450.0, 0.0, 40.0, 90.0), health=40.0),
+    ],
+    enemies=[
+        ("boss_heron", 3, 5300.0, 0.0),
+        ("shield", 0, 50.0, 232.0), ("heavy", 0, 347.0, 143.0),
+        ("acrobat", 1, 1700.0, 0.0, 0, dict(jump_points=[(1600.0, 120.0), (2160.0, 125.0), (1400.0, 0.0)])),
+        ("shooter", 1, 2650.0, 0.0), ("blade", 1, 2250.0, 0.0),
+        ("acrobat", 2, 4050.0, 0.0, 1, dict(jump_points=[(4100.0, 0.0), (4500.0, 0.0), (3950.0, 0.0)])),
+        ("shooter", 2, 3950.0, 0.0, 2), ("blade", 2, 4650.0, 0.0, 2),
+        ("shield", 2, 4600.0, 0.0, 3), ("adept", 2, 3900.0, 0.0, 3),
+    ],
+)
+
+FORGE = dict(
+    file="forge_passage", id="side_forge", title="SIDE_FORGE", briefing="SIDE_FORGE_BRIEF", arena="magma_forge",
+    surface=3, loot_color="Color(1, 0.57, 0.29, 1)", start=(-1630.0, 0.0), bounds=(-1800.0, -255.0, 8250.0, 1100.0),
+    exit=(6240.0, -8.0, 108.0, 120.0), needs_clear=False, boss_difficulty="hard",
+    platforms=[ground(-1800, -1000), ground(-890, -300), ground(-190, 1650), ground(1800, 6450),
+               block(2200, 2300, 90), block(2750, 2850, 90)],
+    one_way=[ledge(-1250, 150, 110), ledge(-650, 140, 100), ledge(1390, 120, 125), ledge(2140, 60, 45), ledge(2690, 60, 45)],
+    checkpoints=[(690.0, 0.0), (1840.0, 0.0), (3540.0, 0.0), (5040.0, 0.0)],
+    sections=[
+        dict(id="broken_platforms", start=-1.0e9, loot=(-1175.0, 0.0), cue=0),
+        dict(id="foundry", start=650.0, kind=2, title="SIDE_FORGE_LEVERS", loot=(1450.0, 125.0), cue=1),
+        dict(id="presses", start=1800.0, loot=(2525.0, 0.0), cue=1),
+        dict(id="yard", start=3500.0, kind=1, arena=(3600.0, -35.0, 1300.0, 420.0), title="SIDE_FORGE_YARD", loot=(4850.0, 0.0), cue=2),
+        dict(id="forge_chamber", start=5000.0, kind=7, arena=(5100.0, -35.0, 1100.0, 420.0), cue=3),
+    ],
+    devices=[
+        dict(kind=0, section=1, rect=(900.0, 0.0, 30.0, 80.0)),
+        dict(kind=0, section=1, rect=(1450.0, 0.0, 30.0, 80.0), opens=[2]),
+        dict(kind=5, section=1, rect=(1650.0, -35.0, 150.0, 35.0)),
+    ],
+    enemies=[
+        ("boss_forge", 4, 5650.0, 0.0),
+        ("blade", 0, -600.0, 0.0), ("shooter", 0, 200.0, 0.0), ("blade", 0, 450.0, 0.0),
+        ("heavy", 1, 1200.0, 0.0), ("grenadier", 1, 1550.0, 0.0),
+        ("acrobat", 2, 2500.0, 0.0, 0, dict(jump_points=[(2250.0, 90.0), (2800.0, 90.0), (2525.0, 0.0)])), ("blade", 2, 2600.0, 0.0), ("blade", 2, 3100.0, 0.0),
+        ("shield", 3, 4000.0, 0.0), ("heavy", 3, 4400.0, 0.0), ("adept", 3, 4700.0, 0.0),
+        ("blade", 3, 3750.0, 0.0, 1), ("blade", 3, 4750.0, 0.0, 1), ("shooter", 3, 4300.0, 0.0, 1),
+    ],
+)
+
+
 def vec(values):
     return ", ".join(f"{v:g}" for v in values)
 
@@ -98,7 +168,7 @@ def rect(values):
 
 
 def write(level):
-    characters = sorted({ENEMY_KINDS[e[0]]["character"] if e[0] in ENEMY_KINDS else "corsair" for e in level["enemies"]})
+    characters = sorted({ENEMY_KINDS[e[0]]["character"] if e[0] in ENEMY_KINDS else BOSSES[e[0]][0] for e in level["enemies"]})
     out = ['[gd_resource type="Resource" script_class="SideLevelData" format=3]', "",
            '[ext_resource type="Script" path="res://data/side/side_level_data.gd" id="level"]',
            '[ext_resource type="Script" path="res://data/side/side_enemy_data.gd" id="enemy"]',
@@ -111,14 +181,16 @@ def write(level):
     out.append('[ext_resource type="Resource" path="res://data/powers/pull.tres" id="pull"]')
     out.append('[ext_resource type="Script" path="res://data/powers/power_data.gd" id="power_type"]')
     if level.get("boss_difficulty"):
-        out.append('[ext_resource type="Resource" path="res://data/balance/ai/difficulty_hard.tres" id="difficulty"]')
+        out.append(f'[ext_resource type="Resource" path="res://data/balance/ai/difficulty_{level["boss_difficulty"]}.tres" id="difficulty"]')
     out.append("")
     for index, entry in enumerate(level["enemies"]):
         kind, section, x, y = entry[:4]
         wave = entry[4] if len(entry) > 4 else 0
+        extra = entry[5] if len(entry) > 5 else {}
         out += [f'[sub_resource type="Resource" id="enemy_{index}"]', 'script = ExtResource("enemy")']
-        if kind == "boss_corsair":
-            out += ['character = ExtResource("corsair")', "tactic = 5", "outfit_index = 0", "armored = false", "health_ratio = 0.7"]
+        if kind in BOSSES:
+            name, health = BOSSES[kind]
+            out += [f'character = ExtResource("{name}")', "tactic = 5", "outfit_index = 0", "armored = false", f"health_ratio = {health}"]
         else:
             data = ENEMY_KINDS[kind]
             out += [f'character = ExtResource("{data["character"]}")', f'tactic = {data["tactic"]}', f'outfit_index = {data["outfit_index"]}',
@@ -128,6 +200,8 @@ def write(level):
                     out.append(f"{key} = {data[key]:g}" if key != "health_ratio" else f"{key} = {data[key]}")
             if kind == "adept":
                 out.append('powers = Array[ExtResource("power_type")]([ExtResource("pull")])')
+            if extra.get("jump_points"):
+                out.append("jump_points = PackedVector2Array(" + ", ".join(vec(p) for p in extra["jump_points"]) + ")")
         out += [f"spawn = Vector2({x:g}, {y:g})", "facing = -1", f"section = {section}", f"wave = {wave}", ""]
     for index, data in enumerate(level["sections"]):
         if "kind" in data:
@@ -138,6 +212,8 @@ def write(level):
                 out.append(f'area = {rect(data["area"])}')
             if "seconds" in data:
                 out.append(f'seconds = {data["seconds"]:g}')
+            if "waves" in data:
+                out.append("wave_seconds = PackedFloat32Array(" + vec(data["waves"]) + ")")
             out.append("")
         out += [f'[sub_resource type="Resource" id="section_{index}"]', 'script = ExtResource("section_type")', f'id = &"{data["id"]}"',
                 f'start_x = {data["start"]:g}' if data["start"] > -1.0e8 else "start_x = -1e+09"]
@@ -170,7 +246,7 @@ def write(level):
 
 
 def main():
-    for level in (REFINERY, MINE):
+    for level in (REFINERY, MINE, ROOFTOPS, FORGE):
         write(level)
         print(f'{level["file"]}: {len(level["sections"])} seções, {len(level["enemies"])} inimigos, {len(level["devices"])} dispositivos')
 

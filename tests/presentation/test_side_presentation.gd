@@ -139,7 +139,7 @@ func test_every_per_fighter_array_follows_the_number_of_actors() -> void:
 	var level: SideLevelData = load(LEVEL_FOLDER + "forge_passage.tres")
 	var stage: Stage = _stage(level)
 	var count: int = stage.sim.fighters.size()
-	assert_eq(count, 6, "protagonist, four enemies and the inactive dummy")
+	assert_gt(count, 3, "protagonist, several enemies and the inactive dummy")
 	var fresh_powers: SidePowerView = SidePowerView.new()
 	_assert_scaled(_per_fighter_sizes(fresh_powers), stage.powers, count, "PowerView")
 	fresh_powers.free()

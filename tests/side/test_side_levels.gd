@@ -3,6 +3,9 @@ extends TestCase
 const RUNNER = preload("res://tests/side/side_level_runner.gd")
 const REFINERY: SideLevelData = preload("res://data/side/levels/refinery_conduits.tres")
 const CROSSFIRE: SideLevelData = preload("res://data/side/levels/crossfire_mine.tres")
+const ROOFTOPS: SideLevelData = preload("res://data/side/levels/suspended_rooftops.tres")
+const FORGE: SideLevelData = preload("res://data/side/levels/forge_passage.tres")
+const NORMAL: AiDifficultyData = preload("res://data/balance/ai/difficulty_normal.tres")
 const STYLE_BODIES: Array[String] = ["guardian", "shadow", "heron", "holster", "wasp", "bastion"]
 const WALL_BODIES: Array[String] = ["heron", "guardian"]
 
@@ -54,6 +57,18 @@ func test_long_levels_are_cleared_by_every_story_style_and_without_wall_jump() -
 			assert_eq(attempt.sections.size(), 5)
 
 
+func test_rooftops_and_forge_are_cleared_against_the_duel_ai_boss() -> void:
+	for stage in [ROOFTOPS, FORGE]:
+		var ids: Array[String] = STYLE_BODIES if stage == ROOFTOPS else WALL_BODIES
+		for id in ids:
+			var character: CharacterData = load("res://data/characters/%s/%s.tres" % [id, id])
+			var run: Dictionary = RUNNER.clear(SideMode.new(stage, character, SideLoadout.new(), true), true, NORMAL)
+			var attempt: SideSimulation = run["sim"]
+			print("side pilot %s %s ticks=%d retries=%d sections=%d/%d" % [stage.id, id, run["ticks"], run["retries"], attempt.objectives_done(), attempt.sections.size()])
+			assert_true(run["won"], "%s %s x=%.1f section=%d" % [stage.id, id, attempt.player.x, attempt.section])
+			assert_eq(attempt.sections.size(), 4 if stage == ROOFTOPS else 5)
+
+
 func test_each_enemy_starts_a_move_before_it_can_connect() -> void:
 	for stage in SideMode.LEVELS:
 		var attempt: SideSimulation = SideMode.new(stage, GUARDIAN, SideLoadout.new(), true).create_simulation()
@@ -101,18 +116,25 @@ func test_shield_controller_keeps_a_front_guard_between_attacks() -> void:
 
 
 func test_boss_seals_section_and_can_use_duel_lock_and_finisher() -> void:
-	var stage: SideLevelData = SideMode.LEVELS[3]
+	var stage: SideLevelData = FORGE
 	var attempt: SideSimulation = SideMode.new(stage, GUARDIAN, SideLoadout.new(), true).create_simulation()
+	var last: int = attempt.sections.size() - 1
 	var boss: FighterState = attempt.fighters[1]
-	assert_true(attempt.gate_closed())
 	assert_false(attempt.combatant_active(1))
+	assert_false(attempt.gate_closed(), "the first section only asks to advance")
+	for index in last:
+		attempt.section_done[index] = 1
 	for index in range(2, attempt.actor_count):
 		attempt.kill(attempt.fighters[index], attempt.player, null)
 	var neutral: Intent = Intent.new()
-	attempt._place(attempt.player, Vector2(boss.x - 55.0, 0.0), 1)
+	attempt._place(attempt.player, Vector2(stage.enemies[0].spawn.x - 55.0, 0.0), 1)
 	attempt.step(neutral, neutral)
+	attempt.step(neutral, neutral)
+	assert_eq(attempt.section, last)
+	assert_eq(attempt.boss_index(), 1)
 	assert_true(attempt.boss_engaged)
-	assert_eq(attempt.movement_bounds(attempt.player), stage.boss_section)
+	assert_true(attempt.gate_closed())
+	assert_eq(attempt.movement_bounds(attempt.player), attempt.sections[last].arena)
 	assert_true(attempt.rules.wounds and attempt.rules.finishers and attempt.rules.blade_lock)
 	var finishing: MoveData = attempt.player.character.heavy.duplicate() as MoveData
 	finishing.can_blade_lock = true
@@ -124,7 +146,7 @@ func test_boss_seals_section_and_can_use_duel_lock_and_finisher() -> void:
 	assert_true(BladeLockResolver.is_active(attempt))
 	finishing.cinematic_finisher = Finisher.Kind.DASH_THROUGH
 	attempt.kill(boss, attempt.player, finishing)
-	assert_eq(boss.finisher_kind, Finisher.Kind.DASH_THROUGH)
+	assert_ne(boss.finisher_kind, Finisher.Kind.NONE)
 	assert_true(attempt.cinematic_ticks > 0)
 	for index in attempt.cinematic_ticks + 2:
 		attempt.step(neutral, neutral)

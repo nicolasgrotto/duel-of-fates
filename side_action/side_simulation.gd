@@ -393,6 +393,9 @@ func movement_bounds(fighter: FighterState) -> Rect2:
 	var bounds: Rect2 = level.world_bounds
 	if fighter == player:
 		bounds = _section_bounds(bounds)
+	elif _held_by_arena(fighter):
+		var arena: Rect2 = sections[section].arena
+		bounds = Rect2(arena.position.x, bounds.position.y, arena.size.x, bounds.size.y)
 	var area: Rect2 = boss_area()
 	var boss: int = boss_index()
 	if not area.has_area() or (fighter != player and fighter.index != boss):
@@ -402,6 +405,14 @@ func movement_bounds(fighter: FighterState) -> Rect2:
 	if fighter == player and _besides_boss_alive():
 		bounds.size.x = minf(bounds.end.x, area.position.x) - bounds.position.x
 	return bounds
+
+
+func _held_by_arena(fighter: FighterState) -> bool:
+	var data: SideSectionData = sections[section]
+	if fighter.index >= actor_count or not data.arena.has_area() or not _gating(section) or data.objective.kind == SideObjectiveData.Kind.BOSS:
+		return false
+	var holder: int = slot_enemy[fighter.index]
+	return holder != NO_ENEMY and level.enemies[holder].section == section
 
 
 func _section_bounds(bounds: Rect2) -> Rect2:

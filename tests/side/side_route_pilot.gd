@@ -51,6 +51,8 @@ func _work_objective(sim: SideSimulation, intent: Intent) -> bool:
 	var objective: SideSimulation.SideObjectiveData = sim.current_objective()
 	if objective == null or sim.section_done[sim.section] == 1:
 		return false
+	if objective.kind == SideSimulation.SideObjectiveData.Kind.HOLD:
+		return _hold(sim, intent, objective.area)
 	var kinds: Array[int] = objective.device_kinds()
 	if kinds.is_empty():
 		return false
@@ -77,6 +79,16 @@ func _work_objective(sim: SideSimulation, intent: Intent) -> bool:
 	if player.is_free():
 		intent.press(Intent.Command.LIGHT)
 		attacks += 1
+	return true
+
+
+func _hold(sim: SideSimulation, intent: Intent, area: Rect2) -> bool:
+	var player: FighterState = sim.player
+	var dx: float = area.get_center().x - player.x
+	intent.move_x = int(signf(dx)) if absf(dx) > area.size.x * 0.25 else 0
+	if intent.move_x != 0 and player.on_ground and _at_edge_or_wall(sim, intent.move_x):
+		intent.press(Intent.Command.JUMP)
+		jumps += 1
 	return true
 
 

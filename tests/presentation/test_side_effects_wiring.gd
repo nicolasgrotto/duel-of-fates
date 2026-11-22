@@ -61,9 +61,13 @@ func _crowded_level() -> SideLevelData:
 			pool.append(enemy)
 	level.enemies.clear()
 	level.boss_section = Rect2()
+	level.sections.clear()
+	level.devices.clear()
 	for index in CROWD - 1:
 		var enemy: SideEnemyData = pool[index % pool.size()].duplicate() as SideEnemyData
 		enemy.spawn = Vector2(FORGE.start_position.x + 150.0 + 90.0 * index, 0.0)
+		enemy.section = 0
+		enemy.wave = 0
 		level.enemies.append(enemy)
 	return level
 

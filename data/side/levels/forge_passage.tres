@@ -1,76 +1,351 @@
-[gd_resource type="Resource" script_class="SideLevelData" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="SideLevelData" format=3]
 
 [ext_resource type="Script" path="res://data/side/side_level_data.gd" id="level"]
 [ext_resource type="Script" path="res://data/side/side_enemy_data.gd" id="enemy"]
+[ext_resource type="Script" path="res://data/side/side_section_data.gd" id="section_type"]
+[ext_resource type="Script" path="res://data/side/side_objective_data.gd" id="objective_type"]
+[ext_resource type="Script" path="res://data/side/side_device_data.gd" id="device_type"]
 [ext_resource type="Resource" path="res://data/arenas/magma_forge.tres" id="arena"]
+[ext_resource type="Resource" path="res://data/characters/bastion/bastion.tres" id="bastion"]
+[ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="corsair"]
+[ext_resource type="Resource" path="res://data/characters/echo/echo.tres" id="echo"]
+[ext_resource type="Resource" path="res://data/characters/ember/ember.tres" id="ember"]
 [ext_resource type="Resource" path="res://data/characters/forge/forge.tres" id="forge"]
 [ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="guardian"]
-[ext_resource type="Resource" path="res://data/characters/corsair/corsair.tres" id="corsair"]
+[ext_resource type="Resource" path="res://data/characters/wasp/wasp.tres" id="wasp"]
+[ext_resource type="Resource" path="res://data/powers/pull.tres" id="pull"]
+[ext_resource type="Script" path="res://data/powers/power_data.gd" id="power_type"]
 [ext_resource type="Resource" path="res://data/balance/ai/difficulty_hard.tres" id="difficulty"]
-[ext_resource type="Script" path="res://data/side/side_section_data.gd" id="section_type"]
 
-[sub_resource type="Resource" id="position_0"]
+[sub_resource type="Resource" id="enemy_0"]
 script = ExtResource("enemy")
 character = ExtResource("forge")
 tactic = 5
-spawn = Vector2(1110, 0)
-facing = -1
 outfit_index = 0
 armored = false
 health_ratio = 0.86
-attack_range = 0.0
-sight_range = 0.0
-vertical_range = 0.0
-attack_interval = 0
+spawn = Vector2(5650, 0)
+facing = -1
+section = 4
+wave = 0
 
-[sub_resource type="Resource" id="position_1"]
+[sub_resource type="Resource" id="enemy_1"]
 script = ExtResource("enemy")
 character = ExtResource("guardian")
 tactic = 0
-spawn = Vector2(-590, 0)
-facing = -1
 outfit_index = 1
 armored = true
 health_ratio = 0.17
-attack_range = 87.0
-sight_range = 410.0
-vertical_range = 105.0
+attack_range = 87
+sight_range = 410
+vertical_range = 105
 attack_interval = 1.35
-patrol_range = 120.0
+patrol_range = 120
+spawn = Vector2(-600, 0)
+facing = -1
+section = 0
+wave = 0
 
-[sub_resource type="Resource" id="position_2"]
+[sub_resource type="Resource" id="enemy_2"]
 script = ExtResource("enemy")
 character = ExtResource("corsair")
 tactic = 1
-spawn = Vector2(-248, 0)
-facing = -1
 outfit_index = 1
 armored = true
 health_ratio = 0.26
-attack_range = 510.0
-sight_range = 535.0
-vertical_range = 83.0
+attack_range = 510
+sight_range = 535
+vertical_range = 83
 attack_interval = 1.8
-retreat_range = 200.0
+retreat_range = 200
+spawn = Vector2(200, 0)
+facing = -1
+section = 0
+wave = 0
 
-[sub_resource type="Resource" id="position_3"]
+[sub_resource type="Resource" id="enemy_3"]
+script = ExtResource("enemy")
+character = ExtResource("guardian")
+tactic = 0
+outfit_index = 1
+armored = true
+health_ratio = 0.17
+attack_range = 87
+sight_range = 410
+vertical_range = 105
+attack_interval = 1.35
+patrol_range = 120
+spawn = Vector2(450, 0)
+facing = -1
+section = 0
+wave = 0
+
+[sub_resource type="Resource" id="enemy_4"]
 script = ExtResource("enemy")
 character = ExtResource("forge")
 tactic = 4
-spawn = Vector2(257, 0)
-facing = -1
 outfit_index = 1
 armored = true
 health_ratio = 0.26
-attack_range = 112.0
-sight_range = 430.0
-vertical_range = 110.0
+attack_range = 112
+sight_range = 430
+vertical_range = 110
 attack_interval = 2.1
-patrol_range = 120.0
+patrol_range = 100
+spawn = Vector2(1200, 0)
+facing = -1
+section = 1
+wave = 0
+
+[sub_resource type="Resource" id="enemy_5"]
+script = ExtResource("enemy")
+character = ExtResource("ember")
+tactic = 7
+outfit_index = 1
+armored = true
+health_ratio = 0.22
+attack_range = 460
+sight_range = 520
+vertical_range = 160
+attack_interval = 2.6
+retreat_range = 150
+spawn = Vector2(1550, 0)
+facing = -1
+section = 1
+wave = 0
+
+[sub_resource type="Resource" id="enemy_6"]
+script = ExtResource("enemy")
+character = ExtResource("wasp")
+tactic = 8
+outfit_index = 1
+armored = true
+health_ratio = 0.2
+attack_range = 90
+sight_range = 480
+vertical_range = 200
+attack_interval = 1.6
+jump_points = PackedVector2Array(2250, 90, 2800, 90, 2525, 0)
+spawn = Vector2(2500, 0)
+facing = -1
+section = 2
+wave = 0
+
+[sub_resource type="Resource" id="enemy_7"]
+script = ExtResource("enemy")
+character = ExtResource("guardian")
+tactic = 0
+outfit_index = 1
+armored = true
+health_ratio = 0.17
+attack_range = 87
+sight_range = 410
+vertical_range = 105
+attack_interval = 1.35
+patrol_range = 120
+spawn = Vector2(2600, 0)
+facing = -1
+section = 2
+wave = 0
+
+[sub_resource type="Resource" id="enemy_8"]
+script = ExtResource("enemy")
+character = ExtResource("guardian")
+tactic = 0
+outfit_index = 1
+armored = true
+health_ratio = 0.17
+attack_range = 87
+sight_range = 410
+vertical_range = 105
+attack_interval = 1.35
+patrol_range = 120
+spawn = Vector2(3100, 0)
+facing = -1
+section = 2
+wave = 0
+
+[sub_resource type="Resource" id="enemy_9"]
+script = ExtResource("enemy")
+character = ExtResource("bastion")
+tactic = 2
+outfit_index = 2
+armored = true
+health_ratio = 0.24
+attack_range = 98
+sight_range = 380
+vertical_range = 135
+attack_interval = 2.7
+patrol_range = 100
+spawn = Vector2(4000, 0)
+facing = -1
+section = 3
+wave = 0
+
+[sub_resource type="Resource" id="enemy_10"]
+script = ExtResource("enemy")
+character = ExtResource("forge")
+tactic = 4
+outfit_index = 1
+armored = true
+health_ratio = 0.26
+attack_range = 112
+sight_range = 430
+vertical_range = 110
+attack_interval = 2.1
+patrol_range = 100
+spawn = Vector2(4400, 0)
+facing = -1
+section = 3
+wave = 0
+
+[sub_resource type="Resource" id="enemy_11"]
+script = ExtResource("enemy")
+character = ExtResource("echo")
+tactic = 9
+outfit_index = 1
+armored = true
+health_ratio = 0.22
+attack_range = 380
+sight_range = 460
+vertical_range = 140
+attack_interval = 3
+retreat_range = 160
+powers = Array[ExtResource("power_type")]([ExtResource("pull")])
+spawn = Vector2(4700, 0)
+facing = -1
+section = 3
+wave = 0
+
+[sub_resource type="Resource" id="enemy_12"]
+script = ExtResource("enemy")
+character = ExtResource("guardian")
+tactic = 0
+outfit_index = 1
+armored = true
+health_ratio = 0.17
+attack_range = 87
+sight_range = 410
+vertical_range = 105
+attack_interval = 1.35
+patrol_range = 120
+spawn = Vector2(3750, 0)
+facing = -1
+section = 3
+wave = 1
+
+[sub_resource type="Resource" id="enemy_13"]
+script = ExtResource("enemy")
+character = ExtResource("guardian")
+tactic = 0
+outfit_index = 1
+armored = true
+health_ratio = 0.17
+attack_range = 87
+sight_range = 410
+vertical_range = 105
+attack_interval = 1.35
+patrol_range = 120
+spawn = Vector2(4750, 0)
+facing = -1
+section = 3
+wave = 1
+
+[sub_resource type="Resource" id="enemy_14"]
+script = ExtResource("enemy")
+character = ExtResource("corsair")
+tactic = 1
+outfit_index = 1
+armored = true
+health_ratio = 0.26
+attack_range = 510
+sight_range = 535
+vertical_range = 83
+attack_interval = 1.8
+retreat_range = 200
+spawn = Vector2(4300, 0)
+facing = -1
+section = 3
+wave = 1
 
 [sub_resource type="Resource" id="section_0"]
 script = ExtResource("section_type")
-id = &"main"
+id = &"broken_platforms"
+start_x = -1e+09
+loot_position = Vector2(-1175, 0)
+has_loot = true
+music_cue = 0
+
+[sub_resource type="Resource" id="objective_1"]
+script = ExtResource("objective_type")
+kind = 2
+title_key = "SIDE_FORGE_LEVERS"
+
+[sub_resource type="Resource" id="section_1"]
+script = ExtResource("section_type")
+id = &"foundry"
+start_x = 650
+objective = SubResource("objective_1")
+loot_position = Vector2(1450, 125)
+has_loot = true
+music_cue = 1
+
+[sub_resource type="Resource" id="section_2"]
+script = ExtResource("section_type")
+id = &"presses"
+start_x = 1800
+loot_position = Vector2(2525, 0)
+has_loot = true
+music_cue = 1
+
+[sub_resource type="Resource" id="objective_3"]
+script = ExtResource("objective_type")
+kind = 1
+title_key = "SIDE_FORGE_YARD"
+
+[sub_resource type="Resource" id="section_3"]
+script = ExtResource("section_type")
+id = &"yard"
+start_x = 3500
+objective = SubResource("objective_3")
+arena = Rect2(3600, -35, 1300, 420)
+loot_position = Vector2(4850, 0)
+has_loot = true
+music_cue = 2
+
+[sub_resource type="Resource" id="objective_4"]
+script = ExtResource("objective_type")
+kind = 7
+
+[sub_resource type="Resource" id="section_4"]
+script = ExtResource("section_type")
+id = &"forge_chamber"
+start_x = 5000
+objective = SubResource("objective_4")
+arena = Rect2(5100, -35, 1100, 420)
+music_cue = 3
+
+[sub_resource type="Resource" id="device_0"]
+script = ExtResource("device_type")
+kind = 0
+section = 1
+rect = Rect2(900, 0, 30, 80)
+health = 0
+
+[sub_resource type="Resource" id="device_1"]
+script = ExtResource("device_type")
+kind = 0
+section = 1
+rect = Rect2(1450, 0, 30, 80)
+health = 0
+opens = PackedInt32Array(2)
+
+[sub_resource type="Resource" id="device_2"]
+script = ExtResource("device_type")
+kind = 5
+section = 1
+rect = Rect2(1650, -35, 150, 35)
+health = 0
 
 [resource]
 script = ExtResource("level")
@@ -79,15 +354,16 @@ title_key = &"SIDE_FORGE"
 briefing_key = &"SIDE_FORGE_BRIEF"
 arena = ExtResource("arena")
 start_position = Vector2(-1630, 0)
-world_bounds = Rect2(-1800, -255, 3600, 1100)
-platforms = Array[Rect2]([Rect2(-1800, -48, 960, 48), Rect2(-715, -48, 2515, 48)])
-one_way_platforms = Array[Rect2]([Rect2(-1290, 101, 265, 15), Rect2(-519, 114, 275, 15), Rect2(-64, 145, 205, 15)])
-checkpoints = PackedVector2Array(-681, 0, 544, 0)
-enemies = Array[ExtResource("enemy")]([SubResource("position_0"), SubResource("position_1"), SubResource("position_2"), SubResource("position_3")])
-exit_area = Rect2(1630, -8, 108, 120)
+start_facing = 1
+world_bounds = Rect2(-1800, -255, 8250, 1100)
+platforms = Array[Rect2]([Rect2(-1800, -35, 800, 35), Rect2(-890, -35, 590, 35), Rect2(-190, -35, 1840, 35), Rect2(1800, -35, 4650, 35), Rect2(2200, -35, 100, 125), Rect2(2750, -35, 100, 125)])
+one_way_platforms = Array[Rect2]([Rect2(-1250, 95, 150, 15), Rect2(-650, 85, 140, 15), Rect2(1390, 110, 120, 15), Rect2(2140, 30, 60, 15), Rect2(2690, 30, 60, 15)])
+checkpoints = PackedVector2Array(690, 0, 1840, 0, 3540, 0, 5040, 0)
+enemies = Array[ExtResource("enemy")]([SubResource("enemy_0"), SubResource("enemy_1"), SubResource("enemy_2"), SubResource("enemy_3"), SubResource("enemy_4"), SubResource("enemy_5"), SubResource("enemy_6"), SubResource("enemy_7"), SubResource("enemy_8"), SubResource("enemy_9"), SubResource("enemy_10"), SubResource("enemy_11"), SubResource("enemy_12"), SubResource("enemy_13"), SubResource("enemy_14")])
+exit_area = Rect2(6240, -8, 108, 120)
+needs_clear = false
 surface_index = 3
-loot_position = Vector2(40, 160)
 loot_color = Color(1, 0.57, 0.29, 1)
-boss_section = Rect2(612, 0, 887, 420)
+sections = Array[ExtResource("section_type")]([SubResource("section_0"), SubResource("section_1"), SubResource("section_2"), SubResource("section_3"), SubResource("section_4")])
+devices = Array[ExtResource("device_type")]([SubResource("device_0"), SubResource("device_1"), SubResource("device_2")])
 boss_difficulty = ExtResource("difficulty")
-sections = Array[ExtResource("section_type")]([SubResource("section_0")])
