@@ -1,6 +1,6 @@
 # Brief: pranchas da intro da Saga
 
-Herda [_style-base.md](_style-base.md) e [design/ART_DIRECTION.md](../../design/ART_DIRECTION.md). Roteiro aprovado no G-5: `content/SAGA.md`, "Intros por caminho" (AT-73). Sistema de cenas: AT-76 (`CutsceneData`, `CutscenePanel`, tela `cutscene`). Imagens: AT-77 (Codex), depois da aprovação deste brief.
+Herda [_style-base.md](_style-base.md) e [design/ART_DIRECTION.md](../../design/ART_DIRECTION.md). Roteiro aprovado no G-5: `content/SAGA.md`, "Intros por caminho" (AT-73). Sistema de cenas: AT-76 (`CutsceneData`, `CutscenePanel`, tela `cutscene`). Imagens: AT-77 (Codex). Brief aprovado pelo autor em 28/11/2026.
 
 > Antes de levar ao gerador, reescreva em inglês e descreva tudo como ficção científica sombria original. Nenhum nome do jogo no prompt.
 
@@ -47,16 +47,9 @@ Herda [_style-base.md](_style-base.md) e [design/ART_DIRECTION.md](../../design/
 
 As legendas, as durações (31 s por intro) e a música (`saga_intro_aurora`, `saga_intro_eclipse`) estão no roteiro e nos dados; nenhuma imagem leva texto.
 
-## Opcional: pranchas dos quatro finais (o autor decide)
+## Pranchas dos finais
 
-Uma prancha por final, nas mesmas regras e camadas, para a tela de final da Saga (que hoje mostra só texto, como a da História).
-
-| Final | Composição |
-| --- | --- |
-| O Anel em Guarda | Cavaleiros da Aurora em vigília num mirante do Anel; o protagonista de costas no primeiro posto |
-| O Anel Aberto | Cais do Anel aberto, equipes de manutenção e resgatados descarregando juntos; nenhum comando à vista |
-| O Selo do Eclipse | A Sombra Desperta diante do santuário selado; naves de refugiados partindo ao longe |
-| A Clareira Livre | Clareira com equipes trabalhando na linha civil; o protagonista de costas, lâmina apagada |
+Não entram (decisão do autor, 28/11/2026): a tela de final da Saga continua só com texto, como a da História.
 
 ## Cena de teste
 
