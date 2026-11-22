@@ -34,3 +34,14 @@ Capturas da tela real de cena em `build/at77_g7_capturas/{720,1080}/`, três pos
 Para reproduzir, use `python art/source/saga_intro/g7/reproduce.py <aurora|eclipse> <fundo.png> <meio.png> <frente.png> --out <pasta_nova>`. Os originais de cada caminho estão em `g7/sources/`.
 
 Recomendação para G-7: aprovar o formato de origem, a redução e a leitura da paralaxe nos dois pilotos. As dez pranchas restantes aguardam esse portão. A verificação de personagem e de emenda nas demais cenas fica para o lote e para a AT-93.
+
+## Conferência da condição do G-7 — 30/11/2026
+
+Formato de origem 1672 × 941, corte 1664 × 936 e camadas 704 × 396 na grade comum. A conversão reconstrói as bordas por região de cor. O filtro dá pesos às máscaras e reaplica a cor vencedora da paleta, com recuperação das estrelas no fundo e preservação do alpha do anel. A medida usa segmentos horizontais e verticais contínuos de transição RGBA, excluindo os que tocam a moldura. Reprova modo diferente de 1 px, P90 acima de 6 px, ou diferença de P90 acima de 3 px entre camadas. Os fundos antigos foram reprovados (P90 de 7 px).
+
+| Prancha | Modo fundo / meio / frente | P90 fundo / meio / frente | União de cores opacas |
+| --- | --- | --- | ---: |
+| Aurora 01 | 1 / 1 / 1 px | 3 / 5 / 6 px | 16 |
+| Eclipse 01 | 1 / 1 / 1 px | 3 / 4 / 5 px | 15 |
+
+As seis camadas corrigidas passaram. As 101 posições de câmera por caminho ficaram dentro das margens. Foram verificadas 12 capturas em `build/at77_grid_captures/{720,1080}/`; houve avisos de liberação de recursos da Godot ao encerrar. `test_cutscene` 5/5. Folhas e métricas em `art/source/saga_intro/g7/preview_grid/{aurora,eclipse}/`. A conferência do autor precede as outras dez pranchas, a leitura do elenco e a AT-93.

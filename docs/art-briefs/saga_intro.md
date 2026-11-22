@@ -6,12 +6,12 @@ Herda [_style-base.md](_style-base.md) e [design/ART_DIRECTION.md](../../design/
 
 ## Formato
 
-- Grade final de **640 × 360**, com margem para a câmera: cada camada é entregue em **704 × 396** (32 px de folga em x e 18 em y de cada lado), desenhada em **2816 × 1584** (4 px de fonte por pixel final) e reduzida pelo pipeline.
+- Grade final de **640 × 360**, com margem para a câmera: cada camada é entregue em **704 × 396** (32 px de folga em x e 18 em y de cada lado), a partir de uma fonte preservada de **1672 × 941**, conforme G-7 de 30/11/2026. Aplicar o mesmo corte central 16:9 (1664 × 936) e amostrar em 704 × 396.
 - Três camadas por prancha, cada uma num arquivo com fundo magenta #FF00FF puro (a camada de fundo é opaca, sem magenta):
   - **fundo** (céu, horizonte, estruturas distantes; paralaxe 0,2);
   - **meio** (arquitetura, multidão em silhueta; paralaxe 0,6);
   - **frente** (personagens e chão próximo; paralaxe 1,0).
-- Pixel art limpa, sem antisserrilhado, contorno tingido, sombreamento em três tons, paleta limitada por prancha (cerca de 16 cores).
+- Pixel art limpa, sem antisserrilhado, contorno tingido, sombreamento em três tons, paleta comum às três camadas, com até 16 cores opacas na união. O pixel de detalhe é de 1 célula em toda a grade. Reconstruir contornos que herdarem blocos maiores da fonte e medir os comprimentos dos degraus a cada camada. Nesta prova, o degrau dominante deve ser de 1 px, o percentil 90 deve ser de até 6 px e a diferença entre camadas no percentil 90 deve ser de até 3 px.
 - Arquivos: `art/source/saga_intro/<caminho>_<n>_<camada>.png` (`aurora_1_far.png`, `aurora_1_middle.png`, `aurora_1_front.png`…). Descartes e prompts em `art/source/saga_intro/prompts.md` e `_revisao.md`.
 
 ## Regras

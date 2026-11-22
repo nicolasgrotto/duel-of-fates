@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 SOURCE = (1672, 941)
@@ -14,6 +14,9 @@ VIEW = (640, 360)
 NEAREST = Image.Resampling.NEAREST
 MAGENTA = (255, 0, 255)
 DEPTH = (0.2, 0.6, 1.0)
+MAX_EDGE_P90 = 6
+MAX_EDGE_P90_SPREAD = 3
+MAX_PANEL_COLORS = 16
 LAYERS = ('far', 'middle', 'front')
 CAMERA_FROM = (-20, 0)
 CAMERA_TO = (20, -6)
@@ -89,6 +92,62 @@ def colors(path):
     return np.array([[int(code[i:i+2], 16) for i in (1, 3, 5)] for code in PALETTES[path]], dtype=np.int32)
 
 
+def opaque_colors(pixels):
+    return np.unique(pixels[pixels[..., 3] == 255, :3], axis=0)
+
+
+def redraw_regions(pixels, palette, radius):
+    planes = [np.all(pixels == color, axis=-1) for color in palette]
+    votes = [np.asarray(Image.fromarray(plane.astype(np.uint8) * 255)
+                        .filter(ImageFilter.GaussianBlur(radius))) for plane in planes]
+    return palette[np.argmax(votes, axis=0)]
+
+
+def rebuild_far(pixels, sky):
+    rebuilt = redraw_regions(pixels[..., :3], opaque_colors(pixels), 7)
+    foreground = np.any(pixels[..., :3] != sky, axis=-1)
+    solid_regions = Image.fromarray(foreground.astype(np.uint8) * 255)
+    solid_regions = solid_regions.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(29))
+    isolated_stars = foreground & (np.asarray(solid_regions) == 0)
+    rebuilt[isolated_stars] = pixels[isolated_stars, :3]
+    return rebuilt
+
+
+def edge_steps(pixels):
+    color_steps = (np.any(pixels[1:] != pixels[:-1], axis=-1),
+                   np.any(pixels[:, 1:] != pixels[:, :-1], axis=-1).T)
+    lengths = []
+    for edges in color_steps:
+        turns = np.diff(np.pad(edges.astype(np.int8), ((0, 0), (1, 1))), axis=1)
+        _, starts = np.where(turns == 1)
+        _, ends = np.where(turns == -1)
+        lengths.extend((ends - starts)[(starts > 0) & (ends < edges.shape[1])])
+    if not lengths:
+        raise ValueError('no measurable edge steps')
+    counts = np.bincount(lengths)
+    return {
+        'samples': len(lengths),
+        'mode_px': int(counts.argmax()),
+        'one_pixel_share': round(float(counts[1] / len(lengths)), 4),
+        'p90_px': int(np.percentile(lengths, 90, method='higher')),
+    }
+
+
+def verify_scale(layers):
+    steps = {name: edge_steps(np.asarray(image)) for name, image in zip(LAYERS, layers)}
+    coarse = [name for name, value in steps.items()
+              if value['mode_px'] != 1 or value['p90_px'] > MAX_EDGE_P90]
+    if coarse:
+        raise ValueError(f'edge scale outside limits: {coarse} ({steps})')
+    ninety = [metric['p90_px'] for metric in steps.values()]
+    if max(ninety) - min(ninety) > MAX_EDGE_P90_SPREAD:
+        raise ValueError(f'edge scale differs between layers: {steps}')
+    union = np.unique(np.concatenate([opaque_colors(np.asarray(image)) for image in layers]), axis=0)
+    if len(union) > MAX_PANEL_COLORS:
+        raise ValueError(f'{len(union)} opaque colors exceed {MAX_PANEL_COLORS}')
+    return {'layers': steps, 'p90_spread_px': max(ninety) - min(ninety), 'opaque_color_union': len(union)}
+
+
 def convert(file, path, layer):
     raw = Image.open(file).convert('RGB')
     if raw.size != SOURCE:
@@ -107,10 +166,17 @@ def convert(file, path, layer):
     rgba[~chroma, 3] = 255
     if layer != 'far' and (not chroma.any() or chroma.all()):
         raise ValueError(f'{file.name}: overlay must have both art and transparency')
+    if layer == 'far':
+        rgba[..., :3] = rebuild_far(rgba, lookup[0])
+    if layer == 'middle':
+        distinct = np.unique(rgba.reshape(-1, 4), axis=0)
+        rebuilt = redraw_regions(rgba, distinct, 0.9)
+        interior = (~chroma) & (rebuilt[..., 3] == 255)
+        rgba[interior] = rebuilt[interior]
     return Image.fromarray(rgba), {
         'size': list(raw.size),
         'keyed_pixels': int(chroma.sum()),
-        'colors': len(set(indices[~chroma].tolist())),
+        'colors': len(opaque_colors(rgba)),
         'source_sha256': hashlib.sha256(file.read_bytes()).hexdigest(),
         'rgba_sha256': hashlib.sha256(rgba.tobytes()).hexdigest(),
     }
@@ -199,6 +265,7 @@ def render(path, files, destination):
         metrics[layer] = entry
         converted.append(image)
 
+    metrics['pixel_scale'] = verify_scale(converted)
     metrics['sweep'] = verify_sweep(path, converted)
     frames = [camera_crop(converted, time) for time in (0, 0.5, 1)]
     for factor in (2, 3):

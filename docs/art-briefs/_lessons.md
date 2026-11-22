@@ -358,3 +358,7 @@ O manequim de pose e de reação é renderizado com a cabeça do rig. O rig do C
 ## AT-75 — Implantação do cabelo
 
 Uma geração curta com guia de têmporas e frente irregular, selecionada. O controle visual da folha composta é o próximo passo.
+
+## AT-77 — Escala de pixel na intro
+
+As seis fontes foram reaproveitadas, com reconstrução das bordas na grade final. A catraca mede os comprimentos dos degraus em cada camada e a união das paletas.
