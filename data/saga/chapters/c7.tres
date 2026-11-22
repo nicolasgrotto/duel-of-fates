@@ -1,0 +1,180 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="r1"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="r2"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="r3"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="r4"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
+[ext_resource type="Resource" path="res://data/space/missions/tide_iron.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/space/missions/training_flight.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/side/levels/forge_passage.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/side/levels/tutorial.tres" id="r10"]
+[ext_resource type="Resource" path="res://data/saga/hunts/ember_gate.tres" id="r11"]
+[ext_resource type="Resource" path="res://data/saga/tutorial_hunt.tres" id="r12"]
+[ext_resource type="Resource" path="res://data/arenas/orbital_ring.tres" id="r13"]
+[ext_resource type="Resource" path="res://data/saga/hunts/heron_gate.tres" id="r14"]
+[ext_resource type="Resource" path="res://data/arenas/luminous_forest.tres" id="r15"]
+
+[sub_resource type="Resource" id="faction_A"]
+script = ExtResource("r6")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="beat_A_cruiser"]
+script = ExtResource("r1")
+id = &"cruiser"
+kind = 3
+title_key = "SAGA_C7_CRUISER_TITLE_A"
+brief_key = "SAGA_C7_CRUISER_BRIEF_A"
+payload = ExtResource("r7")
+tutorial = ExtResource("r8")
+
+[sub_resource type="Resource" id="beat_A_deck"]
+script = ExtResource("r1")
+id = &"deck"
+kind = 4
+title_key = "SAGA_C7_DECK_TITLE_A"
+brief_key = "SAGA_C7_DECK_BRIEF_A"
+payload = ExtResource("r9")
+tutorial = ExtResource("r10")
+
+[sub_resource type="Resource" id="beat_A_last_defense"]
+script = ExtResource("r1")
+id = &"last_defense"
+kind = 6
+title_key = "SAGA_C7_LAST_DEFENSE_TITLE_A"
+brief_key = "SAGA_C7_LAST_DEFENSE_BRIEF_A"
+payload = ExtResource("r11")
+tutorial = ExtResource("r12")
+
+[sub_resource type="Resource" id="line_A_summons_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C7_SUMMONS_A1"
+
+[sub_resource type="Resource" id="line_A_summons_1"]
+script = ExtResource("r4")
+speaker = &"sovereign"
+text_key = "SAGA_C7_SUMMONS_A2"
+
+[sub_resource type="Resource" id="line_A_summons_2"]
+script = ExtResource("r4")
+speaker = &"sovereign"
+text_key = "SAGA_C7_SUMMONS_A3"
+requires = PackedStringArray("c5_names=public")
+
+[sub_resource type="Resource" id="line_A_summons_3"]
+script = ExtResource("r4")
+speaker = &"sovereign"
+text_key = "SAGA_C7_SUMMONS_A4"
+requires = PackedStringArray("c5_names=private")
+
+[sub_resource type="Resource" id="line_A_summons_4"]
+script = ExtResource("r4")
+speaker = &"sovereign"
+text_key = "SAGA_C7_SUMMONS_A5"
+
+[sub_resource type="Resource" id="talk_A_summons"]
+script = ExtResource("r5")
+id = &"c7_summons"
+chapter = 7
+title_key = "SAGA_C7_SUMMONS_TITLE_A"
+opponent = &"narrator"
+arena = ExtResource("r13")
+before = Array[ExtResource("r4")]([SubResource("line_A_summons_0"), SubResource("line_A_summons_1"), SubResource("line_A_summons_2"), SubResource("line_A_summons_3"), SubResource("line_A_summons_4")])
+
+[sub_resource type="Resource" id="beat_A_summons"]
+script = ExtResource("r1")
+id = &"summons"
+kind = 0
+title_key = "SAGA_C7_SUMMONS_TITLE_A"
+brief_key = "SAGA_C7_SUMMONS_BRIEF_A"
+payload = SubResource("talk_A_summons")
+
+[sub_resource type="Resource" id="faction_E"]
+script = ExtResource("r6")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="beat_E_cruiser"]
+script = ExtResource("r1")
+id = &"cruiser"
+kind = 3
+title_key = "SAGA_C7_CRUISER_TITLE_E"
+brief_key = "SAGA_C7_CRUISER_BRIEF_E"
+payload = ExtResource("r7")
+tutorial = ExtResource("r8")
+
+[sub_resource type="Resource" id="beat_E_deck"]
+script = ExtResource("r1")
+id = &"deck"
+kind = 4
+title_key = "SAGA_C7_DECK_TITLE_E"
+brief_key = "SAGA_C7_DECK_BRIEF_E"
+payload = ExtResource("r9")
+tutorial = ExtResource("r10")
+
+[sub_resource type="Resource" id="beat_E_last_defense"]
+script = ExtResource("r1")
+id = &"last_defense"
+kind = 6
+title_key = "SAGA_C7_LAST_DEFENSE_TITLE_E"
+brief_key = "SAGA_C7_LAST_DEFENSE_BRIEF_E"
+payload = ExtResource("r14")
+tutorial = ExtResource("r12")
+
+[sub_resource type="Resource" id="line_E_summons_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C7_SUMMONS_E1"
+
+[sub_resource type="Resource" id="line_E_summons_1"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C7_SUMMONS_E2"
+
+[sub_resource type="Resource" id="line_E_summons_2"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C7_SUMMONS_E3"
+requires = PackedStringArray("c5_names=public")
+
+[sub_resource type="Resource" id="line_E_summons_3"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C7_SUMMONS_E4"
+requires = PackedStringArray("c5_names=private")
+
+[sub_resource type="Resource" id="line_E_summons_4"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C7_SUMMONS_E5"
+
+[sub_resource type="Resource" id="talk_E_summons"]
+script = ExtResource("r5")
+id = &"c7_summons"
+chapter = 7
+title_key = "SAGA_C7_SUMMONS_TITLE_E"
+opponent = &"narrator"
+arena = ExtResource("r15")
+before = Array[ExtResource("r4")]([SubResource("line_E_summons_0"), SubResource("line_E_summons_1"), SubResource("line_E_summons_2"), SubResource("line_E_summons_3"), SubResource("line_E_summons_4")])
+
+[sub_resource type="Resource" id="beat_E_summons"]
+script = ExtResource("r1")
+id = &"summons"
+kind = 0
+title_key = "SAGA_C7_SUMMONS_TITLE_E"
+brief_key = "SAGA_C7_SUMMONS_BRIEF_E"
+payload = SubResource("talk_E_summons")
+
+[resource]
+script = ExtResource("r0")
+id = &"c7"
+number = 7
+title_key = "SAGA_C7_TITLE"
+aurora = Array[ExtResource("r1")]([SubResource("beat_A_cruiser"), SubResource("beat_A_deck"), SubResource("beat_A_last_defense"), SubResource("beat_A_summons")])
+eclipse = Array[ExtResource("r1")]([SubResource("beat_E_cruiser"), SubResource("beat_E_deck"), SubResource("beat_E_last_defense"), SubResource("beat_E_summons")])
+attribute_points = PackedInt32Array(2, 1, 1)
+milestone = false

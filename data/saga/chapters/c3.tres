@@ -1,0 +1,207 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="r1"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="r2"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="r3"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="r4"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
+[ext_resource type="Resource" path="res://data/arenas/neon_rooftop.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/side/levels/suspended_rooftops.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/side/levels/tutorial.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/lessons/tutorial.tres" id="r10"]
+
+[sub_resource type="Resource" id="faction_A"]
+script = ExtResource("r6")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="line_A_relays_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C3_RELAYS_A1"
+
+[sub_resource type="Resource" id="line_A_relays_1"]
+script = ExtResource("r4")
+speaker = &"wasp"
+text_key = "SAGA_C3_RELAYS_A2"
+
+[sub_resource type="Resource" id="line_A_relays_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C3_RELAYS_A3"
+
+[sub_resource type="Resource" id="line_A_relays_3"]
+script = ExtResource("r4")
+speaker = &"wasp"
+text_key = "SAGA_C3_RELAYS_A4"
+
+[sub_resource type="Resource" id="talk_A_relays"]
+script = ExtResource("r5")
+id = &"c3_relays"
+chapter = 3
+title_key = "SAGA_C3_RELAYS_TITLE_A"
+opponent = &"narrator"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_A_relays_0"), SubResource("line_A_relays_1"), SubResource("line_A_relays_2"), SubResource("line_A_relays_3")])
+
+[sub_resource type="Resource" id="beat_A_relays"]
+script = ExtResource("r1")
+id = &"relays"
+kind = 0
+title_key = "SAGA_C3_RELAYS_TITLE_A"
+brief_key = "SAGA_C3_RELAYS_BRIEF_A"
+payload = SubResource("talk_A_relays")
+
+[sub_resource type="Resource" id="beat_A_climb"]
+script = ExtResource("r1")
+id = &"climb"
+kind = 4
+title_key = "SAGA_C3_CLIMB_TITLE_A"
+brief_key = "SAGA_C3_CLIMB_BRIEF_A"
+payload = ExtResource("r8")
+tutorial = ExtResource("r9")
+
+[sub_resource type="Resource" id="duel_A_guard"]
+script = ExtResource("r5")
+id = &"c3_guard"
+chapter = 3
+title_key = "SAGA_C3_GUARD_TITLE_A"
+opponent = &"wasp"
+arena = ExtResource("r7")
+
+[sub_resource type="Resource" id="beat_A_guard"]
+script = ExtResource("r1")
+id = &"guard"
+kind = 5
+title_key = "SAGA_C3_GUARD_TITLE_A"
+brief_key = "SAGA_C3_GUARD_BRIEF_A"
+payload = SubResource("duel_A_guard")
+tutorial = ExtResource("r10")
+
+[sub_resource type="Resource" id="option_A_shared"]
+script = ExtResource("r2")
+id = &"shared"
+title_key = "SAGA_C3_C3_ROUTES_SHARED_TITLE"
+response_key = "SAGA_C3_C3_ROUTES_SHARED_A"
+
+[sub_resource type="Resource" id="option_A_sealed"]
+script = ExtResource("r2")
+id = &"sealed"
+title_key = "SAGA_C3_C3_ROUTES_SEALED_TITLE"
+response_key = "SAGA_C3_C3_ROUTES_SEALED_A"
+
+[sub_resource type="Resource" id="choice_A_c3_routes"]
+script = ExtResource("r3")
+options = Array[ExtResource("r2")]([SubResource("option_A_shared"), SubResource("option_A_sealed")])
+
+[sub_resource type="Resource" id="beat_A_routes"]
+script = ExtResource("r1")
+id = &"routes"
+kind = 7
+title_key = "SAGA_C3_ROUTES_TITLE_A"
+brief_key = "SAGA_C3_ROUTES_BRIEF_A"
+payload = SubResource("choice_A_c3_routes")
+
+[sub_resource type="Resource" id="faction_E"]
+script = ExtResource("r6")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="line_E_relays_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C3_RELAYS_E1"
+
+[sub_resource type="Resource" id="line_E_relays_1"]
+script = ExtResource("r4")
+speaker = &"heron"
+text_key = "SAGA_C3_RELAYS_E2"
+
+[sub_resource type="Resource" id="line_E_relays_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C3_RELAYS_E3"
+
+[sub_resource type="Resource" id="line_E_relays_3"]
+script = ExtResource("r4")
+speaker = &"heron"
+text_key = "SAGA_C3_RELAYS_E4"
+
+[sub_resource type="Resource" id="talk_E_relays"]
+script = ExtResource("r5")
+id = &"c3_relays"
+chapter = 3
+title_key = "SAGA_C3_RELAYS_TITLE_E"
+opponent = &"narrator"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_E_relays_0"), SubResource("line_E_relays_1"), SubResource("line_E_relays_2"), SubResource("line_E_relays_3")])
+
+[sub_resource type="Resource" id="beat_E_relays"]
+script = ExtResource("r1")
+id = &"relays"
+kind = 0
+title_key = "SAGA_C3_RELAYS_TITLE_E"
+brief_key = "SAGA_C3_RELAYS_BRIEF_E"
+payload = SubResource("talk_E_relays")
+
+[sub_resource type="Resource" id="beat_E_climb"]
+script = ExtResource("r1")
+id = &"climb"
+kind = 4
+title_key = "SAGA_C3_CLIMB_TITLE_E"
+brief_key = "SAGA_C3_CLIMB_BRIEF_E"
+payload = ExtResource("r8")
+tutorial = ExtResource("r9")
+
+[sub_resource type="Resource" id="duel_E_guard"]
+script = ExtResource("r5")
+id = &"c3_guard"
+chapter = 3
+title_key = "SAGA_C3_GUARD_TITLE_E"
+opponent = &"heron"
+arena = ExtResource("r7")
+
+[sub_resource type="Resource" id="beat_E_guard"]
+script = ExtResource("r1")
+id = &"guard"
+kind = 5
+title_key = "SAGA_C3_GUARD_TITLE_E"
+brief_key = "SAGA_C3_GUARD_BRIEF_E"
+payload = SubResource("duel_E_guard")
+tutorial = ExtResource("r10")
+
+[sub_resource type="Resource" id="option_E_shared"]
+script = ExtResource("r2")
+id = &"shared"
+title_key = "SAGA_C3_C3_ROUTES_SHARED_TITLE"
+response_key = "SAGA_C3_C3_ROUTES_SHARED_E"
+
+[sub_resource type="Resource" id="option_E_sealed"]
+script = ExtResource("r2")
+id = &"sealed"
+title_key = "SAGA_C3_C3_ROUTES_SEALED_TITLE"
+response_key = "SAGA_C3_C3_ROUTES_SEALED_E"
+
+[sub_resource type="Resource" id="choice_E_c3_routes"]
+script = ExtResource("r3")
+options = Array[ExtResource("r2")]([SubResource("option_E_shared"), SubResource("option_E_sealed")])
+
+[sub_resource type="Resource" id="beat_E_routes"]
+script = ExtResource("r1")
+id = &"routes"
+kind = 7
+title_key = "SAGA_C3_ROUTES_TITLE_E"
+brief_key = "SAGA_C3_ROUTES_BRIEF_E"
+payload = SubResource("choice_E_c3_routes")
+
+[resource]
+script = ExtResource("r0")
+id = &"c3"
+number = 3
+title_key = "SAGA_C3_TITLE"
+aurora = Array[ExtResource("r1")]([SubResource("beat_A_relays"), SubResource("beat_A_climb"), SubResource("beat_A_guard"), SubResource("beat_A_routes")])
+eclipse = Array[ExtResource("r1")]([SubResource("beat_E_relays"), SubResource("beat_E_climb"), SubResource("beat_E_guard"), SubResource("beat_E_routes")])
+attribute_points = PackedInt32Array(3, 3, 2)
+milestone = true

@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="r1"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="r2"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="r3"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="r4"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/breach_line.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/training_incursion.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/space/missions/cut_network.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/space/missions/training_flight.tres" id="r10"]
+[ext_resource type="Resource" path="res://data/arenas/crystal_mine.tres" id="r11"]
+
+[sub_resource type="Resource" id="faction_A"]
+script = ExtResource("r6")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="beat_A_assault"]
+script = ExtResource("r1")
+id = &"assault"
+kind = 2
+title_key = "SAGA_C4_ASSAULT_TITLE_A"
+brief_key = "SAGA_C4_ASSAULT_BRIEF_A"
+payload = ExtResource("r7")
+tutorial = ExtResource("r8")
+faction_look = SubResource("faction_A")
+
+[sub_resource type="Resource" id="beat_A_convoy"]
+script = ExtResource("r1")
+id = &"convoy"
+kind = 3
+title_key = "SAGA_C4_CONVOY_TITLE_A"
+brief_key = "SAGA_C4_CONVOY_BRIEF_A"
+payload = ExtResource("r9")
+tutorial = ExtResource("r10")
+
+[sub_resource type="Resource" id="line_A_prisoners_0"]
+script = ExtResource("r4")
+speaker = &"guardian"
+text_key = "SAGA_C4_PRISONERS_A1"
+
+[sub_resource type="Resource" id="line_A_prisoners_1"]
+script = ExtResource("r4")
+speaker = &"guardian"
+text_key = "SAGA_C4_PRISONERS_A2"
+
+[sub_resource type="Resource" id="line_A_prisoners_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C4_PRISONERS_A3"
+
+[sub_resource type="Resource" id="line_A_prisoners_3"]
+script = ExtResource("r4")
+speaker = &"guardian"
+text_key = "SAGA_C4_PRISONERS_A4"
+
+[sub_resource type="Resource" id="talk_A_prisoners"]
+script = ExtResource("r5")
+id = &"c4_prisoners"
+chapter = 4
+title_key = "SAGA_C4_PRISONERS_TITLE_A"
+opponent = &"guardian"
+arena = ExtResource("r11")
+before = Array[ExtResource("r4")]([SubResource("line_A_prisoners_0"), SubResource("line_A_prisoners_1"), SubResource("line_A_prisoners_2"), SubResource("line_A_prisoners_3")])
+
+[sub_resource type="Resource" id="beat_A_prisoners"]
+script = ExtResource("r1")
+id = &"prisoners"
+kind = 0
+title_key = "SAGA_C4_PRISONERS_TITLE_A"
+brief_key = "SAGA_C4_PRISONERS_BRIEF_A"
+payload = SubResource("talk_A_prisoners")
+
+[sub_resource type="Resource" id="faction_E"]
+script = ExtResource("r6")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="beat_E_assault"]
+script = ExtResource("r1")
+id = &"assault"
+kind = 2
+title_key = "SAGA_C4_ASSAULT_TITLE_E"
+brief_key = "SAGA_C4_ASSAULT_BRIEF_E"
+payload = ExtResource("r7")
+tutorial = ExtResource("r8")
+faction_look = SubResource("faction_E")
+
+[sub_resource type="Resource" id="beat_E_convoy"]
+script = ExtResource("r1")
+id = &"convoy"
+kind = 3
+title_key = "SAGA_C4_CONVOY_TITLE_E"
+brief_key = "SAGA_C4_CONVOY_BRIEF_E"
+payload = ExtResource("r9")
+tutorial = ExtResource("r10")
+
+[sub_resource type="Resource" id="line_E_prisoners_0"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C4_PRISONERS_E1"
+
+[sub_resource type="Resource" id="line_E_prisoners_1"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C4_PRISONERS_E2"
+
+[sub_resource type="Resource" id="line_E_prisoners_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C4_PRISONERS_E3"
+
+[sub_resource type="Resource" id="line_E_prisoners_3"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C4_PRISONERS_E4"
+
+[sub_resource type="Resource" id="talk_E_prisoners"]
+script = ExtResource("r5")
+id = &"c4_prisoners"
+chapter = 4
+title_key = "SAGA_C4_PRISONERS_TITLE_E"
+opponent = &"reaper"
+arena = ExtResource("r11")
+before = Array[ExtResource("r4")]([SubResource("line_E_prisoners_0"), SubResource("line_E_prisoners_1"), SubResource("line_E_prisoners_2"), SubResource("line_E_prisoners_3")])
+
+[sub_resource type="Resource" id="beat_E_prisoners"]
+script = ExtResource("r1")
+id = &"prisoners"
+kind = 0
+title_key = "SAGA_C4_PRISONERS_TITLE_E"
+brief_key = "SAGA_C4_PRISONERS_BRIEF_E"
+payload = SubResource("talk_E_prisoners")
+
+[resource]
+script = ExtResource("r0")
+id = &"c4"
+number = 4
+title_key = "SAGA_C4_TITLE"
+aurora = Array[ExtResource("r1")]([SubResource("beat_A_assault"), SubResource("beat_A_convoy"), SubResource("beat_A_prisoners")])
+eclipse = Array[ExtResource("r1")]([SubResource("beat_E_assault"), SubResource("beat_E_convoy"), SubResource("beat_E_prisoners")])
+attribute_points = PackedInt32Array(2, 1, 1)
+milestone = false

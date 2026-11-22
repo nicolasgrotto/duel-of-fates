@@ -1,6 +1,7 @@
 extends TestCase
 
 const SAVE_PATH: String = "user://test_saga_progress.cfg"
+const WAY_OUT: int = 4
 const ORDER: Array[SagaBeat.Kind] = [
 	SagaBeat.Kind.DIALOGUE, SagaBeat.Kind.INFILTRATION, SagaBeat.Kind.INCURSION, SagaBeat.Kind.SPACE,
 	SagaBeat.Kind.SIDE, SagaBeat.Kind.DUEL, SagaBeat.Kind.HUNT, SagaBeat.Kind.CHOICE,
@@ -23,11 +24,18 @@ func _profile(path: int = 0, style: int = 0, armed: bool = false) -> StoryCampai
 func _state(profile: StoryCampaign, path: String = "") -> SagaProgress:
 	var result: SagaProgress = SagaProgress.new(SagaMode.campaign_data(), path)
 	result.open_profile(profile)
+	_at_way_out(result)
 	return result
 
 
+func _at_way_out(state: SagaProgress) -> void:
+	state.chapter_index = WAY_OUT
+	state.beat_index = 0
+	state.save()
+
+
 func test_vertical_slice_has_the_same_beat_types_for_both_paths() -> void:
-	var chapter: SagaChapter = SagaMode.campaign_data().chapters[0]
+	var chapter: SagaChapter = SagaMode.campaign_data().chapters[WAY_OUT]
 	for path in 2:
 		var beats: Array[SagaBeat] = chapter.beats(path)
 		assert_eq(beats.size(), ORDER.size())
@@ -55,6 +63,7 @@ func test_progress_resumes_every_beat_and_pays_each_reward_once() -> void:
 	assert_eq(state.profile, null)
 	var profile: StoryCampaign = _profile(1, 0, true)
 	assert_eq(state.open_profile(profile), OK)
+	_at_way_out(state)
 	var available: int = profile.free_points
 	var credits: int = profile.credits
 	for index in ORDER.size():
@@ -69,8 +78,8 @@ func test_progress_resumes_every_beat_and_pays_each_reward_once() -> void:
 		assert_eq(resumed.advance(expected, selected), OK)
 		assert_eq(resumed.advance(expected, selected), ERR_INVALID_PARAMETER)
 	state.read()
-	assert_true(state.has_finished())
-	assert_eq(state.closing_option().id, &"private")
+	assert_eq(state.chapter().id, &"c6", "the Way Out leads to chapter 6")
+	assert_eq(state.choices[&"names"], &"private")
 	assert_eq(state.profile.skill_points, StoryCampaign.CAMPAIGN.skill_points_win)
 	assert_eq(state.profile.credits, credits + StoryCampaign.CAMPAIGN.credits_win)
 	assert_eq(state.profile.free_points, available + 2)

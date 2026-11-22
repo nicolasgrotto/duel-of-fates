@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SagaEndingSet" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_ending_set.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_ending.gd" id="r1"]
+
+[sub_resource type="Resource" id="ring_guard"]
+script = ExtResource("r1")
+id = &"ring_guard"
+path = 0
+fate = &"faction"
+title_key = "SAGA_END_RING_GUARD_TITLE"
+lines = PackedStringArray("SAGA_END_RING_GUARD_1", "SAGA_END_RING_GUARD_2", "SAGA_END_RING_GUARD_3", "SAGA_END_RING_GUARD_4", "SAGA_END_RING_GUARD_5")
+conditions = PackedStringArray("", "", "c5_names=public", "c5_names=private", "")
+
+[sub_resource type="Resource" id="ring_open"]
+script = ExtResource("r1")
+id = &"ring_open"
+path = 0
+fate = &"teams"
+title_key = "SAGA_END_RING_OPEN_TITLE"
+lines = PackedStringArray("SAGA_END_RING_OPEN_1", "SAGA_END_RING_OPEN_2", "SAGA_END_RING_OPEN_3", "SAGA_END_RING_OPEN_4", "SAGA_END_RING_OPEN_5", "SAGA_END_RING_OPEN_6")
+conditions = PackedStringArray("", "", "", "c5_names=public", "c5_names=private", "")
+
+[sub_resource type="Resource" id="eclipse_seal"]
+script = ExtResource("r1")
+id = &"eclipse_seal"
+path = 1
+fate = &"faction"
+title_key = "SAGA_END_ECLIPSE_SEAL_TITLE"
+lines = PackedStringArray("SAGA_END_ECLIPSE_SEAL_1", "SAGA_END_ECLIPSE_SEAL_2", "SAGA_END_ECLIPSE_SEAL_3", "SAGA_END_ECLIPSE_SEAL_4", "SAGA_END_ECLIPSE_SEAL_5")
+conditions = PackedStringArray("", "", "c5_names=public", "c5_names=private", "")
+
+[sub_resource type="Resource" id="free_glade"]
+script = ExtResource("r1")
+id = &"free_glade"
+path = 1
+fate = &"teams"
+title_key = "SAGA_END_FREE_GLADE_TITLE"
+lines = PackedStringArray("SAGA_END_FREE_GLADE_1", "SAGA_END_FREE_GLADE_2", "SAGA_END_FREE_GLADE_3", "SAGA_END_FREE_GLADE_4", "SAGA_END_FREE_GLADE_5", "SAGA_END_FREE_GLADE_6")
+conditions = PackedStringArray("", "", "", "c5_names=public", "c5_names=private", "")
+
+[resource]
+script = ExtResource("r0")
+endings = Array[ExtResource("r1")]([SubResource("ring_guard"), SubResource("ring_open"), SubResource("eclipse_seal"), SubResource("free_glade")])

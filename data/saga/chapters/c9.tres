@@ -1,0 +1,212 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="r1"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="r2"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="r3"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="r4"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
+[ext_resource type="Resource" path="res://data/arenas/flooded_sanctuary.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/lessons/tutorial.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/saga/endings.tres" id="r9"]
+
+[sub_resource type="Resource" id="faction_A"]
+script = ExtResource("r6")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="duel_A_foretold"]
+script = ExtResource("r5")
+id = &"c9_foretold"
+chapter = 9
+title_key = "SAGA_C9_FORETOLD_TITLE_A"
+opponent = &"foretold_eclipse"
+arena = ExtResource("r7")
+
+[sub_resource type="Resource" id="beat_A_foretold"]
+script = ExtResource("r1")
+id = &"foretold"
+kind = 5
+title_key = "SAGA_C9_FORETOLD_TITLE_A"
+brief_key = "SAGA_C9_FORETOLD_BRIEF_A"
+payload = SubResource("duel_A_foretold")
+tutorial = ExtResource("r8")
+
+[sub_resource type="Resource" id="line_A_before_fate_0"]
+script = ExtResource("r4")
+speaker = &"elder"
+text_key = "SAGA_C9_BEFORE_FATE_A1"
+
+[sub_resource type="Resource" id="line_A_before_fate_1"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C9_BEFORE_FATE_A2"
+requires = PackedStringArray("c3_routes=shared", "c6_line=joint")
+
+[sub_resource type="Resource" id="line_A_before_fate_2"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C9_BEFORE_FATE_A3"
+requires = PackedStringArray("c3_routes=sealed")
+
+[sub_resource type="Resource" id="line_A_before_fate_3"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C9_BEFORE_FATE_A4"
+requires = PackedStringArray("c6_line=command")
+
+[sub_resource type="Resource" id="talk_A_before_fate"]
+script = ExtResource("r5")
+id = &"c9_before_fate"
+chapter = 9
+title_key = "SAGA_C9_BEFORE_FATE_TITLE_A"
+opponent = &"elder"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_A_before_fate_0"), SubResource("line_A_before_fate_1"), SubResource("line_A_before_fate_2"), SubResource("line_A_before_fate_3")])
+
+[sub_resource type="Resource" id="beat_A_before_fate"]
+script = ExtResource("r1")
+id = &"before_fate"
+kind = 0
+title_key = "SAGA_C9_BEFORE_FATE_TITLE_A"
+brief_key = "SAGA_C9_BEFORE_FATE_BRIEF_A"
+payload = SubResource("talk_A_before_fate")
+
+[sub_resource type="Resource" id="option_A_faction"]
+script = ExtResource("r2")
+id = &"faction"
+title_key = "SAGA_C9_C9_FATE_FACTION_TITLE"
+response_key = "SAGA_C9_C9_FATE_FACTION_A"
+
+[sub_resource type="Resource" id="option_A_teams"]
+script = ExtResource("r2")
+id = &"teams"
+title_key = "SAGA_C9_C9_FATE_TEAMS_TITLE"
+response_key = "SAGA_C9_C9_FATE_TEAMS_A"
+requires = PackedStringArray("c3_routes=shared", "c6_line=joint")
+
+[sub_resource type="Resource" id="choice_A_c9_fate"]
+script = ExtResource("r3")
+options = Array[ExtResource("r2")]([SubResource("option_A_faction"), SubResource("option_A_teams")])
+
+[sub_resource type="Resource" id="beat_A_fate"]
+script = ExtResource("r1")
+id = &"fate"
+kind = 7
+title_key = "SAGA_C9_FATE_TITLE_A"
+brief_key = "SAGA_C9_FATE_BRIEF_A"
+payload = SubResource("choice_A_c9_fate")
+
+[sub_resource type="Resource" id="beat_A_epilogue"]
+script = ExtResource("r1")
+id = &"epilogue"
+kind = 8
+title_key = "SAGA_C9_EPILOGUE_TITLE_A"
+brief_key = "SAGA_C9_EPILOGUE_BRIEF_A"
+payload = ExtResource("r9")
+
+[sub_resource type="Resource" id="faction_E"]
+script = ExtResource("r6")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="duel_E_foretold"]
+script = ExtResource("r5")
+id = &"c9_foretold"
+chapter = 9
+title_key = "SAGA_C9_FORETOLD_TITLE_E"
+opponent = &"foretold"
+arena = ExtResource("r7")
+
+[sub_resource type="Resource" id="beat_E_foretold"]
+script = ExtResource("r1")
+id = &"foretold"
+kind = 5
+title_key = "SAGA_C9_FORETOLD_TITLE_E"
+brief_key = "SAGA_C9_FORETOLD_BRIEF_E"
+payload = SubResource("duel_E_foretold")
+tutorial = ExtResource("r8")
+
+[sub_resource type="Resource" id="line_E_before_fate_0"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C9_BEFORE_FATE_E1"
+
+[sub_resource type="Resource" id="line_E_before_fate_1"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C9_BEFORE_FATE_E2"
+requires = PackedStringArray("c3_routes=shared", "c6_line=joint")
+
+[sub_resource type="Resource" id="line_E_before_fate_2"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C9_BEFORE_FATE_E3"
+requires = PackedStringArray("c3_routes=sealed")
+
+[sub_resource type="Resource" id="line_E_before_fate_3"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C9_BEFORE_FATE_E4"
+requires = PackedStringArray("c6_line=command")
+
+[sub_resource type="Resource" id="talk_E_before_fate"]
+script = ExtResource("r5")
+id = &"c9_before_fate"
+chapter = 9
+title_key = "SAGA_C9_BEFORE_FATE_TITLE_E"
+opponent = &"awakened_shadow"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_E_before_fate_0"), SubResource("line_E_before_fate_1"), SubResource("line_E_before_fate_2"), SubResource("line_E_before_fate_3")])
+
+[sub_resource type="Resource" id="beat_E_before_fate"]
+script = ExtResource("r1")
+id = &"before_fate"
+kind = 0
+title_key = "SAGA_C9_BEFORE_FATE_TITLE_E"
+brief_key = "SAGA_C9_BEFORE_FATE_BRIEF_E"
+payload = SubResource("talk_E_before_fate")
+
+[sub_resource type="Resource" id="option_E_faction"]
+script = ExtResource("r2")
+id = &"faction"
+title_key = "SAGA_C9_C9_FATE_FACTION_TITLE"
+response_key = "SAGA_C9_C9_FATE_FACTION_E"
+
+[sub_resource type="Resource" id="option_E_teams"]
+script = ExtResource("r2")
+id = &"teams"
+title_key = "SAGA_C9_C9_FATE_TEAMS_TITLE"
+response_key = "SAGA_C9_C9_FATE_TEAMS_E"
+requires = PackedStringArray("c3_routes=shared", "c6_line=joint")
+
+[sub_resource type="Resource" id="choice_E_c9_fate"]
+script = ExtResource("r3")
+options = Array[ExtResource("r2")]([SubResource("option_E_faction"), SubResource("option_E_teams")])
+
+[sub_resource type="Resource" id="beat_E_fate"]
+script = ExtResource("r1")
+id = &"fate"
+kind = 7
+title_key = "SAGA_C9_FATE_TITLE_E"
+brief_key = "SAGA_C9_FATE_BRIEF_E"
+payload = SubResource("choice_E_c9_fate")
+
+[sub_resource type="Resource" id="beat_E_epilogue"]
+script = ExtResource("r1")
+id = &"epilogue"
+kind = 8
+title_key = "SAGA_C9_EPILOGUE_TITLE_E"
+brief_key = "SAGA_C9_EPILOGUE_BRIEF_E"
+payload = ExtResource("r9")
+
+[resource]
+script = ExtResource("r0")
+id = &"c9"
+number = 9
+title_key = "SAGA_C9_TITLE"
+aurora = Array[ExtResource("r1")]([SubResource("beat_A_foretold"), SubResource("beat_A_before_fate"), SubResource("beat_A_fate"), SubResource("beat_A_epilogue")])
+eclipse = Array[ExtResource("r1")]([SubResource("beat_E_foretold"), SubResource("beat_E_before_fate"), SubResource("beat_E_fate"), SubResource("beat_E_epilogue")])
+attribute_points = PackedInt32Array(3, 2, 0)
+milestone = false

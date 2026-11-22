@@ -1,0 +1,221 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="r1"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="r2"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="r3"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="r4"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
+[ext_resource type="Resource" path="res://data/arenas/orbital_ring.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/lessons/tutorial.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/arenas/luminous_forest.tres" id="r9"]
+
+[sub_resource type="Resource" id="faction_A"]
+script = ExtResource("r6")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="line_A_offer_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C8_OFFER_A1"
+
+[sub_resource type="Resource" id="line_A_offer_1"]
+script = ExtResource("r4")
+speaker = &"sovereign"
+text_key = "SAGA_C8_OFFER_A2"
+
+[sub_resource type="Resource" id="line_A_offer_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C8_OFFER_A3"
+
+[sub_resource type="Resource" id="line_A_offer_3"]
+script = ExtResource("r4")
+speaker = &"sovereign"
+text_key = "SAGA_C8_OFFER_A4"
+
+[sub_resource type="Resource" id="talk_A_offer"]
+script = ExtResource("r5")
+id = &"c8_offer"
+chapter = 8
+title_key = "SAGA_C8_OFFER_TITLE_A"
+opponent = &"narrator"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_A_offer_0"), SubResource("line_A_offer_1"), SubResource("line_A_offer_2"), SubResource("line_A_offer_3")])
+
+[sub_resource type="Resource" id="beat_A_offer"]
+script = ExtResource("r1")
+id = &"offer"
+kind = 0
+title_key = "SAGA_C8_OFFER_TITLE_A"
+brief_key = "SAGA_C8_OFFER_BRIEF_A"
+payload = SubResource("talk_A_offer")
+
+[sub_resource type="Resource" id="duel_A_sovereign"]
+script = ExtResource("r5")
+id = &"c8_sovereign"
+chapter = 8
+title_key = "SAGA_C8_SOVEREIGN_TITLE_A"
+opponent = &"sovereign"
+arena = ExtResource("r7")
+
+[sub_resource type="Resource" id="beat_A_sovereign"]
+script = ExtResource("r1")
+id = &"sovereign"
+kind = 5
+title_key = "SAGA_C8_SOVEREIGN_TITLE_A"
+brief_key = "SAGA_C8_SOVEREIGN_BRIEF_A"
+payload = SubResource("duel_A_sovereign")
+tutorial = ExtResource("r8")
+
+[sub_resource type="Resource" id="line_A_foretold_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C8_FORETOLD_A1"
+
+[sub_resource type="Resource" id="line_A_foretold_1"]
+script = ExtResource("r4")
+speaker = &"foretold_eclipse"
+text_key = "SAGA_C8_FORETOLD_A2"
+
+[sub_resource type="Resource" id="line_A_foretold_2"]
+script = ExtResource("r4")
+speaker = &"foretold_eclipse"
+text_key = "SAGA_C8_FORETOLD_A3"
+requires = PackedStringArray("c5_names=public")
+
+[sub_resource type="Resource" id="line_A_foretold_3"]
+script = ExtResource("r4")
+speaker = &"foretold_eclipse"
+text_key = "SAGA_C8_FORETOLD_A4"
+requires = PackedStringArray("c5_names=private")
+
+[sub_resource type="Resource" id="line_A_foretold_4"]
+script = ExtResource("r4")
+speaker = &"foretold_eclipse"
+text_key = "SAGA_C8_FORETOLD_A5"
+
+[sub_resource type="Resource" id="talk_A_foretold"]
+script = ExtResource("r5")
+id = &"c8_foretold"
+chapter = 8
+title_key = "SAGA_C8_FORETOLD_TITLE_A"
+opponent = &"narrator"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_A_foretold_0"), SubResource("line_A_foretold_1"), SubResource("line_A_foretold_2"), SubResource("line_A_foretold_3"), SubResource("line_A_foretold_4")])
+
+[sub_resource type="Resource" id="beat_A_foretold"]
+script = ExtResource("r1")
+id = &"foretold"
+kind = 0
+title_key = "SAGA_C8_FORETOLD_TITLE_A"
+brief_key = "SAGA_C8_FORETOLD_BRIEF_A"
+payload = SubResource("talk_A_foretold")
+
+[sub_resource type="Resource" id="faction_E"]
+script = ExtResource("r6")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="line_E_offer_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C8_OFFER_E1"
+
+[sub_resource type="Resource" id="line_E_offer_1"]
+script = ExtResource("r4")
+speaker = &"elder"
+text_key = "SAGA_C8_OFFER_E2"
+
+[sub_resource type="Resource" id="line_E_offer_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C8_OFFER_E3"
+
+[sub_resource type="Resource" id="line_E_offer_3"]
+script = ExtResource("r4")
+speaker = &"elder"
+text_key = "SAGA_C8_OFFER_E4"
+
+[sub_resource type="Resource" id="talk_E_offer"]
+script = ExtResource("r5")
+id = &"c8_offer"
+chapter = 8
+title_key = "SAGA_C8_OFFER_TITLE_E"
+opponent = &"narrator"
+arena = ExtResource("r9")
+before = Array[ExtResource("r4")]([SubResource("line_E_offer_0"), SubResource("line_E_offer_1"), SubResource("line_E_offer_2"), SubResource("line_E_offer_3")])
+
+[sub_resource type="Resource" id="beat_E_offer"]
+script = ExtResource("r1")
+id = &"offer"
+kind = 0
+title_key = "SAGA_C8_OFFER_TITLE_E"
+brief_key = "SAGA_C8_OFFER_BRIEF_E"
+payload = SubResource("talk_E_offer")
+
+[sub_resource type="Resource" id="duel_E_elder"]
+script = ExtResource("r5")
+id = &"c8_elder"
+chapter = 8
+title_key = "SAGA_C8_ELDER_TITLE_E"
+opponent = &"elder"
+arena = ExtResource("r9")
+
+[sub_resource type="Resource" id="beat_E_elder"]
+script = ExtResource("r1")
+id = &"elder"
+kind = 5
+title_key = "SAGA_C8_ELDER_TITLE_E"
+brief_key = "SAGA_C8_ELDER_BRIEF_E"
+payload = SubResource("duel_E_elder")
+tutorial = ExtResource("r8")
+
+[sub_resource type="Resource" id="line_E_foretold_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C8_FORETOLD_E1"
+
+[sub_resource type="Resource" id="line_E_foretold_1"]
+script = ExtResource("r4")
+speaker = &"foretold"
+text_key = "SAGA_C8_FORETOLD_E2"
+
+[sub_resource type="Resource" id="line_E_foretold_2"]
+script = ExtResource("r4")
+speaker = &"foretold"
+text_key = "SAGA_C8_FORETOLD_E3"
+
+[sub_resource type="Resource" id="line_E_foretold_3"]
+script = ExtResource("r4")
+speaker = &"foretold"
+text_key = "SAGA_C8_FORETOLD_E4"
+
+[sub_resource type="Resource" id="talk_E_foretold"]
+script = ExtResource("r5")
+id = &"c8_foretold"
+chapter = 8
+title_key = "SAGA_C8_FORETOLD_TITLE_E"
+opponent = &"narrator"
+arena = ExtResource("r9")
+before = Array[ExtResource("r4")]([SubResource("line_E_foretold_0"), SubResource("line_E_foretold_1"), SubResource("line_E_foretold_2"), SubResource("line_E_foretold_3")])
+
+[sub_resource type="Resource" id="beat_E_foretold"]
+script = ExtResource("r1")
+id = &"foretold"
+kind = 0
+title_key = "SAGA_C8_FORETOLD_TITLE_E"
+brief_key = "SAGA_C8_FORETOLD_BRIEF_E"
+payload = SubResource("talk_E_foretold")
+
+[resource]
+script = ExtResource("r0")
+id = &"c8"
+number = 8
+title_key = "SAGA_C8_TITLE"
+aurora = Array[ExtResource("r1")]([SubResource("beat_A_offer"), SubResource("beat_A_sovereign"), SubResource("beat_A_foretold")])
+eclipse = Array[ExtResource("r1")]([SubResource("beat_E_offer"), SubResource("beat_E_elder"), SubResource("beat_E_foretold")])
+attribute_points = PackedInt32Array(2, 2, 0)
+milestone = false

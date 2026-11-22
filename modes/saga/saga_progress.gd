@@ -3,6 +3,7 @@ extends RefCounted
 
 const FILE_NAME: String = "user://saga.cfg"
 const SECTION: String = "saga"
+const VERSION: int = 2
 
 var data: SagaData
 var profile: StoryCampaign
@@ -47,6 +48,40 @@ func open_profile(value: StoryCampaign) -> Error:
 		profile.credits -= data.opening_credits
 		profile = null
 	return status
+
+
+func flags() -> Dictionary:
+	var result: Dictionary = {}
+	for flag in data.flag_beats:
+		var beat_id: StringName = data.flag_beats[flag]
+		if choices.has(beat_id):
+			result["%s=%s" % [flag, choices[beat_id]]] = true
+	return result
+
+
+func option_available(option: SagaOption) -> bool:
+	return option != null and option.available(flags())
+
+
+func has_progress() -> bool:
+	return profile != null
+
+
+func map() -> Array[Dictionary]:
+	var chapters: Array[Dictionary] = []
+	for index in data.chapters.size():
+		var current: SagaChapter = data.chapters[index]
+		var beats: Array[Dictionary] = []
+		var sequence: Array[SagaBeat] = current.beats(profile.path) if profile != null else current.aurora
+		for step in sequence.size():
+			var state: StringName = &"locked"
+			if index < chapter_index or (index == chapter_index and step < beat_index):
+				state = &"done"
+			elif index == chapter_index and step == beat_index:
+				state = &"current"
+			beats.append({"id": sequence[step].id, "kind": sequence[step].kind, "title_key": sequence[step].title_key, "state": state})
+		chapters.append({"id": current.id, "number": current.number, "title_key": current.title_key, "milestone": current.milestone, "beats": beats})
+	return chapters
 
 
 func chapter() -> SagaChapter:
@@ -118,6 +153,7 @@ func closing_option() -> SagaOption:
 
 func capture() -> Dictionary:
 	return {
+		"version": VERSION,
 		"profile": profile.to_dict() if profile != null else {},
 		"chapter": chapter().id if chapter() != null else &"",
 		"beat": beat().id if beat() != null else &"",

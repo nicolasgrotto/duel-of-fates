@@ -1,0 +1,210 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="r1"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="r2"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="r3"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="r4"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
+[ext_resource type="Resource" path="res://data/arenas/refinery_platform.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/infiltration/missions/way_back.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/training_infiltration.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/space/missions/last_escort.tres" id="r10"]
+[ext_resource type="Resource" path="res://data/space/missions/training_flight.tres" id="r11"]
+
+[sub_resource type="Resource" id="faction_A"]
+script = ExtResource("r6")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="line_A_mark_0"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C2_MARK_A1"
+
+[sub_resource type="Resource" id="line_A_mark_1"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C2_MARK_A2"
+
+[sub_resource type="Resource" id="line_A_mark_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C2_MARK_A3"
+
+[sub_resource type="Resource" id="line_A_mark_3"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C2_MARK_A4"
+
+[sub_resource type="Resource" id="talk_A_mark"]
+script = ExtResource("r5")
+id = &"c2_mark"
+chapter = 2
+title_key = "SAGA_C2_MARK_TITLE_A"
+opponent = &"echo"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_A_mark_0"), SubResource("line_A_mark_1"), SubResource("line_A_mark_2"), SubResource("line_A_mark_3")])
+
+[sub_resource type="Resource" id="beat_A_mark"]
+script = ExtResource("r1")
+id = &"mark"
+kind = 0
+title_key = "SAGA_C2_MARK_TITLE_A"
+brief_key = "SAGA_C2_MARK_BRIEF_A"
+payload = SubResource("talk_A_mark")
+
+[sub_resource type="Resource" id="beat_A_rescue"]
+script = ExtResource("r1")
+id = &"rescue"
+kind = 1
+title_key = "SAGA_C2_RESCUE_TITLE_A"
+brief_key = "SAGA_C2_RESCUE_BRIEF_A"
+payload = ExtResource("r8")
+tutorial = ExtResource("r9")
+faction_look = SubResource("faction_A")
+
+[sub_resource type="Resource" id="beat_A_evac"]
+script = ExtResource("r1")
+id = &"evac"
+kind = 3
+title_key = "SAGA_C2_EVAC_TITLE_A"
+brief_key = "SAGA_C2_EVAC_BRIEF_A"
+payload = ExtResource("r10")
+tutorial = ExtResource("r11")
+
+[sub_resource type="Resource" id="line_A_manifest_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C2_MANIFEST_A1"
+
+[sub_resource type="Resource" id="line_A_manifest_1"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C2_MANIFEST_A2"
+
+[sub_resource type="Resource" id="line_A_manifest_2"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C2_MANIFEST_A3"
+
+[sub_resource type="Resource" id="talk_A_manifest"]
+script = ExtResource("r5")
+id = &"c2_manifest"
+chapter = 2
+title_key = "SAGA_C2_MANIFEST_TITLE_A"
+opponent = &"narrator"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_A_manifest_0"), SubResource("line_A_manifest_1"), SubResource("line_A_manifest_2")])
+
+[sub_resource type="Resource" id="beat_A_manifest"]
+script = ExtResource("r1")
+id = &"manifest"
+kind = 0
+title_key = "SAGA_C2_MANIFEST_TITLE_A"
+brief_key = "SAGA_C2_MANIFEST_BRIEF_A"
+payload = SubResource("talk_A_manifest")
+
+[sub_resource type="Resource" id="faction_E"]
+script = ExtResource("r6")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="line_E_mark_0"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C2_MARK_E1"
+
+[sub_resource type="Resource" id="line_E_mark_1"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C2_MARK_E2"
+
+[sub_resource type="Resource" id="line_E_mark_2"]
+script = ExtResource("r4")
+speaker = &"protagonist"
+text_key = "SAGA_C2_MARK_E3"
+
+[sub_resource type="Resource" id="line_E_mark_3"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C2_MARK_E4"
+
+[sub_resource type="Resource" id="talk_E_mark"]
+script = ExtResource("r5")
+id = &"c2_mark"
+chapter = 2
+title_key = "SAGA_C2_MARK_TITLE_E"
+opponent = &"awakened_shadow"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_E_mark_0"), SubResource("line_E_mark_1"), SubResource("line_E_mark_2"), SubResource("line_E_mark_3")])
+
+[sub_resource type="Resource" id="beat_E_mark"]
+script = ExtResource("r1")
+id = &"mark"
+kind = 0
+title_key = "SAGA_C2_MARK_TITLE_E"
+brief_key = "SAGA_C2_MARK_BRIEF_E"
+payload = SubResource("talk_E_mark")
+
+[sub_resource type="Resource" id="beat_E_rescue"]
+script = ExtResource("r1")
+id = &"rescue"
+kind = 1
+title_key = "SAGA_C2_RESCUE_TITLE_E"
+brief_key = "SAGA_C2_RESCUE_BRIEF_E"
+payload = ExtResource("r8")
+tutorial = ExtResource("r9")
+faction_look = SubResource("faction_E")
+
+[sub_resource type="Resource" id="beat_E_evac"]
+script = ExtResource("r1")
+id = &"evac"
+kind = 3
+title_key = "SAGA_C2_EVAC_TITLE_E"
+brief_key = "SAGA_C2_EVAC_BRIEF_E"
+payload = ExtResource("r10")
+tutorial = ExtResource("r11")
+
+[sub_resource type="Resource" id="line_E_manifest_0"]
+script = ExtResource("r4")
+speaker = &"narrator"
+text_key = "SAGA_C2_MANIFEST_E1"
+
+[sub_resource type="Resource" id="line_E_manifest_1"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C2_MANIFEST_E2"
+
+[sub_resource type="Resource" id="line_E_manifest_2"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C2_MANIFEST_E3"
+
+[sub_resource type="Resource" id="talk_E_manifest"]
+script = ExtResource("r5")
+id = &"c2_manifest"
+chapter = 2
+title_key = "SAGA_C2_MANIFEST_TITLE_E"
+opponent = &"narrator"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_E_manifest_0"), SubResource("line_E_manifest_1"), SubResource("line_E_manifest_2")])
+
+[sub_resource type="Resource" id="beat_E_manifest"]
+script = ExtResource("r1")
+id = &"manifest"
+kind = 0
+title_key = "SAGA_C2_MANIFEST_TITLE_E"
+brief_key = "SAGA_C2_MANIFEST_BRIEF_E"
+payload = SubResource("talk_E_manifest")
+
+[resource]
+script = ExtResource("r0")
+id = &"c2"
+number = 2
+title_key = "SAGA_C2_TITLE"
+aurora = Array[ExtResource("r1")]([SubResource("beat_A_mark"), SubResource("beat_A_rescue"), SubResource("beat_A_evac"), SubResource("beat_A_manifest")])
+eclipse = Array[ExtResource("r1")]([SubResource("beat_E_mark"), SubResource("beat_E_rescue"), SubResource("beat_E_evac"), SubResource("beat_E_manifest")])
+attribute_points = PackedInt32Array(2, 1, 1)
+milestone = false

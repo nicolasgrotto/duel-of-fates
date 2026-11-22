@@ -17,6 +17,7 @@ var training: bool = false
 var last_beat: SagaBeat
 var _attempt: int = 0
 var _checkpoint: Dictionary = {}
+var _replace: bool = false
 
 
 func _init(state: SagaProgress = null) -> void:
@@ -54,12 +55,17 @@ func show_hub() -> void:
 	open()
 
 
-func begin_profile() -> void:
+func begin_profile(confirmed: bool = false) -> bool:
+	if progress.has_progress() and not progress.has_finished() and not confirmed:
+		return false
+	_replace = confirmed
 	navigate.call(&"story_new", {"created": _profile_created, "back": show_hub})
+	return true
 
 
 func _profile_created(profile: StoryCampaign) -> void:
-	var destination: SagaProgress = SagaProgress.new(progress.data, progress.file_path) if progress.has_finished() else progress
+	var destination: SagaProgress = SagaProgress.new(progress.data, progress.file_path) if progress.has_finished() or _replace else progress
+	_replace = false
 	if destination.open_profile(profile) == OK:
 		progress = destination
 		edit(&"story_attributes")
@@ -96,10 +102,10 @@ func launch(as_training: bool = false) -> void:
 	_attempt += 1
 	var ticket: int = _attempt
 	if beat.kind == SagaBeat.Kind.DIALOGUE:
-		navigate.call(&"dialogue", {"campaign": progress.profile, "encounter": beat.payload, "completed": _dialogue_finished.bind(ticket)})
+		navigate.call(&"dialogue", {"campaign": progress.profile, "encounter": filtered(beat.payload as EncounterData), "completed": _dialogue_finished.bind(ticket)})
 		return
 	if beat.kind == SagaBeat.Kind.CUTSCENE:
-		navigate.call(&"cutscene", {"data": beat.payload, "completed": _dialogue_finished.bind(ticket), "flow": self})
+		_play_scene(beat, ticket)
 		return
 	var prepared: RefCounted = SagaEmbeds.prepare(beat, progress.profile, progress.space, as_training)
 	var result: Callable = _finished.bind(ticket, as_training)
@@ -107,8 +113,37 @@ func launch(as_training: bool = false) -> void:
 	_attach(prepared, result, cancelled, ticket, as_training)
 
 
+func filtered(encounter: EncounterData) -> EncounterData:
+	if encounter == null:
+		return null
+	var flags: Dictionary = progress.flags()
+	var copy: EncounterData = encounter.duplicate() as EncounterData
+	var before: Array[DialogueLine] = []
+	before.assign(encounter.before.filter(func(line: DialogueLine) -> bool: return line.allowed(flags)))
+	var after: Array[DialogueLine] = []
+	after.assign(encounter.after.filter(func(line: DialogueLine) -> bool: return line.allowed(flags)))
+	copy.before = before
+	copy.after = after
+	return copy
+
+
+func _play_scene(beat: SagaBeat, ticket: int) -> void:
+	var finished: Callable = _dialogue_finished.bind(ticket)
+	if beat.payload is CutsceneData:
+		navigate.call(&"cutscene", {"data": beat.payload, "completed": finished, "flow": self})
+	elif beat.payload is SagaEndingSet:
+		var ending: SagaEnding = (beat.payload as SagaEndingSet).pick(progress.profile.path, progress.flags())
+		navigate.call(&"ending", {"ending": ending.to_ending(progress.flags()), "campaign": progress.profile, "leave": finished})
+	else:
+		finished.call()
+
+
 func choose(option: StringName) -> void:
 	var beat: SagaBeat = progress.beat()
+	var choice: SagaChoice = beat.payload as SagaChoice if beat != null else null
+	if choice != null and not progress.option_available(choice.find(option)):
+		briefing()
+		return
 	if beat == null or beat.kind != SagaBeat.Kind.CHOICE or progress.advance(beat, option) != OK:
 		briefing()
 		return

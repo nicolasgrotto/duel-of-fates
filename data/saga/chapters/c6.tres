@@ -1,0 +1,189 @@
+[gd_resource type="Resource" script_class="SagaChapter" format=3]
+
+[ext_resource type="Script" path="res://data/saga/saga_chapter.gd" id="r0"]
+[ext_resource type="Script" path="res://data/saga/saga_beat.gd" id="r1"]
+[ext_resource type="Script" path="res://data/saga/saga_option.gd" id="r2"]
+[ext_resource type="Script" path="res://data/saga/saga_choice.gd" id="r3"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="r4"]
+[ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
+[ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
+[ext_resource type="Resource" path="res://data/arenas/refinery_platform.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/ally_corridor.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/blaster_ops/missions/training_incursion.tres" id="r9"]
+[ext_resource type="Resource" path="res://data/arenas/eclipse_citadel.tres" id="r10"]
+
+[sub_resource type="Resource" id="faction_A"]
+script = ExtResource("r6")
+guards = Color(1, 0.62, 0.73, 1)
+captives = Color(0.7, 0.95, 1, 1)
+
+[sub_resource type="Resource" id="line_A_shared_line_0"]
+script = ExtResource("r4")
+speaker = &"guardian"
+text_key = "SAGA_C6_SHARED_LINE_A1"
+
+[sub_resource type="Resource" id="line_A_shared_line_1"]
+script = ExtResource("r4")
+speaker = &"guardian"
+text_key = "SAGA_C6_SHARED_LINE_A2"
+
+[sub_resource type="Resource" id="line_A_shared_line_2"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C6_SHARED_LINE_A3"
+requires = PackedStringArray("c3_routes=shared")
+
+[sub_resource type="Resource" id="line_A_shared_line_3"]
+script = ExtResource("r4")
+speaker = &"echo"
+text_key = "SAGA_C6_SHARED_LINE_A4"
+requires = PackedStringArray("c3_routes=sealed")
+
+[sub_resource type="Resource" id="line_A_shared_line_4"]
+script = ExtResource("r4")
+speaker = &"guardian"
+text_key = "SAGA_C6_SHARED_LINE_A5"
+
+[sub_resource type="Resource" id="talk_A_shared_line"]
+script = ExtResource("r5")
+id = &"c6_shared_line"
+chapter = 6
+title_key = "SAGA_C6_SHARED_LINE_TITLE_A"
+opponent = &"guardian"
+arena = ExtResource("r7")
+before = Array[ExtResource("r4")]([SubResource("line_A_shared_line_0"), SubResource("line_A_shared_line_1"), SubResource("line_A_shared_line_2"), SubResource("line_A_shared_line_3"), SubResource("line_A_shared_line_4")])
+
+[sub_resource type="Resource" id="beat_A_shared_line"]
+script = ExtResource("r1")
+id = &"shared_line"
+kind = 0
+title_key = "SAGA_C6_SHARED_LINE_TITLE_A"
+brief_key = "SAGA_C6_SHARED_LINE_BRIEF_A"
+payload = SubResource("talk_A_shared_line")
+
+[sub_resource type="Resource" id="beat_A_crew"]
+script = ExtResource("r1")
+id = &"crew"
+kind = 2
+title_key = "SAGA_C6_CREW_TITLE_A"
+brief_key = "SAGA_C6_CREW_BRIEF_A"
+payload = ExtResource("r8")
+tutorial = ExtResource("r9")
+faction_look = SubResource("faction_A")
+
+[sub_resource type="Resource" id="option_A_joint"]
+script = ExtResource("r2")
+id = &"joint"
+title_key = "SAGA_C6_C6_LINE_JOINT_TITLE"
+response_key = "SAGA_C6_C6_LINE_JOINT_A"
+
+[sub_resource type="Resource" id="option_A_command"]
+script = ExtResource("r2")
+id = &"command"
+title_key = "SAGA_C6_C6_LINE_COMMAND_TITLE"
+response_key = "SAGA_C6_C6_LINE_COMMAND_A"
+
+[sub_resource type="Resource" id="choice_A_c6_line"]
+script = ExtResource("r3")
+options = Array[ExtResource("r2")]([SubResource("option_A_joint"), SubResource("option_A_command")])
+
+[sub_resource type="Resource" id="beat_A_civil_line"]
+script = ExtResource("r1")
+id = &"civil_line"
+kind = 7
+title_key = "SAGA_C6_CIVIL_LINE_TITLE_A"
+brief_key = "SAGA_C6_CIVIL_LINE_BRIEF_A"
+payload = SubResource("choice_A_c6_line")
+
+[sub_resource type="Resource" id="faction_E"]
+script = ExtResource("r6")
+guards = Color(0.67, 0.9, 1, 1)
+captives = Color(1, 0.75, 0.85, 1)
+
+[sub_resource type="Resource" id="line_E_shared_line_0"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C6_SHARED_LINE_E1"
+
+[sub_resource type="Resource" id="line_E_shared_line_1"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C6_SHARED_LINE_E2"
+
+[sub_resource type="Resource" id="line_E_shared_line_2"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C6_SHARED_LINE_E3"
+requires = PackedStringArray("c3_routes=shared")
+
+[sub_resource type="Resource" id="line_E_shared_line_3"]
+script = ExtResource("r4")
+speaker = &"reaper"
+text_key = "SAGA_C6_SHARED_LINE_E4"
+requires = PackedStringArray("c3_routes=sealed")
+
+[sub_resource type="Resource" id="line_E_shared_line_4"]
+script = ExtResource("r4")
+speaker = &"awakened_shadow"
+text_key = "SAGA_C6_SHARED_LINE_E5"
+
+[sub_resource type="Resource" id="talk_E_shared_line"]
+script = ExtResource("r5")
+id = &"c6_shared_line"
+chapter = 6
+title_key = "SAGA_C6_SHARED_LINE_TITLE_E"
+opponent = &"awakened_shadow"
+arena = ExtResource("r10")
+before = Array[ExtResource("r4")]([SubResource("line_E_shared_line_0"), SubResource("line_E_shared_line_1"), SubResource("line_E_shared_line_2"), SubResource("line_E_shared_line_3"), SubResource("line_E_shared_line_4")])
+
+[sub_resource type="Resource" id="beat_E_shared_line"]
+script = ExtResource("r1")
+id = &"shared_line"
+kind = 0
+title_key = "SAGA_C6_SHARED_LINE_TITLE_E"
+brief_key = "SAGA_C6_SHARED_LINE_BRIEF_E"
+payload = SubResource("talk_E_shared_line")
+
+[sub_resource type="Resource" id="beat_E_crew"]
+script = ExtResource("r1")
+id = &"crew"
+kind = 2
+title_key = "SAGA_C6_CREW_TITLE_E"
+brief_key = "SAGA_C6_CREW_BRIEF_E"
+payload = ExtResource("r8")
+tutorial = ExtResource("r9")
+faction_look = SubResource("faction_E")
+
+[sub_resource type="Resource" id="option_E_joint"]
+script = ExtResource("r2")
+id = &"joint"
+title_key = "SAGA_C6_C6_LINE_JOINT_TITLE"
+response_key = "SAGA_C6_C6_LINE_JOINT_E"
+
+[sub_resource type="Resource" id="option_E_command"]
+script = ExtResource("r2")
+id = &"command"
+title_key = "SAGA_C6_C6_LINE_COMMAND_TITLE"
+response_key = "SAGA_C6_C6_LINE_COMMAND_E"
+
+[sub_resource type="Resource" id="choice_E_c6_line"]
+script = ExtResource("r3")
+options = Array[ExtResource("r2")]([SubResource("option_E_joint"), SubResource("option_E_command")])
+
+[sub_resource type="Resource" id="beat_E_civil_line"]
+script = ExtResource("r1")
+id = &"civil_line"
+kind = 7
+title_key = "SAGA_C6_CIVIL_LINE_TITLE_E"
+brief_key = "SAGA_C6_CIVIL_LINE_BRIEF_E"
+payload = SubResource("choice_E_c6_line")
+
+[resource]
+script = ExtResource("r0")
+id = &"c6"
+number = 6
+title_key = "SAGA_C6_TITLE"
+aurora = Array[ExtResource("r1")]([SubResource("beat_A_shared_line"), SubResource("beat_A_crew"), SubResource("beat_A_civil_line")])
+eclipse = Array[ExtResource("r1")]([SubResource("beat_E_shared_line"), SubResource("beat_E_crew"), SubResource("beat_E_civil_line")])
+attribute_points = PackedInt32Array(3, 2, 2)
+milestone = true

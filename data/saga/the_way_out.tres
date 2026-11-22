@@ -42,6 +42,18 @@ script = ExtResource("line")
 speaker = &"echo"
 text_key = "SAGA_AURORA_LINE_3"
 
+[sub_resource type="Resource" id="c5_route_A_0"]
+script = ExtResource("line")
+speaker = &"narrator"
+text_key = "SAGA_C5_DIALOGUE_A1"
+requires = PackedStringArray("c3_routes=shared")
+
+[sub_resource type="Resource" id="c5_route_A_1"]
+script = ExtResource("line")
+speaker = &"echo"
+text_key = "SAGA_C5_DIALOGUE_A2"
+requires = PackedStringArray("c3_routes=sealed")
+
 [sub_resource type="Resource" id="aurora_intro"]
 script = ExtResource("encounter")
 id = &"extraction_brief"
@@ -49,7 +61,7 @@ chapter = 5
 title_key = "SAGA_WAY_OUT"
 opponent = &"echo"
 arena = ExtResource("arena")
-before = Array[ExtResource("line")]([SubResource("aurora_line_0"), SubResource("aurora_line_1"), SubResource("aurora_line_2")])
+before = Array[ExtResource("line")]([SubResource("aurora_line_0"), SubResource("aurora_line_1"), SubResource("aurora_line_2"), SubResource("c5_route_A_0"), SubResource("c5_route_A_1")])
 
 [sub_resource type="Resource" id="aurora_gate"]
 script = ExtResource("encounter")
@@ -167,6 +179,18 @@ script = ExtResource("line")
 speaker = &"reaper"
 text_key = "SAGA_ECLIPSE_LINE_3"
 
+[sub_resource type="Resource" id="c5_route_E_0"]
+script = ExtResource("line")
+speaker = &"narrator"
+text_key = "SAGA_C5_DIALOGUE_E1"
+requires = PackedStringArray("c3_routes=shared")
+
+[sub_resource type="Resource" id="c5_route_E_1"]
+script = ExtResource("line")
+speaker = &"reaper"
+text_key = "SAGA_C5_DIALOGUE_E2"
+requires = PackedStringArray("c3_routes=sealed")
+
 [sub_resource type="Resource" id="eclipse_intro"]
 script = ExtResource("encounter")
 id = &"extraction_brief"
@@ -174,7 +198,7 @@ chapter = 5
 title_key = "SAGA_WAY_OUT"
 opponent = &"reaper"
 arena = ExtResource("sanctuary")
-before = Array[ExtResource("line")]([SubResource("eclipse_line_0"), SubResource("eclipse_line_1"), SubResource("eclipse_line_2")])
+before = Array[ExtResource("line")]([SubResource("eclipse_line_0"), SubResource("eclipse_line_1"), SubResource("eclipse_line_2"), SubResource("c5_route_E_0"), SubResource("c5_route_E_1")])
 
 [sub_resource type="Resource" id="eclipse_gate"]
 script = ExtResource("encounter")

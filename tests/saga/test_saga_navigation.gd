@@ -1,6 +1,7 @@
 extends TestCase
 
 const SAGA_PATH: String = "user://test_saga_navigation.cfg"
+const WAY_OUT: int = 4
 const STORY_PATH: String = "user://test_saga_navigation_progress.cfg"
 const SPACE_MENU: GDScript = preload("res://screens/space/space_menu.gd")
 const EDITORS: Array[StringName] = [&"story_attributes", &"story_powers", &"story_arsenal"]
@@ -169,10 +170,13 @@ func test_the_saga_owns_its_flow_through_every_screen_on_both_paths() -> void:
 		assert_true(probe.get_ref() != null, "the Saga lives after the menu lets go of it")
 		_assert_hub(router, SagaMode.Page.HUB, "open")
 		_create_profile(router, path)
+		_session().progress.chapter_index = WAY_OUT
+		_session().progress.beat_index = 0
+		_session().progress.save()
 		assert_true(probe.get_ref() != null, "the Saga lives while only callables point to it")
 		_visit_editors(router)
 		_play_chapter(router, path)
-		assert_true(_session().progress.has_finished())
+		assert_eq(_session().progress.chapter().id, &"c6", "the Way Out leads to chapter 6")
 		_session().exit()
 		assert_eq(router.screen, &"menu")
 		assert_eq(SagaMode.session, null)
