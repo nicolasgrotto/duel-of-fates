@@ -50,6 +50,7 @@ SIDE_REFINERY_BRIEF,Atravesse os dutos, gire as válvulas da ponte, limpe o hang
 SIDE_CROSSFIRE,Minas Cruzadas,Crossfire Mine
 SIDE_CROSSFIRE_BRIEF,"Vire o fogo dos atiradores contra eles, destrua os geradores, liberte os mineiros e enfrente a Corsária na câmara do cristal.","Turn the shooters' fire against them, destroy the generators, free the miners and face the Corsair in the crystal chamber."
 SIDE_ROOFTOPS,Telhados Suspensos,Suspended Rooftops
+SIDE_ROOFTOPS_SAGA_BRIEF,"Suba pelos telhados, derrube os emissores das antenas e segure o sinal na ponte de cabos até o posto dos repetidores.","Climb the rooftops, bring down the antenna emitters and hold the signal on the cable bridge up to the relay post."
 SIDE_ROOFTOPS_BRIEF,"Suba pelos telhados, derrube os emissores das antenas, segure o sinal na ponte de cabos e enfrente a Garça no terraço.","Climb the rooftops, bring down the antenna emitters, hold the signal on the cable bridge and face the Heron on the terrace."
 SIDE_FORGE,Passagem da Forja,Forge Passage
 SIDE_FORGE_BRIEF,"Cruze as plataformas partidas, puxe as alavancas que esfriam o canal, limpe o pátio e enfrente a Forja na câmara.","Cross the broken platforms, pull the levers that cool the channel, clear the yard and face the Forge in its chamber."

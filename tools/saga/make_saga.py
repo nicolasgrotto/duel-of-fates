@@ -42,7 +42,7 @@ CONTENT_PATHS = {
     "side": "res://data/side/levels/%s.tres",
     "hunt": "res://data/saga/hunts/%s.tres",
 }
-PROVISIONAL = {"suspended_rooftops_saga": "suspended_rooftops", "breach_line_mine": "breach_line", "skyborne_deck": "forge_passage"}
+PROVISIONAL = {"breach_line_mine": "breach_line", "skyborne_deck": "forge_passage"}
 FACTION = {"A": ("1, 0.62, 0.73, 1", "0.7, 0.95, 1, 1"), "E": ("0.67, 0.9, 1, 1", "1, 0.75, 0.85, 1")}
 DIALOGUE_ARENAS = {
     1: ("luminous_forest", "eclipse_citadel"), 2: ("refinery_platform", "refinery_platform"), 3: ("neon_rooftop", "neon_rooftop"),

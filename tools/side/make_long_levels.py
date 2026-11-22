@@ -195,6 +195,18 @@ DECK = dict(
 )
 
 
+ROOFTOPS_SAGA = dict(ROOFTOPS)
+ROOFTOPS_SAGA.update(
+    file="suspended_rooftops_saga", id="side_rooftops_saga", briefing="SIDE_ROOFTOPS_SAGA_BRIEF",
+    bounds=(-1750.0, -255.0, 6750.0, 1100.0), exit=(4780.0, -8.0, 108.0, 120.0),
+    platforms=ROOFTOPS["platforms"][:-1] + [ground(3850, 5000)],
+    checkpoints=ROOFTOPS["checkpoints"][:2],
+    sections=ROOFTOPS["sections"][:3],
+    enemies=[enemy for enemy in ROOFTOPS["enemies"] if not enemy[0].startswith("boss_")],
+)
+ROOFTOPS_SAGA.pop("boss_difficulty")
+
+
 def vec(values):
     return ", ".join(f"{v:g}" for v in values)
 
@@ -282,7 +294,7 @@ def write(level):
 
 
 def main():
-    for level in (REFINERY, MINE, ROOFTOPS, FORGE, DECK):
+    for level in (REFINERY, MINE, ROOFTOPS, FORGE, DECK, ROOFTOPS_SAGA):
         write(level)
         print(f'{level["file"]}: {len(level["sections"])} seções, {len(level["enemies"])} inimigos, {len(level["devices"])} dispositivos')
 

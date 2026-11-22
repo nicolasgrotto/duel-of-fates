@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://data/story/encounter_data.gd" id="r5"]
 [ext_resource type="Script" path="res://data/infiltration/infiltration_faction_look.gd" id="r6"]
 [ext_resource type="Resource" path="res://data/arenas/neon_rooftop.tres" id="r7"]
-[ext_resource type="Resource" path="res://data/side/levels/suspended_rooftops.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/side/levels/suspended_rooftops_saga.tres" id="r8"]
 [ext_resource type="Resource" path="res://data/side/levels/tutorial.tres" id="r9"]
 [ext_resource type="Resource" path="res://data/lessons/tutorial.tres" id="r10"]
 

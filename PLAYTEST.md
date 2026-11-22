@@ -1341,3 +1341,16 @@ Capturas dos briefings: `build/inspect/89/` (720p, PT e EN, Aurora e Eclipse).
 | 85.5 | Escolta da evacuação | Missão de naves; vencer leva à conversa do manifesto |
 | 85.6 | Repetir 85.1 a 85.5 em Eclipse | Ceifador nas Salinas de Vidro; agentes do Eclipse no resgate |
 | 85.7 | Save da História | O `progress.cfg` da História não muda |
+
+## 86. Saga: capítulos 3 e 4 (AT-90, 28/11/2026)
+
+Capturas dos briefings: `build/inspect/90/` (720p, PT e EN, Aurora e Eclipse).
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 86.1 | Capítulo 3, "Pelo Telhado Neon" | Telhados com 3 seções (subida, antenas, ponte de cabos); a fase termina na saída depois do console, sem a Garça |
+| 86.2 | "A guarda do manifesto" | Duelo no terraço do Telhado Neon contra a Vespa (Aurora) ou a Garça (Eclipse) |
+| 86.3 | "As rotas do manifesto" | Cada opção mostra a consequência ao ganhar foco; ao fim do capítulo, o marco dá pontos de habilidade e abre um espaço de poder |
+| 86.4 | Capítulo 4, "Os retransmissores" | Incursão com título e briefing da Saga; o mapa ainda é o da missão base (visual da Mina pendente) |
+| 86.5 | "O comboio" | Missão de naves concluída leva à conversa do próximo comboio |
+| 86.6 | Capítulo 5, primeira conversa | Com "Dividir as rotas", as equipes já marcaram a saída; com "Lacrar", o Ancião (ou a Sombra Desperta) definiu a ordem |
