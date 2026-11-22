@@ -11,6 +11,7 @@ import wave
 
 import numpy as np
 
+import arena_scores
 import hybrid
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -183,25 +184,28 @@ def generate_hybrid(track, folder, masters, bank):
     folder.mkdir(parents=True, exist_ok=True)
     masters.mkdir(parents=True, exist_ok=True)
     approved = json.loads(BANK_MANIFEST.read_text(encoding='utf-8'))['files']
-    hybrid.checked_inputs(track, bank, LAYERS, approved)
-    stems = hybrid.compose(track, bank, LAYERS, masters, RATE, note)
+    layers = track.get('layers', LAYERS)
+    hybrid.checked_inputs(track, bank, layers, approved)
+    stems = hybrid.compose(track, bank, layers, masters, RATE, note)
 
     with tempfile.TemporaryDirectory() as temporary:
         probe = Path(temporary) / 'mix.wav'
         gain = mastering_gain(climax_mix(stems), probe)
+        if 'climax' in stems:
+            gain = min(gain, MAX_PEAK / np.max(np.abs(climax_mix(stems) + stems['climax'])))
         return export_hybrid(track, folder, masters, stems, gain, probe)
 
 
 def export_hybrid(track, folder, masters, stems, gain, probe):
     records = []
     rendered = {}
-    for layer in LAYERS:
+    for layer in stems:
         signal = stems[layer] * gain
         name = f'{track["id"]}_{layer}'
         source = masters / f'{name}.wav'
         target = folder / f'{name}.ogg'
         wav(source, signal)
-        encode(source, target, HYBRID_VORBIS_QUALITY)
+        encode(source, target, track.get('vorbis_quality', HYBRID_VORBIS_QUALITY))
         game = decoded(target).reshape(-1, signal.shape[1])
         peak = float(np.max(np.abs(game)))
         seam = float(np.max(np.abs(game[0] - game[-1])))
@@ -229,6 +233,22 @@ def export_hybrid(track, folder, masters, stems, gain, probe):
                     'rate': RATE, 'lufs': lufs, 'peak_dbtp': true_peak, 'seam_delta': mix_seam,
                     'wav_sha256': digest(preview)})
 
+    if track.get('measure_bands'):
+        records[-1]['energy_bands_pct'] = spectral_energy(mix)
+        if 'climax' in rendered:
+            final = mix + rendered['climax']
+            climax_preview = masters / f'{track["id"]}_climax_mix.wav'
+            wav(climax_preview, final)
+            final_lufs, final_peak = loudness(climax_preview)
+            if not TARGET_LUFS - 2 <= final_lufs <= TARGET_LUFS + 2 or final_peak >= MAX_TRUE_PEAK_DB:
+                raise ValueError(f'{climax_preview.name}: {final_lufs} LUFS, {final_peak} dBTP')
+            records.append({'id': climax_preview.stem, 'samples': len(final), 'channels': 2,
+                            'rate': RATE, 'lufs': final_lufs, 'peak_dbtp': final_peak,
+                            'seam_delta': float(np.max(np.abs(final[0] - final[-1]))),
+                            'wav_sha256': digest(climax_preview), 'energy_bands_pct': spectral_energy(final)})
+        if sum(record.get('ogg_bytes', 0) for record in records) >= 2 * 1024 ** 2:
+            raise ValueError(f'{track["id"]}: exceeds 2 MiB compressed')
+
     if 'comparison' in track:
         legacy = {}
         for layer in LAYERS:
@@ -244,6 +264,21 @@ def export_hybrid(track, folder, masters, stems, gain, probe):
     return records
 
 
+def spectral_energy(signal):
+    size = 8192
+    windows = np.lib.stride_tricks.sliding_window_view(signal, size, axis=0)[::size // 2]
+    taper = np.hanning(size)
+    power = np.zeros(size // 2 + 1)
+    for start in range(0, len(windows), 64):
+        spectra = np.fft.rfft(windows[start:start + 64] * taper, axis=-1)
+        power += np.sum(np.abs(spectra) ** 2, axis=(0, 1))
+    frequency = np.fft.rfftfreq(size, 1 / RATE)
+    bands = [('lt_120', 0, 120), ('120_500', 120, 500), ('500_2000', 500, 2000),
+             ('2000_6000', 2000, 6000), ('gte_6000', 6000, np.inf)]
+    return {name: round(100 * float(power[(frequency >= low) & (frequency < high)].sum() / power.sum()), 4)
+            for name, low, high in bands}
+
+
 def publish_hybrid(track, folder, masters, bank, verify):
     with tempfile.TemporaryDirectory(prefix='dof-hybrid-') as staging:
         stage = Path(staging)
@@ -255,6 +290,8 @@ def publish_hybrid(track, folder, masters, bank, verify):
         for source, destination in ((stage / 'ogg', folder), (stage / 'masters', masters)):
             destination.mkdir(parents=True, exist_ok=True)
             for path in sorted(source.iterdir()):
+                if track.get('measure_bands') and path.suffix == '.wav' and not path.stem.endswith('_mix'):
+                    continue
                 target = destination / path.name
                 if not target.is_file() or digest(target) != digest(path):
                     with tempfile.NamedTemporaryFile(dir=destination, suffix='.tmp', delete=False) as handle:
@@ -270,11 +307,32 @@ def publish_hybrid(track, folder, masters, bank, verify):
 def resource(track):
     name = track['id']
     lines = ['[gd_resource type="Resource" script_class="MusicData" format=3]', '', '[ext_resource type="Script" path="res://data/audio/music_data.gd" id="script"]']
-    for layer in LAYERS:
+    for layer in track.get('layers', LAYERS):
         lines.append(f'[ext_resource type="AudioStream" path="res://assets/audio/music/{name}_{layer}.ogg" id="{layer}"]')
     lines.extend(['', '[resource]', 'script = ExtResource("script")'])
     lines.extend(f'{layer} = ExtResource("{layer}")' for layer in LAYERS)
-    (ROOT / 'data/audio' / (name + '_music.tres')).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    if track.get('measure_bands'):
+        lines.append('pitch = 1.0')
+    if 'climax' in track.get('layers', ()):
+        lines.append('metadata/climax = ExtResource("climax")')
+    (ROOT / 'data/audio' / (name + '_music.tres')).write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
+
+
+def lot_report(tracks, records):
+    indexed = {record['id']: record for record in records}
+    output = []
+    for track in tracks:
+        name = track['id']
+        stems = [indexed[f'{name}_{layer}'] | {'layer': layer} for layer in track['layers']]
+        previews = [indexed[f'{name}_mix']]
+        if 'climax' in track['layers']:
+            previews.append(indexed[f'{name}_climax_mix'])
+        output.append({'id': name, 'bpm': track['bpm'], 'tonic_midi': track['tonic'],
+                       'seconds': round(stems[0]['samples'] / RATE, 4),
+                       'ogg_bytes': sum(stem['ogg_bytes'] for stem in stems),
+                       'stems': stems, 'previews': previews})
+    return {'sample_rate_hz': RATE, 'ogg_bytes': sum(track['ogg_bytes'] for track in output),
+            'tracks': output}
 
 
 def main():
@@ -285,7 +343,10 @@ def main():
     parser.add_argument('--samples', type=Path, default=default_bank)
     args = parser.parse_args()
     catalog = json.loads(Path(__file__).with_name('compositions.json').read_text(encoding='utf-8'))
-    tracks = [t for t in catalog if (args.track == 'all' and 'sections' not in t) or t['id'] == args.track]
+    lots = arena_scores.lots()
+    catalog.extend(track for lot in lots.values() for track in lot)
+    tracks = lots.get(args.track, [t for t in catalog
+                                 if (args.track == 'all' and 'sections' not in t) or t['id'] == args.track])
     if not tracks:
         parser.error(f'unknown track: {args.track}')
     records = []
@@ -304,7 +365,8 @@ def main():
                 repeats.extend(generate(track, Path(temp) / 'ogg', Path(temp) / 'wav'))
             assert records == repeats, 'Audio is not reproducible'
     report = ROOT / 'tools/audio/music' / ('manifest_' + args.track + '.json')
-    report.write_text(json.dumps(records, indent=2) + '\n', encoding='utf-8')
+    payload = lot_report(tracks, records) if args.track in lots else records
+    report.write_text(json.dumps(payload, indent=2) + '\n', encoding='utf-8')
     print(f'{len(records)} outputs; exact hashes verified: {args.verify}; OGG {sum(r.get("ogg_bytes", 0) for r in records)} bytes')
 
 

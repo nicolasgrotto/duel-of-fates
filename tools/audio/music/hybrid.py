@@ -193,6 +193,16 @@ def synth_signal(kind, key, seconds, rng, rate, note):
     if kind == 'air':
         return sum(weight * note(frequency * partial, seconds, 0.05)
                    for partial, weight in ((1, 0.14), (2, 0.5), (3, 0.29), (5, 0.07)))
+    if kind in ('glass', 'bell', 'pluck'):
+        partials = {
+            'glass': ((1, 0.54), (2.01, 0.25), (3.98, 0.15), (8.11, 0.06)),
+            'bell': ((1, 0.54), (2.71, 0.24), (5.43, 0.13), (9.0, 0.09)),
+            'pluck': ((1, 0.69), (2, 0.15), (3, 0.1), (7, 0.06)),
+        }
+        time = np.arange(round(seconds * rate)) / rate
+        sound = sum(weight * np.sin(2 * np.pi * frequency * partial * time)
+                    * np.exp(-time * (2 + partial)) for partial, weight in partials[kind])
+        return sound * np.clip(time / 0.008, 0, 1) * np.clip((seconds - time) / 0.035, 0, 1)
     if kind != 'impact':
         raise ValueError(f'Unknown synth voice: {kind}')
     t = np.arange(round(seconds * rate)) / rate
@@ -217,6 +227,15 @@ def sample_signal(audio, region, note, seconds, rate):
     envelope *= np.clip(1 - (t - seconds) / max(release, 0.002), 0, 1) ** 2
     envelope *= np.minimum(1, (count - 1 - np.arange(count)) / max(1, round(rate * 0.008)))
     return signal * envelope[:, None] * 10 ** (float(region.get('volume', 0)) / 20)
+
+
+def shape_spectrum(signal, curve, rate):
+    size = 1 << (len(signal) - 1).bit_length()
+    frequencies = np.fft.rfftfreq(size, 1 / rate)
+    breakpoints, gain_db = np.asarray(curve).T
+    gain = 10 ** (np.interp(frequencies, breakpoints, gain_db) / 20)
+    spectrum = np.fft.rfft(signal, n=size, axis=0)
+    return np.fft.irfft(spectrum * gain[:, None], n=size, axis=0)[:len(signal)]
 
 
 def compose(track, bank, layers, midi_folder, rate, synth_note):
@@ -253,6 +272,8 @@ def compose(track, bank, layers, midi_folder, rate, synth_note):
             else:
                 signal = synth_signal(config['synth'], note.key, seconds, rng, rate, synth_note)[:, None]
             hits[part] += 1
+            if 'eq' in config:
+                signal = shape_spectrum(signal, config['eq'], rate)
             gain = config['gain'] * (note.velocity / 127) ** 1.25
             if channels == 1:
                 signal = signal.mean(axis=1, keepdims=True)

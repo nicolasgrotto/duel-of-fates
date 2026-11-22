@@ -1436,3 +1436,58 @@ A biblioteca aprovada é **VSCO 2 Community Edition 1.1.0**, [fonte oficial fixa
 | `art/source/saga_intro/g7/preview_grid/eclipse/eclipse_1_front_704.png` | Prova G-7, derivado local das fontes da AT-77 com contornos reconstruídos em reproduce.py | Licença do projeto para guias próprios e termos de output registrados neste arquivo para arte gerada. `0833046e0e2ca438f13d97d54fe2a30ef5635cce9115f9131312fa5507fff891` |
 | `art/source/saga_intro/g7/preview_grid/eclipse/eclipse_1_middle_704.png` | Prova G-7, derivado local das fontes da AT-77 com contornos reconstruídos em reproduce.py | Licença do projeto para guias próprios e termos de output registrados neste arquivo para arte gerada. `1ffe034e5b28cd6e4113ae884784eb7dd99e68339888d69eed2d546579ed63f3` |
 | `art/source/saga_intro/g7/preview_grid/eclipse/folha.png` | Prova G-7, derivado local das fontes da AT-77 com contornos reconstruídos em reproduce.py | Licença do projeto para guias próprios e termos de output registrados neste arquivo para arte gerada. `0c8ea0a0b062f01109f8fa1d0d540334ae1433e9757b29492d1a5a1ca345a3d9` |
+
+## AT-95 — Lote A
+
+| Arquivo | Origem | Licença e SHA-256 |
+| --- | --- | --- |
+| `art/source/audio/arena_refinery_mix.wav` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72; escuta local | Licença do projeto. `917c70ed4a21bc4dd24cbef86a10bca6449f8f1fc4bd19bc154926137b13723f` |
+| `assets/audio/music/arena_refinery_base.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `310d3abc408a05d2aef6bd48b7aba916b7e4d743a214624e53c9cf97c520d467` |
+| `art/source/audio/arena_refinery_base.mid` | Partitura original do arranjo | Licença do projeto. `d24a265b206813fbd4f724466d40a6d11ac765deb24a1c77bf44d521261c3e1f` |
+| `assets/audio/music/arena_refinery_percussion.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `2d03967722594d266362a7a0f2c9a5df6de2175f64337aa54c61e1f2669d0409` |
+| `art/source/audio/arena_refinery_percussion.mid` | Partitura original do arranjo | Licença do projeto. `1d7cd14b59835511bf1a5268aa4ad4f31e32da246d1d41bff131c4ef94d68762` |
+| `assets/audio/music/arena_refinery_tension.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `bdbae06f378a55441d75e5f78a1ab556555fd8a46b7750d027ff101e0d50cfd5` |
+| `art/source/audio/arena_refinery_tension.mid` | Partitura original do arranjo | Licença do projeto. `a6ffc4144a68d42931e11d55165b270b2171d9b898ad5adaa6f9f40d5d94e68b` |
+| `data/audio/arena_refinery_music.tres` | Configuração dos stems e do laço do tema | Licença do projeto. `8a6cdf2f376cb702909c870cdc20d06eec8640bd64542470f129a4c90930baff` |
+| `art/source/audio/arena_sanctuary_mix.wav` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72; escuta local | Licença do projeto. `b3aa613ca77a6c5f2e3359c9a8e7f0bfa190f778134f44d1698cf6655141f23c` |
+| `assets/audio/music/arena_sanctuary_base.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `52d24ce5b5b8003a9a85d58b37f2e14d0a55352607f6bf633a01fc8a610e3fec` |
+| `art/source/audio/arena_sanctuary_base.mid` | Partitura original do arranjo | Licença do projeto. `e11efbebb08bc724639e5632f85978dd87e1c2473703d84524e3cd4129e87650` |
+| `assets/audio/music/arena_sanctuary_percussion.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `de12a6a3510fb195adad8521658fe681343cb09712f65d944b9d7181ec21c481` |
+| `art/source/audio/arena_sanctuary_percussion.mid` | Partitura original do arranjo | Licença do projeto. `856b8028073f914aeb9d0e0f46ac3df7e2cfb033475b17d1a1a4bf1d1aeb1403` |
+| `assets/audio/music/arena_sanctuary_tension.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `35d4dc151a66a6610008b90fa807aa499c67b93e28244ef44b906c02af2fea50` |
+| `art/source/audio/arena_sanctuary_tension.mid` | Partitura original do arranjo | Licença do projeto. `774af3882116d17ed370608f40226f1fe94e6cee6c6bc31e5792465c01cc74d4` |
+| `data/audio/arena_sanctuary_music.tres` | Configuração dos stems e do laço do tema | Licença do projeto. `fa8c9434bc426458fd515bdbf60fba1eef35776ed619f895b3e0209f68126bd3` |
+| `art/source/audio/arena_crystal_mine_mix.wav` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72; escuta local | Licença do projeto. `a43f702d9c7f9210134dac95fd37c1e2979b117027aeb92edaa0b89e94e59e6a` |
+| `assets/audio/music/arena_crystal_mine_base.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `c22f0ac70577111d84fb8f8336e3ffd3f913351a7454869c6a75bbad296d4bac` |
+| `art/source/audio/arena_crystal_mine_base.mid` | Partitura original do arranjo | Licença do projeto. `f1677011d907407e307745f8db2ee017da1c9a3a2f54b526d1e086654bd03206` |
+| `assets/audio/music/arena_crystal_mine_percussion.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `a11db404ccc08fdb9e80eb9c88df63c8b44bf7cb5967ed662dfc97ec77662210` |
+| `art/source/audio/arena_crystal_mine_percussion.mid` | Partitura original do arranjo | Licença do projeto. `2a44e0e20655d14530c81d3dfd0c49507a95fe948dc24e5a45277f22235b7381` |
+| `assets/audio/music/arena_crystal_mine_tension.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `1aa7f630fdc73b594be534af8deffb24a182f85b8cbe815d48360dec5d4b2d70` |
+| `art/source/audio/arena_crystal_mine_tension.mid` | Partitura original do arranjo | Licença do projeto. `2ab08a84c89c32e8946f95e54d864c609da9aba3eb076edfe7ea3c20fb2b8242` |
+| `data/audio/arena_crystal_mine_music.tres` | Configuração dos stems e do laço do tema | Licença do projeto. `019a8e040333fb87823a1fa64824318b8d8af826328ec66884d1f97e4f528580` |
+| `art/source/audio/arena_neon_rooftop_mix.wav` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72; escuta local | Licença do projeto. `225be165956fc79096fb52497c6b813db0172960903514dd595618da73784bb8` |
+| `assets/audio/music/arena_neon_rooftop_base.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `9f2a3bba07f44914b9e26a04b1669ba91f2e887d8546a678c0f09daaef975571` |
+| `art/source/audio/arena_neon_rooftop_base.mid` | Partitura original do arranjo | Licença do projeto. `2724aaca383edf90000e041e9c6c079798e32a4014721be938c0aeedbbef4365` |
+| `assets/audio/music/arena_neon_rooftop_percussion.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `cedd0932db688a3e89816ee1b19eec00ecf7b0a00910a1b2f81c26a87976b721` |
+| `art/source/audio/arena_neon_rooftop_percussion.mid` | Partitura original do arranjo | Licença do projeto. `21f7d635958f37914b772a0c3404205679e7c53fbee52be1f544c11be9c9527f` |
+| `assets/audio/music/arena_neon_rooftop_tension.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `ad7bbb8544fd0b1b8bac36a64e1e4bb776bb8b03baf346cd3ae3982025c8356c` |
+| `art/source/audio/arena_neon_rooftop_tension.mid` | Partitura original do arranjo | Licença do projeto. `1470ea4e310d00523f55694352d61fbf415c5b1009711b6313f88df7a04587c3` |
+| `data/audio/arena_neon_rooftop_music.tres` | Configuração dos stems e do laço do tema | Licença do projeto. `cd16ae1305e167f16351162236d81811d51ef05601f189da43e703632a5721fa` |
+| `art/source/audio/arena_orbital_ring_mix.wav` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72; escuta local | Licença do projeto. `78e46c18418eb8c32ab18d99dc8649345cdea59fd6d597a77cf799ea9971544d` |
+| `assets/audio/music/arena_orbital_ring_base.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `e60dbc8713c1ca77d10d0f5e538fbdba716c03280efd64076bd65f076ba27cae` |
+| `art/source/audio/arena_orbital_ring_base.mid` | Partitura original do arranjo | Licença do projeto. `9775a20b5e869b7edb2c768ccad841faaab11ef76b0643952e19d45ec245604b` |
+| `assets/audio/music/arena_orbital_ring_percussion.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `45f6f6fac01be13f96d23b80b8659e78a810ab1a8177f28b456c83afa1dabae4` |
+| `art/source/audio/arena_orbital_ring_percussion.mid` | Partitura original do arranjo | Licença do projeto. `4e2f0af35883e557dc8e77e13afd47e4d03c273850452620f81f69228f25a227` |
+| `assets/audio/music/arena_orbital_ring_tension.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `0cafd8ef9e4f702e8f952891ade7229bc88210004f97519430b1bf7d9423f8e4` |
+| `art/source/audio/arena_orbital_ring_tension.mid` | Partitura original do arranjo | Licença do projeto. `f8f6df8064bf8c67dece11bb342ee453ab9e0542790d381d86aea712397767a7` |
+| `data/audio/arena_orbital_ring_music.tres` | Configuração dos stems e do laço do tema | Licença do projeto. `84ce436187c21988eec0ad5d17b140fc374644f044bbbeaccf95f09d0f42ab10` |
+| `art/source/audio/arena_luminous_forest_mix.wav` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72; escuta local | Licença do projeto. `64f2734a1133ce6dc2340505c32cc4aff7dee8a64bc5e8c418036ff877934996` |
+| `assets/audio/music/arena_luminous_forest_base.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `66391f99caecdb9c7d136006c086f1b55cad397adfadbd57e781aec40ae8724b` |
+| `art/source/audio/arena_luminous_forest_base.mid` | Partitura original do arranjo | Licença do projeto. `ada6bd5f9e5e5af0a5cd175a6f5b1a96ed8abf6b5dfdcaaf6b540f40e1109b24` |
+| `assets/audio/music/arena_luminous_forest_percussion.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `8f0653d91a4eee4f3edc7a025ba75eef23a359b0fc265a2872a6bab0cef6e2fe` |
+| `art/source/audio/arena_luminous_forest_percussion.mid` | Partitura original do arranjo | Licença do projeto. `3bfe2e0d823b6ed5391e4b06d63dda792deea8a4194d537d26be645e55e24895` |
+| `assets/audio/music/arena_luminous_forest_tension.ogg` | Arranjo próprio, síntese própria e amostras VSCO 2 CE 1.1.0 CC0-1.0 aprovadas na AT-72 | Licença do projeto. `ba237f9edced3a894d12975f718d6a9593b6eef83c156f04a3715b5b0c8cf058` |
+| `art/source/audio/arena_luminous_forest_tension.mid` | Partitura original do arranjo | Licença do projeto. `9e2ccbfe0b7376916fa9b845915709af63f812f90e58ec8aed06dddd4291c94a` |
+| `data/audio/arena_luminous_forest_music.tres` | Configuração dos stems e do laço do tema | Licença do projeto. `f9f5cc0961c68c085e44a8fd0dfca8e8578a04f3d93ec1a3c4e606021d6d63b0` |
+| `art/source/audio/refinery_duel_mix.wav` | Gravação offline do jogo e mistura local da AT-95 | Licença do projeto. `b407304a5dd52ada1144a1d403880713788a1c0b14aeaa4856336d9ca5cbc924` |
+| `art/source/audio/refinery_duel_sfx.wav` | Gravação offline do jogo e mistura local da AT-95 | Licença do projeto. `dd6b980c20bfcbc0ac31d3e9c9658a8b94f7ac996bae629f085f67e117bdf7ed` |
