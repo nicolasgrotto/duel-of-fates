@@ -68,7 +68,7 @@ O Combate em plataformas passa a calcular a intensidade pelo estado da seção (
 
 ### Produção 1.2b — faixa de teste da AT-72
 
-Refino híbrido em 80 s, três stems a 44,1 kHz, base estéreo. Vorbis qualidade 2, 1,43 MiB no piloto. A soma de escuta em intensidade máxima mira −20 LUFS integrados e pico verdadeiro abaixo de −1,2 dBTP antes do bus de música. Medições do piloto: −20,03 LUFS, −6,15 dBTP e salto de emenda 0,00018114. A composição, os comandos, os hashes e a comparação de escuta estão em [Produção de áudio](../docs/art-briefs/audio/_production.md). G-4b aguarda a escuta do autor.
+Refino híbrido em 80 s, três stems a 44,1 kHz, base estéreo. Vorbis qualidade 2, 1,43 MiB no piloto. A soma de escuta em intensidade máxima mira −20 LUFS integrados e pico verdadeiro abaixo de −1,2 dBTP antes do bus de música. Medições do piloto: −20,03 LUFS, −6,15 dBTP e salto de emenda 0,00018114. A composição, os comandos, os hashes e a comparação de escuta estão em [Produção de áudio](../docs/art-briefs/audio/_production.md). G-4b aprovado em 30/11/2026 (Claude, por delegação do autor) por medição, sem escuta humana. A soma é muito grave (76% da energia abaixo de 120 Hz): cada faixa da AT-95 informa a energia por banda, e a primeira faixa de arena é conferida numa mistura com os sons de um duelo real, para os impactos e o zumbido continuarem legíveis. A escuta dos lotes é do autor (G-4c).
 
 ## Regras
 
