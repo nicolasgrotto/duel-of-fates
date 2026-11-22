@@ -23,6 +23,10 @@ DECLARED_CLOTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paint
 ANCHOR_CORRECTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anchor_corrections.json")
 RETOUCHED_SOURCES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "retouched_sources.json")
 SOURCE_FOLDER = "pilot_b"
+NEWLINE = "\n"
+REACTION_FOLDER = "reactions"
+BLOCK_TOLERANCE = 0.05
+REACTION_FRAMES = {"force": "pushed", "force_toward": "pulled", "held": "held", "shove": "shoved", "guard_break": "broken"}
 ARM_COVERAGE = 0.5
 ARM_THICKNESS_MARGIN = 3
 GRIP_PART = "hand"
@@ -307,20 +311,126 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     return frames
 
 
-def prepared_frames(entries, reference, source, palette, eyes_from_base, fixes):
+def present_entries(reference, source):
+    with open(os.path.join(reference, "poses.json"), encoding="utf-8") as handle:
+        manifest = json.load(handle)
+    return [entry for entry in manifest["frames"] if os.path.exists(os.path.join(source, f"body_{entry['name']}.png"))]
+
+
+def base_glyph_width(identifier, root, palette, eyes_from_base):
+    if eyes_from_base:
+        return glyph_width([], True)
+    reference = os.path.join(root, "art", "reference", identifier, "poses")
+    source = source_folder(root, identifier)
+    counts = []
+    for entry in present_entries(reference, source):
+        mannequin = steps.load_rgba(os.path.join(reference, f"{entry['name']}_body.png"))
+        data = body_frame(os.path.join(source, f"body_{entry['name']}.png"), mannequin, entry, palette)
+        found, _ = find_anchors(os.path.join(source, f"body_{entry['name']}.png"), entry, data, palette, anchor_corrections(identifier).get(entry["name"]))
+        neck_row = int(np.floor(found["neck"][1]))
+        color = eyes_in_head(data["color"], palette, data["pivot"], neck_row)
+        counts.append(head_eye_count(color, palette, data["pivot"], neck_row))
+    return glyph_width(counts, False)
+
+
+def add_reactions(identifier, root, palette, report):
+    reference = os.path.join(root, "art", "reference", identifier, "poses_reactions")
+    source = os.path.join(root, "art", "source", identifier, REACTION_FOLDER)
+    present = present_entries(reference, source) if os.path.isdir(source) else []
+    if not present:
+        return []
+    target = os.path.join(root, "assets", "characters", f"{identifier}_drawn")
+    processed = os.path.join(root, "art", "processed", identifier, "drawn")
+    frames_folder = os.path.join(target, "frames")
+    os.makedirs(processed, exist_ok=True)
+    eyes = base_has_eyes(variant.base_art_path(root, identifier))
+    width = base_glyph_width(identifier, root, palette, eyes)
+    prepared = prepared_frames(present, reference, source, palette, eyes, anchor_corrections(identifier), width, sized=True)
+    frames = []
+    for entry in present:
+        data = prepared[entry["name"]]
+        name = REACTION_FRAMES[entry["name"]]
+        for code in data["issues"]:
+            report.error(name, code, f"âncora: {code}")
+        for code, message, x, y in extract.check_part(data["color"], palette):
+            report.error(name, code, message, x, y)
+        report.stat(name, "iou", data["iou"])
+        report.stat(name, "block", data["block"])
+        report.stat(name, "size", f"{data['color'].shape[1]}x{data['color'].shape[0]}")
+        report.stat(name, "eye_glyph", data["glyph"])
+        steps.save_png(data["color"], os.path.join(processed, f"body_{name}_color.png"))
+        steps.save_png(data["material"], os.path.join(frames_folder, f"{name}.png"))
+        steps.save_png(steps.bevel_normal(data["color"][..., 3], strength=FRAME_BEVEL_STRENGTH), os.path.join(frames_folder, f"{name}_n.png"))
+        frames.append({"name": name, "pivot": data["pivot"], "key": frame_key(reference, entry["name"]), "foot_drop": foot_drop(entry), "anchors": data["anchors"], "eye_glyph": eyes and data["glyph"] > 0})
+    _append_frames(target, frames, root)
+    return frames
+
+
+def _frame_lines(folder, frame):
+    key = ", ".join(f"{value}" for value in frame["key"])
+    lines = [f'[sub_resource type="Resource" id="f_{frame["name"]}"]', 'script = ExtResource("frame_script")', f'id = &"{frame["name"]}"', f'texture = ExtResource("t_{frame["name"]}")', f'normal = ExtResource("n_{frame["name"]}")', f'pivot = Vector2({frame["pivot"][0]:.2f}, {frame["pivot"][1]:.2f})', f"key = PackedFloat32Array({key})", f'foot_drop = {frame.get("foot_drop", 0.0)}']
+    if "anchors" in frame:
+        lines += anchors.line(frame["anchors"])
+    if frame.get("eye_glyph"):
+        lines.append("eye_glyph = true")
+    return lines
+
+
+def _append_frames(target, frames, root):
+    folder = "res://" + os.path.relpath(target, root).replace(os.sep, "/")
+    path = os.path.join(target, "body_frames.tres")
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    for frame in frames:
+        if f'id="f_{frame["name"]}"' in text:
+            raise ValueError(f"{frame['name']} já está em {path}")
+    textures = "".join(_texture_lines(folder, frame) for frame in frames)
+    last = text.rindex("[ext_resource ")
+    end = text.index(NEWLINE, last) + 1
+    text = text[:end] + textures + text[end:]
+    blocks = "".join(NEWLINE.join(_frame_lines(folder, frame)) + NEWLINE * 2 for frame in frames)
+    text = text.replace(NEWLINE + "[resource]" + NEWLINE, NEWLINE + blocks + "[resource]" + NEWLINE, 1)
+    refs = "".join(f', SubResource("f_{frame["name"]}")' for frame in frames)
+    marker = text.index("frames = Array[")
+    close = text.index("])", marker)
+    text = text[:close] + refs + text[close:]
+    with open(path, "w", encoding="utf-8", newline=NEWLINE) as handle:
+        handle.write(text)
+
+
+def _texture_lines(folder, frame):
+    name = frame["name"]
+    return (f'[ext_resource type="Texture2D" path="{folder}/frames/{name}.png" id="t_{name}"]' + NEWLINE
+            + f'[ext_resource type="Texture2D" path="{folder}/frames/{name}_n.png" id="n_{name}"]' + NEWLINE)
+
+
+
+def size_block(path, mannequin):
+    keyed, _ = steps.remove_chroma(steps.load_rgba(path))
+    detected = steps.detect_block(keyed)[0]
+    source_rows, source_columns = np.where(keyed[..., 3] > 0)
+    rows, columns = np.where(mannequin[..., 3] > 0)
+    height = (np.ptp(source_rows) + 1) / (np.ptp(rows) + 1)
+    width = (np.ptp(source_columns) + 1) / (np.ptp(columns) + 1)
+    estimate = (height + width) / 2.0
+    return None if abs(detected - estimate) <= BLOCK_TOLERANCE * estimate else round(float(estimate), 2)
+
+
+def prepared_frames(entries, reference, source, palette, eyes_from_base, fixes, width=None, sized=False):
     prepared = {}
     for entry in entries:
         name = entry["name"]
         path = os.path.join(source, f"body_{name}.png")
         mannequin = steps.load_rgba(os.path.join(reference, f"{name}_body.png"))
-        data = body_frame(path, mannequin, entry, palette)
+        data = body_frame(path, mannequin, entry, palette, size_block(path, mannequin) if sized else None)
         data["anchors"], data["issues"] = find_anchors(path, entry, data, palette, fixes.get(name))
         data["neck_row"] = int(np.floor(data["anchors"]["neck"][1]))
         if not eyes_from_base:
             data["color"] = eyes_in_head(data["color"], palette, data["pivot"], data["neck_row"])
         data["source_eyes"] = head_eye_count(data["color"], palette, data["pivot"], data["neck_row"])
         prepared[name] = data
-    width = glyph_width([data["source_eyes"] for data in prepared.values()], eyes_from_base)
+    if width is None:
+        width = glyph_width([data["source_eyes"] for data in prepared.values()], eyes_from_base)
     for data in prepared.values():
         visible = data["anchors"]["eye_visible"]
         data["color"], glyph = with_eye_glyph(data["color"], palette, data["pivot"], data["anchors"]["eye"], width if visible else 0, data["neck_row"])

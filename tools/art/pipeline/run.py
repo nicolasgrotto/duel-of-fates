@@ -10,6 +10,7 @@
     python tools/art/pipeline/run.py repack guardian --variant ai --manual-minutes 12
     python tools/art/pipeline/run.py poses guardian
     python tools/art/pipeline/run.py frames guardian
+    python tools/art/pipeline/run.py reactions heron
 
 Exit code 0 means no errors. Errors are listed per file, with coordinates, in report.txt and report.json.
 """
@@ -188,6 +189,13 @@ def run_frames(args):
     return report, os.path.join(ROOT, "art", "processed", args.id, "drawn" + suffix)
 
 
+def run_reactions(args):
+    palette = palettes.load(args.palette or args.id)
+    report = Report()
+    frames.add_reactions(args.id, ROOT, palette, report)
+    return report, os.path.join(ROOT, "art", "processed", args.id, "drawn")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -264,6 +272,10 @@ def build_parser():
     frames_command.add_argument("--source")
     frames_command.add_argument("--costume", type=int, default=0)
     frames_command.set_defaults(handler=run_frames)
+    reactions_command = commands.add_parser("reactions")
+    reactions_command.add_argument("id")
+    reactions_command.add_argument("--palette")
+    reactions_command.set_defaults(handler=run_reactions)
     for sub in (image, rig, parts, repack, frames_command):
         sub.add_argument("--manual-minutes", type=float)
     return parser

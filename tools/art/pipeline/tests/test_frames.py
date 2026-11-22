@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 from PIL import Image
@@ -86,6 +87,33 @@ class FramesTest(unittest.TestCase):
         frame = steps.load_rgba(os.path.join(self.root, "art", "processed", "test", "drawn", "body_guard_color.png"))
         self.assertEqual(frame.shape[:2], (17, 8))
         self.assertEqual(built[0]["pivot"], (4.0, 13.0))
+
+    def test_size_block_keeps_a_detection_that_matches_the_body_size(self):
+        mannequin = steps.load_rgba(os.path.join(self.reference, "guard_body.png"))
+        self.assertIsNone(frames.size_block(os.path.join(self.source, "body_guard.png"), mannequin))
+
+    def test_size_block_uses_the_body_size_when_the_detection_is_off(self):
+        mannequin = steps.load_rgba(os.path.join(self.reference, "guard_body.png"))
+        with mock.patch.object(frames.steps, "detect_block", return_value=(SCALE / 2.0, 0.0, 0.0)):
+            block = frames.size_block(os.path.join(self.source, "body_guard.png"), mannequin)
+        self.assertAlmostEqual(block, SCALE, delta=0.3)
+
+    def test_reaction_frames_are_appended_after_the_existing_ones(self):
+        report = Report()
+        built = frames.build("test", self.reference, self.source, self.root, PALETTE, report)
+        target = os.path.join(self.root, "assets", "characters", "test_drawn")
+        before = open(os.path.join(target, "body_frames.tres"), encoding="utf-8").read()
+        extra = dict(built[0], name="pushed")
+        frames._append_frames(target, [extra], self.root)
+        after = open(os.path.join(target, "body_frames.tres"), encoding="utf-8").read()
+        self.assertIn('[sub_resource type="Resource" id="f_guard"]', after)
+        self.assertIn('id = &"pushed"', after)
+        self.assertIn('[SubResource("f_guard"), SubResource("f_pushed")]', after)
+        self.assertIn('frames/pushed_n.png" id="n_pushed"]', after)
+        self.assertEqual(after.count("[resource]"), 1)
+        self.assertTrue(after.startswith(before.split("[ext_resource type=\"Texture2D\"")[0]))
+        with self.assertRaises(ValueError):
+            frames._append_frames(target, [extra], self.root)
 
     def test_variant_links_the_frames_and_the_drawn_arm(self):
         frames.build("test", self.reference, self.source, self.root, PALETTE, Report())
