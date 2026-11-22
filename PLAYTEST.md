@@ -1254,3 +1254,14 @@ Cena de teste: `data/cutscenes/cutscene_test.tres` (rota `cutscene`). Capturas `
 | 79.2 | Confirmar e tocar | Avança uma prancha por vez; na última, a cena termina |
 | 79.3 | Segurar cancelar | Pula a cena inteira uma vez só |
 | 79.4 | Efeitos reduzidos | Nada desliza; só fade entre pranchas |
+
+## 80. Caçadas da Saga: Brasa e Garça (AT-87, 27/11/2026)
+
+Capturas das fases: `build/inspect/87/<caçada>_<720|1080>/`. As caçadas entram no capítulo 7 pela AT-91.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 80.1 | A última defesa (Brasa, Anel Orbital) | Fases a 60% e 30% com faixa de fase; Puxão, Congelar e Raio com a preparação dos poderes; vencer em até 100 s |
+| 80.2 | A última dança (Garça, Floresta Lumínica) | Fases a 60% e 30%; Repulsão e Arremesso; vencer em até 120 s |
+| 80.3 | Menu Caçada a chefes | As duas não aparecem no menu avulso |
+

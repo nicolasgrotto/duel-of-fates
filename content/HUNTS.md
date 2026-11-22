@@ -30,3 +30,30 @@ A Sombra Desperta ocupa a Cidadela do Eclipse. Avanços e Puxão dão lugar à S
 | Depois | Narração | A última pedra toca o chão. Sem a esfera, a cidadela parece imensa e vazia. | The last stone reaches the ground. Without the sphere, the citadel feels vast and empty. |
 
 Os três epílogos podem ser revistos pela lista de caçadas concluídas. Não liberam encontros ou finais da Galeria da História, que conserva a progressão da campanha.
+
+## Caçadas da Saga
+
+Ficam em `data/saga/` e não entram no menu avulso de Caçadas. Todas usam a IA do duelo por fase (limiar de vida, perfil e poderes do personagem), sem vida inflada.
+
+### O guardião do santuário / The Sanctuary Warden (capítulo 5, Eclipse)
+
+Bastião no Santuário Alagado; três defesas perfeitas e vitória. `data/saga/sanctuary_warden.tres`.
+
+### A última defesa / The Last Defense (capítulo 7, Aurora)
+
+A Brasa segura o portão do Anel Orbital. Fases: Brasa acesa (Puxão para a pressão curta), Gelo na passagem (a partir de 60%: Congelar primeiro, mais poderes) e Última defesa (a partir de 30%: Raio e agressão alta). Condição: vencer em até 100 s. `data/saga/hunts/ember_gate.tres`.
+
+| Parte | Voz | Português | English |
+| --- | --- | --- | --- |
+| Antes | Brasa | O portão é meu. Venha buscá-lo. | The gate is mine. Come and take it. |
+| Depois | Narração | A Brasa recua. O portão do Anel fica aberto. | Ember falls back. The Ring's gate stands open. |
+
+### A última dança / The Last Dance (capítulo 7, Eclipse)
+
+A Garça guarda o acesso à Floresta Lumínica. Fases: Passo leve (Repulsão), Pedras no ar (a partir de 60%: Arremesso primeiro, fortes mais frequentes) e Última dança (a partir de 30%: agressão alta). Condição: vencer em até 120 s, antes que a dança acabe. `data/saga/hunts/heron_gate.tres`.
+
+| Parte | Voz | Português | English |
+| --- | --- | --- | --- |
+| Antes | Garça | A floresta é minha pista. Dance comigo uma última vez. | The forest is my floor. Dance with me one last time. |
+| Depois | Narração | A Garça para de dançar. O caminho até o Ancião se abre. | Heron stops dancing. The way to the Elder opens. |
+

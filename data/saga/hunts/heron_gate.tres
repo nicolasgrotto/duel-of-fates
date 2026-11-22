@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="HuntData" format=3]
+
+[ext_resource type="Script" path="res://data/hunts/hunt_data.gd" id="hunt"]
+[ext_resource type="Script" path="res://data/hunts/hunt_phase.gd" id="phase"]
+[ext_resource type="Script" path="res://data/hunts/hunt_condition.gd" id="condition"]
+[ext_resource type="Script" path="res://data/balance/ai/ai_profile_data.gd" id="profile"]
+[ext_resource type="Script" path="res://data/story/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://data/arenas/luminous_forest.tres" id="arena"]
+[ext_resource type="Resource" path="res://data/balance/ai/difficulty_hard.tres" id="difficulty"]
+[ext_resource type="Resource" path="res://data/characters/guardian/guardian.tres" id="hero"]
+[ext_resource type="Resource" path="res://data/powers/absorption.tres" id="absorption"]
+[ext_resource type="Resource" path="res://data/powers/choke.tres" id="choke"]
+[ext_resource type="Resource" path="res://data/powers/drain.tres" id="drain"]
+[ext_resource type="Resource" path="res://data/powers/pull.tres" id="pull"]
+[ext_resource type="Resource" path="res://data/powers/repulse.tres" id="repulse"]
+[ext_resource type="Resource" path="res://data/powers/throw.tres" id="throw"]
+
+[sub_resource type="Resource" id="condition"]
+script = ExtResource("condition")
+goal = 1
+description_key = "SAGA_HUNT_HERON_CONDITION"
+count = 2
+seconds = 120.0
+
+[sub_resource type="Resource" id="profile_0"]
+script = ExtResource("profile")
+id = &"saga_heron_gate_0"
+aggression = 0.6
+defense = 0.55
+heavy_ratio = 0.75
+power_bias = 0.2
+ability_bias = 0.15
+technique_bias = 0.2
+preferred_gap = 70.0
+safe_gap = 260.0
+
+[sub_resource type="Resource" id="phase_0"]
+script = ExtResource("phase")
+title_key = "SAGA_HUNT_HERON_PHASE_1"
+health_threshold = 1.0
+profile = SubResource("profile_0")
+powers = [ExtResource("repulse"), ExtResource("throw"), ExtResource("absorption")]
+flow_level = 7
+starting_flow = 100.0
+opening_slot = -1
+
+[sub_resource type="Resource" id="profile_1"]
+script = ExtResource("profile")
+id = &"saga_heron_gate_1"
+aggression = 0.7
+defense = 0.6
+heavy_ratio = 0.85
+power_bias = 0.45
+ability_bias = 0.15
+technique_bias = 0.2
+preferred_gap = 70.0
+safe_gap = 260.0
+
+[sub_resource type="Resource" id="phase_1"]
+script = ExtResource("phase")
+title_key = "SAGA_HUNT_HERON_PHASE_2"
+health_threshold = 0.6
+profile = SubResource("profile_1")
+powers = [ExtResource("throw"), ExtResource("repulse"), ExtResource("absorption")]
+flow_level = 7
+starting_flow = 100.0
+opening_slot = 0
+
+[sub_resource type="Resource" id="profile_2"]
+script = ExtResource("profile")
+id = &"saga_heron_gate_2"
+aggression = 0.85
+defense = 0.5
+heavy_ratio = 0.9
+power_bias = 0.5
+ability_bias = 0.15
+technique_bias = 0.2
+preferred_gap = 70.0
+safe_gap = 260.0
+
+[sub_resource type="Resource" id="phase_2"]
+script = ExtResource("phase")
+title_key = "SAGA_HUNT_HERON_PHASE_3"
+health_threshold = 0.3
+profile = SubResource("profile_2")
+powers = [ExtResource("repulse"), ExtResource("throw"), ExtResource("absorption")]
+flow_level = 7
+starting_flow = 100.0
+opening_slot = 0
+
+[sub_resource type="Resource" id="before"]
+script = ExtResource("line")
+speaker = &"heron"
+text_key = "SAGA_HUNT_HERON_BEFORE"
+path = 2
+
+[sub_resource type="Resource" id="after"]
+script = ExtResource("line")
+speaker = &"narrator"
+text_key = "SAGA_HUNT_HERON_AFTER"
+path = 2
+
+[resource]
+script = ExtResource("hunt")
+id = &"heron_gate"
+title_key = "SAGA_HUNT_HERON_TITLE"
+opponent = &"heron"
+arena = ExtResource("arena")
+difficulty = ExtResource("difficulty")
+player = ExtResource("hero")
+player_flow = 7
+player_powers = [ExtResource("pull"), ExtResource("drain"), ExtResource("choke")]
+phases = [SubResource("phase_0"), SubResource("phase_1"), SubResource("phase_2")]
+condition = SubResource("condition")
+before = [SubResource("before")]
+after = [SubResource("after")]

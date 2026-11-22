@@ -89,6 +89,20 @@ CUTSCENE_TEST_1,Uma cena de teste com camadas geradas por código.,A test scene 
 CUTSCENE_TEST_2,A câmera desliza devagar; as camadas da frente andam mais.,The camera glides slowly; the front layers travel farther.
 CUTSCENE_TEST_3,Com efeitos reduzidos, nada se move: só a troca com fade.,"With reduced effects nothing moves, only a short fade between panels."
 SAGA_TITLE,Saga,Saga
+SAGA_HUNT_EMBER_TITLE,A última defesa,The Last Defense
+SAGA_HUNT_EMBER_CONDITION,Vença a Brasa antes de o portão fechar (100 s).,Defeat Ember before the gate closes (100 s).
+SAGA_HUNT_EMBER_PHASE_1,Brasa acesa,Lit Ember
+SAGA_HUNT_EMBER_PHASE_2,Gelo na passagem,Ice on the Path
+SAGA_HUNT_EMBER_PHASE_3,Última defesa,Last Stand
+SAGA_HUNT_EMBER_BEFORE,O portão é meu. Venha buscá-lo.,The gate is mine. Come and take it.
+SAGA_HUNT_EMBER_AFTER,A Brasa recua. O portão do Anel fica aberto.,Ember falls back. The Ring's gate stands open.
+SAGA_HUNT_HERON_TITLE,A última dança,The Last Dance
+SAGA_HUNT_HERON_CONDITION,Vença a Garça antes que a dança acabe (120 s).,Defeat Heron before the dance ends (120 s).
+SAGA_HUNT_HERON_PHASE_1,Passo leve,Light Step
+SAGA_HUNT_HERON_PHASE_2,Pedras no ar,Stones in the Air
+SAGA_HUNT_HERON_PHASE_3,Última dança,Last Dance
+SAGA_HUNT_HERON_BEFORE,A floresta é minha pista. Dance comigo uma última vez.,The forest is my floor. Dance with me one last time.
+SAGA_HUNT_HERON_AFTER,A Garça para de dançar. O caminho até o Ancião se abre.,Heron stops dancing. The way to the Elder opens.
 SAGA_WAY_OUT,A janela de saída,The Way Out
 SAGA_OVERVIEW,Retire os prisioneiros do Anel em um capítulo que passa por seis modos de jogo.,Extract the prisoners from the Ring in one chapter across six game modes.
 SAGA_NEW,Nova Saga,New Saga
