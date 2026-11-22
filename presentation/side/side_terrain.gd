@@ -119,7 +119,8 @@ func _draw_loot() -> void:
 
 
 func _draw_gate(x: float) -> void:
-	var y: float = -level.boss_section.position.y if level.boss_section.has_area() else 0.0
+	var area: Rect2 = sim.boss_area() if sim != null else level.boss_section
+	var y: float = -maxf(area.position.y, 0.0) if area.has_area() else 0.0
 	draw_rect(Rect2(x - 4.5, y - 187.5, 9.0, 187.5), PALETTE.tactical_raised)
 	draw_dashed_line(Vector2(x, y), Vector2(x, y - 187.5), PALETTE.danger, 1.5, 13.5)
 

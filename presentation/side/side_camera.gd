@@ -57,6 +57,11 @@ func _apply_impulse(delta: float) -> void:
 	zoom = Vector2.ONE * base_zoom * (1.0 + punch)
 
 
+static func boss_focus(side: SideSimulation) -> Vector2:
+	var arena: Rect2 = side.boss_area()
+	return Vector2(arena.get_center().x, maxf(arena.position.y, 0.0) + side.settings.camera_lift)
+
+
 func _update_target() -> void:
 	var player: FighterState = sim.player
 	if not is_zero_approx(player.vx):
@@ -72,6 +77,7 @@ func _update_target() -> void:
 	var airborne: float = maxf(player.y - _ground_height, 0.0)
 	var center_y: float = _ground_height + sim.settings.camera_lift + airborne * sim.settings.camera_air_follow
 	if sim.boss_engaged:
-		center_x = sim.level.boss_section.get_center().x
-		center_y = sim.level.boss_section.position.y + sim.settings.camera_lift
+		var focus: Vector2 = boss_focus(sim)
+		center_x = focus.x
+		center_y = focus.y
 	follow_target = Vector2(center_x, -center_y)

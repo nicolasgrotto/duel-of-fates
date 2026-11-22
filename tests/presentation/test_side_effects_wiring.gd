@@ -118,3 +118,20 @@ func test_camera_impulse_shakes_punches_and_settles() -> void:
 	assert_eq(camera.offset, Vector2.ZERO)
 	assert_almost(camera.zoom.x, 2.0)
 	camera.free()
+
+
+func test_camera_frames_the_boss_section_of_a_long_level() -> void:
+	var sim: SideSimulation = SideMode.new(FORGE, HERON, SideLoadout.new(), true).create_simulation()
+	var last: int = sim.sections.size() - 1
+	for index in last:
+		sim.section_done[index] = 1
+	for index in range(2, sim.actor_count):
+		sim.kill(sim.fighters[index], sim.player, null)
+	var neutral: Intent = Intent.new()
+	sim._place(sim.player, Vector2(FORGE.enemies[0].spawn.x - 55.0, 0.0), 1)
+	sim.step(neutral, neutral)
+	sim.step(neutral, neutral)
+	assert_true(sim.boss_engaged)
+	var focus: Vector2 = SideCamera.boss_focus(sim)
+	assert_almost(focus.x, sim.sections[last].arena.get_center().x)
+	assert_almost(focus.y, sim.settings.camera_lift)
