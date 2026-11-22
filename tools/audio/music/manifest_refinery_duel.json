@@ -1,0 +1,58 @@
+{
+  "arena": "res://data/arenas/refinery_platform.tres",
+  "seed": 9501,
+  "seconds": 34.0333,
+  "music_bus_db": -9.93819999694824,
+  "blade_bus_db": -3.0,
+  "impact_band_hz": [
+    500,
+    6000
+  ],
+  "events": {
+    "block": {
+      "windows": 3,
+      "min_db": 13.05,
+      "p10_db": 13.28,
+      "median_db": 14.21
+    },
+    "clash": {
+      "windows": 3,
+      "min_db": 18.77,
+      "p10_db": 19.1,
+      "median_db": 20.41
+    },
+    "hit": {
+      "windows": 13,
+      "min_db": 5.99,
+      "p10_db": 6.83,
+      "median_db": 12.85
+    },
+    "swing": {
+      "windows": 24,
+      "min_db": 3.41,
+      "p10_db": 5.37,
+      "median_db": 10.22
+    }
+  },
+  "hum_band_margins": {
+    "70_90": {
+      "windows": 28,
+      "min_db": 31.99,
+      "p10_db": 37.95,
+      "median_db": 43.71
+    },
+    "140_175": {
+      "windows": 28,
+      "min_db": -2.87,
+      "p10_db": 3.01,
+      "median_db": 6.33
+    }
+  },
+  "mix_sample_peak_dbfs": -3.312319278717041,
+  "mix_lufs": -21.13,
+  "mix_peak_dbtp": -3.31,
+  "wav_sha256": {
+    "refinery_duel_mix.wav": "b407304a5dd52ada1144a1d403880713788a1c0b14aeaa4856336d9ca5cbc924",
+    "refinery_duel_sfx.wav": "dd6b980c20bfcbc0ac31d3e9c9658a8b94f7ac996bae629f085f67e117bdf7ed"
+  }
+}
