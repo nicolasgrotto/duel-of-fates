@@ -1,0 +1,686 @@
+{
+  "1": {
+    "far": {
+      "size": [
+        1672,
+        941
+      ],
+      "keyed_pixels": 0,
+      "colors": 6,
+      "source_sha256": "04e167d13940363fe24514e9e3cb5d25c0deb2de79f9f6b37a148e6d2c9278b7",
+      "rgba_sha256": "f73059e5302a4648908a9e3f02c78f36c4c3233b12028c0ef794d079fdc669c4",
+      "source": "g7/sources/aurora_1_far_01.png"
+    },
+    "middle": {
+      "size": [
+        1672,
+        941
+      ],
+      "keyed_pixels": 264922,
+      "colors": 15,
+      "source_sha256": "3c720f6c7829cff5fb63e8308830c29f9cf4e0febb010aa5207e363695f7291e",
+      "rgba_sha256": "d55e3f4927fb6b085b8d860c55b5f9efe9ef14964422792c1c717408b020a17c",
+      "source": "g7/sources/aurora_1_middle_01.png"
+    },
+    "front": {
+      "size": [
+        1672,
+        941
+      ],
+      "keyed_pixels": 275979,
+      "colors": 7,
+      "source_sha256": "71470b94aa1b127ba3b5b3e88302335c390202a612474631681f7b0a9c946eb0",
+      "rgba_sha256": "ade7c4ececbb0f4e71ab4e91e55f9afdd0c174534473bd92889d3042fcf3da70",
+      "source": "g7/sources/aurora_1_front_01.png"
+    },
+    "pixel_scale": {
+      "layers": {
+        "far": {
+          "samples": 1131,
+          "mode_px": 1,
+          "one_pixel_share": 0.7056,
+          "p90_px": 3
+        },
+        "middle": {
+          "samples": 3570,
+          "mode_px": 1,
+          "one_pixel_share": 0.4473,
+          "p90_px": 5
+        },
+        "front": {
+          "samples": 1376,
+          "mode_px": 1,
+          "one_pixel_share": 0.4259,
+          "p90_px": 6
+        }
+      },
+      "p90_spread_px": 3,
+      "opaque_color_union": 16
+    },
+    "sweep": {
+      "frames": 101,
+      "empty_border_frames": 0,
+      "camera_from": [
+        -20,
+        0
+      ],
+      "camera_to": [
+        20,
+        -6
+      ],
+      "depth": [
+        0.2,
+        0.6,
+        1.0
+      ],
+      "frames_with_all_routes_at_dock": 101
+    }
+  },
+  "2": {
+    "attempted_pixel_scale": {
+      "far": [
+        {
+          "samples": 21749,
+          "mode_px": 1,
+          "one_pixel_share": 0.5847,
+          "p90_px": 4,
+          "radius_px": 0
+        },
+        {
+          "samples": 10817,
+          "mode_px": 1,
+          "one_pixel_share": 0.5176,
+          "p90_px": 5,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 7723,
+          "mode_px": 1,
+          "one_pixel_share": 0.611,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 5869,
+          "mode_px": 1,
+          "one_pixel_share": 0.6274,
+          "p90_px": 4,
+          "radius_px": 2.4
+        }
+      ],
+      "middle": [
+        {
+          "samples": 10997,
+          "mode_px": 1,
+          "one_pixel_share": 0.4582,
+          "p90_px": 7,
+          "radius_px": 0
+        },
+        {
+          "samples": 9240,
+          "mode_px": 1,
+          "one_pixel_share": 0.4789,
+          "p90_px": 6,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 8268,
+          "mode_px": 1,
+          "one_pixel_share": 0.516,
+          "p90_px": 6,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 7484,
+          "mode_px": 1,
+          "one_pixel_share": 0.5224,
+          "p90_px": 6,
+          "radius_px": 2.4
+        }
+      ],
+      "front": [
+        {
+          "samples": 19783,
+          "mode_px": 1,
+          "one_pixel_share": 0.5079,
+          "p90_px": 5,
+          "radius_px": 0
+        },
+        {
+          "samples": 14944,
+          "mode_px": 1,
+          "one_pixel_share": 0.5052,
+          "p90_px": 5,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 13458,
+          "mode_px": 1,
+          "one_pixel_share": 0.5692,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 11577,
+          "mode_px": 1,
+          "one_pixel_share": 0.5818,
+          "p90_px": 5,
+          "radius_px": 2.4
+        }
+      ]
+    },
+    "files": {
+      "far": {
+        "source": "aurora/candidates_30_11/aurora_2_far_02.png",
+        "source_sha256": "8120b008b3c6351ce31c175fc575463ea1d10cf323ad734e8cb1fa7741192742",
+        "converted_sha256": "7142f6936cb78ef95c8b8ce6f1159204f31a9f8c15dc70b67fd9016809c6a165",
+        "scale": {
+          "samples": 21749,
+          "mode_px": 1,
+          "one_pixel_share": 0.5847,
+          "p90_px": 4,
+          "radius_px": 0
+        }
+      },
+      "middle": {
+        "source": "aurora/candidates_30_11/aurora_2_middle_01.png",
+        "source_sha256": "25f27f84c3df2c97c3f09722266623a7caeec374f11d48b12fae3e2a75b9373f",
+        "converted_sha256": "5cc135c882f1bf420a1e1278c89273a1003417c256a2f7996d14946aa62dc065",
+        "scale": {
+          "samples": 9240,
+          "mode_px": 1,
+          "one_pixel_share": 0.4789,
+          "p90_px": 6,
+          "radius_px": 0.9
+        }
+      },
+      "front": {
+        "source": "aurora/candidates_30_11/aurora_2_front_01.png",
+        "source_sha256": "47f0d58165b2690f510d141cbdda47fc6b874b4fa9dc2c5479df421556eeea22",
+        "converted_sha256": "2789cfe77a9991b954a9b79b91930d3612db483a9ca597d8f7b4157f8768bd8a",
+        "scale": {
+          "samples": 19783,
+          "mode_px": 1,
+          "one_pixel_share": 0.5079,
+          "p90_px": 5,
+          "radius_px": 0
+        }
+      }
+    },
+    "opaque_color_union": 16,
+    "p90_spread_px": 2,
+    "camera_positions": 101
+  },
+  "3": {
+    "attempted_pixel_scale": {
+      "far": [
+        {
+          "samples": 59297,
+          "mode_px": 1,
+          "one_pixel_share": 0.4885,
+          "p90_px": 4,
+          "radius_px": 0
+        },
+        {
+          "samples": 38706,
+          "mode_px": 1,
+          "one_pixel_share": 0.5396,
+          "p90_px": 4,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 24277,
+          "mode_px": 1,
+          "one_pixel_share": 0.6537,
+          "p90_px": 3,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 17688,
+          "mode_px": 1,
+          "one_pixel_share": 0.6727,
+          "p90_px": 3,
+          "radius_px": 2.4
+        }
+      ],
+      "middle": [
+        {
+          "samples": 12760,
+          "mode_px": 1,
+          "one_pixel_share": 0.4034,
+          "p90_px": 6,
+          "radius_px": 0
+        },
+        {
+          "samples": 10945,
+          "mode_px": 1,
+          "one_pixel_share": 0.4429,
+          "p90_px": 5,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 9662,
+          "mode_px": 1,
+          "one_pixel_share": 0.5738,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 8105,
+          "mode_px": 1,
+          "one_pixel_share": 0.5833,
+          "p90_px": 4,
+          "radius_px": 2.4
+        }
+      ],
+      "front": [
+        {
+          "samples": 12938,
+          "mode_px": 1,
+          "one_pixel_share": 0.461,
+          "p90_px": 6,
+          "radius_px": 0
+        },
+        {
+          "samples": 10758,
+          "mode_px": 1,
+          "one_pixel_share": 0.4609,
+          "p90_px": 6,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 11849,
+          "mode_px": 1,
+          "one_pixel_share": 0.5822,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 11605,
+          "mode_px": 1,
+          "one_pixel_share": 0.592,
+          "p90_px": 4,
+          "radius_px": 2.4
+        }
+      ]
+    },
+    "files": {
+      "far": {
+        "source": "aurora/candidates_30_11/aurora_3_far_01.png",
+        "source_sha256": "af0257d8b7154e8b5f9571f49896a54a52f1563a4e75e01457d47db318414ace",
+        "converted_sha256": "2812652cd1e230a4a813ccc1bf43c6509c788086e1bb3cd31f8c4ae7e46546d0",
+        "scale": {
+          "samples": 59297,
+          "mode_px": 1,
+          "one_pixel_share": 0.4885,
+          "p90_px": 4,
+          "radius_px": 0
+        }
+      },
+      "middle": {
+        "source": "aurora/candidates_30_11/aurora_3_middle_01.png",
+        "source_sha256": "686454e4bde5cfeec5c9b4c2c7a72fca97058d4896d9c1b7a7e2b9da9f1a665e",
+        "converted_sha256": "e016fe723ea2660206d8775575607d908529ca866fc63a735def1eb71b39fd23",
+        "scale": {
+          "samples": 12760,
+          "mode_px": 1,
+          "one_pixel_share": 0.4034,
+          "p90_px": 6,
+          "radius_px": 0
+        }
+      },
+      "front": {
+        "source": "aurora/candidates_30_11/aurora_3_front_01.png",
+        "source_sha256": "38ea879f1d73d760c746417c214db80405bfeec123925423e8cde14b13c9a619",
+        "converted_sha256": "bddf969d01c462046eb340ae2f4e78e6566e166b6c683f01f425bca41ed0446c",
+        "scale": {
+          "samples": 12938,
+          "mode_px": 1,
+          "one_pixel_share": 0.461,
+          "p90_px": 6,
+          "radius_px": 0
+        }
+      }
+    },
+    "opaque_color_union": 16,
+    "p90_spread_px": 2,
+    "camera_positions": 101
+  },
+  "4": {
+    "attempted_pixel_scale": {
+      "far": [
+        {
+          "samples": 33848,
+          "mode_px": 1,
+          "one_pixel_share": 0.545,
+          "p90_px": 4,
+          "radius_px": 0
+        },
+        {
+          "samples": 19960,
+          "mode_px": 1,
+          "one_pixel_share": 0.5361,
+          "p90_px": 4,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 15967,
+          "mode_px": 1,
+          "one_pixel_share": 0.6626,
+          "p90_px": 3,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 12814,
+          "mode_px": 1,
+          "one_pixel_share": 0.6684,
+          "p90_px": 3,
+          "radius_px": 2.4
+        }
+      ],
+      "middle": [
+        {
+          "samples": 16151,
+          "mode_px": 1,
+          "one_pixel_share": 0.529,
+          "p90_px": 6,
+          "radius_px": 0
+        },
+        {
+          "samples": 11355,
+          "mode_px": 1,
+          "one_pixel_share": 0.467,
+          "p90_px": 6,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 12543,
+          "mode_px": 1,
+          "one_pixel_share": 0.5995,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 12680,
+          "mode_px": 1,
+          "one_pixel_share": 0.6289,
+          "p90_px": 4,
+          "radius_px": 2.4
+        }
+      ],
+      "front": [
+        {
+          "samples": 16721,
+          "mode_px": 1,
+          "one_pixel_share": 0.5054,
+          "p90_px": 6,
+          "radius_px": 0
+        },
+        {
+          "samples": 12237,
+          "mode_px": 1,
+          "one_pixel_share": 0.4536,
+          "p90_px": 6,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 13112,
+          "mode_px": 1,
+          "one_pixel_share": 0.5771,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 12672,
+          "mode_px": 1,
+          "one_pixel_share": 0.6116,
+          "p90_px": 4,
+          "radius_px": 2.4
+        }
+      ]
+    },
+    "files": {
+      "far": {
+        "source": "aurora/candidates_30_11/aurora_4_far_01.png",
+        "source_sha256": "c29029cbf15a29030e8d9dce9f6563985b0dc202fe33ce607572b2091c84396f",
+        "converted_sha256": "54e073b098f99ba7086b327c44a3afd999ba68a4c4fa20a50a356aa2f551d7ca",
+        "scale": {
+          "samples": 33848,
+          "mode_px": 1,
+          "one_pixel_share": 0.545,
+          "p90_px": 4,
+          "radius_px": 0
+        }
+      },
+      "middle": {
+        "source": "aurora/candidates_30_11/aurora_4_middle_01.png",
+        "source_sha256": "9e4ae8d47ac956757c9f856d865c8bc6461c708aba577ec50501cff237fe7e10",
+        "converted_sha256": "c65a3ea276e26590aa54fc925953fe26331b4965818b87a413a44b733d98618e",
+        "scale": {
+          "samples": 16151,
+          "mode_px": 1,
+          "one_pixel_share": 0.529,
+          "p90_px": 6,
+          "radius_px": 0
+        }
+      },
+      "front": {
+        "source": "aurora/candidates_30_11/aurora_4_front_01.png",
+        "source_sha256": "81a3006f359737cb7076fd4e1b421ab870e4eae60cb842363a7fc92551cbc31a",
+        "converted_sha256": "f33d33861b9f39ebf1630c4ebdc52c7772f110e10fee42212c9defc51198577e",
+        "scale": {
+          "samples": 16721,
+          "mode_px": 1,
+          "one_pixel_share": 0.5054,
+          "p90_px": 6,
+          "radius_px": 0
+        }
+      }
+    },
+    "opaque_color_union": 16,
+    "p90_spread_px": 2,
+    "camera_positions": 101
+  },
+  "5": {
+    "attempted_pixel_scale": {
+      "far": [
+        {
+          "samples": 12613,
+          "mode_px": 1,
+          "one_pixel_share": 0.5311,
+          "p90_px": 5,
+          "radius_px": 0
+        },
+        {
+          "samples": 8136,
+          "mode_px": 1,
+          "one_pixel_share": 0.5028,
+          "p90_px": 5,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 7405,
+          "mode_px": 1,
+          "one_pixel_share": 0.6483,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 5527,
+          "mode_px": 1,
+          "one_pixel_share": 0.6564,
+          "p90_px": 4,
+          "radius_px": 2.4
+        }
+      ],
+      "middle": [
+        {
+          "samples": 18394,
+          "mode_px": 1,
+          "one_pixel_share": 0.5217,
+          "p90_px": 6,
+          "radius_px": 0
+        },
+        {
+          "samples": 13489,
+          "mode_px": 1,
+          "one_pixel_share": 0.4828,
+          "p90_px": 7,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 13345,
+          "mode_px": 1,
+          "one_pixel_share": 0.55,
+          "p90_px": 6,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 12362,
+          "mode_px": 1,
+          "one_pixel_share": 0.5529,
+          "p90_px": 6,
+          "radius_px": 2.4
+        }
+      ],
+      "front": [
+        {
+          "samples": 14672,
+          "mode_px": 1,
+          "one_pixel_share": 0.4763,
+          "p90_px": 6,
+          "radius_px": 0
+        },
+        {
+          "samples": 11563,
+          "mode_px": 1,
+          "one_pixel_share": 0.4722,
+          "p90_px": 6,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 11321,
+          "mode_px": 1,
+          "one_pixel_share": 0.5836,
+          "p90_px": 5,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 9416,
+          "mode_px": 1,
+          "one_pixel_share": 0.5787,
+          "p90_px": 5,
+          "radius_px": 2.4
+        }
+      ]
+    },
+    "files": {
+      "far": {
+        "source": "aurora/candidates_30_11/aurora_5_far_01.png",
+        "source_sha256": "fccce98e34b5c7ce74dff7aeac02b9f56801c19ee08f8ff9f28b8d10cffa443b",
+        "converted_sha256": "25c622e83ebf159159614460d3da2473c260f31d9a2aca5ce5d03b41d920d574",
+        "scale": {
+          "samples": 12613,
+          "mode_px": 1,
+          "one_pixel_share": 0.5311,
+          "p90_px": 5,
+          "radius_px": 0
+        }
+      },
+      "middle": {
+        "source": "aurora/candidates_30_11/aurora_5_middle_01.png",
+        "source_sha256": "e2da5f3080a0786141a19ffeb31157f5c498833fba32393d28f3f5c358b6afb2",
+        "converted_sha256": "ce6dc76d372518fee699f22e6afb7028e348794a60d30a7e0d4eafb3e8991721",
+        "scale": {
+          "samples": 18394,
+          "mode_px": 1,
+          "one_pixel_share": 0.5217,
+          "p90_px": 6,
+          "radius_px": 0
+        }
+      },
+      "front": {
+        "source": "aurora/candidates_30_11/aurora_5_front_01.png",
+        "source_sha256": "379198bc3384740a88edf8a2dd9976dd6fb98377fd4186193181aa5b3a8b5018",
+        "converted_sha256": "4a0596423e5d832f57c1f1c3cd6b044a9f8cab6bc2afca07b43f3911652ac165",
+        "scale": {
+          "samples": 14672,
+          "mode_px": 1,
+          "one_pixel_share": 0.4763,
+          "p90_px": 6,
+          "radius_px": 0
+        }
+      }
+    },
+    "opaque_color_union": 16,
+    "p90_spread_px": 1,
+    "camera_positions": 101
+  },
+  "6": {
+    "attempted_pixel_scale": {
+      "far": [
+        {
+          "samples": 64544,
+          "mode_px": 1,
+          "one_pixel_share": 0.217,
+          "p90_px": 15,
+          "radius_px": 0
+        },
+        {
+          "samples": 93753,
+          "mode_px": 1,
+          "one_pixel_share": 0.3431,
+          "p90_px": 6,
+          "radius_px": 0.9
+        },
+        {
+          "samples": 65567,
+          "mode_px": 1,
+          "one_pixel_share": 0.5643,
+          "p90_px": 4,
+          "radius_px": 1.6
+        },
+        {
+          "samples": 41395,
+          "mode_px": 1,
+          "one_pixel_share": 0.6189,
+          "p90_px": 4,
+          "radius_px": 2.4
+        }
+      ]
+    },
+    "files": {
+      "far": {
+        "source": "aurora/candidates_30_11/aurora_6_far_01.png",
+        "source_sha256": "8f01658692353b9351cd22f7f9c363f165d10ad9ce165ffec4a2a41356d428cf",
+        "converted_sha256": "907bcd3b27bd4809e715f93d23a77b6dbd283a41a7153d666305e0274a8eb6b1",
+        "scale": {
+          "samples": 93753,
+          "mode_px": 1,
+          "one_pixel_share": 0.3431,
+          "p90_px": 6,
+          "radius_px": 0.9
+        }
+      },
+      "middle": {
+        "source": "aurora/candidates_30_11/aurora_6_middle_01.png",
+        "source_sha256": "3ae1e371e576d55f69d43338d504fbf02421b469a6a9b511eadd705cf0c07c8c",
+        "converted_sha256": "5c1c51455345c72e8ca2454a8fbfe7be252af9502f1eab4d134c956d70adbeeb",
+        "scale": {
+          "empty_by_brief": true
+        }
+      },
+      "front": {
+        "source": "aurora/candidates_30_11/aurora_6_front_01.png",
+        "source_sha256": "3ae1e371e576d55f69d43338d504fbf02421b469a6a9b511eadd705cf0c07c8c",
+        "converted_sha256": "5c1c51455345c72e8ca2454a8fbfe7be252af9502f1eab4d134c956d70adbeeb",
+        "scale": {
+          "empty_by_brief": true
+        }
+      }
+    },
+    "opaque_color_union": 16,
+    "p90_spread_px": 0,
+    "camera_positions": 101
+  }
+}

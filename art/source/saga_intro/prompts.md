@@ -51,3 +51,120 @@ OpenAI image_gen integrado, selecionada para prova G-7. Original `g7/sources/ecl
 ```text
 Use case: precise-object-edit. Original dark sci-fi cinematic pixel art, exactly one full 16:9 foreground layer. Keep the entire square-pixel panorama of the reference: there are exactly TWO small separate shadow silhouettes on the complete flat pure-magenta canvas, both on the right. Keep their original positions, size, chunky outline and empty margin pixel for pixel. Shade only the interiors as unembellished heavy industrial tug hulls: two or three dark charcoal-plum and desaturated stone-purple tones, one very subdued dark upper facet on each, simple blunt layered hulls without any windows or markings. Their bodies are dark solid occluders and will pass in front of amber routes painted on another layer. No emitted light, reflections, glow, bloom, exhaust, blast, lettering, symbols, signage, badges, numbers, logos, emblems, insignia, watermark, frame, route traces, rings or other scenery. Hard square pixel edges with flat color steps, no gradients, blur or antialias. Keep flat #FF00FF outside the two silhouettes. Native 1672 by 941 panorama.
 ```
+
+
+## Lote G-7 · Aurora — 30/11/2026
+
+OpenAI ImageGen integrado, uma imagem por pedido.
+
+### aurora/candidates_30_11/aurora_2_far_01.png
+
+Descartada na revisão de composição.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: industrial detention platform, slate and subdued amber; eye level camera and deck horizon at 65% frame height. Paint only this layer: opaque sky and distant furnace chimneys clustered to left and right; low plume shapes and dark distant catwalks. No figures or close ground. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_2_far_02.png
+
+Selecionada.
+
+```text
+Create a revised single 1672 by 941 opaque pixel-art backdrop for this industrial detention platform. Keep the existing full width factory silhouette, both groups of chimneys, exact heights of the floor line and pipe silhouettes, dark navy slate and subdued orange furnace slits. Change the sky and nothing else: replace the large celestial body and stars with a terrestrial dark overcast sky made of 3 or 4 subdued solid smoky blue-gray shapes behind steam. No space or planetary motif. Fine consistent single-cell stair steps, no texture gradients, no foreground guards, characters, symbols, text, logos or lettering.
+```
+
+### aurora/candidates_30_11/aurora_2_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: industrial detention platform, slate and subdued amber; eye level camera and deck horizon at 65% frame height. Paint only this layer: detention checkpoint and line of six small civilian prisoners flanked by two patrol guards across the central width. The feet line is 76% down. No sky; only that row and its narrow deck strip. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_2_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: industrial detention platform, slate and subdued amber; eye level camera and deck horizon at 65% frame height. Paint only this layer: two near guards at x 19% and 83%, facing inward, waist-up silhouetted by distant ocher light with plain helmets; floor grating limited to bottom 20%; leave center clear above the floor. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_3_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: nocturnal forest clearing in deep fir green and cool cyan; open middle third at 70% frame height. Paint only this layer: opaque forest canopy and clear gap in center for a night assembly; interlocking shapes with isolated mineral-blue bioluminescent glints. No figures. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_3_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: nocturnal forest clearing in deep fir green and cool cyan; open middle third at 70% frame height. Paint only this layer: horseshoe of six small angular silhouetted knights with plain cloaks, open center. Feet at 73% frame height. Low overgrown stumps at sides. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_3_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: nocturnal forest clearing in deep fir green and cool cyan; open middle third at 70% frame height. Paint only this layer: a single gaunt older guardian with broad tattered overcoat, swept pale hair and short long-jawed beard in profile at x 51%, head at 42% and feet at 86%; foreground roots in lowest 13%; no other figures. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_4_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: same night forest clearing, across a glade with distant luminous leafy silhouettes; horizontally staged handing-over shot. Paint only this layer: opaque understory foliage and distant cold-lit trees, central opening in deep greens, dark earth at bottom; no figures. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_4_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: same night forest clearing, across a glade with distant luminous leafy silhouettes; horizontally staged handing-over shot. Paint only this layer: older gaunt guardian at x 43%, hand extended to right center x 52%, y 53%; weathered coat, swept pale hair, bearded silhouette turned right, feet at y 87%; a short pale mint energy blade points upper left; air around him transparent. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_4_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: same night forest clearing, across a glade with distant luminous leafy silhouettes; horizontally staged handing-over shot. Paint only this layer: a neutrally built young adult in a plain dark cloak seen solely from behind at x 62%; head y 30%, feet y 98%, reaching left at y 55% toward x 54%; no facial detail, hands to align with the person to left on a separate layer. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_5_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: broad outdoor refinery deck at muted ocher dusk, with brushed steel and iron. Paint only this layer: opaque sunset horizon, distant pipe silhouettes and low furnace clouds; luminance subdued, no people or foreground props. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_5_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: broad outdoor refinery deck at muted ocher dusk, with brushed steel and iron. Paint only this layer: fighter on the deck at x 60% facing left, head y 37% feet y 77%. Readable angular broad brow, short brown hair, lowered hood and stepped jacket; guard held close with one short vivid cyan energy blade. No foreground. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_5_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: broad outdoor refinery deck at muted ocher dusk, with brushed steel and iron. Paint only this layer: anonymous dark-cloaked protagonist strictly seen from behind at x 25%, cut from the knees down by bottom edge; no face; foreground deck at bottom 17%, joins distant deck, leave x 52% to 76% clear. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### aurora/candidates_30_11/aurora_6_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: dark orbital ring title backdrop in midnight blues, all text supplied later. Paint only this layer: opaque near-black midnight space, low contrast dark ring in bottom right with dark tiers and only a few 1-cell dim stars, central and upper center quiet for a title overlay; no lights brighter than muted navy. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
