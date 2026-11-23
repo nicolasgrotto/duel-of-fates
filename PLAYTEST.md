@@ -1415,3 +1415,14 @@ Pedidos do autor depois da feira. Medida (IA contra IA, 1.200 ticks, capturas `b
 | 90.6 | Frente + esquiva perto do adversário (giro) | O lutador gira por ele e pousa do outro lado já na distância mínima, sem ser empurrado depois |
 | 90.7 | Pulo perto do adversário | No ar os corpos podem chegar mais perto; ao pousar, o afastamento é suave |
 | 90.8 | Lição guiada da esquiva, passo do giro | Se o boneco estiver encurralado, ele gira por cima do jogador e sai do canto antes de começar os golpes fortes |
+
+## 91. Traje sem capuz desenhado (AT-57, 30/11/2026)
+
+Folhas: `build/inspect/57_sheet/c1_before_after.png` (guarda, andar, ataque, defesa e esquiva; peças × quadros) e `heads_zoom.png` (gola, lenço e meia-máscara). No `ghost`, o traje 1 dos cinco passou de 0% para 87% de corpo desenhado, sem duplicação.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 91.1 | Seleção: Sombra, Espelho, Brasa, Eco e Soberano no segundo visual | O corpo é o desenhado sem capuz, com dobras de tecido, e não o boneco de peças |
+| 91.2 | Duelo com esse visual | Guarda, andar, golpes, defesa, esquiva e pulo desenhados; gola e lenço (ou a meia-máscara do Soberano) no lugar |
+| 91.3 | Primeiro e terceiro visuais dos cinco | Iguais a antes |
+| 91.4 | Reações recebidas com o segundo visual | Corpo desenhado nas poses de reserva; sem capuz voltando |

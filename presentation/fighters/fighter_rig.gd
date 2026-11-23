@@ -30,6 +30,7 @@ const DYNAMIC_PARAMETERS: Array[StringName] = [&"flash", &"clip_enabled", &"clip
 var art: FighterArt
 var character: CharacterData
 var costume: CostumeData
+var frame_set: BodyFrameSet
 var shader_material: ShaderMaterial
 var prosthetic_material: ShaderMaterial
 var reflection_material: ShaderMaterial
@@ -82,6 +83,7 @@ func build(data: CharacterData, look: CostumeData) -> void:
 	art = data.art
 	costume = look
 	visible_parts = costume.parts_for(art)
+	frame_set = art.frames_for(costume)
 	shader_material = _body_material(false)
 	prosthetic_material = _body_material(true)
 	reflection_material = _body_material(false, MATERIAL_SHADER)
@@ -153,9 +155,9 @@ func build(data: CharacterData, look: CostumeData) -> void:
 
 
 func _add_drawn_body() -> void:
-	if art.body_frames == null or not art.drawn_body or art.body_frames.frames.is_empty():
+	if frame_set == null or not art.drawn_body or frame_set.frames.is_empty():
 		return
-	if art.drawn_head and not art.body_frames.fits(visible_parts):
+	if art.drawn_head and not frame_set.fits(visible_parts):
 		return
 	var replaced: Array[CanvasItem] = []
 	for key in _sprites:
@@ -166,14 +168,14 @@ func _add_drawn_body() -> void:
 			replaced.append(cloth)
 	_painted = replaced
 	for cloth in _cloths:
-		var fraction: float = art.body_frames.painted_cloth_fraction(_cloth_part(cloth))
+		var fraction: float = frame_set.painted_cloth_fraction(_cloth_part(cloth))
 		if fraction > 0.0 and not replaced.has(cloth):
 			_cloth_painted[cloth] = fraction
 	_drawn = DrawnBody.new()
 	_drawn_material = shader_material
 	if not art.drawn_head:
 		_drawn_material = _body_material(false)
-	_drawn.setup(art.body_frames, 1.0 / art.pixels_per_unit, _drawn_material, replaced, art.dim("scale"))
+	_drawn.setup(frame_set, 1.0 / art.pixels_per_unit, _drawn_material, replaced, art.dim("scale"))
 	_drawn.neck_cut = not art.drawn_head
 	add_child(_drawn)
 
@@ -181,7 +183,7 @@ func _add_drawn_body() -> void:
 func _is_painted(part: String) -> bool:
 	if not art.drawn_head and _is_head_part(part):
 		return false
-	return art.body_frames.is_painted(part)
+	return frame_set != null and frame_set.is_painted(part)
 
 
 static func part_shown(item: CanvasItem, painted: bool, frame_shown: bool) -> bool:

@@ -143,6 +143,7 @@ art.cloths.2.name = "cape"
 art.cloths.2.segments = 7
 art.cloths.2.stiffness = 0.350000000
 art.cloths.2.top_width = 22.000000000
+art.costume_frames = {}
 art.default_parts.0 = "hair"
 art.default_parts.1 = "skirt"
 art.default_parts.2 = "scarf"

@@ -1,0 +1,202 @@
+[gd_resource type="Resource" script_class="BodyFrameSet" format=3]
+
+[ext_resource type="Script" path="res://presentation/fighters/body_frame_set.gd" id="set_script"]
+[ext_resource type="Script" path="res://presentation/fighters/body_frame.gd" id="frame_script"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/guard.png" id="t_guard"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/guard_n.png" id="n_guard"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/attack_1.png" id="t_attack_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/attack_1_n.png" id="n_attack_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/attack_2.png" id="t_attack_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/attack_2_n.png" id="n_attack_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/attack_3.png" id="t_attack_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/attack_3_n.png" id="n_attack_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/defense.png" id="t_defense"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/defense_n.png" id="n_defense"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/hit.png" id="t_hit"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/hit_n.png" id="n_hit"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_1.png" id="t_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_1_n.png" id="n_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_2.png" id="t_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_2_n.png" id="n_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_3.png" id="t_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_3_n.png" id="n_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_4.png" id="t_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/walk_4_n.png" id="n_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/dodge_1.png" id="t_dodge_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/dodge_1_n.png" id="n_dodge_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/dodge_2.png" id="t_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn_c1/frames/dodge_2_n.png" id="n_dodge_2"]
+
+[sub_resource type="Resource" id="f_guard"]
+script = ExtResource("frame_script")
+id = &"guard"
+texture = ExtResource("t_guard")
+normal = ExtResource("n_guard")
+pivot = Vector2(25.00, 52.50)
+key = PackedFloat32Array(0.0, 0.0, 1.10987, 1.64867, 1.50916, 2.04797)
+foot_drop = 42.83
+neck = Vector2(26.00, 14.50)
+eye = Vector2(31.00, 6.53)
+shoulder_front = Vector2(27.80, 17.50)
+shoulder_back = Vector2(24.20, 17.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_attack_1"]
+script = ExtResource("frame_script")
+id = &"attack_1"
+texture = ExtResource("t_attack_1")
+normal = ExtResource("n_attack_1")
+pivot = Vector2(27.05, 49.41)
+key = PackedFloat32Array(-0.12027, -0.05412, 1.02308, 1.58, 1.38158, 2.09895)
+foot_drop = 41.92
+neck = Vector2(23.00, 14.50)
+eye = Vector2(28.00, 6.53)
+shoulder_front = Vector2(25.15, 18.50)
+shoulder_back = Vector2(21.85, 18.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_attack_2"]
+script = ExtResource("frame_script")
+id = &"attack_2"
+texture = ExtResource("t_attack_2")
+normal = ExtResource("n_attack_2")
+pivot = Vector2(27.64, 42.72)
+key = PackedFloat32Array(0.09334, 0.042, 0.95843, 1.78043, 1.54468, 2.2377)
+foot_drop = 40.61
+neck = Vector2(28.00, 12.50)
+eye = Vector2(34.00, 5.62)
+shoulder_front = Vector2(29.80, 15.50)
+shoulder_back = Vector2(26.20, 15.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_attack_3"]
+script = ExtResource("frame_script")
+id = &"attack_3"
+texture = ExtResource("t_attack_3")
+normal = ExtResource("n_attack_3")
+pivot = Vector2(25.62, 42.19)
+key = PackedFloat32Array(0.06624, 0.02981, 1.05707, 1.69841, 1.57976, 2.11603)
+foot_drop = 42.14
+neck = Vector2(26.00, 13.50)
+eye = Vector2(32.00, 6.08)
+shoulder_front = Vector2(26.85, 15.50)
+shoulder_back = Vector2(24.15, 15.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_defense"]
+script = ExtResource("frame_script")
+id = &"defense"
+texture = ExtResource("t_defense")
+normal = ExtResource("n_defense")
+pivot = Vector2(25.60, 49.37)
+key = PackedFloat32Array(-0.01745, -0.00785, 1.03559, 1.66946, 1.49143, 2.12529)
+foot_drop = 41.96
+neck = Vector2(26.00, 11.50)
+eye = Vector2(30.00, 5.17)
+shoulder_front = Vector2(26.15, 15.50)
+shoulder_back = Vector2(22.85, 15.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_hit"]
+script = ExtResource("frame_script")
+id = &"hit"
+texture = ExtResource("t_hit")
+normal = ExtResource("n_hit")
+pivot = Vector2(28.00, 47.88)
+key = PackedFloat32Array(-0.45338, -0.70357, 0.71787, 1.79596, 1.37735, 2.28946)
+foot_drop = 39.45
+neck = Vector2(7.00, 9.50)
+eye = Vector2(12.00, 4.28)
+shoulder_front = Vector2(17.40, 17.50)
+shoulder_back = Vector2(12.60, 17.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_walk_1"]
+script = ExtResource("frame_script")
+id = &"walk_1"
+texture = ExtResource("t_walk_1")
+normal = ExtResource("n_walk_1")
+pivot = Vector2(24.93, 46.34)
+key = PackedFloat32Array(0.0, 0.0, 1.03351, 1.4898, 1.78021, 1.98585)
+foot_drop = 42.96
+neck = Vector2(25.50, 13.50)
+eye = Vector2(30.00, 6.08)
+shoulder_front = Vector2(27.15, 15.50)
+shoulder_back = Vector2(23.85, 15.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_walk_2"]
+script = ExtResource("frame_script")
+id = &"walk_2"
+texture = ExtResource("t_walk_2")
+normal = ExtResource("n_walk_2")
+pivot = Vector2(25.59, 50.93)
+key = PackedFloat32Array(0.0, 0.0, 1.14844, 1.48457, 1.49846, 2.21121)
+foot_drop = 43.2
+neck = Vector2(26.00, 14.50)
+eye = Vector2(30.00, 6.53)
+shoulder_front = Vector2(27.50, 17.50)
+shoulder_back = Vector2(24.50, 17.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_walk_3"]
+script = ExtResource("frame_script")
+id = &"walk_3"
+texture = ExtResource("t_walk_3")
+normal = ExtResource("n_walk_3")
+pivot = Vector2(26.24, 47.16)
+key = PackedFloat32Array(0.0, 0.0, 1.18239, 1.77468, 1.29105, 2.08522)
+foot_drop = 43.14
+neck = Vector2(26.00, 14.50)
+eye = Vector2(31.00, 6.53)
+shoulder_front = Vector2(28.15, 16.50)
+shoulder_back = Vector2(24.85, 16.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_walk_4"]
+script = ExtResource("frame_script")
+id = &"walk_4"
+texture = ExtResource("t_walk_4")
+normal = ExtResource("n_walk_4")
+pivot = Vector2(24.90, 46.95)
+key = PackedFloat32Array(0.0, 0.0, 1.04848, 1.87891, 1.39722, 1.99219)
+foot_drop = 43.06
+neck = Vector2(25.00, 13.50)
+eye = Vector2(30.00, 6.08)
+shoulder_front = Vector2(26.15, 15.50)
+shoulder_back = Vector2(22.85, 15.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_dodge_1"]
+script = ExtResource("frame_script")
+id = &"dodge_1"
+texture = ExtResource("t_dodge_1")
+normal = ExtResource("n_dodge_1")
+pivot = Vector2(25.76, 43.92)
+key = PackedFloat32Array(-0.34803, -0.15661, 0.59836, 2.07419, 1.12088, 2.59671)
+foot_drop = 32.41
+neck = Vector2(15.50, 12.50)
+eye = Vector2(19.00, 5.62)
+shoulder_front = Vector2(17.80, 17.50)
+shoulder_back = Vector2(14.20, 17.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_dodge_2"]
+script = ExtResource("frame_script")
+id = &"dodge_2"
+texture = ExtResource("t_dodge_2")
+normal = ExtResource("n_dodge_2")
+pivot = Vector2(26.52, 48.51)
+key = PackedFloat32Array(-0.34906, -0.15708, 0.6137, 2.06363, 1.13006, 2.57999)
+foot_drop = 32.82
+neck = Vector2(16.50, 14.50)
+eye = Vector2(21.00, 6.53)
+shoulder_front = Vector2(18.80, 17.50)
+shoulder_back = Vector2(15.20, 17.50)
+eye_visible = false
+
+[resource]
+script = ExtResource("set_script")
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
+painted_cloth = {"cape": 0.75}

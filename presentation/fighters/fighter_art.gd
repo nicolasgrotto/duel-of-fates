@@ -10,11 +10,18 @@ extends Resource
 @export var default_parts: PackedStringArray
 @export var base_art: FighterArt
 @export var body_frames: BodyFrameSet
+@export var costume_frames: Dictionary = {}
 @export var drawn_body: bool = true
 @export var drawn_head: bool = true
 @export var eye_halo: bool = true
 
 var _canvas_textures: Dictionary = {}
+
+
+func frames_for(look: CostumeData) -> BodyFrameSet:
+	if look != null and costume_frames.has(look.id):
+		return costume_frames[look.id] as BodyFrameSet
+	return body_frames
 
 
 func identity() -> FighterArt:
