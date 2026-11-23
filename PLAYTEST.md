@@ -1386,3 +1386,17 @@ Capturas: `build/inspect/92/full_720` e `full_1080` (hub no capítulo 9, briefin
 | 88.8 | Hub depois do final | Cabeçalho "Saga concluída", cartão com o título do final e as quatro escolhas feitas; "Nova Saga" começa outra campanha |
 | 88.9 | Campanha completa | Do capítulo 1 ao 9 em cada caminho, sem desvio para a História e sem tocar no save da História |
 | 88.10 | Caçada do capítulo 5 no Eclipse | Bastião com Fluxo 8 e condição de aparar três fortes: conferir se a dificuldade está boa para uma pessoa (a IA do duelo vence cerca de 4 em 12 e não cumpre a condição) |
+
+## 89. Reações com quadros novos (EM-119, 30/11/2026)
+
+Folhas: `build/inspect/119_frames/sheet.png` (manequim, quadro novo e guarda dos 22) e `build/inspect/119_frames/ev_before_after.png` (meio da reação, antes e depois). Use o duelo contra a CPU ou a Exibição, com F3 ligado para ver a categoria do quadro.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 89.1 | Repulsão recebida (Guardião, Ancião, Predestinado, Coldre, Soberano, Eco, Brasa, Vespa, Ceifador, Corsária, Lince, Espelho, Haste, Garça) | O corpo desenhado é levado para trás, pés deslizando, sem virar manequim no meio; categoria `pushed` no F3 |
+| 89.2 | Puxão recebido (Bastião, Forja, Sombra, Espelho) | Corpo arrastado para a frente, pés resistindo; categoria `pulled` |
+| 89.3 | Estrangular na Garça | Erguida do chão, mãos no pescoço, pernas soltas; categoria `held` |
+| 89.4 | Cambaleio da Garça | Desequilibrada para trás, um pé fora do chão; categoria `shoved` |
+| 89.5 | Quebra de guarda do Espelho e do Haste | Guarda aberta, braços para cima e para fora, joelhos cedendo; categoria `broken` |
+| 89.6 | Em todos | Nenhum corpo duplicado; capuz e máscara sempre visíveis; a pose volta à guarda sem estalo quando o lutador recupera o controle |
+| 89.7 | Personagens sem quadro novo na mesma reação | Igual a antes (a categoria anterior é a reserva) |

@@ -192,6 +192,19 @@ As tasks 92–96 (simulação) não se cruzam com esta fila em arquivo. Com o pl
 
 **Decisão do autor (26/11/2026), R3, com a medida da task 117 (`build/t117_drawn.txt`):** quadros novos só onde nenhuma categoria de quadro existente cabe: (1) um quadro de corpo levado pela força para a Repulsão e o Puxão, nos personagens abaixo de 80% (Repulsão: Guardião, Ancião, Predestinado, Coldre, Espelho, Soberano, Haste, Eco, Brasa, Garça, Vespa, Ceifador, Corsária, Lince; Puxão: Bastião, Forja, Espelho, Sombra); (2) Garça presa (Estrangular) e no cambaleio; (3) quebra de guarda de Haste e Espelho. Ficam como estão, aceitos: golpe de lâmina (62–78%), pedra baixa (52–74%) e cambaleio dos outros (52–76%). Desenho na task 118 (Codex, um lote por personagem), integração na 119.
 
+**Task 119 (30/11/2026), fechamento do plano.** Os 22 quadros da 118 entraram por `run.py reactions <id>` como quadros `pushed`, `pulled`, `held`, `shoved` e `broken`, cada um num grupo de categoria com a categoria anterior como reserva, e os clipes da Repulsão, do Puxão, do Estrangular, do cambaleio e do atordoamento declaram o grupo novo. Medida final (`build/em119_drawn.txt`, P18, 20 roteiros de impacto, `ghost`, `live` e EV antes e depois):
+
+| Categoria | Antes | Depois | Abaixo de 80% depois |
+| --- | --- | --- | --- |
+| Repulsão | 60% | 100% | — |
+| Puxão | 88% | 100% | — |
+| Quebra de guarda | 88% | 100% | — |
+| Presa | 94% | 99% | — |
+| Cambaleio | 84% | 88% | Eco, Brasa, Ceifador, Sombra, Vespa (aceitos na R3) |
+| Golpe de lâmina, contusão, pedra baixa, raio, frio, choque | iguais | iguais | lâmina e pedra baixa como aceitos na R3 |
+
+Duas representações: 0. Nenhuma regressão por personagem. Capuz e máscara em todos os ticks dos personagens cobertos. Matriz `--duels 12` e ouros (personagens, finalizações, minimatriz) idênticos; nenhum arquivo de `simulation/`, `core/`, `controllers/` nem dado de jogo alterado. Folhas: `build/inspect/119_frames/sheet.png` (manequim, quadro e guarda dos 22) e `ev_before_after.png` (EV no meio da reação, antes e depois). Falta o playtest do autor nas categorias novas. **Próxima leva proposta: R5, reações na guarda por categoria** (bloquear um raio ≠ bloquear uma lâmina), com o mesmo mecanismo de clipes e categorias de quadro.
+
 ## 9. Riscos
 
 - **Manequim nas poses novas:** o maior risco; mitigado pelo clipe declarar a categoria, pela medida por categoria e por ajustar o clipe ao quadro antes de pedir quadro novo.
