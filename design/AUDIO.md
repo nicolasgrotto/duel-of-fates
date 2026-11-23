@@ -70,6 +70,12 @@ O Combate em plataformas passa a calcular a intensidade pelo estado da seção (
 
 Refino híbrido em 80 s, três stems a 44,1 kHz, base estéreo. Vorbis qualidade 2, 1,43 MiB no piloto. A soma de escuta em intensidade máxima mira −20 LUFS integrados e pico verdadeiro abaixo de −1,2 dBTP antes do bus de música. Medições do piloto: −20,03 LUFS, −6,15 dBTP e salto de emenda 0,00018114. A composição, os comandos, os hashes e a comparação de escuta estão em [Produção de áudio](../docs/art-briefs/audio/_production.md). G-4b aprovado em 30/11/2026 (Claude, por delegação do autor) por medição, sem escuta humana. A soma é muito grave (76% da energia abaixo de 120 Hz): cada faixa da AT-95 informa a energia por banda, e a primeira faixa de arena é conferida numa mistura com os sons de um duelo real, para os impactos e o zumbido continuarem legíveis. A escuta dos lotes é do autor (G-4c).
 
+### Refação da AT-96 — decisão do autor em 30/11/2026
+
+Os temas dos modos especiais e da Saga mantêm os motivos e retomam o peso de cordas, metais e percussão graves. Cada soma deve ter de 20% a 45% da energia entre 500 Hz e 2 kHz e pelo menos 20% entre 120 e 500 Hz. A melodia e os filtros deixam espaço entre 1 e 4 kHz. O master em intensidade máxima mira −20 LUFS e pico verdadeiro abaixo de −1,2 dBTP.
+
+Nas misturas de conferência, a menor margem medida de golpes, acertos, bloqueios, escudo, casco, disparos e poderes sobre a música deve ser de pelo menos +3 dB. A medição usa os efeitos originais, em volume fixo e sem recuo da música por evento. A escuta e a decisão do G-4c ficam com o autor. Na AT-97, o recuo breve de 4 a 6 dB por impacto acrescenta margem durante o jogo.
+
 ## Regras
 
 - **Tudo original**: efeitos gravados, desenhados ou sintetizados para o jogo, ou bibliotecas com licença compatível registrada em [ASSETS.md](../ASSETS.md). Nenhum som ou música da franquia, nem imitação reconhecível deles (o zumbido, a ignição e os temas clássicos não podem ser copiados nem "quase copiados").

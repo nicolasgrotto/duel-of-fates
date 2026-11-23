@@ -186,6 +186,31 @@ def mastering_gain(signal, probe, target=TARGET_LUFS):
     return min(10 ** ((target - lufs) / 20), MAX_PEAK / np.max(np.abs(signal)))
 
 
+def balanced_stems(stems):
+    for _ in range(3):
+        mix = climax_mix(stems)
+        if 'climax' in stems:
+            mix = mix + stems['climax']
+        bands = spectral_energy(mix)
+        bass = bands['120_500']
+        mids = bands['500_2000']
+        if bass >= 22 and 21 <= mids <= 44:
+            break
+        target = min(40, max(25, mids))
+        middle_gain = 10 * math.log10((target * (100 - mids)) / (max(mids, 0.01) * (100 - target)))
+        body_gain = max(0, 10 * math.log10(30 / max(bass, 0.01))) if bass < 22 else 0
+        curve = ((0, 0), (108, 0), (132, body_gain), (470, body_gain), (515, middle_gain),
+                 (940, middle_gain), (1250, middle_gain * 0.35), (1600, 0), (4000, 0))
+        stems = {layer: hybrid.shape_spectrum(signal, curve, RATE).astype(np.float32)
+                 for layer, signal in stems.items()}
+        edge = round(0.02 * RATE)
+        fade = np.linspace(0, 1, edge, dtype=np.float32)[:, None]
+        for signal in stems.values():
+            signal[:edge] *= fade
+            signal[-edge:] *= fade[::-1]
+    return stems
+
+
 def generate_hybrid(track, folder, masters, bank):
     folder.mkdir(parents=True, exist_ok=True)
     masters.mkdir(parents=True, exist_ok=True)
@@ -193,11 +218,13 @@ def generate_hybrid(track, folder, masters, bank):
     layers = track.get('layers', LAYERS)
     hybrid.checked_inputs(track, bank, layers, approved)
     stems = hybrid.compose(track, bank, layers, masters, RATE, note)
+    if track.get('band_limits'):
+        stems = balanced_stems(stems)
 
     with tempfile.TemporaryDirectory() as temporary:
         probe = Path(temporary) / 'mix.wav'
         mix = climax_mix(stems)
-        if 'minimum_mid_pct' in track and 'climax' in stems:
+        if track.get('band_limits') and 'climax' in stems:
             mix = mix + stems['climax']
         gain = mastering_gain(mix, probe)
         if 'climax' in stems:
@@ -257,11 +284,16 @@ def export_hybrid(track, folder, masters, stems, gain, probe):
                             'wav_sha256': digest(climax_preview), 'energy_bands_pct': spectral_energy(final)})
         if sum(record.get('ogg_bytes', 0) for record in records) >= 2 * 1024 ** 2:
             raise ValueError(f'{track["id"]}: exceeds 2 MiB compressed')
-    if 'minimum_mid_pct' in track:
+    if limits := track.get('band_limits'):
         for record in records:
-            bands = record.get('energy_bands_pct')
-            if bands and bands['500_2000'] < track['minimum_mid_pct']:
-                raise ValueError(f'{record["id"]}: insufficient 500–2000 Hz energy ({bands["500_2000"]}%)')
+            if bands := record.get('energy_bands_pct'):
+                for band, (low, high) in limits.items():
+                    if not low <= bands[band] <= high:
+                        raise ValueError(f'{record["id"]}: {band} Hz energy {bands[band]}% outside [{low}, {high}]')
+                if record['seam_delta'] > MAX_SEAM_DELTA:
+                    raise ValueError(f'{record["id"]}: excessive mix seam delta')
+        if abs(records[-1]['lufs'] - TARGET_LUFS) > 0.2:
+            raise ValueError(f'{track["id"]}: maximum intensity deviates from target loudness')
 
     if 'comparison' in track:
         legacy = {}
@@ -347,6 +379,8 @@ def lot_report(tracks, records):
                  'stems': stems, 'previews': previews}
         if 'panel_seconds' in track:
             entry['panel_seconds'] = track['panel_seconds']
+        if 'band_limits' in track:
+            entry['band_limits_pct'] = track['band_limits']
         output.append(entry)
     return {'sample_rate_hz': RATE, 'ogg_bytes': sum(track['ogg_bytes'] for track in output),
             'tracks': output}
@@ -356,6 +390,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--track', default='all')
     parser.add_argument('--verify', action='store_true')
+    parser.add_argument('--output', type=Path, help='render into a fresh folder without changing project assets')
     default_bank = ROOT / 'art/source/audio/samples/vsco2ce-1.1.0'
     parser.add_argument('--samples', type=Path, default=default_bank)
     args = parser.parse_args()
@@ -366,14 +401,19 @@ def main():
                                  if (args.track == 'all' and 'sections' not in t) or t['id'] == args.track])
     if not tracks:
         parser.error(f'unknown track: {args.track}')
+    if args.output:
+        args.output.mkdir(parents=True)
+    output_audio = args.output / 'ogg' if args.output else ROOT / 'assets/audio/music'
     records = []
     for track in tracks:
         masters = ROOT / ('assets/audio/music' if track['id'] == 'test_menu' else 'art/source/audio')
+        if args.output:
+            masters = args.output / 'masters'
         if 'sections' in track:
-            records.extend(publish_hybrid(track, ROOT / 'assets/audio/music', masters, args.samples, args.verify))
+            records.extend(publish_hybrid(track, output_audio, masters, args.samples, args.verify))
         else:
-            records.extend(generate(track, ROOT / 'assets/audio/music', masters))
-        if track['id'] != 'test_menu':
+            records.extend(generate(track, output_audio, masters))
+        if track['id'] != 'test_menu' and not args.output:
             resource(track)
     if args.verify and all('sections' not in track for track in tracks):
         with tempfile.TemporaryDirectory() as temp:
@@ -381,7 +421,7 @@ def main():
             for track in tracks:
                 repeats.extend(generate(track, Path(temp) / 'ogg', Path(temp) / 'wav'))
             assert records == repeats, 'Audio is not reproducible'
-    report = ROOT / 'tools/audio/music' / ('manifest_' + args.track + '.json')
+    report = (args.output or Path(__file__).parent) / ('manifest_' + args.track + '.json')
     payload = lot_report(tracks, records) if args.track in lots else records
     report.write_text(json.dumps(payload, indent=2) + '\n', encoding='utf-8')
     print(f'{len(records)} outputs; exact hashes verified: {args.verify}; OGG {sum(r.get("ogg_bytes", 0) for r in records)} bytes')
