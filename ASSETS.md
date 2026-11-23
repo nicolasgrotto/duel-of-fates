@@ -1885,3 +1885,77 @@ A biblioteca aprovada é **VSCO 2 Community Edition 1.1.0**, [fonte oficial fixa
 | `art/source/audio/mode_hunt_climax_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `4060d45c5c16069f771402a9b97da2162cc645fa34a9b97f7eca1a080fc2efd5` |
 | `art/source/audio/review_at96/mode_hunt_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `b5df0fed20255f93b90a4282a9200b4a1c068d585aee27d53f704961ef80ab1b` |
 | `art/source/audio/review_at96/mode_hunt_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `52c10e37688f0b14b9e9048bb2a24c0c3d5b969d6cecebb891881730879dcf15` |
+
+
+## AT-96 — Combate em plataformas
+
+| Arquivo | Origem e ferramenta | Licença e SHA-256 |
+| --- | --- | --- |
+| `data/audio/side_refinery_conduits_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `ab6bfc2327db5bd1c54b454f03c1b771fec5a2c7167e563e0c1385864eb4044c` |
+| `assets/audio/music/side_refinery_conduits_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `559a036dc772c8063166e99ac94f0872604054986e7f89869b332fd9249de4cd` |
+| `art/source/audio/side_refinery_conduits_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `a6e39b750ceb30e38ed286791b7c9166e3dd7554c7b8d1b7d0b42fb6a65b12ba` |
+| `assets/audio/music/side_refinery_conduits_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `483e489c22952bd843a5803e3fc3b7dd2c37def962c768fa3fa00da24105c0ce` |
+| `art/source/audio/side_refinery_conduits_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `a09b970918182c20c16e714f08db342d8d58a26f3497b462cd3280bb1c680985` |
+| `assets/audio/music/side_refinery_conduits_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `a393099b41d749b917997cf25612cfbf2b95472382fcc5d2d6a9205d72afbf2d` |
+| `art/source/audio/side_refinery_conduits_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `4fc463ce45ad42fc1bddd21261016b57c3bca1501df8b2c45022c77252084aa3` |
+| `art/source/audio/side_refinery_conduits_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `d8436d36fc7ce6199daa840c2e1288f64266c5941616bf603dc9c784d5e767aa` |
+| `art/source/audio/review_at96/side_refinery_conduits_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `4d37f57adeb098fcdb2a414187923e7b506678f2e3c8a675a8980969f5823a80` |
+| `art/source/audio/review_at96/side_refinery_conduits_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `79e4e724c63bfb93b566dbc50b6391e2be992318612d219b25fa2368987699ed` |
+| `data/audio/side_crossfire_mine_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `aa28d30ecede92fe1418ffcc90e3548ea9390da0ce3ee255b531c1e26bdf7101` |
+| `assets/audio/music/side_crossfire_mine_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `c2690485149493cb70869e6d97a877d9cdc80163b684a38223c98ae231217944` |
+| `art/source/audio/side_crossfire_mine_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `fa5de248aed53c47d6fcf8823de411e67369681532e3c6c3b6e03c8791896e3a` |
+| `assets/audio/music/side_crossfire_mine_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `fb53dcfe135ffad17c416fc8419ac1218272a640df4a48c2d5a4b997a8405c89` |
+| `art/source/audio/side_crossfire_mine_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `637e344cfe6bd787b545ea0a0f62385eae2225515315f9048f0cb28af1f58b05` |
+| `assets/audio/music/side_crossfire_mine_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `22c6a57b66750a4bb8248268ee32cb1a86ff9e5135e0be0fca662f3d5177405c` |
+| `art/source/audio/side_crossfire_mine_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `9f404e2567d0f6c81e840f6fd1abdbb1b31c72c6bef9e0235f5eb51f62c77d37` |
+| `assets/audio/music/side_crossfire_mine_climax.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `852d54a3111eb1cf0c576d1c5f8b62514fe576b0420527cd68d518efaf04ce67` |
+| `art/source/audio/side_crossfire_mine_climax.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `6ab74a3890fbaf375137f3b405bdde3b14db1fff4360c0bfe2dfadbcc20336ad` |
+| `art/source/audio/side_crossfire_mine_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `66421d722663ff66defbdb0266a58f33d7ccf36ef8d5dfe8cc1904056f049418` |
+| `art/source/audio/side_crossfire_mine_climax_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `d888311b1302106a8ef99d8be384ebec0ff38a58d171eb48231770cd8f3f52c2` |
+| `art/source/audio/review_at96/side_crossfire_mine_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `3ae32accd6b2c6804ffe0937d35ab530f7ce75a847a5c12d817b6148eb9a0fa1` |
+| `art/source/audio/review_at96/side_crossfire_mine_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `79e4e724c63bfb93b566dbc50b6391e2be992318612d219b25fa2368987699ed` |
+| `data/audio/side_suspended_rooftops_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `4c59307abea278a8e863178acf670a18e8663f07b0aca4639504688840ed7caa` |
+| `assets/audio/music/side_suspended_rooftops_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `b868dc792338c5312d3d00dab14235e95a29f20d8b0d23002f60fc285502a2c9` |
+| `art/source/audio/side_suspended_rooftops_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `3e524ec682751a4f1bd4736cab58054c9359b93797f3dffa0ab259b44663c516` |
+| `assets/audio/music/side_suspended_rooftops_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `a222254ccc0427a65e2c4d83924c3fdba7fecf521011003392c5d31db08e0348` |
+| `art/source/audio/side_suspended_rooftops_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `dae892d95e13f5166da833263d3113731d66497d139bcf950efba62b37270f86` |
+| `assets/audio/music/side_suspended_rooftops_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `fc879df89e001270e41b4a08e76cdc633891b5584705d77e684c95bb3af43e49` |
+| `art/source/audio/side_suspended_rooftops_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `3e213076a907555795b3cbddad0a3eb882957f80d130405dfa18926853cacb2d` |
+| `assets/audio/music/side_suspended_rooftops_climax.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `f9679e6f683b2c55ce66fd48dcf7bb3d93b91c4112fa7de66cc6401a64e37383` |
+| `art/source/audio/side_suspended_rooftops_climax.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `c75188de0fdf7d786e2576ee1b5726ab962c9c616c06979c8208fb415cb5be09` |
+| `art/source/audio/side_suspended_rooftops_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `20cae4a4a625c3c1176a67f45c2e4b82c39d279334a2403dbfd21a8e37a3281c` |
+| `art/source/audio/side_suspended_rooftops_climax_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `0dbf3143f5aae59dd51515e121bb5a2903530dc5ef13b5a2abcc7174ef305395` |
+| `art/source/audio/review_at96/side_suspended_rooftops_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `3f92aed000b23f3e17b6e2ac4aa972342934d1d2f842bbe53bb1dfdafd9ab798` |
+| `art/source/audio/review_at96/side_suspended_rooftops_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `79e4e724c63bfb93b566dbc50b6391e2be992318612d219b25fa2368987699ed` |
+| `data/audio/side_forge_passage_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `6f515ddac498848c1caa46d17dd6f67c01f34ee02b9411caf70bee4cdc7ffde0` |
+| `assets/audio/music/side_forge_passage_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `9839bbef04097c69265c44169ecb5b433c93e0adb57f309676b22abf5799b892` |
+| `art/source/audio/side_forge_passage_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `35a18c9377bdbfd24bbcabd58feb019cf4e2e9e4bbcf6fcecc3624e82d0559fb` |
+| `assets/audio/music/side_forge_passage_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `f987d1e77f1fe34805b35c47a682b25a61fd45d2503681d1a6c156f39fbbaeb1` |
+| `art/source/audio/side_forge_passage_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `524e3b288fed0ba21f28e7f2179922d9f6d359282f0aa22b9095038d7a48c133` |
+| `assets/audio/music/side_forge_passage_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `d04a53e551d896e060325ca822ac579c3233bee9924a79db889ab07b085e9642` |
+| `art/source/audio/side_forge_passage_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `544b58426c0e1e3e1011daefe36238a53a48bd318e0c67eb7a07c8592a5f8089` |
+| `assets/audio/music/side_forge_passage_climax.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `498b73750492167c5aa74f5deb1cbd4e8e09fab2e0bc7dc4ad57d36d50fcb38b` |
+| `art/source/audio/side_forge_passage_climax.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `580429eed211fbd1af20b8686c6b9cc9af1b0d70a92b4601663d160af17b8285` |
+| `art/source/audio/side_forge_passage_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `0463191d1ba4e0eac5cb99c762367a9cd8b6482be6745ae7be97fc0ea8e9c9cc` |
+| `art/source/audio/side_forge_passage_climax_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `933f31b81f2d07f3a37fb2c7db5331693fdee0b0910e14687c91d5acfe4a9f85` |
+| `art/source/audio/review_at96/side_forge_passage_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `ca17cd0f4c50d7c3100686d43a85d9be3dd4a270bee3b72e5b650e0d52e54e0b` |
+| `art/source/audio/review_at96/side_forge_passage_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `79e4e724c63bfb93b566dbc50b6391e2be992318612d219b25fa2368987699ed` |
+| `data/audio/side_skyborne_deck_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `4524db975e485ee6bc1770b5a631b2f2f25319de6fc96dc9ebab38f86d0dc47f` |
+| `assets/audio/music/side_skyborne_deck_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `0f02593f2d396d6792a25dda26a11f6e751be7adf509f11448c5530cd5f3eff3` |
+| `art/source/audio/side_skyborne_deck_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `5f9ffe4f828ef3f811d895c7519229cdce0b1da755de9b6f737110a0f5592de0` |
+| `assets/audio/music/side_skyborne_deck_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `53a8206422f7d1bc342ea8870d38c844dea3b5b378eccb6b021915b3c16fe26b` |
+| `art/source/audio/side_skyborne_deck_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `54fe433012bf1c39a70293ed1c91ff47593d596d7147552c49c736c6d5121514` |
+| `assets/audio/music/side_skyborne_deck_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `eb2867a55ea4b754107d4f4bfbffc7b03cd5b674456951add400a2cf34370623` |
+| `art/source/audio/side_skyborne_deck_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `8669c8866d03ea065d0f55ac920a4d3cf0ca8c725cd57eb0e882bf0b18491bac` |
+| `assets/audio/music/side_skyborne_deck_climax.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `9df400a18c57c4db52172b0441e689e23064d64d7c0e7d6c8c64d990638675bc` |
+| `art/source/audio/side_skyborne_deck_climax.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `3a162edb8d9eb5ca072813b1d6220067420df3d27815ba17ae219c273581607e` |
+| `art/source/audio/side_skyborne_deck_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `8c070561734f7d434e6289e9873069e9b7d7677ef04822f04fafcefa02e0f8ca` |
+| `art/source/audio/side_skyborne_deck_climax_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `8ed3f5b6723f43fb934b9bd4d1874f7e306c23d338b2426e43a22f6cc5616fc9` |
+| `art/source/audio/review_at96/side_skyborne_deck_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `43c3de576e0611a56dad84b0046c56125fb8bf56448211654a1031d04970758d` |
+| `art/source/audio/review_at96/side_skyborne_deck_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `79e4e724c63bfb93b566dbc50b6391e2be992318612d219b25fa2368987699ed` |
+| `data/audio/side_boss_sting_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `a7d1860a45300c8d35b6c2e197a708d0fcd7f28566664790d126848ed554647f` |
+| `assets/audio/music/side_boss_sting_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `79590be18bfbd9a1efe4ae05c0629d9cc5a9d420674f57b5300c0478d30c3454` |
+| `art/source/audio/side_boss_sting_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `a67fd9269712e19d2194f0696ee1a565c38aa2576e98f6735d481cbe2bbf27b1` |
+| `art/source/audio/side_boss_sting_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `68ff3d7f425248a36bf7c9cb04baba4783a2538823254ce79caf99344aa589c3` |
+| `art/source/audio/review_at96/side_boss_sting_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `7b0b5e5c4a07dca37de92bde3d7fdbe8116985388e3aa1575a273f6b6a2f1af5` |
+| `art/source/audio/review_at96/side_boss_sting_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `74a94de15f24866d96f00ac959f29133a158c97ef45dcea88bf0f3a147af50e1` |
