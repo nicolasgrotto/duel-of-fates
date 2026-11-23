@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/cutscenes/cutscene_data.gd" id="data"]
 [ext_resource type="Script" path="res://data/cutscenes/cutscene_panel.gd" id="panel"]
+[ext_resource type="Resource" path="res://data/audio/saga_intro_eclipse_music.tres" id="music"]
 [ext_resource type="Texture2D" path="res://assets/saga/intro/eclipse/1_far.png" id="p1_far"]
 [ext_resource type="Texture2D" path="res://assets/saga/intro/eclipse/1_middle.png" id="p1_middle"]
 [ext_resource type="Texture2D" path="res://assets/saga/intro/eclipse/1_front.png" id="p1_front"]
@@ -80,4 +81,5 @@ title = true
 script = ExtResource("data")
 id = &"intro_eclipse"
 panels = Array[ExtResource("panel")]([SubResource("panel_1"), SubResource("panel_2"), SubResource("panel_3"), SubResource("panel_4"), SubResource("panel_5"), SubResource("panel_6")])
+music = ExtResource("music")
 path = 1

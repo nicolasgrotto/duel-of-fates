@@ -11,6 +11,7 @@ enum Kind { DIALOGUE, INFILTRATION, INCURSION, SPACE, SIDE, DUEL, HUNT, CHOICE, 
 @export var payload: Resource
 @export var tutorial: Resource
 @export var faction_look: InfiltrationFactionLook
+@export var music: MusicData
 
 
 func has_ground_reward() -> bool:

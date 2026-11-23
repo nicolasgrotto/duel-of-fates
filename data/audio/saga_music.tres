@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SagaMusicData" format=3]
+
+[ext_resource type="Script" path="res://data/audio/saga_music_data.gd" id="script"]
+[ext_resource type="Script" path="res://data/audio/music_data.gd" id="music_type"]
+[ext_resource type="Resource" path="res://data/audio/saga_hub_music.tres" id="hub"]
+[ext_resource type="Resource" path="res://data/audio/saga_choice_music.tres" id="choice"]
+[ext_resource type="Resource" path="res://data/audio/saga_epilogue_aurora_music.tres" id="epilogue_aurora"]
+[ext_resource type="Resource" path="res://data/audio/saga_epilogue_eclipse_music.tres" id="epilogue_eclipse"]
+
+[resource]
+script = ExtResource("script")
+hub = ExtResource("hub")
+choice = ExtResource("choice")
+epilogues = Array[ExtResource("music_type")]([ExtResource("epilogue_aurora"), ExtResource("epilogue_eclipse")])
+late_chapter = 7
+late_intensity = 0.625

@@ -3,6 +3,7 @@ extends RefCounted
 
 const CAMPAIGN_PATH: String = "res://data/saga/campaign.tres"
 const PRACTICE_LESSON_PATH: String = "res://data/saga/tutorial_hub.tres"
+const MUSIC: SagaMusicData = preload("res://data/audio/saga_music.tres")
 
 enum Page { HUB, BRIEFING, RESULT, PRACTICE, EQUIPMENT }
 
@@ -42,6 +43,22 @@ func open(page: Page = Page.HUB, focus: StringName = &"") -> void:
 	session = self
 	running = null
 	navigate.call(&"saga_hub", {"mode": self, "page": page, "focus": focus})
+
+
+func page_music(page: Page) -> MusicData:
+	var beat: SagaBeat = progress.beat()
+	if page == Page.BRIEFING and beat != null:
+		if beat.music != null:
+			return beat.music
+		if beat.kind == SagaBeat.Kind.CHOICE:
+			return MUSIC.choice
+	var chapter: SagaChapter = progress.chapter()
+	return chapter.music if chapter != null and chapter.music != null else MUSIC.hub
+
+
+func page_music_intensity() -> float:
+	var chapter: SagaChapter = progress.chapter()
+	return MUSIC.late_intensity if chapter != null and chapter.number >= MUSIC.late_chapter else 0.0
 
 
 func exit() -> void:
@@ -146,7 +163,7 @@ func _play_scene(beat: SagaBeat, ticket: int) -> void:
 		navigate.call(&"cutscene", {"data": beat.payload, "completed": finished, "flow": self})
 	elif beat.payload is SagaEndingSet:
 		var ending: SagaEnding = (beat.payload as SagaEndingSet).pick(progress.profile.path, progress.flags())
-		navigate.call(&"ending", {"ending": ending.to_ending(progress.flags()), "campaign": progress.profile, "leave": finished})
+		navigate.call(&"ending", {"ending": ending.to_ending(progress.flags()), "campaign": progress.profile, "leave": finished, "music": MUSIC.epilogue(ending.path)})
 	else:
 		finished.call()
 

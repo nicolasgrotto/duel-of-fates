@@ -32,6 +32,10 @@ func _open_direct() -> void:
 		SceneRouter.change(&"menu")
 
 
+func screen_music() -> MusicData:
+	return player.data.music if player.data != null else null
+
+
 func open(params: Dictionary) -> void:
 	_flow = params.get("flow")
 	var completed: Callable = params.get("completed", Callable())
@@ -39,8 +43,6 @@ func open(params: Dictionary) -> void:
 		completed = SceneRouter.change.bind(&"menu")
 	_build()
 	var data: CutsceneData = params["data"]
-	if data.music != null:
-		AudioDirector.play_music(data.music)
 	player.start(data, completed, Settings.reduced_effects)
 	_show_panel()
 

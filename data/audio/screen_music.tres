@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/audio/victory_music.tres" id="victory"]
 [ext_resource type="Resource" path="res://data/audio/defeat_music.tres" id="defeat"]
 [ext_resource type="Resource" path="res://data/audio/arcade_final_music.tres" id="arcade_final"]
+[ext_resource type="Resource" path="res://data/audio/saga_hub_music.tres" id="saga_hub"]
 
 [resource]
 script = ExtResource("script")
@@ -24,6 +25,8 @@ screens = Dictionary[String, Resource]({
 "res://screens/hunts/hunt_screen.tscn": ExtResource("menu"),
 "res://screens/infiltration/infiltration_menu.tscn": ExtResource("menu"),
 "res://screens/space/space_menu.tscn": ExtResource("menu"),
+"res://screens/side/side_menu.tscn": ExtResource("menu"),
+"res://screens/saga/saga_hub.tscn": ExtResource("saga_hub"),
 "res://screens/space/space_screen.tscn": ExtResource("menu"),
 "res://screens/blaster_ops/endless_ops_screen.tscn": ExtResource("menu"),
 })

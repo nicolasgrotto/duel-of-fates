@@ -86,7 +86,8 @@ def cutscene_text(path):
     seconds = durations(path)
     lines = ['[gd_resource type="Resource" script_class="CutsceneData" format=3]', "",
              '[ext_resource type="Script" path="res://data/cutscenes/cutscene_data.gd" id="data"]',
-             '[ext_resource type="Script" path="res://data/cutscenes/cutscene_panel.gd" id="panel"]']
+             '[ext_resource type="Script" path="res://data/cutscenes/cutscene_panel.gd" id="panel"]',
+             f'[ext_resource type="Resource" path="res://data/audio/saga_intro_{path}_music.tres" id="music"]']
     for number in range(1, len(CAMERAS[path]) + 1):
         for layer in LAYERS:
             lines.append(f'[ext_resource type="Texture2D" path="res://assets/saga/intro/{path}/{number}_{layer}.png" id="p{number}_{layer}"]')
@@ -102,7 +103,7 @@ def cutscene_text(path):
             lines.append("title = true")
         panels.append(f'SubResource("panel_{number}")')
     lines += ["", "[resource]", 'script = ExtResource("data")', f'id = &"intro_{path}"',
-              f'panels = Array[ExtResource("panel")]([{", ".join(panels)}])', f"path = {PATHS.index(path)}"]
+              f'panels = Array[ExtResource("panel")]([{", ".join(panels)}])', 'music = ExtResource("music")', f"path = {PATHS.index(path)}"]
     return "\n".join(lines) + "\n"
 
 

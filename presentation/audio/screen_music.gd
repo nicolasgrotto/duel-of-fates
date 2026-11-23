@@ -22,7 +22,7 @@ func _process(_delta: float) -> void:
 		_result = null
 		if is_instance_valid(_scene):
 			_apply_scene(_scene)
-	var paused: bool = get_tree().paused and not is_instance_valid(_result)
+	var paused: bool = get_tree().paused and not is_instance_valid(_result) and not _keeps_music(_scene)
 	AudioDirector.set_music_paused(paused)
 
 
@@ -39,13 +39,22 @@ func _apply_scene(scene: Node) -> void:
 			AudioDirector.play_music(scene.call("duel_music", setup) as MusicData)
 			AudioDirector.play_ambience(setup.arena.ambience)
 		return
-	AudioDirector.stop_ambience()
+	if scene.has_method("screen_ambience"):
+		AudioDirector.play_ambience(scene.call("screen_ambience") as AudioStream)
+	else:
+		AudioDirector.stop_ambience()
 	if ROUTES.local_music_scenes.has(path):
 		AudioDirector.stop_music()
 		return
-	if ROUTES.screens.has(path):
-		AudioDirector.play_music(ROUTES.screens[path] as MusicData)
-		AudioDirector.set_music_intensity(0.0)
+	var own: MusicData = scene.call("screen_music") as MusicData if scene.has_method("screen_music") else null
+	var music: MusicData = own if own != null else ROUTES.screens.get(path) as MusicData
+	if music != null:
+		AudioDirector.play_music(music)
+		AudioDirector.set_music_intensity(scene.call("screen_music_intensity") if scene.has_method("screen_music_intensity") else 0.0)
+
+
+func _keeps_music(scene: Node) -> bool:
+	return is_instance_valid(scene) and scene.has_method("music_unpaused") and scene.call("music_unpaused")
 
 
 func _apply_result(node: Node) -> void:
@@ -64,5 +73,6 @@ func _apply_result(node: Node) -> void:
 			local_player = not setup.two_players and setup.controllers[0] == DuelSetup.ControllerKind.PLAYER
 	var cleared: bool = mode is ArcadeMode and (mode as ArcadeMode).cleared
 	var key: StringName = AudioMusicPolicy.result_key(winner, local_player, cleared)
+	AudioDirector.set_combat_music(false)
 	AudioDirector.play_music(ROUTES.results[key] as MusicData)
-	AudioDirector.set_music_intensity(0.65)
+	AudioDirector.set_music_intensity(AudioDirector.MIX.result_intensity)

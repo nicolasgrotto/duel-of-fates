@@ -10,13 +10,19 @@ var ending: EndingData
 var campaign: StoryCampaign
 var gallery: bool = false
 var _leave: Callable
+var _music: MusicData
 
 var _labels: Array[Label] = []
 var _time: float = 0.0
 var _hint: Label
 
 
+func screen_music() -> MusicData:
+	return _music
+
+
 func open(params: Dictionary) -> void:
+	_music = params.get("music")
 	ending = params["ending"]
 	campaign = params.get("campaign")
 	gallery = params.get("gallery", false)

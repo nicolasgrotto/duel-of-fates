@@ -131,6 +131,14 @@ func _build_side() -> VBoxContainer:
 	return side
 
 
+func screen_music() -> MusicData:
+	return mode.page_music(page) if mode != null else null
+
+
+func screen_music_intensity() -> float:
+	return mode.page_music_intensity() if mode != null else 0.0
+
+
 func open(params: Dictionary) -> void:
 	mode = params["mode"]
 	page = params.get("page", SagaMode.Page.HUB)
