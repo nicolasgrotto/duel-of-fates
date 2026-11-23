@@ -1,13 +1,13 @@
 {
   "sample_rate_hz": 44100,
-  "ogg_bytes": 2257561,
+  "ogg_bytes": 1601306,
   "tracks": [
     {
       "id": "saga_hub",
       "bpm": 72,
       "tonic_midi": 50,
       "seconds": 96.6666,
-      "ogg_bytes": 714195,
+      "ogg_bytes": 547029,
       "stems": [
         {
           "id": "saga_hub_base",
@@ -15,12 +15,12 @@
           "channels": 2,
           "rate": 44100,
           "loop": true,
-          "peak_dbfs": -9.314,
-          "seam_delta": 0.0006049480871297419,
-          "ogg_bytes": 550719,
-          "midi_sha256": "7eb1df19a2df0d42cbbdcf542c0b2e2b2fc201cda730876da8cfc1361409571b",
-          "wav_sha256": "28802db72ead129f190099e72e3bd824adef77a34515707a4e1706a586c13628",
-          "ogg_sha256": "4f575805c5dbdb533e226335eb6f604b14fc87574ac96dfc3af8bcea42805b59",
+          "peak_dbfs": -8.1994,
+          "seam_delta": 0.00038472353480756283,
+          "ogg_bytes": 396088,
+          "midi_sha256": "e136f9c186a97e423852503540098fd64552e2ce30d4efe9204e74c468bb747f",
+          "wav_sha256": "3ab18344497499c5343f793360b3131844a8cbd90820811afe46e229bd500643",
+          "ogg_sha256": "ebb927b455ce47c28013e57b90370387a3e18e46b618a445a76905f414c45e3d",
           "layer": "base"
         },
         {
@@ -29,12 +29,12 @@
           "channels": 1,
           "rate": 44100,
           "loop": true,
-          "peak_dbfs": -25.6985,
-          "seam_delta": 0.0,
-          "ogg_bytes": 163476,
+          "peak_dbfs": -20.464,
+          "seam_delta": 8.138410976243904e-07,
+          "ogg_bytes": 150941,
           "midi_sha256": "da8651036a6b5c1fe9a236cb361f5354c09b782082c24cdaa78a0aa32940d797",
-          "wav_sha256": "d099acdac75fcd8f2bfe687cc75fcfc221461c74feb804a9d08e7abe2844bc5a",
-          "ogg_sha256": "de09de88b79f3c50e29e2955f8927dae1a3b0dacaedb7702b7fa04e84b89d7e7",
+          "wav_sha256": "239082a8aefa203144c5c879a42e0c975c72dea435fd34b324c7847d0b25b1f3",
+          "ogg_sha256": "2cc28a5e1811f10db089d56300bd0f916879d0e0706e26216640f472a2c22916",
           "layer": "percussion"
         }
       ],
@@ -44,26 +44,36 @@
           "samples": 4262998,
           "channels": 2,
           "rate": 44100,
-          "lufs": -20.11,
-          "peak_dbtp": -9.29,
-          "seam_delta": 0.0006049480871297419,
-          "wav_sha256": "c387842374944a9f08a5fc454baaf5a1f3f2d9bb6a775b67ff057c57f3c38e3c",
+          "lufs": -20.02,
+          "peak_dbtp": -8.2,
+          "seam_delta": 0.00038553736521862447,
+          "wav_sha256": "e745df9af94d156a96ebde73256dc7a0bc79de20789b29c3025a8f390520f06a",
           "energy_bands_pct": {
-            "lt_120": 0.0039,
-            "120_500": 11.8769,
-            "500_2000": 59.5145,
-            "2000_6000": 28.5923,
-            "gte_6000": 0.0123
+            "lt_120": 4.9317,
+            "120_500": 70.4746,
+            "500_2000": 24.5899,
+            "2000_6000": 0.0038,
+            "gte_6000": 0.0
           }
         }
-      ]
+      ],
+      "band_limits_pct": {
+        "120_500": [
+          20,
+          100
+        ],
+        "500_2000": [
+          20,
+          45
+        ]
+      }
     },
     {
       "id": "saga_intro_aurora",
       "bpm": 64,
       "tonic_midi": 50,
       "seconds": 31.0,
-      "ogg_bytes": 172933,
+      "ogg_bytes": 111095,
       "stems": [
         {
           "id": "saga_intro_aurora_base",
@@ -71,12 +81,12 @@
           "channels": 2,
           "rate": 44100,
           "loop": false,
-          "peak_dbfs": -7.1563,
+          "peak_dbfs": -7.6085,
           "seam_delta": 0.0,
-          "ogg_bytes": 172933,
-          "midi_sha256": "81be8c936e9c4f6db8d7befe2198a3f39ca0ad68cc9624e88096742ec4820fa7",
-          "wav_sha256": "a3be4be6878dd4b53615e4b0ed62b53684e4d3a6a70471bb7cfcd0b0adfccdd0",
-          "ogg_sha256": "d6e3064f0cbff5f8a145f2e71854aa65c66116f72ccf8f36e28340a9fba1655b",
+          "ogg_bytes": 111095,
+          "midi_sha256": "002a99047fb9454da0d72e38de458f9b95607a0d925db74899360a0f7280ce61",
+          "wav_sha256": "bc60c86ea04a8219cd8c9f31a279217a9d3a2e455e5c5a1d163fec92d46151c8",
+          "ogg_sha256": "61302caa57d34f97ead85fe7b3ff2129dd6f6042e0161823062f79a86979f71d",
           "layer": "base"
         }
       ],
@@ -86,16 +96,16 @@
           "samples": 1367100,
           "channels": 2,
           "rate": 44100,
-          "lufs": -20.08,
-          "peak_dbtp": -7.16,
+          "lufs": -20.02,
+          "peak_dbtp": -7.61,
           "seam_delta": 0.0,
-          "wav_sha256": "58885a1aa4147311269c8d092cb3bb73b1f40ea6a36940bea4973628c990e975",
+          "wav_sha256": "7b4aaba787eb7cdb16813d876425d9c6a844f49740511f2fb0f38b2ce3c20507",
           "energy_bands_pct": {
-            "lt_120": 0.0008,
-            "120_500": 7.3432,
-            "500_2000": 82.6045,
-            "2000_6000": 10.0413,
-            "gte_6000": 0.0102
+            "lt_120": 7.5429,
+            "120_500": 67.7922,
+            "500_2000": 24.6633,
+            "2000_6000": 0.0015,
+            "gte_6000": 0.0
           }
         }
       ],
@@ -106,14 +116,24 @@
         6,
         5,
         4
-      ]
+      ],
+      "band_limits_pct": {
+        "120_500": [
+          20,
+          100
+        ],
+        "500_2000": [
+          20,
+          45
+        ]
+      }
     },
     {
       "id": "saga_intro_eclipse",
       "bpm": 64,
       "tonic_midi": 50,
       "seconds": 31.0,
-      "ogg_bytes": 150444,
+      "ogg_bytes": 104282,
       "stems": [
         {
           "id": "saga_intro_eclipse_base",
@@ -121,12 +141,12 @@
           "channels": 2,
           "rate": 44100,
           "loop": false,
-          "peak_dbfs": -12.3138,
+          "peak_dbfs": -11.4116,
           "seam_delta": 0.0,
-          "ogg_bytes": 150444,
-          "midi_sha256": "6fbac634e13b09ff8475123e9382097259b4ed545949f5b836d43deb71c834ce",
-          "wav_sha256": "509b3f24b8e1625754dbac00aeda58adf9129df489bd0be785ceaf5e76715bc8",
-          "ogg_sha256": "9b76acbcbfeab717bfad6be1defdd79b82d35e167fbf114696aa8fd16c683573",
+          "ogg_bytes": 104282,
+          "midi_sha256": "fe6afb4694add8749251475d48f2c429eda2f5fc6c354a2af926c36b12b500c4",
+          "wav_sha256": "af75612d2c5a06407ea5b46914a2e08d6d30dbbd2d6af4192669e0911a1020be",
+          "ogg_sha256": "3320511ffdd35659c7360df6bc5dc82212d79724217f0a1237eb7de5469a5d23",
           "layer": "base"
         }
       ],
@@ -136,16 +156,16 @@
           "samples": 1367100,
           "channels": 2,
           "rate": 44100,
-          "lufs": -20.03,
-          "peak_dbtp": -12.31,
+          "lufs": -20.0,
+          "peak_dbtp": -11.41,
           "seam_delta": 0.0,
-          "wav_sha256": "41fd695abf6a21c4721ef70200c02740c76e3a9bccc0a80da1be3a35f3cecfe3",
+          "wav_sha256": "327e8e012afee74ffeca7cdf04eaabb88b57ba2adfd0c9b25553ae6cd79fc2b1",
           "energy_bands_pct": {
-            "lt_120": 0.0123,
-            "120_500": 4.3077,
-            "500_2000": 93.4403,
-            "2000_6000": 2.2383,
-            "gte_6000": 0.0014
+            "lt_120": 5.1207,
+            "120_500": 68.4821,
+            "500_2000": 26.3966,
+            "2000_6000": 0.0006,
+            "gte_6000": 0.0
           }
         }
       ],
@@ -156,14 +176,24 @@
         5,
         5,
         4
-      ]
+      ],
+      "band_limits_pct": {
+        "120_500": [
+          20,
+          100
+        ],
+        "500_2000": [
+          20,
+          45
+        ]
+      }
     },
     {
       "id": "saga_choice",
       "bpm": 60,
       "tonic_midi": 50,
       "seconds": 60.0,
-      "ogg_bytes": 359735,
+      "ogg_bytes": 237861,
       "stems": [
         {
           "id": "saga_choice_base",
@@ -171,12 +201,12 @@
           "channels": 2,
           "rate": 44100,
           "loop": true,
-          "peak_dbfs": -9.4646,
-          "seam_delta": 0.0002055590011877939,
-          "ogg_bytes": 359735,
-          "midi_sha256": "0bb383d9d2610f00f5940e136b43d8566c03af80e7ab4b4e9f3748c298651bf0",
-          "wav_sha256": "cbebbe8a67096c53ea835bbcbcebcf018cca3c850a2f7dff75a78ee50d706251",
-          "ogg_sha256": "ddeee245ef95b5b32cd6825f88e55590952fbc3f4e80edf9fb2b7823042b0ca7",
+          "peak_dbfs": -7.4447,
+          "seam_delta": 0.00020190319628454745,
+          "ogg_bytes": 237861,
+          "midi_sha256": "7fd09cf2244a64586667816e0eb1038bbc8538a08a74e05fce41e00a97540b67",
+          "wav_sha256": "90bf4fe5e067d068e3d45f59eeeac4b1315a516c13f87ece369a1160fd92b369",
+          "ogg_sha256": "7b6cf29c535b8f66fb9d4e869ee1552c735946e6872077ac53de19b1819e14f1",
           "layer": "base"
         }
       ],
@@ -186,26 +216,36 @@
           "samples": 2646000,
           "channels": 2,
           "rate": 44100,
-          "lufs": -20.07,
-          "peak_dbtp": -9.45,
-          "seam_delta": 0.0002055590011877939,
-          "wav_sha256": "39d0cdd514276ca1e429ef12552cb791bace1b2592592765cd5da619857f1cdb",
+          "lufs": -20.04,
+          "peak_dbtp": -7.44,
+          "seam_delta": 0.00020190319628454745,
+          "wav_sha256": "cf144e9a92442069352a6d48140f28f1c218591684f80f2fa379d05b60b9b9d8",
           "energy_bands_pct": {
-            "lt_120": 0.037,
-            "120_500": 6.5383,
-            "500_2000": 86.1018,
-            "2000_6000": 7.3126,
-            "gte_6000": 0.0103
+            "lt_120": 9.6247,
+            "120_500": 66.2624,
+            "500_2000": 24.112,
+            "2000_6000": 0.0009,
+            "gte_6000": 0.0
           }
         }
-      ]
+      ],
+      "band_limits_pct": {
+        "120_500": [
+          20,
+          100
+        ],
+        "500_2000": [
+          20,
+          45
+        ]
+      }
     },
     {
       "id": "saga_epilogue_aurora",
       "bpm": 68,
       "tonic_midi": 50,
       "seconds": 74.1176,
-      "ogg_bytes": 419746,
+      "ogg_bytes": 307070,
       "stems": [
         {
           "id": "saga_epilogue_aurora_base",
@@ -213,12 +253,12 @@
           "channels": 2,
           "rate": 44100,
           "loop": false,
-          "peak_dbfs": -9.6099,
-          "seam_delta": 5.837189398505416e-09,
-          "ogg_bytes": 419746,
-          "midi_sha256": "2184678fbe9bb155a42be1aff74e9de029b2034f38423f5b1dcc4f3c4833104f",
-          "wav_sha256": "8365c5b117da5a35220bf23ead1cff5126861e045c653c518c5b04a93e3d0fdd",
-          "ogg_sha256": "c982cb04f0413de7ed5e9e1a1d30f4985b64d750131dc27515d8ac9334e41851",
+          "peak_dbfs": -8.5837,
+          "seam_delta": 5.275183845299125e-09,
+          "ogg_bytes": 307070,
+          "midi_sha256": "9ddec0ec3dd415993f8a228af9df6b598305e45b1e32ee43a926e0e821fe4ebf",
+          "wav_sha256": "ab63c4a8f96563b9e384680fd1e142005c56165a9bead4039549036021289a80",
+          "ogg_sha256": "1ac6735635726362efc6e82951015834f89f3b61a31ea088023e843ba366ea7e",
           "layer": "base"
         }
       ],
@@ -228,26 +268,36 @@
           "samples": 3268588,
           "channels": 2,
           "rate": 44100,
-          "lufs": -20.09,
-          "peak_dbtp": -9.55,
-          "seam_delta": 5.837189398505416e-09,
-          "wav_sha256": "bd29da4d08efcd448396781bf532136b187775e9153f89969ecc6a435a983691",
+          "lufs": -20.03,
+          "peak_dbtp": -8.58,
+          "seam_delta": 5.275183845299125e-09,
+          "wav_sha256": "3c99240c60762454da3dc65d0b38f4d88d2a526497d604f3def073bcbe5b1512",
           "energy_bands_pct": {
-            "lt_120": 0.0003,
-            "120_500": 3.72,
-            "500_2000": 64.0092,
-            "2000_6000": 32.2358,
-            "gte_6000": 0.0347
+            "lt_120": 7.2479,
+            "120_500": 70.9858,
+            "500_2000": 21.7536,
+            "2000_6000": 0.0127,
+            "gte_6000": 0.0
           }
         }
-      ]
+      ],
+      "band_limits_pct": {
+        "120_500": [
+          20,
+          100
+        ],
+        "500_2000": [
+          20,
+          45
+        ]
+      }
     },
     {
       "id": "saga_epilogue_eclipse",
       "bpm": 68,
       "tonic_midi": 50,
       "seconds": 74.1176,
-      "ogg_bytes": 440508,
+      "ogg_bytes": 293969,
       "stems": [
         {
           "id": "saga_epilogue_eclipse_base",
@@ -255,12 +305,12 @@
           "channels": 2,
           "rate": 44100,
           "loop": false,
-          "peak_dbfs": -8.1788,
-          "seam_delta": 1.0351400305808056e-05,
-          "ogg_bytes": 440508,
-          "midi_sha256": "2177bb9ba693137cc355976b586ccfa90816def1a8a6932341ac3bb1d5f2b3f0",
-          "wav_sha256": "5d0b28932214fe72f306ed0400744a15486364f61a0e20f8371823481d426d31",
-          "ogg_sha256": "520a8b669175d242b583e254057a289a58eaf3746cac019864aa3a5197a9c314",
+          "peak_dbfs": -7.3474,
+          "seam_delta": 4.400698799145175e-06,
+          "ogg_bytes": 293969,
+          "midi_sha256": "4e50c5bad307c2420be6a6b42a53fb47c46e101bdaf73ec5f96204c1439fd0a9",
+          "wav_sha256": "d384de3b2deecc5b0845c8857274de42d9d3f7d85b243e9e3953ab32cb301ccc",
+          "ogg_sha256": "afe1a751cc779bed6fde010c5b6a1787c4f10866b5608ec90675e412b6357cdd",
           "layer": "base"
         }
       ],
@@ -270,19 +320,29 @@
           "samples": 3268588,
           "channels": 2,
           "rate": 44100,
-          "lufs": -20.08,
-          "peak_dbtp": -8.15,
-          "seam_delta": 1.0351400305808056e-05,
-          "wav_sha256": "e829b69f2648adc195855eeee8a223be0d224a7fe071ed09f27393ec1b2a3261",
+          "lufs": -20.03,
+          "peak_dbtp": -7.35,
+          "seam_delta": 4.400698799145175e-06,
+          "wav_sha256": "f30854bc205e650cf80f8be7eddafdaf4b9f98d70d1942c79d67f1985ec599a6",
           "energy_bands_pct": {
-            "lt_120": 0.0506,
-            "120_500": 6.4449,
-            "500_2000": 88.0329,
-            "2000_6000": 5.4674,
-            "gte_6000": 0.0043
+            "lt_120": 10.4946,
+            "120_500": 64.6069,
+            "500_2000": 24.8977,
+            "2000_6000": 0.0008,
+            "gte_6000": 0.0
           }
         }
-      ]
+      ],
+      "band_limits_pct": {
+        "120_500": [
+          20,
+          100
+        ],
+        "500_2000": [
+          20,
+          45
+        ]
+      }
     }
   ]
 }

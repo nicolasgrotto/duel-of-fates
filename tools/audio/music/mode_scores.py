@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from arena_scores import BASE_LAYERS, DRUM_EQ, instrument
+from arena_scores import BASE_LAYERS, instrument
 
 
 @dataclass(frozen=True)
@@ -15,14 +15,19 @@ class Score:
     voice: str
     form: str = 'loop'
     layers: tuple = BASE_LAYERS
+    pedal_octave: int = 0
+    motif_gain: float = 0.44
+    overtone_floor: int = 66
 
 
 CLIMAX = BASE_LAYERS + ('climax',)
 ONE_SHOT = ('base',)
 MODES = (
     Score('mode_infiltration', 88, 47, 96, (0, -2, 3, -5), (0, 1, 7, 3), (0.5, 2.75), 'pluck'),
-    Score('mode_incursion', 108, 52, 80, (0, 3, 5, -2), (0, 5, 7, 10), (0, 1.5, 2.5, 3.25), 'lead'),
-    Score('mode_space', 112, 57, 80, (0, -5, 3, 7), (0, 7, 14, 10), (0.25, 1.25, 2.75, 3.5), 'glass'),
+    Score('mode_incursion', 108, 52, 80, (0, 3, 5, -2), (0, 5, 7, 10), (0, 1.5, 2.5, 3.25), 'lead',
+          motif_gain=0.31, overtone_floor=54),
+    Score('mode_space', 112, 57, 80, (0, -5, 3, 7), (0, 7, 14, 10), (0.25, 1.25, 2.75, 3.5), 'glass',
+          pedal_octave=-12, motif_gain=0.27, overtone_floor=54),
     Score('mode_hunt', 100, 53, 72, (0, 1, -3, -5), (0, 1, 6, 10), (0, 0.75, 2.25, 3.5), 'bell', layers=CLIMAX),
 )
 SIDE = (
@@ -42,29 +47,32 @@ SAGA = (
     Score('saga_epilogue_eclipse', 68, 50, 75, (0, -2, -5, 1), (0, -2, -5, -10), (2.5,), 'glass', 'eclipse_end', ONE_SHOT),
 )
 
-MID_VOICE = ((0, -24), (180, -18), (360, -7), (550, 0), (1100, 2), (2000, 0), (3200, -11), (6000, -18))
-UNDERTONE = ((0, -23), (90, -16), (200, -4), (500, 0), (2000, 0), (4200, -11), (10000, -18))
+STRINGS_EQ = ((0, -16), (90, -3), (190, 1), (360, 0), (700, -4), (1100, -12), (2200, -22), (4300, -31))
+BRASS_EQ = ((0, -19), (110, -2), (220, 1), (450, 0), (700, -4), (1100, -15), (2000, -26), (4200, -34))
+MELODY_EQ = ((0, -18), (140, -1), (330, 0), (560, 1), (750, -3), (1100, -16), (2000, -29), (4400, -36))
+UNDERTONE = ((0, -17), (70, 0), (180, 0), (390, -2), (650, -7), (1050, -17), (2100, -29), (4300, -36))
+PERCUSSION_EQ = ((0, -14), (60, 0), (140, 1), (280, 0), (520, -8), (1100, -20), (2300, -29), (4300, -35))
 PANEL_SECONDS = {'aurora_intro': (6, 5, 5, 6, 5, 4), 'eclipse_intro': (6, 5, 6, 5, 5, 4)}
 
 
 def instrumentation(score):
     story = score.layers == ONE_SHOT
     parts = {
-        'pulse': instrument('base', 0.27 if not story else 0.11, 38, synth='motor', pan=-0.17, eq=UNDERTONE),
-        'bow': instrument('base', 0.65, 42, sfz='CelloEnsSusVib.sfz', pan=-0.28, eq=MID_VOICE),
-        'signal': instrument('base', 0.62, 82, synth=score.voice, pan=0.31, eq=MID_VOICE),
-        'overtone': instrument('base', 0.37, 80, synth='air', pan=0.17, eq=MID_VOICE),
+        'pulse': instrument('base', 0.31 if not story else 0.19, 38, synth='motor', pan=-0.17, eq=UNDERTONE),
+        'bow': instrument('base', 0.72, 42, sfz='CelloEnsSusVib.sfz', pan=-0.28, eq=STRINGS_EQ),
+        'signal': instrument('base', score.motif_gain, 82, synth=score.voice, pan=0.31, eq=MELODY_EQ),
+        'overtone': instrument('base', 0.22, 80, synth='air', pan=0.17, eq=MELODY_EQ),
     }
     if 'percussion' in score.layers or score.form == 'sting':
         layer = 'percussion' if 'percussion' in score.layers else 'base'
-        parts['timpani'] = instrument(layer, 0.48 if score.form == 'sting' else 0.20, 47, sfz='Timpani.sfz', eq=DRUM_EQ)
-        parts['strike'] = instrument(layer, 0.15, 116, synth='impact', eq=DRUM_EQ)
+        parts['timpani'] = instrument(layer, 0.48 if score.form == 'sting' else 0.24, 47, sfz='Timpani.sfz', eq=PERCUSSION_EQ)
+        parts['strike'] = instrument(layer, 0.15, 116, synth='impact', eq=PERCUSSION_EQ)
     if 'tension' in score.layers or story:
         layer = 'tension' if 'tension' in score.layers else 'base'
-        parts['horn'] = instrument(layer, 0.58 if score.form == 'sting' else 0.31, 60, sfz='FHornSus.sfz', eq=MID_VOICE)
+        parts['horn'] = instrument(layer, 0.58 if score.form == 'sting' else 0.33, 60, sfz='FHornSus.sfz', eq=BRASS_EQ)
     if 'climax' in score.layers:
-        parts['peal'] = instrument('climax', 0.18, 14, synth='bell', eq=MID_VOICE)
-        parts['brass'] = instrument('climax', 0.22, 60, sfz='FHornSus.sfz', eq=MID_VOICE)
+        parts['peal'] = instrument('climax', 0.13, 14, synth='bell', eq=MELODY_EQ)
+        parts['brass'] = instrument('climax', 0.24, 60, sfz='FHornSus.sfz', eq=BRASS_EQ)
     return parts
 
 
@@ -77,26 +85,28 @@ def bar_notes(score, root, number, section):
     narrative = len(score.layers) == 1
     motif = score.motif[::-1] if quiet else score.motif
     third = 7 if score.name == 'saga_choice' or number % 2 == 0 else 3
-    mid = register(score, root, motif[0], 72 if quiet else 76)
+    mid = register(score, root, motif[0], 60 if quiet else 64)
     spacing = (0, 1.5, 2, 3) if narrative else (0.25, 1, 2, 3.25)
     strength = 60 if quiet or narrative else 73
     rhythm = score.rhythm[:1] if quiet else score.rhythm
+    pedal = score.pedal_octave
     if score.form == 'sting':
-        return {'pulse': [(0, 0, 1.1, 83)], 'bow': [(0, 12, 2.1, 81)],
-                'signal': [(0, 24, 0.48, 90)], 'overtone': [(0.25, 31, 1.9, 65)],
+        return {'pulse': [(0, 0, 1.1, 83)], 'bow': [(0, 0, 2.1, 57)],
+                'signal': [(0, 12, 0.48, 90)], 'overtone': [(0.25, 19, 1.9, 65)],
                 'horn': [(0, 7, 1.45, 81), (0.12, 9, 1.45, 79)],
                 'timpani': [(0, -2, 0.7, 81)], 'strike': [(0, 0, 0.45, 83)]}
     return {
-        'pulse': [(0, 0, 2.2, 56)] if quiet or narrative else [(0, 0, 0.75, 67), (1.5, 0, 0.55, 57), (2.75, 7, 0.7, 64)],
-        'bow': [(0.12, register(score, root, third, 53), 3.42, 63)],
+        'pulse': [(0, pedal, 2.2, 56)] if quiet or narrative else [
+            (0, pedal, 0.75, 67), (1.5, pedal, 0.55, 57), (2.75, pedal + 7, 0.7, 64)],
+        'bow': [(0.12, register(score, root, third, 45), 3.42, 57)],
         'signal': [(at, mid + note - motif[0], min(1.0 if narrative else 0.58, 4 - at), strength + (i == 0) * 5)
                    for i, (at, note) in enumerate(zip(spacing, motif)) if not quiet or i in (0, 2)],
-        'overtone': [(1.5 if number % 2 == 0 else 0.5, register(score, root, 7, 78), 2.3, 57)],
+        'overtone': [(1.5 if number % 2 == 0 else 0.5, register(score, root, 7, score.overtone_floor), 2.3, 57)],
         'timpani': [(rhythm[0], register(score, root, 0, 36), 0.38, 65)],
         'strike': [(at, 0, min(0.26, 4 - at), 66 - 7 * (i % 2)) for i, at in enumerate(rhythm)],
-        'horn': [(0.75, register(score, root, third, 53), 2.2, 57)],
-        'peal': [(2.25, register(score, root, motif[-1], 75), 1.3, 65)] if not quiet else [],
-        'brass': [(0.20, register(score, root, 7, 54), 2.65, 57)],
+        'horn': [(0.75, register(score, root, third, 48), 2.2, 57)],
+        'peal': [(2.25, register(score, root, motif[-1], 63), 1.3, 65)] if not quiet else [],
+        'brass': [(0.20, register(score, root, 7, 49), 2.65, 57)],
     }
 
 
@@ -107,12 +117,12 @@ def scenery(score, parts):
     elapsed = 0
     for index, seconds in enumerate(panels):
         root = score.roots[index]
-        tonic = register(score, root, 0, 76)
+        tonic = register(score, root, 0, 64)
         shutter = 0.2 if index < 5 else 1.1
-        notes = [('bow', 0.08, register(score, root, 7, 53), seconds - 1.4, 63),
+        notes = [('bow', 0.08, register(score, root, 7, 45), seconds - 1.4, 57),
                  ('pulse', 0.08, 0, 2.2, 55), ('overtone', 1.65, tonic + 7, 1.3, 61)]
         if index in (3, 4):
-            notes.append(('horn', 0.25, register(score, root, 7, 53), 2.65, 57))
+            notes.append(('horn', 0.25, register(score, root, 7, 48), 2.65, 57))
         if index == 5:
             notes.append(('signal', 0.28, tonic + score.motif[-1], 1.55, 60))
         else:
@@ -151,7 +161,8 @@ def chart(score, seed):
     sections = scenery(score, parts) if picture else arrangement(score, parts)
     track = {'id': score.name, 'bpm': score.bpm, 'tonic': score.tonic, 'seed': seed,
              'loop': score.form == 'loop', 'layers': score.layers, 'vorbis_quality': 0,
-             'sections': sections, 'instruments': parts, 'measure_bands': True, 'minimum_mid_pct': 15}
+             'sections': sections, 'instruments': parts, 'measure_bands': True,
+             'band_limits': {'120_500': (20, 100), '500_2000': (20, 45)}}
     if picture:
         track['duration_seconds'] = score.seconds
         track['panel_seconds'] = PANEL_SECONDS[score.form]

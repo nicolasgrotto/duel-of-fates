@@ -211,3 +211,169 @@ Em seguida, compare as duas intros completas. As entradas seguem os tempos das p
 | Epílogo Eclipse: resolução contida | 74,12 | −20,08 | 88,03% | [WAV](../../../art/source/audio/saga_epilogue_eclipse_mix.wav) | [Mistura](../../../art/source/audio/review_at96/saga_epilogue_eclipse_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/saga_epilogue_eclipse_effects_only.wav) |
 
 A Godot com APPDATA isolado passou 68 verificações de áudio e carregou 40 streams de 16 recursos com duração, pitch e laço conforme os manifestos. A avaliação da sonoridade e a decisão do G-4c ficam com o autor. A integração e o PCK completo são verificados na AT-97.
+
+## Refação da AT-96 — 30/11/2026
+
+Os motivos, andamentos, formas e durações foram mantidos. A base volta a ter violoncelos graves, trompas em registro baixo e tímpanos. A melodia desceu uma oitava e os filtros atenuam a faixa de 1 a 4 kHz. Os stems foram conferidos em dois renders com hashes iguais. O lote ocupa 7,79 MiB em OGG.
+
+Na soma em intensidade máxima, as 16 faixas ficaram entre −20,04 e −20,00 LUFS. Pico verdadeiro máximo −7,35 dBTP e salto máximo de emenda 0.0016650. Nas somas verificadas, 120–500 Hz ocupa de 57,72% a 74,85% e 500 Hz–2 kHz de 21,75% a 38,24%.
+
+Cada ensaio reaplica os mesmos eventos e ganhos dos efeitos em até cinco trechos ao longo do master. As duas primeiras medições exibem as versões anterior e refeita no ganho nominal anterior. A terceira usa o ganho fixo de escuta indicado por faixa, com efeitos no mesmo volume e sem recuo por impacto. A menor margem prioritária foi +3,51 dB no ensaio final e −18,02 dB no ganho nominal. O ajuste fixo chegou a 22 dB em uma das faixas. Passos, pouso, motor e interface são mostrados para referência.
+
+**Ouvir primeiro**
+
+1. **Naves** · [mistura](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) · [nominal](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_nominal.wav) · [master](../../../../dof-audio/art/source/audio/at96_rework_final/modes/masters/mode_space_mix.wav)
+2. **Passagem da Forja** · [mistura](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) · [nominal](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_nominal.wav) · [master](../../../../dof-audio/art/source/audio/at96_rework_final/side/masters/side_forge_passage_climax_mix.wav)
+3. **Telhados Suspensos** · [mistura](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) · [nominal](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_nominal.wav) · [master](../../../../dof-audio/art/source/audio/at96_rework_final/side/masters/side_suspended_rooftops_climax_mix.wav)
+
+O recuo breve de 4–6 dB previsto para a AT-97 acrescenta margem durante a partida. A escuta deve confirmar também a audibilidade da música no ganho fixo proposto para os modos. As misturas foram verificadas offline. A dinâmica durante uma partida e o PCK completo ficam para a integração.
+
+### Casos que motivaram a refação
+
+| Efeito | Entrega anterior, primeiro trecho | Refação no nominal, mínimo | Refação no ganho de escuta, mínimo |
+| --- | ---: | ---: | ---: |
+| Naves / escudo | −10,70 dB | −9,97 dB | +3,53 dB |
+| Naves / casco | −7,64 dB | −5,98 dB | +7,52 dB |
+| Forja / acerto leve | −10,97 dB | −9,52 dB | +11,98 dB |
+| Telhados / acerto leve | −10,91 dB | −11,90 dB | +10,10 dB |
+| Caçada / acerto forte | −4,98 dB | −6,03 dB | +10,47 dB |
+| Incursão / acerto de disparo | −3,17 dB | −2,77 dB | +3,73 dB |
+
+### Cinco bandas de energia por faixa
+
+Valores percentuais em intensidade máxima, da primeira entrega para a refação.
+
+| Faixa | <120 Hz | 120–500 Hz | 500 Hz–2 kHz | 2–6 kHz | ≥6 kHz | LUFS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `mode_infiltration` | 0,291 → 17,572 | 5,760 → 60,205 | 88,376 → 22,222 | 5,568 → 0,000 | 0,005 → 0,000 | −20,02 |
+| `mode_incursion` | 0,002 → 3,272 | 4,414 → 68,844 | 90,280 → 27,884 | 5,300 → 0,001 | 0,004 → 0,000 | −20,01 |
+| `mode_space` | 0,005 → 16,245 | 14,638 → 60,366 | 80,953 → 23,389 | 4,388 → 0,000 | 0,016 → 0,000 | −20,02 |
+| `mode_hunt` | 0,004 → 3,405 | 11,147 → 71,792 | 77,198 → 24,802 | 11,632 → 0,001 | 0,018 → 0,000 | −20,01 |
+| `side_refinery_conduits` | 0,059 → 5,083 | 3,330 → 57,723 | 92,363 → 37,193 | 4,243 → 0,000 | 0,005 → 0,000 | −20,00 |
+| `side_crossfire_mine` | 0,005 → 3,872 | 15,306 → 71,369 | 72,639 → 24,758 | 12,030 → 0,002 | 0,020 → 0,000 | −20,01 |
+| `side_suspended_rooftops` | 0,004 → 2,626 | 11,042 → 73,408 | 82,646 → 23,965 | 6,299 → 0,001 | 0,009 → 0,000 | −20,00 |
+| `side_forge_passage` | 0,002 → 0,281 | 4,356 → 61,807 | 92,826 → 37,910 | 2,813 → 0,001 | 0,003 → 0,000 | −20,00 |
+| `side_skyborne_deck` | 0,005 → 5,046 | 12,608 → 70,183 | 59,178 → 24,753 | 28,074 → 0,018 | 0,134 → 0,000 | −20,01 |
+| `side_boss_sting` | 0,011 → 0,079 | 8,941 → 74,852 | 88,052 → 25,068 | 2,995 → 0,000 | 0,001 → 0,000 | −20,03 |
+| `saga_hub` | 0,004 → 4,932 | 11,877 → 70,475 | 59,514 → 24,590 | 28,592 → 0,004 | 0,012 → 0,000 | −20,02 |
+| `saga_intro_aurora` | 0,001 → 7,543 | 7,343 → 67,792 | 82,605 → 24,663 | 10,041 → 0,002 | 0,010 → 0,000 | −20,02 |
+| `saga_intro_eclipse` | 0,012 → 5,121 | 4,308 → 68,482 | 93,440 → 26,397 | 2,238 → 0,001 | 0,001 → 0,000 | −20,00 |
+| `saga_choice` | 0,037 → 9,625 | 6,538 → 66,262 | 86,102 → 24,112 | 7,313 → 0,001 | 0,010 → 0,000 | −20,04 |
+| `saga_epilogue_aurora` | 0,000 → 7,248 | 3,720 → 70,986 | 64,009 → 21,754 | 32,236 → 0,013 | 0,035 → 0,000 | −20,03 |
+| `saga_epilogue_eclipse` | 0,051 → 10,495 | 6,445 → 64,607 | 88,033 → 24,898 | 5,467 → 0,001 | 0,004 → 0,000 | −20,03 |
+
+### Margens mínimas por efeito e faixa
+
+Valores em dB. O ajuste indicado em cada faixa é constante no tempo e aplicado somente à música do WAV de escuta. Os três valores de cada efeito usam as mesmas posições da música. Os arquivos e os ganhos dos efeitos estão no manifesto.
+
+| Faixa | Efeito | Antes nominal | Depois nominal | Depois no ganho de escuta |
+| --- | --- | ---: | ---: | ---: |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `step` | −25,60 | −23,03 | −16,03 |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `suspicion` | +9,09 | +10,33 | +17,33 |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `bolt_shot` | +10,24 | +12,63 | +19,63 |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `bolt_deflect` | +6,02 | +11,78 | +18,78 |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `alarm` | +4,18 | +5,42 | +12,42 |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `bolt_hit` | −4,19 | −3,47 | +3,53 |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `hit_light` | −6,98 | +0,79 | +7,79 |
+| [mode_infiltration](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_infiltration_with_effects.wav) (−30,94 dB) | `power_repulse` | +4,66 | +6,82 | +13,82 |
+| [mode_incursion](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_incursion_with_effects.wav) (−30,44 dB) | `suspicion` | +7,50 | +8,37 | +14,87 |
+| [mode_incursion](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_incursion_with_effects.wav) (−30,44 dB) | `bolt_shot` | +10,61 | +11,86 | +18,36 |
+| [mode_incursion](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_incursion_with_effects.wav) (−30,44 dB) | `bolt_hit` | −3,49 | −2,77 | +3,73 |
+| [mode_incursion](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_incursion_with_effects.wav) (−30,44 dB) | `bolt_deflect` | +5,27 | +6,59 | +13,09 |
+| [mode_incursion](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_incursion_with_effects.wav) (−30,44 dB) | `hit_heavy` | +1,79 | +2,80 | +9,30 |
+| [mode_incursion](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_incursion_with_effects.wav) (−30,44 dB) | `bolt_reflect` | +14,72 | +15,78 | +22,28 |
+| [mode_incursion](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_incursion_with_effects.wav) (−30,44 dB) | `power_repulse` | +3,23 | +5,71 | +12,21 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/engine` | −19,62 | −28,15 | −14,65 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/shot` | −1,46 | −0,31 | +13,19 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/charge` | +5,74 | +5,58 | +19,08 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/shield` | −10,70 | −9,97 | +3,53 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/hull` | −8,57 | −5,98 | +7,52 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/boost` | −3,37 | −1,37 | +12,13 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/explosion` | −9,67 | −7,50 | +6,00 |
+| [mode_space](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_space_with_effects.wav) (−23,44 dB) | `space/missile` | −2,97 | −1,48 | +12,02 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `blade_hum` | +44,74 | +31,39 | +47,89 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `swing_heavy` | +4,08 | +3,66 | +20,16 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `block` | +3,30 | +3,29 | +19,79 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `power_thunder` | −4,29 | +0,73 | +17,23 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `hit_heavy` | −6,57 | −6,03 | +10,47 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `hit_light` | −13,04 | −12,76 | +3,74 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `block_heavy` | +5,45 | +6,23 | +22,73 |
+| [mode_hunt](../../../../dof-audio/art/source/audio/at96_rework_final/review/mode_hunt_with_effects.wav) (−26,44 dB) | `power_pull` | +1,01 | +3,17 | +19,67 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `jump` | +6,71 | +6,56 | +26,56 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `land` | −14,53 | −13,39 | +6,61 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `bolt_shot` | −2,67 | −1,56 | +18,44 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `block` | +2,99 | +2,74 | +22,74 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `swing_light` | +2,94 | +2,20 | +22,20 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `hit_light` | −12,75 | −13,24 | +6,76 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `power_repulse` | −7,59 | −8,01 | +11,99 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `bolt_deflect` | −8,87 | −4,75 | +15,25 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `bolt_hit` | −16,54 | −16,42 | +3,58 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `hit_heavy` | −5,38 | −4,55 | +15,45 |
+| [side_refinery_conduits](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_refinery_conduits_with_effects.wav) (−29,94 dB) | `block_heavy` | +5,38 | +5,51 | +25,51 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `jump` | +6,28 | +5,21 | +25,71 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `land` | −11,69 | −10,96 | +9,54 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `bolt_shot` | +0,67 | +3,57 | +24,07 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `block` | +3,07 | +6,34 | +26,84 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `swing_light` | +5,06 | +5,56 | +26,06 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `hit_light` | −12,36 | −13,30 | +7,20 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `power_repulse` | −5,70 | −5,59 | +14,91 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `bolt_deflect` | −8,01 | −2,98 | +17,52 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `bolt_hit` | −17,77 | −16,72 | +3,78 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `hit_heavy` | −5,81 | −1,50 | +19,00 |
+| [side_crossfire_mine](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_crossfire_mine_with_effects.wav) (−30,44 dB) | `block_heavy` | +6,61 | +7,04 | +27,54 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `jump` | +6,38 | +4,46 | +26,46 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `land` | −13,07 | −13,16 | +8,84 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `bolt_shot` | −4,64 | +2,06 | +24,06 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `block` | +3,51 | +4,69 | +26,69 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `swing_light` | +3,61 | +1,80 | +23,80 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `hit_light` | −13,95 | −11,90 | +10,10 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `power_repulse` | −8,20 | −8,65 | +13,35 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `bolt_deflect` | −11,15 | −5,11 | +16,89 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `bolt_hit` | −17,62 | −18,02 | +3,98 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `hit_heavy` | −5,92 | −5,18 | +16,82 |
+| [side_suspended_rooftops](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_suspended_rooftops_with_effects.wav) (−31,94 dB) | `block_heavy` | +4,23 | +6,61 | +28,61 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `jump` | +7,92 | +7,54 | +29,04 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `land` | −13,36 | −14,07 | +7,43 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `bolt_shot` | −2,52 | −3,14 | +18,36 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `block` | +3,01 | +4,45 | +25,95 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `swing_light` | +3,74 | +3,75 | +25,25 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `hit_light` | −12,89 | −9,52 | +11,98 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `power_repulse` | −7,45 | −7,90 | +13,60 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `bolt_deflect` | −8,44 | −6,85 | +14,65 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `bolt_hit` | −17,15 | −17,99 | +3,51 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `hit_heavy` | −5,89 | −7,25 | +14,25 |
+| [side_forge_passage](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_forge_passage_with_effects.wav) (−31,44 dB) | `block_heavy` | +4,61 | +3,86 | +25,36 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `jump` | +4,99 | +5,90 | +25,40 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `land` | −11,51 | −9,16 | +10,34 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `bolt_shot` | +0,86 | +5,70 | +25,20 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `block` | +0,91 | +2,26 | +21,76 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `swing_light` | +1,43 | +2,64 | +22,14 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `hit_light` | −11,03 | −8,27 | +11,23 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `power_repulse` | −7,86 | −4,91 | +14,59 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `bolt_deflect` | −10,26 | −9,10 | +10,40 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `bolt_hit` | −18,40 | −15,56 | +3,94 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `hit_heavy` | −5,28 | −3,42 | +16,08 |
+| [side_skyborne_deck](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_skyborne_deck_with_effects.wav) (−29,44 dB) | `block_heavy` | +8,36 | +12,28 | +31,78 |
+| [side_boss_sting](../../../../dof-audio/art/source/audio/at96_rework_final/review/side_boss_sting_with_effects.wav) (−10,94 dB) | `hit_heavy` | −2,47 | +2,52 | +3,52 |
+| [saga_hub](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_hub_with_effects.wav) (−9,94 dB) | `ui_move` | −27,13 | −24,86 | −24,86 |
+| [saga_hub](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_hub_with_effects.wav) (−9,94 dB) | `ui_confirm` | −7,19 | −6,20 | −6,20 |
+| [saga_hub](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_hub_with_effects.wav) (−9,94 dB) | `ui_back` | −9,62 | −4,52 | −4,52 |
+| [saga_intro_aurora](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_intro_aurora_with_effects.wav) (−9,94 dB) | `ui_confirm` | −8,04 | −7,65 | −7,65 |
+| [saga_intro_aurora](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_intro_aurora_with_effects.wav) (−9,94 dB) | `ui_back` | −13,01 | −11,62 | −11,62 |
+| [saga_intro_eclipse](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_intro_eclipse_with_effects.wav) (−9,94 dB) | `ui_confirm` | −4,59 | −5,11 | −5,11 |
+| [saga_intro_eclipse](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_intro_eclipse_with_effects.wav) (−9,94 dB) | `ui_back` | −8,51 | −9,16 | −9,16 |
+| [saga_choice](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_choice_with_effects.wav) (−9,94 dB) | `ui_move` | −26,70 | −27,86 | −27,86 |
+| [saga_choice](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_choice_with_effects.wav) (−9,94 dB) | `ui_confirm` | −6,22 | −7,09 | −7,09 |
+| [saga_choice](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_choice_with_effects.wav) (−9,94 dB) | `ui_back` | −7,46 | −1,87 | −1,87 |
+| [saga_epilogue_aurora](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_epilogue_aurora_with_effects.wav) (−9,94 dB) | `ui_confirm` | −5,38 | −3,39 | −3,39 |
+| [saga_epilogue_aurora](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_epilogue_aurora_with_effects.wav) (−9,94 dB) | `ui_back` | −7,15 | −1,73 | −1,73 |
+| [saga_epilogue_eclipse](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_epilogue_eclipse_with_effects.wav) (−9,94 dB) | `ui_confirm` | −5,42 | −5,34 | −5,34 |
+| [saga_epilogue_eclipse](../../../../dof-audio/art/source/audio/at96_rework_final/review/saga_epilogue_eclipse_with_effects.wav) (−9,94 dB) | `ui_back` | −10,43 | −11,09 | −11,09 |
+
+### Reprodução
+
+No worktree de áudio, rode `python tools/audio/music/render.py --track at96_<lote> --verify --output <pasta-nova>/<lote>` para `modes`, `side` e `saga`. Depois rode `python tools/audio/music/mode_mix.py --renders <pasta-nova> --output <pasta-nova>/review --before-masters art/source/audio` para conferir as margens contra os WAV da primeira entrega.
+
+### Verificação na Godot
+
+Com APPDATA isolado, passaram 68 verificações na cena de áudio, 2 testes automatizados do filtro de áudio e a carga de 40 streams. A carga validou o pitch, os laços e a duração. A escuta humana fica para o G-4c.
