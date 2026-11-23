@@ -12,8 +12,7 @@ const CHAPTER_ROW_HEIGHT: float = 70.0
 const CHAPTER_NUMBER_WIDTH: float = 44.0
 const CHAPTER_TITLE_WIDTH: float = 360.0
 const BEAT_SIZE: Vector2 = Vector2(48.0, 44.0)
-const PREVIEW_HOLDER: Vector2 = Vector2(240.0, 250.0)
-const PREVIEW_SCALE: float = 0.5
+const PORTRAIT_PIXEL: float = 2.0
 const EDITORS: Array[StringName] = [&"story_attributes", &"story_powers", &"story_arsenal"]
 
 var mode: SagaMode
@@ -23,7 +22,8 @@ var _header: TacticalHeader
 var _map: VBoxContainer
 var _name: Label
 var _equipment: Label
-var _preview: FighterPreview
+var _portrait_frame: PortraitFrame
+var _portrait: ProtagonistPortraitView
 var _card_heading: Label
 var _card_title: Label
 var _card_kind: Label
@@ -85,13 +85,11 @@ func _build_side() -> VBoxContainer:
 	_equipment.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	names.add_child(_equipment)
 	identity.add_child(names)
-	var holder: Control = Control.new()
-	holder.custom_minimum_size = PREVIEW_HOLDER
-	_preview = FighterPreview.new()
-	_preview.scale = Vector2.ONE * PREVIEW_SCALE
-	_preview.position = Vector2(PREVIEW_HOLDER.x * 0.5, PREVIEW_HOLDER.y)
-	holder.add_child(_preview)
-	identity.add_child(holder)
+	_portrait_frame = PortraitFrame.new(PORTRAIT_PIXEL)
+	_portrait_frame.size_flags_vertical = Control.SIZE_SHRINK_END
+	_portrait_frame.reduced = Settings.reduced_effects
+	_portrait = ProtagonistPortraitView.new()
+	identity.add_child(_portrait_frame)
 	var card: PanelContainer = PanelContainer.new()
 	card.theme_type_variation = &"TacticalDetailPanel"
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -180,10 +178,10 @@ func _show_identity(profile: StoryCampaign) -> void:
 	if profile != null:
 		var path: String = tr("PATH_AURORA" if profile.path == 0 else "PATH_ECLIPSE")
 		_equipment.text = path + ControlHints.SEPARATOR + _model.equipment(profile)
-		var hero: CharacterData = profile.protagonist()
-		_preview.show_fighter(hero, hero.costumes[0], hero.blade_colors[0])
+		_portrait.show_campaign(profile)
+		_portrait_frame.show_content(_portrait, _accent())
 	else:
-		_preview.show_fighter(null, null, Color.TRANSPARENT)
+		_portrait_frame.visible = false
 
 
 func _accent() -> Color:

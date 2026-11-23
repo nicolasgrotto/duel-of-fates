@@ -1446,3 +1446,15 @@ Folhas: `build/inspect/99_sheet/eclipse.png` (Predestinado, Eclipse antes e depo
 | 93.1 | Seleção ou História com o Predestinado do Eclipse | Corpo desenhado, a mesma pessoa do Predestinado da Aurora, com o acabamento vermelho da variante |
 | 93.2 | Duelo | Olho brilhante em todas as poses; guarda, andar, golpes, defesa e esquiva desenhados |
 | 93.3 | Capítulo 9 da Saga no caminho Aurora | O Predestinado do Eclipse aparece desenhado no Santuário Alagado |
+
+## 94. Retrato em camadas do protagonista (AT-94, 30/11/2026)
+
+Capturas: `build/inspect/94/full_720` e `full_1080` (hub da Saga com 8 aparências, equipamento e criação nos passos traje, cabelo e barba); recorte dos 8 retratos em `build/inspect/94/hub_portraits_1080.png`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 94.1 | Hub da Saga | Retrato emoldurado do protagonista ao lado do nome, na cor do caminho, com a aparência criada; nada do retrato do personagem-base do estilo |
+| 94.2 | Briefing, resultado e equipamento da Saga | O mesmo retrato |
+| 94.3 | Criação (Saga e História), passos de traje, cabelo, barba, cor do cabelo e pele | O retrato muda com a opção em foco, junto com a prévia viva |
+| 94.4 | Traje com capuz | O capuz esconde o cabelo; com máscara, a barba some |
+| 94.5 | Efeitos reduzidos ligados | O retrato fica parado (sem respiração nem brilho) |

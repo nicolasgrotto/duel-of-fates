@@ -3,6 +3,7 @@ extends Control
 const LEFT: float = 140.0
 const TOP: float = 260.0
 const PREVIEW: Vector2 = Vector2(1300.0, 780.0)
+const PORTRAIT_POSITION: Vector2 = Vector2(1500.0, 330.0)
 const TITLE_TOP: float = 80.0
 const SUBTITLE_TOP: float = 150.0
 const NAME_LIMIT: int = 16
@@ -30,6 +31,8 @@ var _list: MenuList
 var _subtitle: Label
 var _title: Label
 var _preview: FighterPreview
+var _portrait_frame: PortraitFrame
+var _portrait: ProtagonistPortraitView
 var _input: LineEdit
 var _campaign_data: CampaignData = StoryCampaign.CAMPAIGN
 
@@ -60,6 +63,11 @@ func _ready() -> void:
 	_preview = FighterPreview.new()
 	_preview.position = PREVIEW
 	add_child(_preview)
+	_portrait_frame = PortraitFrame.new()
+	_portrait_frame.position = PORTRAIT_POSITION
+	_portrait_frame.reduced = Settings.reduced_effects
+	_portrait = ProtagonistPortraitView.new()
+	add_child(_portrait_frame)
 	var footer: Label = _label(ControlHints.line(PackedStringArray(["↑ ↓  " + tr("HINT_CHANGE"), ControlHints.hint(&"ui_accept", "HINT_CONFIRM"), ControlHints.hint(&"ui_cancel", "HINT_BACK")])), &"HintLabel")
 	footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	footer.offset_top = -66.0
@@ -128,6 +136,8 @@ func _refresh_preview() -> void:
 	var preview_campaign: StoryCampaign = _build()
 	var hero: CharacterData = preview_campaign.protagonist()
 	_preview.show_fighter(hero, hero.costumes[0], hero.blade_colors[0])
+	_portrait.show_campaign(preview_campaign)
+	_portrait_frame.show_content(_portrait, PALETTE.eclipse if preview_campaign.path == 1 else PALETTE.aurora)
 
 
 func _add_options(keys: PackedStringArray) -> void:

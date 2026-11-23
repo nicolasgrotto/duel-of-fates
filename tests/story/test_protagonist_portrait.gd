@@ -70,6 +70,50 @@ func test_view_follows_the_campaign_look_and_swaps_live() -> void:
 	view.free()
 
 
+func test_every_outfit_hair_and_beard_composes_with_extreme_colors() -> void:
+	var data: CampaignData = _data()
+	var view: ProtagonistPortraitView = ProtagonistPortraitView.new()
+	var combos: int = 0
+	for look in data.outfits.size():
+		for hair in data.hair_styles.size():
+			for beard in data.beard_styles.size():
+				var extreme: int = (look + hair + beard) % 2
+				var campaign: StoryCampaign = StoryCampaign.create("Kael", 0, 0, 0, 0, 1)
+				campaign.look = look
+				campaign.hair = hair
+				campaign.beard = beard
+				campaign.hair_color = 0 if extreme == 0 else data.hair_colors.size() - 1
+				campaign.skin = data.skin_tones.size() - 1 if extreme == 0 else 0
+				view.show_campaign(campaign)
+				var outfit: CostumeData = data.outfits[look]
+				var hidden: PackedStringArray = PORTRAIT.occlusion.get(outfit.id, PackedStringArray())
+				var label: String = "%s %s %s" % [outfit.id, data.hair_styles[hair], data.beard_styles[beard]]
+				var layers: Array[Texture2D] = view.layer_textures()
+				assert_eq(layers[0], PORTRAIT.base, label)
+				assert_eq(layers[2], PORTRAIT.outfits[outfit.id], label)
+				var wants_hair: bool = not data.hair_styles[hair].is_empty() and not hidden.has(ProtagonistPortrait.HAIR)
+				assert_eq(layers[3] != null, wants_hair, "%s hair" % label)
+				var wants_beard: bool = not data.beard_styles[beard].is_empty() and not hidden.has(ProtagonistPortrait.BEARD)
+				assert_eq(layers[1] != null, wants_beard, "%s beard" % label)
+				combos += 1
+	assert_eq(combos, data.outfits.size() * data.hair_styles.size() * data.beard_styles.size())
+	view.free()
+
+
+func test_the_frame_keeps_one_live_portrait_across_appearance_changes() -> void:
+	var frame: PortraitFrame = PortraitFrame.new(2.0)
+	var view: ProtagonistPortraitView = ProtagonistPortraitView.new()
+	var campaign: StoryCampaign = StoryCampaign.create("Kael", 1, 0, 0, 0, 1)
+	for look in 3:
+		campaign.look = look
+		view.show_campaign(campaign)
+		frame.show_content(view, Color.RED)
+	assert_eq(frame.get_child_count(), 2, "the portrait and the sweep overlay, added once")
+	assert_eq(view.size, Vector2.ONE * PortraitFrame.SOURCE_SIZE * 2.0)
+	assert_true(frame.visible)
+	frame.free()
+
+
 func _outfit(id: StringName) -> CostumeData:
 	for outfit in _data().outfits:
 		if outfit.id == id:
