@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://arenas/common/scenery_layer.gd" id="1_layer"]
+[ext_resource type="Script" path="res://arenas/common/fog_band.gd" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/arenas/luminous_forest/mid.png" id="mid"]
+[ext_resource type="Texture2D" path="res://assets/arenas/luminous_forest/near.png" id="near"]
 
 [node name="LuminousForest" type="Node2D"]
 z_index = -10
@@ -20,35 +23,35 @@ lit_by_blades = false
 
 [node name="SkyAnchor" type="Node2D" parent="."]
 
-[node name="L1_trunks" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.3, 1.0)
+[node name="Mist" type="Node2D" parent="."]
+script = ExtResource("fog")
+color = Color(0.1843, 0.4157, 0.3216, 1.0)
+top = -240.0
+bottom = -15.0
+steps = 4
+peak_alpha = 0.12
 
-[node name="Layer" type="Node2D" parent="L1_trunks"]
-script = ExtResource("1_layer")
-kind = 5
-base_color = Color(0.0392, 0.0706, 0.0549, 1.0)
-detail_color = Color(0.0549, 0.0902, 0.0706, 1.0)
-accent_color = Color(0.1216, 0.2275, 0.1882, 1.0)
-level = 0
-height = 760.5
-spacing = 220.5
-element_width = 60
-seed_value = 5
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
 
-[node name="L2_trunks" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.65, 1.0)
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("mid")
 
-[node name="Layer" type="Node2D" parent="L2_trunks"]
-script = ExtResource("1_layer")
-kind = 5
-base_color = Color(0.0471, 0.0784, 0.0627, 1.0)
-detail_color = Color(0.0784, 0.1255, 0.0980, 1.0)
-accent_color = Color(0.1843, 0.4157, 0.3216, 1.0)
-level = 0
-height = 900
-spacing = 420
-element_width = 96
-seed_value = 14
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.55, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("near")
 
 [node name="L3_floor" type="Node2D" parent="."]
 script = ExtResource("1_layer")

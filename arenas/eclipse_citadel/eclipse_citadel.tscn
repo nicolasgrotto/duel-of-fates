@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://arenas/common/scenery_layer.gd" id="1_layer"]
+[ext_resource type="Script" path="res://arenas/common/fog_band.gd" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/arenas/eclipse_citadel/mid.png" id="mid"]
+[ext_resource type="Texture2D" path="res://assets/arenas/eclipse_citadel/near.png" id="near"]
 
 [node name="EclipseCitadel" type="Node2D"]
 z_index = -10
@@ -33,19 +36,35 @@ radius = 109.5
 disc = 3
 lit_by_blades = false
 
-[node name="L2_brutalist" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.45, 1.0)
+[node name="Mist" type="Node2D" parent="."]
+script = ExtResource("fog")
+color = Color(0.9490, 0.8627, 0.6824, 1.0)
+top = -240.0
+bottom = -15.0
+steps = 4
+peak_alpha = 0.05
 
-[node name="Layer" type="Node2D" parent="L2_brutalist"]
-script = ExtResource("1_layer")
-kind = 11
-base_color = Color(0.0706, 0.0706, 0.0784, 1.0)
-detail_color = Color(0.1098, 0.1098, 0.1255, 1.0)
-level = 0
-height = 559.5
-spacing = 180
-element_width = 120
-radius = 240
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("mid")
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.55, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("near")
 
 [node name="L3_floor" type="Node2D" parent="."]
 script = ExtResource("1_layer")

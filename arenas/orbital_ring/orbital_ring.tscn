@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://arenas/common/scenery_layer.gd" id="1_layer"]
+[ext_resource type="Script" path="res://arenas/common/fog_band.gd" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/arenas/orbital_ring/mid.png" id="mid"]
+[ext_resource type="Texture2D" path="res://assets/arenas/orbital_ring/near.png" id="near"]
 
 [node name="OrbitalRing" type="Node2D"]
 z_index = -10
@@ -48,6 +51,36 @@ accent_color = Color(0.5608, 0.7137, 0.9020, 1.0)
 level = -199.5
 radius = 2800.5
 lit_by_blades = false
+
+[node name="Mist" type="Node2D" parent="."]
+script = ExtResource("fog")
+color = Color(0.5608, 0.7137, 0.9020, 1.0)
+top = -240.0
+bottom = -15.0
+steps = 4
+peak_alpha = 0.06
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("mid")
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.55, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("near")
 
 [node name="L3_floor" type="Node2D" parent="."]
 script = ExtResource("1_layer")

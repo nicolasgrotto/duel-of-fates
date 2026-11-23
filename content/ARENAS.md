@@ -23,7 +23,7 @@ As cores entre parênteses são a paleta-base de referência; a arte final pode 
 - **Fundo**: pilares industriais distantes, passarelas e feixes de luz verticais; fosso escuro sem fundo abaixo.
 - **Chão**: plataforma metálica com segmentos e suportes, que **reflete as lâminas** como mancha de luz.
 - **Ambiente**: vapor subindo devagar.
-- **Arena-piloto da task 51 (11/11/2026, aguarda o autor):** o fundo passou a ser as três camadas desenhadas da task 48, convertidas para a grade do duelo por `tools/art/make_backdrops.py`: fosso (parallax 0,08), pilares e passarelas distantes (0,25) e estruturas intermediárias nas bordas (0,55), repetidas na horizontal e fora da luz das lâminas. Os feixes verticais, o vapor e a plataforma continuam por código, e uma névoa baixa em quatro degraus (`FogBand`, até 10% de opacidade) separa o fosso dos lutadores. Chão, paredes e colisão não mudam. As outras onze arenas só seguem depois da aprovação deste piloto.
+- **Arena-piloto da task 51 (11/11/2026, aprovada pelo autor em 03/12/2026):** o fundo passou a ser as três camadas desenhadas da task 48, convertidas para a grade do duelo por `tools/art/make_backdrops.py`: fosso (parallax 0,08), pilares e passarelas distantes (0,25) e estruturas intermediárias nas bordas (0,55), repetidas na horizontal e fora da luz das lâminas. Os feixes verticais, o vapor e a plataforma continuam por código, e uma névoa baixa em quatro degraus (`FogBand`, até 10% de opacidade) separa o fosso dos lutadores. Chão, paredes e colisão não mudam. Com a aprovação, as outras onze arenas receberam as camadas desenhadas da task 59 (ver Implementação).
 - **Clima**: escala enorme, metal frio, ecos.
 
 ## Santuário Alagado / Flooded Sanctuary
@@ -123,6 +123,24 @@ Arena neutra do Treino, do Tutorial, dos Treinos guiados e da Galeria de poderes
 As nove arenas novas são cenas montadas com `SceneryLayer` (`arenas/common/scenery_layer.gd`), um pintor de cenário em pixel art com tipos de camada (céu em faixas, lua, sol, planeta, eclipse, cordilheira, mar de lava, torres com letreiros de glifos, colunas, troncos com fungos, cristais, teto de caverna, nuvens que correm, navio, mosteiro, salão brutalista com janela, anel, chão por estilo) e partículas de clima (`CPUParticles2D`: chuva inclinada, neve em dois planos, esporos, poeira, brilhos, riscos de vento). As cenas e os `ArenaData` são gerados por `tools/art/make_arenas.py`; céu, discos, anel e nuvens ficam presos à tela na vertical, e o que fica no chão rola com ele. Cristais e fungos estão na máscara de luz das lâminas, então pegam a cor delas. O Convés tem `ArenaData.wind`, que empurra capas, túnicas, cachecóis e faixas. A Cidadela usa um ambiente bem escuro (as lâminas e efeitos ficam por cima com cor total).
 
 Assinaturas de chão (flags do `ArenaData`): reflexo dos lutadores (`fighter_reflection`: Santuário 0,45, Telhado 0,25, Cidadela 0,2, Salinas 0,16), ondulações nos passos e aterrissagens (Santuário), vapor da chuva saindo das lâminas (Telhado), poeira de sal empurrada na direção do golpe (Salinas), pegadas e neve levantada nos passos, aterrissagens e esquivas (Cume). A miragem das Salinas é uma camada `MIRAGE` com linhas curtas que tremulam entre o horizonte e o chão. A seleção de arena mostra a miniatura da própria cena. Ainda faltam música e ambiência próprias (fase 8; até lá todas usam as da Plataforma de Refino).
+
+### Camadas desenhadas (task 51, segunda etapa, 03/12/2026)
+
+As onze arenas além do Refino trocaram as silhuetas procedurais (colunas, torres, troncos, cristais, teto, navio, mosteiro e salão brutalista) pelas camadas desenhadas da task 59, mid e near de cada arena. O que dá cor e clima continua por código: céu em faixas, lua, sol, planeta, eclipse, anel, cordilheiras, nuvens que correm, miragem, mar de lava, chão e clima.
+
+- **Conversão:** `tools/art/make_backdrops.py` reduz cada fonte de 1672×941 para 1037×583 pixels. Na escala 1,5 do duelo, isso dá cerca de 0,93 unidade por pixel da fonte. A paleta sai só dos pixels visíveis: 5 tons no mid e 6 no near.
+- **Brilho:** o brilho médio sobe até um alvo, com ganho máximo de 3×: 58 no mid e 52 no near, na escala de 0 a 255. A Forja usa 30 e 28, para os guindastes não competirem com os lutadores.
+- **Topo da fonte:** as estruturas que tocam o topo continuam para cima por 300 pixels, repetindo a primeira linha. Assim, pilares e peças penduradas não terminam numa linha reta quando a câmera abre ou segue um pulo.
+- **Montagem:** `tools/art/make_arenas.py` (tabela `DRAWN`) monta a cena de cada arena nesta ordem:
+  - camadas de fundo por código;
+  - névoa baixa (`FogBand`) na cor da arena, com 5% a 12% de opacidade;
+  - mid, com parallax horizontal 0,25;
+  - near, com parallax horizontal 0,55;
+  - chão e clima.
+- **Posição:** as duas camadas seguem o chão na vertical. O horizonte da fonte fica rente ao chão, e as estruturas laterais emolduram a tela, deixando o centro livre. Elas repetem a cada 1555,5 unidades e ficam fora da luz das lâminas, como no piloto.
+- **Plataforma de Treino:** mantém o script próprio, que desenha paredes, plataforma e marcas de distância por cima. As camadas desenhadas e o céu em degradê ficam atrás (`z_index` −1).
+- **Fases do modo de plataformas:** usam as mesmas camadas, porque só os nós `Parallax2D` aparecem lá.
+- **Chão, paredes e colisão não mudam:** a simulação não lê a cena da arena.
 
 ## Rodízio
 

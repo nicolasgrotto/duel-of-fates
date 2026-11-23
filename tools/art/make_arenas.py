@@ -163,15 +163,84 @@ ARENAS = {
 }
 
 
+DRAWN_SCROLL = {"mid": (0.25, 1.0), "near": (0.55, 1.0)}
+BACKDROP_KINDS = ("SKY", "DISC", "RIDGE", "RING", "CLOUDS", "MIRAGE", "LAVA")
+DRAWN_REPEAT = 1555.5
+DRAWN_SCALE = 1.5
+DRAWN = {
+    "flooded_sanctuary": dict(offsets=(-229.5, -229.5), fog=("#6b84a6", 0.1)),
+    "crystal_mine": dict(offsets=(-229.5, -229.5), fog=("#6a56a0", 0.1)),
+    "neon_rooftop": dict(offsets=(-229.5, -229.5), fog=("#3a8a98", 0.09)),
+    "orbital_ring": dict(offsets=(-229.5, -229.5), fog=("#8fb6e6", 0.06)),
+    "luminous_forest": dict(offsets=(-229.5, -229.5), fog=("#2f6a52", 0.12)),
+    "glass_salt_flats": dict(offsets=(-229.5, -229.5), fog=("#d8a890", 0.08)),
+    "skyborne_deck": dict(offsets=(-229.5, -229.5), fog=("#8ea4c2", 0.08)),
+    "snowbound_peak": dict(offsets=(-229.5, -229.5), fog=("#e8ecf5", 0.12)),
+    "eclipse_citadel": dict(offsets=(-229.5, -229.5), fog=("#f2dcae", 0.05)),
+    "magma_forge": dict(offsets=(-229.5, -229.5), fog=("#ff7a2a", 0.07)),
+}
+
+
+def drawn_layer(arena_id, name, offset):
+    node = name.capitalize()
+    scroll = DRAWN_SCROLL[name]
+    return "\n".join([
+        f'[node name="{node}" type="Parallax2D" parent="."]',
+        f"scroll_scale = Vector2({scroll[0]}, {scroll[1]})",
+        f"repeat_size = Vector2({DRAWN_REPEAT}, 0)",
+        "repeat_times = 3",
+        "",
+        f'[node name="Sprite" type="Sprite2D" parent="{node}"]',
+        "light_mask = 0",
+        f"position = Vector2(0, {snap(offset):g})",
+        f"scale = Vector2({DRAWN_SCALE}, {DRAWN_SCALE})",
+        f'texture = ExtResource("{name}")',
+    ])
+
+
+def fog_layer(fog):
+    return "\n".join([
+        '[node name="Mist" type="Node2D" parent="."]',
+        'script = ExtResource("fog")',
+        f"color = {color(fog[0])}",
+        "top = -240.0",
+        "bottom = -15.0",
+        "steps = 4",
+        f"peak_alpha = {fog[1]}",
+    ])
+
+
+def drawn_body(arena_id, spec, drawn):
+    out = []
+    for i, layer_spec in enumerate(spec["layers"]):
+        if layer_spec["kind"] in BACKDROP_KINDS:
+            out += [layer(i, layer_spec), ""]
+            if i == 0:
+                out += ['[node name="SkyAnchor" type="Node2D" parent="."]', ""]
+    mid, near = drawn["offsets"]
+    out += [fog_layer(drawn["fog"]), "", drawn_layer(arena_id, "mid", mid), "", drawn_layer(arena_id, "near", near), ""]
+    for i, layer_spec in enumerate(spec["layers"]):
+        if layer_spec["kind"] == "FLOOR":
+            out += [layer(i, layer_spec), ""]
+    return out
+
+
 def write_scene(arena_id, spec):
     folder = f"arenas/{arena_id}"
     os.makedirs(folder, exist_ok=True)
-    out = ['[gd_scene format=3]', '', '[ext_resource type="Script" path="res://arenas/common/scenery_layer.gd" id="1_layer"]', '']
+    drawn = DRAWN.get(arena_id)
+    out = ['[gd_scene format=3]', '', '[ext_resource type="Script" path="res://arenas/common/scenery_layer.gd" id="1_layer"]']
+    if drawn is not None:
+        out.append('[ext_resource type="Script" path="res://arenas/common/fog_band.gd" id="fog"]')
+        out += [f'[ext_resource type="Texture2D" path="res://assets/arenas/{arena_id}/{name}.png" id="{name}"]' for name in DRAWN_SCROLL]
+    out.append('')
     if any(p.get("streak") for p in spec["particles"]):
         out += ['[sub_resource type="Gradient" id="streak_gradient"]', 'offsets = PackedFloat32Array(0, 1)', 'colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)', '',
                 '[sub_resource type="GradientTexture2D" id="streak"]', 'gradient = SubResource("streak_gradient")', 'width = 2', 'height = 10', '']
     out += [f'[node name="{spec["name"]}" type="Node2D"]', 'z_index = -10', '']
-    for i, layer_spec in enumerate(spec["layers"]):
+    if drawn is not None:
+        out += drawn_body(arena_id, spec, drawn)
+    for i, layer_spec in enumerate(spec["layers"] if drawn is None else []):
         out.append(layer(i, layer_spec))
         out.append("")
         if i == 0:

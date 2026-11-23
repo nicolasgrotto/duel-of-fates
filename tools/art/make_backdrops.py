@@ -31,6 +31,14 @@ def quantize(color, mask, tones):
     return np.asarray(palette.convert("RGB"), dtype=np.uint8)
 
 
+def quantize_visible(color, mask, tones):
+    visible = np.clip(color[mask], 0, 255).astype(np.uint8)
+    sample = Image.fromarray(visible.reshape(1, -1, 3), "RGB")
+    palette = sample.quantize(colors=tones, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pixels = Image.fromarray(np.clip(color, 0, 255).astype(np.uint8), "RGB")
+    return np.asarray(pixels.quantize(palette=palette, dither=Image.Dither.NONE).convert("RGB"), dtype=np.uint8)
+
+
 def build(name, spec):
     color, alpha = reduce(Image.open(SOURCE / spec["file"]), SIZE)
     mask = np.ones(alpha.shape, dtype=bool) if spec["opaque"] else alpha >= ALPHA_CUT
@@ -53,15 +61,54 @@ ARENA_LAYERS = {
         "supports": {"file": "refinery/supports_mid_01.png", "tones": 6, "dim": 1.0, "opaque": False},
     },
 }
+DRAWN_ARENAS = {
+    "flooded_sanctuary": ("mid_02", "near_01"),
+    "crystal_mine": ("mid_01", "near_01"),
+    "neon_rooftop": ("mid_02", "near_02"),
+    "orbital_ring": ("mid_01", "near_01"),
+    "luminous_forest": ("mid_01", "near_01"),
+    "glass_salt_flats": ("mid_01", "near_01"),
+    "skyborne_deck": ("mid_01", "near_01"),
+    "snowbound_peak": ("mid_01", "near_01"),
+    "eclipse_citadel": ("mid_01", "near_01"),
+    "magma_forge": ("mid_01", "near_01"),
+    "training_platform": ("mid_01", "near_01"),
+}
+DRAWN_SIZE = (1037, 583)
+DRAWN_EXTEND = 300
+DRAWN_SPECS = {
+    "mid": {"tones": 5, "dim": 1.0, "opaque": False, "visible_palette": True, "luma": 58.0, "size": DRAWN_SIZE, "extend_top": DRAWN_EXTEND},
+    "near": {"tones": 6, "dim": 1.0, "opaque": False, "visible_palette": True, "luma": 52.0, "size": DRAWN_SIZE, "extend_top": DRAWN_EXTEND},
+}
+DRAWN_LUMA = {"magma_forge": {"mid": 30.0, "near": 28.0}}
+for drawn_arena, files in DRAWN_ARENAS.items():
+    ARENA_LAYERS[drawn_arena] = {name: dict(DRAWN_SPECS[name], file=f"{drawn_arena}/{file}.png") for name, file in zip(DRAWN_SPECS, files)}
+    for name, luma in DRAWN_LUMA.get(drawn_arena, {}).items():
+        ARENA_LAYERS[drawn_arena][name]["luma"] = luma
+
+
+LUMA = np.array([0.2126, 0.7152, 0.0722])
+MAX_GAIN = 3.0
+
+
+def lifted(color, mask, target):
+    mean = float((color[mask] @ LUMA).mean())
+    return color * min(max(target / max(mean, 1.0), 1.0), MAX_GAIN)
 
 
 def build_arena(arena, name, spec):
-    color, alpha = reduce(Image.open(ARENA_SOURCE / spec["file"]), ARENA_SIZE)
+    size = spec.get("size", ARENA_SIZE)
+    color, alpha = reduce(Image.open(ARENA_SOURCE / spec["file"]), size)
     mask = np.ones(alpha.shape, dtype=bool) if spec["opaque"] else alpha >= ALPHA_CUT
-    flat = quantize(color * spec["dim"], mask, spec["tones"])
-    out = np.zeros((ARENA_SIZE[1], ARENA_SIZE[0], 4), dtype=np.uint8)
+    if "luma" in spec:
+        color = lifted(color, mask, spec["luma"])
+    reduce_tones = quantize_visible if spec.get("visible_palette") else quantize
+    flat = reduce_tones(color * spec["dim"], mask, spec["tones"])
+    out = np.zeros((size[1], size[0], 4), dtype=np.uint8)
     out[..., :3] = flat
     out[..., 3] = np.where(mask, 255, 0)
+    if spec.get("extend_top"):
+        out = np.concatenate([np.repeat(out[:1], spec["extend_top"], axis=0), out], axis=0)
     folder = ARENA_TARGET / arena
     folder.mkdir(parents=True, exist_ok=True)
     Image.fromarray(out, "RGBA").save(folder / f"{name}.png")
@@ -77,7 +124,7 @@ def main():
         for name, spec in layers.items():
             layer = build_arena(arena, name, spec)
             colors = len({tuple(pixel) for pixel in layer[layer[..., 3] > 0][..., :3]})
-            print(f"{arena}/{name}: {ARENA_SIZE[0]}x{ARENA_SIZE[1]}, {colors} cores")
+            print(f"{arena}/{name}: {layer.shape[1]}x{layer.shape[0]}, {colors} cores")
 
 
 if __name__ == "__main__":

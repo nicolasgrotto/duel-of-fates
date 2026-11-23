@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://arenas/common/scenery_layer.gd" id="1_layer"]
+[ext_resource type="Script" path="res://arenas/common/fog_band.gd" id="fog"]
+[ext_resource type="Texture2D" path="res://assets/arenas/magma_forge/mid.png" id="mid"]
+[ext_resource type="Texture2D" path="res://assets/arenas/magma_forge/near.png" id="near"]
 
 [node name="MagmaForge" type="Node2D"]
 z_index = -10
@@ -67,21 +70,35 @@ spacing = 180
 seed_value = 13
 lit_by_blades = false
 
-[node name="L4_towers" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.6, 1.0)
+[node name="Mist" type="Node2D" parent="."]
+script = ExtResource("fog")
+color = Color(1.0000, 0.4784, 0.1647, 1.0)
+top = -240.0
+bottom = -15.0
+steps = 4
+peak_alpha = 0.07
 
-[node name="Layer" type="Node2D" parent="L4_towers"]
-script = ExtResource("1_layer")
-kind = 3
-base_color = Color(0.0471, 0.0275, 0.0314, 1.0)
-detail_color = Color(0.1412, 0.0745, 0.0588, 1.0)
-accent_color = Color(1.0000, 0.4784, 0.1647, 0.45)
-level = 19.5
-height = 420
-spacing = 760.5
-element_width = 109.5
-seed_value = 8
-lit_by_blades = false
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Mid"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("mid")
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.55, 1.0)
+repeat_size = Vector2(1555.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Near"]
+light_mask = 0
+position = Vector2(0, -229.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("near")
 
 [node name="L5_floor" type="Node2D" parent="."]
 script = ExtResource("1_layer")
