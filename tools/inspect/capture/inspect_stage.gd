@@ -17,13 +17,14 @@ class StageMode extends DuelMode:
 	var rival: CharacterData
 	var stage_arena: ArenaData
 	var seed_value: int = 0
+	var costume: int = 0
 	var ai: bool = false
 	var finishing: bool = false
 
 	func build_setup() -> DuelSetup:
 		var result: DuelSetup = DuelSetup.new()
 		result.characters = [hero, rival]
-		result.costumes = [hero.costumes[0], rival.costumes[0]]
+		result.costumes = [hero.costumes[clampi(costume, 0, hero.costumes.size() - 1)], rival.costumes[0]]
 		result.blade_colors = [hero.blade_colors[0], rival.blade_colors[0]]
 		var kind: DuelSetup.ControllerKind = DuelSetup.ControllerKind.AI if ai else DuelSetup.ControllerKind.DUMMY
 		result.controllers = [kind, kind]
@@ -42,6 +43,7 @@ class StageMode extends DuelMode:
 var tree: SceneTree
 var light: String
 var seed_value: int
+var costume: int = 0
 var screen: Node
 var screen_size: String = ""
 var record_layers: bool = false
@@ -70,6 +72,7 @@ func open(hero_id: StringName, distance: float, ai: bool = false, finishing: boo
 	mode.rival = CharacterRoster.character(rival_id)
 	mode.stage_arena = Lights.arena(light)
 	mode.seed_value = seed_value
+	mode.costume = costume
 	screen = SCREEN.instantiate()
 	tree.root.add_child(screen)
 	screen.open({"mode": mode})

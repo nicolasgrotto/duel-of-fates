@@ -1,5 +1,7 @@
+import glob
 import json
 import os
+import re
 from collections import Counter
 
 import numpy as np
@@ -275,7 +277,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
     frames = []
     base_art = variant.base_art_path(root, identifier)
     eyes = base_has_eyes(base_art)
-    fixes = anchor_corrections(identifier)
+    fixes = anchor_corrections(identifier + suffix)
     present = []
     for entry in manifest["frames"]:
         path = os.path.join(source, f"body_{entry['name']}.png")
@@ -306,9 +308,56 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
             arms[part] = arm_part(path, palette, part, fit=fits.get(part))
             report.stat(part, "size", f"{arms[part]['color'].shape[1]}x{arms[part]['color'].shape[0]}")
     variant.write_variant(base_art, target, arms, palette, processed, root=root)
-    _write_frame_set(target, frames, root, baked_parts(base_art), declared_parts(identifier), declared_cloth(identifier))
+    hidden = costume_entry(root, identifier, suffix)["hide"] if suffix else []
+    baked = [part for part in baked_parts(base_art) if part not in hidden]
+    declared = [part for part in declared_parts(identifier) if part not in hidden] + (declared_parts(identifier + suffix) if suffix else [])
+    cloth = (declared_cloth(identifier + suffix) or declared_cloth(identifier)) if suffix else declared_cloth(identifier)
+    _write_frame_set(target, frames, root, baked, declared, cloth)
     _link_frames(os.path.join(target, "art.tres"), target, root)
+    link_costume_frames(identifier, root)
     return frames
+
+
+def costume_entry(root, identifier, suffix):
+    index = int(suffix.lstrip("_c"))
+    path = os.path.join(root, "data", "characters", identifier, f"{identifier}.tres")
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    listed = re.search(r"^costumes = .*?\(\[(.*?)\]\)", text, re.M).group(1)
+    resource = re.findall(r'SubResource\("([^"]+)"\)', listed)[index]
+    block = text[text.index(f'[sub_resource type="Resource" id="{resource}"]'):]
+    block = block[:block.index("\n\n")] if "\n\n" in block else block
+    found = {"id": re.search(r'^id = &"([^"]+)"', block, re.M).group(1), "show": [], "hide": []}
+    for key in ("show", "hide"):
+        match = re.search(rf"^{key}_parts = PackedStringArray\((.*?)\)", block, re.M)
+        if match:
+            found[key] = re.findall(r'"([^"]+)"', match.group(1))
+    return found
+
+
+def link_costume_frames(identifier, root):
+    art_path = os.path.join(root, "assets", "characters", f"{identifier}_drawn", "art.tres")
+    if not os.path.exists(art_path):
+        return []
+    with open(art_path, encoding="utf-8") as handle:
+        text = handle.read()
+    text = re.sub(r'\[ext_resource type="Resource" path="[^"]+" id="costume_frames_c\d+"\]\n', "", text)
+    text = re.sub(r"\ncostume_frames = [^\n]*", "", text)
+    entries = []
+    for folder in sorted(glob.glob(os.path.join(root, "assets", "characters", f"{identifier}_drawn_c*"))):
+        suffix = os.path.basename(folder)[len(f"{identifier}_drawn"):]
+        if not os.path.exists(os.path.join(folder, "body_frames.tres")):
+            continue
+        resource = "res://" + os.path.relpath(os.path.join(folder, "body_frames.tres"), root).replace(os.sep, "/")
+        entries.append((costume_entry(root, identifier, suffix)["id"], suffix.lstrip("_"), resource))
+    if entries:
+        references = "".join(f'[ext_resource type="Resource" path="{path}" id="costume_frames_{tag}"]' + NEWLINE for _, tag, path in entries)
+        text = text.replace(NEWLINE + "[resource]", references + NEWLINE + "[resource]", 1)
+        items = ", ".join(f'&"{costume}": ExtResource("costume_frames_{tag}")' for costume, tag, _ in entries)
+        text = text.replace('body_frames = ExtResource("body_frames")', 'body_frames = ExtResource("body_frames")' + NEWLINE + f"costume_frames = {{{items}}}", 1)
+    with open(art_path, "w", encoding="utf-8", newline=NEWLINE) as handle:
+        handle.write(text)
+    return [costume for costume, _, _ in entries]
 
 
 def present_entries(reference, source):
@@ -471,7 +520,7 @@ def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
         text = handle.read()
     entries = anchors.manifest_entries(reference)
     eyes = base_has_eyes(variant.base_art_path(root, identifier))
-    fixes = anchor_corrections(identifier)
+    fixes = anchor_corrections(identifier + suffix)
     found_by_name = {}
     issues_by_name = {}
     mismatched = []

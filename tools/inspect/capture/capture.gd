@@ -46,7 +46,7 @@ func _isolate() -> void:
 func _run() -> void:
 	var options: Dictionary = _parse(OS.get_cmdline_user_args())
 	if options.is_empty():
-		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers,leftovers,blade,live,finisher,ghost,arms] [res=720p,1080p] [synthetic=1]")
+		printerr("usage: -- ids=<id|P18|P6|PA|PS,...> out=<run> [light=neutral,refinery,citadel] [seed=7] [set=q12,ev,ia20,screen,layers,leftovers,blade,live,finisher,ghost,arms] [res=720p,1080p] [synthetic=1] [costume=1]")
 		get_tree().quit(EXIT_USAGE)
 		return
 	for frame in WARMUP_FRAMES:
@@ -68,6 +68,7 @@ func _run() -> void:
 	var missing: int = 0
 	for light: String in options["lights"]:
 		var stage: Stage = Stage.new(get_tree(), light, options["seed"])
+		stage.costume = options["costume"]
 		stage.record_layers = sets.has("layers")
 		stage.record_leftovers = sets.has("leftovers")
 		stage.record_blade = sets.has("blade")
@@ -182,7 +183,7 @@ func _parse(args: PackedStringArray) -> Dictionary:
 			if not RESOLUTIONS.has(size):
 				return {}
 	var cloth: float = float(values.get("cloth", str(NO_CLOTH_DECLARATION)))
-	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1", "cloth": cloth, "finish": values.get("finish", "split"), "only": PackedStringArray(values["only"].split(",")) if values.has("only") else PackedStringArray()}
+	return {"ids": ids, "out": values["out"], "lights": lights, "seed": int(values["seed"]), "sets": sets, "resolutions": resolutions, "synthetic": values.get("synthetic", "0") == "1", "cloth": cloth, "finish": values.get("finish", "split"), "costume": int(values.get("costume", "0")), "only": PackedStringArray(values["only"].split(",")) if values.has("only") else PackedStringArray()}
 
 
 func _declare_cloth(id: StringName, fraction: float) -> CharacterData:
@@ -214,6 +215,7 @@ func _write_manifest(root: String, options: Dictionary, images: Array[Dictionary
 		"synthetic": options["synthetic"],
 		"cloth": options["cloth"],
 		"finish": options["finish"],
+		"costume": options["costume"],
 		"images": images,
 	}
 	for name: String in extras:

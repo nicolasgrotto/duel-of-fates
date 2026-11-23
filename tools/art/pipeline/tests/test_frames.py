@@ -35,6 +35,11 @@ def magenta(image, path):
     canvas.save(path)
 
 
+def _read(path):
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
+
+
 class FramesTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
@@ -98,14 +103,31 @@ class FramesTest(unittest.TestCase):
             block = frames.size_block(os.path.join(self.source, "body_guard.png"), mannequin)
         self.assertAlmostEqual(block, SCALE, delta=0.3)
 
+    def test_costume_frames_are_linked_by_costume_id(self):
+        os.makedirs(os.path.join(self.root, "data", "characters", "test"))
+        with open(os.path.join(self.root, "data", "characters", "test", "test.tres"), "w", encoding="utf-8") as handle:
+            handle.write('[sub_resource type="Resource" id="test_costume_0"]\nid = &"test_plain"\n\n'
+                         '[sub_resource type="Resource" id="test_costume_1"]\nid = &"test_open"\nshow_parts = PackedStringArray("collar")\nhide_parts = PackedStringArray("hood", "mask")\n\n'
+                         '[resource]\ncostumes = Array[ExtResource("c")]([SubResource("test_costume_0"), SubResource("test_costume_1")])\n')
+        entry = frames.costume_entry(self.root, "test", "_c1")
+        self.assertEqual(entry, {"id": "test_open", "show": ["collar"], "hide": ["hood", "mask"]})
+        frames.build("test", self.reference, self.source, self.root, PALETTE, Report())
+        frames.build("test", self.reference, self.source, self.root, PALETTE, Report(), "_c1")
+        art = _read(os.path.join(self.root, "assets", "characters", "test_drawn", "art.tres"))
+        self.assertIn('costume_frames = {&"test_open": ExtResource("costume_frames_c1")}', art)
+        self.assertEqual(art.count("costume_frames_c1\"]"), 1)
+        self.assertEqual(frames.link_costume_frames("test", self.root), ["test_open"])
+        again = _read(os.path.join(self.root, "assets", "characters", "test_drawn", "art.tres"))
+        self.assertEqual(again, art)
+
     def test_reaction_frames_are_appended_after_the_existing_ones(self):
         report = Report()
         built = frames.build("test", self.reference, self.source, self.root, PALETTE, report)
         target = os.path.join(self.root, "assets", "characters", "test_drawn")
-        before = open(os.path.join(target, "body_frames.tres"), encoding="utf-8").read()
+        before = _read(os.path.join(target, "body_frames.tres"))
         extra = dict(built[0], name="pushed")
         frames._append_frames(target, [extra], self.root)
-        after = open(os.path.join(target, "body_frames.tres"), encoding="utf-8").read()
+        after = _read(os.path.join(target, "body_frames.tres"))
         self.assertIn('[sub_resource type="Resource" id="f_guard"]', after)
         self.assertIn('id = &"pushed"', after)
         self.assertIn('[SubResource("f_guard"), SubResource("f_pushed")]', after)
