@@ -215,6 +215,10 @@ def rect(values):
     return f"Rect2({vec(values)})"
 
 
+MUSIC = {"refinery_conduits": "side_refinery_conduits", "crossfire_mine": "side_crossfire_mine", "suspended_rooftops": "side_suspended_rooftops",
+         "forge_passage": "side_forge_passage", "skyborne_deck": "side_skyborne_deck", "suspended_rooftops_saga": "side_suspended_rooftops"}
+
+
 def write(level):
     characters = sorted({ENEMY_KINDS[e[0]]["character"] if e[0] in ENEMY_KINDS else BOSSES[e[0]][0] for e in level["enemies"]})
     out = ['[gd_resource type="Resource" script_class="SideLevelData" format=3]', "",
@@ -230,6 +234,8 @@ def write(level):
     out.append('[ext_resource type="Script" path="res://data/powers/power_data.gd" id="power_type"]')
     if level.get("boss_difficulty"):
         out.append(f'[ext_resource type="Resource" path="res://data/balance/ai/difficulty_{level["boss_difficulty"]}.tres" id="difficulty"]')
+    if level["file"] in MUSIC:
+        out.append(f'[ext_resource type="Resource" path="res://data/audio/{MUSIC[level["file"]]}_music.tres" id="music"]')
     out.append("")
     for index, entry in enumerate(level["enemies"]):
         kind, section, x, y = entry[:4]
@@ -290,6 +296,8 @@ def write(level):
             'devices = Array[ExtResource("device_type")]([' + ", ".join(f'SubResource("device_{i}")' for i in range(len(level["devices"]))) + "])"]
     if level.get("boss_difficulty"):
         out.append('boss_difficulty = ExtResource("difficulty")')
+    if level["file"] in MUSIC:
+        out.append('music = ExtResource("music")')
     (LEVELS / f'{level["file"]}.tres').write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 

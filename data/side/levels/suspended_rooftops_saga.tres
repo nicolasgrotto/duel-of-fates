@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://data/characters/wasp/wasp.tres" id="wasp"]
 [ext_resource type="Resource" path="res://data/powers/pull.tres" id="pull"]
 [ext_resource type="Script" path="res://data/powers/power_data.gd" id="power_type"]
+[ext_resource type="Resource" path="res://data/audio/side_suspended_rooftops_music.tres" id="music"]
 
 [sub_resource type="Resource" id="enemy_0"]
 script = ExtResource("enemy")
@@ -265,3 +266,4 @@ surface_index = 2
 loot_color = Color(0.49, 1, 0.78, 1)
 sections = Array[ExtResource("section_type")]([SubResource("section_0"), SubResource("section_1"), SubResource("section_2")])
 devices = Array[ExtResource("device_type")]([SubResource("device_0"), SubResource("device_1"), SubResource("device_2")])
+music = ExtResource("music")

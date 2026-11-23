@@ -11,3 +11,4 @@ enum MusicCue { TRAVERSAL, ENCOUNTER, PRESSURE, BOSS }
 @export var loot_position: Vector2
 @export var has_loot: bool = false
 @export var music_cue: MusicCue = MusicCue.TRAVERSAL
+@export var music: MusicData

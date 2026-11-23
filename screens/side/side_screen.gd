@@ -12,6 +12,9 @@ const SideObjectiveTracker = preload("res://presentation/side/side_objective_tra
 const CARD_TOP: float = 30.0
 const SideTelegraphs = preload("res://presentation/side/side_telegraphs.gd")
 const TELEGRAPH_DEPTH: int = 24
+const SideSectionData = preload("res://data/side/side_section_data.gd")
+const MIX: MusicMixData = preload("res://data/audio/music_mix.tres")
+const ROUTES: Resource = preload("res://data/audio/screen_music.tres")
 
 var sim: SideSimulation
 var mode: SideMode
@@ -30,6 +33,8 @@ var _boss_health: HudBar
 var _boss_name: Label
 var _result_open: bool = false
 var _hint_step: int = -2
+var _audio: DuelAudio
+var _boss_music: bool = false
 
 
 func _ready() -> void:
@@ -73,8 +78,9 @@ func open(params: Dictionary) -> void:
 		InputDevice.device_changed.connect(_on_device_changed)
 	runner.ticked.connect(_on_tick)
 	_refresh()
-	AudioDirector.play_music(level.arena.music)
-	AudioDirector.play_ambience(level.arena.ambience)
+	AudioDirector.play_music(screen_music())
+	AudioDirector.play_ambience(screen_ambience())
+	_update_music()
 
 
 func _build_world() -> void:
@@ -178,6 +184,9 @@ func _build_effects(world: Node2D, glow: CanvasLayer, ambient: CanvasModulate) -
 	add_child(rumble)
 	rumble.setup([DuelSetup.ControllerKind.PLAYER], [0])
 	var audio: DuelAudio = DuelAudio.new()
+	audio.focused = true
+	audio.climax_follows_floor = false
+	_audio = audio
 	add_child(audio)
 	var consumers: Array[FighterView] = link_layers(sim, runner, _views, debris, powers, hits, _camera, screen, rumble, audio)
 	audio.setup(sim, consumers, 0, sim.actor_count)
@@ -279,9 +288,11 @@ func _on_tick() -> void:
 	_update_views()
 	_terrain.refresh()
 	_refresh()
+	_update_music()
 	if sim.completed and not _result_open:
 		_result_open = true
 		mode.finish(sim)
+		_play_vignette()
 		if not mode.external:
 			SceneRouter.push(&"side_overlay", {"mode": mode, "result": mode.result})
 
@@ -370,7 +381,67 @@ func touch_back_visible() -> bool:
 	return false
 
 
+func screen_music() -> MusicData:
+	if sim == null:
+		return null
+	return level_music(mode.data, null if sim.sections.is_empty() else sim.current_section())
+
+
+static func level_music(level: SideLevelData, section: SideSectionData) -> MusicData:
+	if section != null and section.music != null:
+		return section.music
+	return level.music if level.music != null else level.arena.music
+
+
+func screen_ambience() -> AudioStream:
+	return mode.data.arena.ambience if mode != null else null
+
+
+func music_unpaused() -> bool:
+	return _result_open
+
+
+func music_cue() -> int:
+	return cue_of(sim.boss_engaged, null if sim.sections.is_empty() else sim.current_section())
+
+
+static func focus_index(target_index: int, boss_index: int) -> int:
+	return target_index if target_index > 0 and target_index == boss_index else -1
+
+
+static func cue_of(boss_engaged: bool, section: SideSectionData) -> int:
+	if boss_engaged:
+		return SideSectionData.MusicCue.BOSS
+	return section.music_cue if section != null else SideSectionData.MusicCue.TRAVERSAL
+
+
+func _update_music() -> void:
+	if _audio == null or _result_open:
+		return
+	var cue: int = music_cue()
+	var target: FighterState = sim.target_of(sim.player)
+	_audio.focus_target = focus_index(target.index if target != null else -1, sim.boss_index())
+	_audio.intensity_floor = MIX.side_cue_floors[cue]
+	var boss: bool = cue == SideSectionData.MusicCue.BOSS
+	if boss and not _boss_music:
+		AudioDirector.play_sting(MIX.boss_sting)
+	_boss_music = boss
+	_audio.climax = boss
+	AudioDirector.play_music(screen_music())
+
+
+func _play_vignette() -> void:
+	if mode.external:
+		return
+	AudioDirector.set_combat_music(false)
+	AudioDirector.set_music_climax(false)
+	AudioDirector.play_music(ROUTES.results[&"victory" if mode.result.won else &"defeat"] as MusicData)
+	AudioDirector.set_music_intensity(MIX.result_intensity)
+
+
 func _exit_tree() -> void:
+	AudioDirector.stop_music()
+	AudioDirector.stop_ambience()
 	if InputDevice.device_changed.is_connected(_on_device_changed):
 		InputDevice.device_changed.disconnect(_on_device_changed)
 

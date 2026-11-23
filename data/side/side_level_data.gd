@@ -25,3 +25,4 @@ const SideDeviceData = preload("res://data/side/side_device_data.gd")
 @export var loot_color: Color = Color.TRANSPARENT
 @export var sections: Array[SideSectionData] = []
 @export var devices: Array[SideDeviceData] = []
+@export var music: MusicData
