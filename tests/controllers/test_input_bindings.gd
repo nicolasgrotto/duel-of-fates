@@ -30,6 +30,14 @@ func test_presets_cover_every_combat_action() -> void:
 			assert_false(keys.get(action, []).is_empty(), "%s %s" % [preset, action])
 
 
+func _located_keys(action: String) -> Array:
+	var keys: Array = []
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			keys.append([(event as InputEventKey).physical_keycode, (event as InputEventKey).location])
+	return keys
+
+
 func _key_codes(action: String) -> Array:
 	var codes: Array = []
 	for event in InputMap.action_get_events(action):
@@ -42,7 +50,15 @@ func test_two_player_keyboard_splits_and_restores() -> void:
 	InputBindings.apply_defaults()
 	InputBindings.apply_two_player_keyboard()
 	assert_eq(_key_codes("p1_light_attack"), [KEY_F])
-	assert_eq(_key_codes("p2_light_attack"), [KEY_J])
+	assert_eq(_key_codes("p2_light_attack"), [KEY_KP_1])
+	assert_eq(_key_codes("p2_heavy_attack"), [KEY_KP_2])
+	assert_eq(_key_codes("p2_block"), [KEY_KP_3])
+	assert_eq(_key_codes("p2_power"), [KEY_KP_4])
+	assert_eq(_key_codes("p2_special"), [KEY_KP_5])
+	assert_eq(_key_codes("p2_dodge"), [KEY_KP_0, KEY_SHIFT])
+	for action in InputBindings.REBINDABLE:
+		for key in _located_keys("p2_" + action):
+			assert_false(_located_keys("p1_" + action).has(key), "%s is not shared" % action)
 	InputBindings.apply_keyboard(InputBindings.preset_keys(&"default"))
 	assert_eq(_key_codes("p1_light_attack"), [KEY_J])
 	assert_true(_key_codes("p2_light_attack").is_empty())
@@ -91,3 +107,10 @@ func test_menu_gamepad_buttons_preserve_keys_and_do_not_duplicate() -> void:
 		press.button_index = InputBindings.MENU_NAVIGATION_BUTTONS[action]
 		press.pressed = true
 		assert_true(press.is_action_pressed(action), action)
+
+
+func test_keypad_keys_are_labelled_by_their_physical_place() -> void:
+	assert_eq(ControlHints.key_name(KEY_KP_1), "Num 1")
+	assert_eq(ControlHints.key_name(KEY_KP_0), "Num 0")
+	assert_eq(ControlHints.key_name(KEY_KP_SUBTRACT), "Num -")
+

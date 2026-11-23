@@ -38,9 +38,9 @@ const TWO_PLAYER_KEYS: Array[Dictionary] = [
 		"pause": [KEY_ESCAPE],
 	},
 	{
-		"move_left": [KEY_LEFT], "move_right": [KEY_RIGHT], "jump": [KEY_UP], "light_attack": [KEY_J], "heavy_attack": [KEY_K],
-		"block": [KEY_L], "dodge": [[KEY_SHIFT, KEY_LOCATION_RIGHT], KEY_KP_0], "evade": [KEY_DOWN], "special": [KEY_I], "power": [KEY_O],
-		"pause": [KEY_P],
+		"move_left": [KEY_LEFT], "move_right": [KEY_RIGHT], "jump": [KEY_UP], "light_attack": [KEY_KP_1], "heavy_attack": [KEY_KP_2],
+		"block": [KEY_KP_3], "dodge": [KEY_KP_0, [KEY_SHIFT, KEY_LOCATION_RIGHT]], "evade": [KEY_DOWN], "special": [KEY_KP_5], "power": [KEY_KP_4],
+		"pause": [KEY_KP_SUBTRACT],
 	},
 ]
 

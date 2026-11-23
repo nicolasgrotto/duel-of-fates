@@ -2,6 +2,9 @@ class_name ControlHints
 
 const SEPARATOR: String = "  ·  "
 const WEB_FEATURE: String = "web"
+const KEYPAD_PREFIX: String = "Kp "
+const KEYPAD_LABEL: String = "Num "
+const KEYPAD_SYMBOLS: Dictionary = {"Subtract": "-", "Add": "+", "Multiply": "*", "Divide": "/", "Period": "."}
 const DPAD_ARROWS: Dictionary = {"up": "↑", "down": "↓", "left": "←", "right": "→"}
 const TOUCH_LAYOUTS: Array[TouchLayoutData] = [
 	preload("res://data/touch/duel.tres"), preload("res://data/touch/blaster_ops.tres"),
@@ -78,6 +81,10 @@ static func button_name(button: JoyButton) -> String:
 
 
 static func key_name(physical: Key) -> String:
+	var keypad: String = OS.get_keycode_string(physical)
+	if keypad.begins_with(KEYPAD_PREFIX):
+		var rest: String = keypad.trim_prefix(KEYPAD_PREFIX)
+		return KEYPAD_LABEL + KEYPAD_SYMBOLS.get(rest, rest)
 	var code: Key = physical
 	if not OS.has_feature(WEB_FEATURE):
 		code = DisplayServer.keyboard_get_keycode_from_physical(code)

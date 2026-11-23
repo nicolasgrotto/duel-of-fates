@@ -43,7 +43,7 @@ O jogo conhece **ações**, nunca teclas. Limite de **6 botões de combate** (r�
 | Pausar | `Esc` ou `P` | Start |
 
 - Teclas e botões são remapeáveis; presets alternativos (ex.: setas + `Z X C V`).
-- **Dois jogadores no mesmo teclado**: J1 com `W A S D`, `F G H` (rápido, forte, guarda), `T` (habilidade), `R` (poder), `Shift` esquerdo; J2 com setas, `J K L`, `I`, `O`, `Shift` direito ou teclado numérico. Cada jogador também pode usar um gamepad.
+- **Dois jogadores no mesmo teclado**: J1 com `W A S D`, `F G H` (rápido, forte, guarda), `T` (habilidade), `R` (poder), `Shift` esquerdo; J2 com as setas na mão esquerda e o teclado numérico na direita, no mesmo desenho do J1: `1 2 3` (rápido, forte, guarda), `5` (habilidade), `4` (poder), `0` (esquiva; o `Shift` direito também) e `-` (pausa). As mãos dos dois ficam em lados opostos do teclado (pedido do autor depois da feira de 28/11/2026). Cada jogador também pode usar um gamepad.
 - **Buffer de entrada**: uma ação pedida enquanto o lutador não pode agir fica guardada por 0,15 s e sai no primeiro quadro possível. A última substitui a anterior.
 - **Prioridade** de ações no mesmo quadro: esquiva > empurrão > ataque forte > ataque rápido > guarda.
 
