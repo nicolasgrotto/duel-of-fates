@@ -905,3 +905,23 @@ A classe global `AudioMusicPolicy` pertence somente a `presentation/audio/music_
 ### Ajuste de ambiência e propriedade da música (08/11/2026)
 
 O nível nominal de Ambience é −20 dB, aplicado pelo `AudioDirector` e pelo layout próprio, preservando os volumes escolhidos em Settings. O adaptador de música valida que sua referência de seleção ainda é a cena atual antes de responder a `MenuList.highlighted`; um evento atrasado de uma tela anterior é ignorado. Ao reconhecer um novo duelo, reaplica a ambiência da arena junto da música, após a limpeza da cena anterior; outras telas encerram a ambiência global. As faixas aprovadas pelo autor e a simulação permanecem iguais.
+
+### Música por modo e fase (AT-97, 03/12/2026)
+
+- **Diretor:** `AudioDirector` toca até quatro stems sincronizados (base, percussão, tensão e o `climax` opcional da `MusicData`). Por cima das camadas, aplica um deslocamento: o nível de combate menos o recuo por impacto (`AudioMusicPolicy.impact_dip`). `set_combat_music` é chamado pelo `DuelAudio` ao entrar e sair da árvore e pelo `ScreenMusic` antes do resultado. `dip_music` é chamado pelo `DuelAudio` nos eventos de impacto, e `play_sting` usa um player próprio no bus Music. Os valores ficam em `data/audio/music_mix.tres` (`MusicMixData`).
+- **Cena que escolhe a própria música:** `ScreenMusic` pergunta à cena atual por `screen_music()`, `screen_music_intensity()`, `screen_ambience()` e `music_unpaused()`. Sem resposta, usa a tabela `screen_music.tres`. Implementam o protocolo:
+  - `saga_hub` (`SagaMode.page_music`: escolha, hub, música da batida ou do capítulo, percussão a partir do capítulo 7);
+  - `cutscene_screen` (`CutsceneData.music`);
+  - `ending_screen` (parâmetro `music`, que a Saga preenche com o epílogo do caminho);
+  - `side_screen` e `space_screen`.
+- **Ganchos de dados:**
+  - campo `music` em `SideLevelData`, `SideSectionData`, `SagaChapter`, `SagaBeat` e `CutsceneData` (vazio volta ao comportamento anterior);
+  - `DuelSetup.music` vem antes do tema do chefe e da arena em `duel_screen.duel_music`;
+  - por causa da C-12, as missões de Operações e de Naves e as caçadas não ganharam campo: elas usam a tabela `data/audio/mode_music.tres` (`ModeMusicData`), com uma faixa por modo e `overrides` por id;
+  - a Saga usa `data/audio/saga_music.tres` (`SagaMusicData`).
+- **Por modo:**
+  - arenas e chefes apontam para as faixas híbridas sem transposição;
+  - as fases longas do modo de plataformas recebem a faixa própria pelo `tools/side/make_long_levels.py`;
+  - Operações escolhe Infiltração ou Incursão pelo tipo da missão, e o treino de Operações usa a base da Incursão;
+  - Naves usa a faixa do modo, com intensidade pelo casco do jogador e piso nas missões com chefe;
+  - as caçadas sem tema de chefe usam a faixa de Caçada.

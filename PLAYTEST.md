@@ -1470,3 +1470,21 @@ Capturas: `build/inspect/93b/<caminho>_<full|reduced>_<720|1080>/` (início, mei
 | 95.3 | Confirmar e segurar cancelar durante a intro | Confirmar adianta uma prancha; segurar pula a intro e vai para a conversa, uma vez só |
 | 95.4 | Efeitos reduzidos | Pranchas sem movimento de câmera |
 | 95.5 | Fechar o jogo no meio da intro e voltar | A intro recomeça do início |
+
+## 96. Música por modo e fase (AT-97, 03/12/2026)
+
+Escuta com fones e volumes padrão (Música 8, Efeitos 10). Calibração em `tools/audio/music/combat_level.json`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 96.1 | Duelo rápido no Refino, na Mina e no Cume | Cada arena com o próprio tema, sem transposição; golpes, acertos e bloqueios sempre à frente da música; a cada impacto a música recua um instante e volta sem "bombear" |
+| 96.2 | Arcade até um chefe (Sombra Desperta, Soberano, Ancião ou Predestinado) | Tema do chefe; ao despertar, entra a camada de clímax sem cobrir os golpes |
+| 96.3 | Fim do duelo | Vitória ou derrota no volume normal, mais alto que a música da luta |
+| 96.4 | Combate em plataformas: Condutos do Refino, Minas Cruzadas, Telhados Suspensos, Passagem da Forja e Convés | Faixa própria de cada fase; travessia só com a base; encontros e pressão abrem percussão e tensão; inimigos fracos não abrem a música; ambiência da arena contínua |
+| 96.5 | Entrar na seção de chefe de uma fase longa | Golpe de metais e tímpano uma vez e camada de chefe; a vida do chefe abre a música |
+| 96.6 | Terminar e abandonar uma fase | Vinheta de vitória ou derrota com o resumo aberto; ao sair, a música para e o menu volta à faixa de menu |
+| 96.7 | Operações: uma missão de Infiltração e uma de Incursão | Infiltração furtiva → alerta (percussão) → alarme (tensão); Incursão com a faixa própria; o treino com a base da Incursão |
+| 96.8 | Naves: uma missão comum e a do chefe | Faixa de Naves; a música abre conforme o casco cai; na missão do chefe começa mais aberta |
+| 96.9 | Caçadas: uma sem chefe e uma com chefe | Sem chefe, faixa de Caçada; com chefe, o tema dele |
+| 96.10 | Saga: hub nos capítulos 1 e 7, uma escolha, a intro e um final | Tema do hub (com percussão do capítulo 7 em diante); motivo de escolha no briefing da escolha; intro com a música do caminho; epílogo do caminho no final |
+| 96.11 | Pausar no meio de qualquer modo | A música pausa e volta do mesmo ponto |

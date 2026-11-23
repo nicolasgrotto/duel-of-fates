@@ -76,6 +76,24 @@ Os temas dos modos especiais e da Saga mantêm os motivos e retomam o peso de co
 
 Nas misturas de conferência, a menor margem medida de golpes, acertos, bloqueios, escudo, casco, disparos e poderes sobre a música deve ser de pelo menos +3 dB. A medição usa os efeitos originais, em volume fixo e sem recuo da música por evento. A escuta e a decisão do G-4c ficam com o autor. Na AT-97, o recuo breve de 4 a 6 dB por impacto acrescenta margem durante o jogo.
 
+### Integração da AT-97 — nível de combate (03/12/2026)
+
+O G-4c da refação foi aprovado pelo autor em 03/12/2026. A redução fixa por faixa dos ensaios (até 22 dB) não foi para o jogo. Os ensaios usavam eventos roteirizados, mais fracos que os do jogo. A calibração usa um duelo real gravado pela Godot (`tools/audio/music/duel_capture.tscn`, Refino, semente 9501, 39 golpes, acertos, bloqueios e choques). `tools/audio/music/combat_level.py` soma cada faixa em intensidade máxima (base e percussão a 0 dB, tensão e clímax a −3 dB), em cinco pontos do laço. A banda medida vai de 500 Hz a 6 kHz. No ganho nominal (−9,94 dB no bus Music), a pior faixa ficou 8,30 dB abaixo da margem de +3 dB: Convés do modo de plataformas, com clímax. As arenas da AT-95 também precisam de 3 a 6 dB a menos. O resultado fica em `tools/audio/music/combat_level.json`.
+
+- **Nível único de combate:** a música fica 8,5 dB abaixo do nominal enquanto houver luta. A regra vale para duelo, Caçada, Saga e Combate em plataformas, sempre que o `DuelAudio` está na cena. Com isso, todas as faixas medidas ficam acima de +3 dB, mesmo com o clímax aberto. O nível sobe e desce em 0,8 s. Vinhetas de resultado, menus, hub e cenas da Saga ficam no nominal.
+- **Recuo por impacto:** 5 dB, com subida em 20 ms, 120 ms de espera e 350 ms de soltura. Vale para acerto, bloqueio, aparo, choque, quebra de guarda, início de disputa, poder que acerta e disparos que acertam, são bloqueados ou refletidos. Um impacto novo não reinicia o recuo do zero, e o nível segue contínuo.
+- **Clímax:** o quarto stem das faixas de chefe, da Forja de Magma, da Cidadela, da Caçada e das fases longas toca a −3 dB. No duelo, abre com o piso de chefe (despertar ou anúncio do objetivo). No Combate em plataformas, abre só na seção de chefe. Uma faixa nova começa com o clímax fechado.
+- **Combate em plataformas:**
+  - piso de intensidade por seção: travessia 0, encontro 0,625, pressão 0,9 e chefe 1;
+  - acima do piso, a intensidade segue a vida do protagonista e a do chefe, quando ele é o alvo. Inimigos fracos não abrem a música;
+  - a vinheta `side_boss_sting` toca uma vez ao entrar na seção de chefe;
+  - a ambiência da arena continua durante a fase;
+  - vitória e derrota tocam com a árvore pausada pelo overlay;
+  - a música para ao sair.
+- Os valores ficam em `data/audio/music_mix.tres` (`MusicMixData`).
+
+Os níveis nominais continuam os da task 32: Music −8, Ambience −20 e limitador em −1,2 dBFS.
+
 ## Regras
 
 - **Tudo original**: efeitos gravados, desenhados ou sintetizados para o jogo, ou bibliotecas com licença compatível registrada em [ASSETS.md](../ASSETS.md). Nenhum som ou música da franquia, nem imitação reconhecível deles (o zumbido, a ignição e os temas clássicos não podem ser copiados nem "quase copiados").
