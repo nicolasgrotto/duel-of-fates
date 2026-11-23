@@ -1436,3 +1436,13 @@ Folha: `build/inspect/98_sheet/v1_v2.png` (guarda, andar, ataques, defesa e esqu
 | 92.1 | Lince em duelo | Casaco com dobras verticais, sem faixas diagonais; olho escuro no rosto em todas as poses |
 | 92.2 | Ancião em duelo | Manto sem faixas diagonais; barba e cabelo como antes; olho no rosto |
 | 92.3 | Repulsão recebida pelos dois | O quadro `pushed` da EM-119 continua aparecendo |
+
+## 93. Predestinado Eclipse desenhado (AT-99, 30/11/2026)
+
+Folhas: `build/inspect/99_sheet/eclipse.png` (Predestinado, Eclipse antes e depois) e `eyes_zoom.png` (olho brilhante). No `ghost`, a variante foi de 0% para 87% de corpo desenhado.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 93.1 | Seleção ou História com o Predestinado do Eclipse | Corpo desenhado, a mesma pessoa do Predestinado da Aurora, com o acabamento vermelho da variante |
+| 93.2 | Duelo | Olho brilhante em todas as poses; guarda, andar, golpes, defesa e esquiva desenhados |
+| 93.3 | Capítulo 9 da Saga no caminho Aurora | O Predestinado do Eclipse aparece desenhado no Santuário Alagado |
