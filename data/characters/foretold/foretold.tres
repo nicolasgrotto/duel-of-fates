@@ -22,7 +22,7 @@
 [ext_resource type="Resource" path="res://data/techniques/thrust.tres" id="t_thrust"]
 [ext_resource type="Resource" path="res://data/characters/foretold_eclipse/foretold_eclipse.tres" id="13_variant"]
 
-[ext_resource type="Resource" path="res://data/audio/boss_music.tres" id="theme_music"]
+[ext_resource type="Resource" path="res://data/audio/boss_foretold_music.tres" id="theme_music"]
 [ext_resource type="Resource" path="res://data/intros/foretold.tres" id="intro_res"]
 [ext_resource type="Resource" path="res://data/finisher_styles/foretold.tres" id="finisher_style_res"]
 [ext_resource type="Texture2D" path="res://assets/ui/blade/ability_dash.png" id="blade_icon"]

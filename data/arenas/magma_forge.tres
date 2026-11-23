@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ArenaData" format=3]
 
 [ext_resource type="Script" path="res://data/arena_data.gd" id="1_script"]
-[ext_resource type="Resource" path="res://data/audio/arena_music/magma_forge.tres" id="3_music"]
+[ext_resource type="Resource" path="res://data/audio/arena_magma_forge_music.tres" id="3_music"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/magma_forge.wav" id="4_ambience"]
 [ext_resource type="PackedScene" path="res://arenas/magma_forge/magma_forge.tscn" id="2_scene"]
 
