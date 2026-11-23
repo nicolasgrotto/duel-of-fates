@@ -197,9 +197,12 @@ def provisional(layer):
 
 
 def keyed(path):
-    rgb = np.asarray(Image.open(path).convert("RGB"), dtype=np.float32)
-    if rgb.shape[:2] != (CANVAS, CANVAS):
-        raise ValueError(f"{path.name}: canvas {rgb.shape[1]}x{rgb.shape[0]}, expected {CANVAS}x{CANVAS}")
+    image = Image.open(path).convert("RGB")
+    if image.width != image.height:
+        raise ValueError(f"{path.name}: canvas {image.width}x{image.height}, expected a square")
+    if image.size != (CANVAS, CANVAS):
+        image = image.resize((CANVAS, CANVAS), Image.Resampling.NEAREST)
+    rgb = np.asarray(image, dtype=np.float32)
     solid = np.linalg.norm(rgb - MAGENTA, axis=-1) >= CHROMA_TOLERANCE
     return rgb, solid
 

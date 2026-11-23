@@ -1,137 +1,137 @@
 {
   "base": {
-    "inside": 1.0,
-    "iou": 1.0,
-    "sha256": "3db9ce1388c079ad5cf8545311b8b3e3be29413c2765468040079c2a54eab9fa"
+    "inside": 0.9935,
+    "iou": 0.9935,
+    "sha256": "759672081d1dad3914db72a8eef016be497b2b1c5f15537118510e42efa74d82"
   },
   "beard_full": {
     "inside": 1.0,
     "iou": 0.4247,
-    "sha256": "98a87f3941edad733b727d23612075ed1f83ad8317fc000f86b7b9e384c5cfbe"
+    "sha256": "3eeb95d28863007e00b83229e9d7c0658a36695c82ccb34a9a55cdceb65321df"
   },
   "beard_long": {
     "inside": 1.0,
     "iou": 0.5585,
-    "sha256": "2aeff8e04e77ef66d5e3aebf8f62e21fb7ded4c385bbaf1277bc0063ed9340cd"
+    "sha256": "24afd2594ff3b9765643ce0b3517d6e613c1a234d608828cdda5a890306b5e8a"
   },
   "beard_mustache": {
     "inside": 1.0,
-    "iou": 0.0268,
-    "sha256": "ce5864748e447a420557f7a478f00f086a2f9aeac1b419cf1cfd78f5803b5b69"
+    "iou": 0.0234,
+    "sha256": "f816e3b0bde137b32c0afaeabf5de74a4cb61e7cd8d28f3a31363be60034c62f"
   },
   "beard_short": {
     "inside": 1.0,
     "iou": 0.2475,
-    "sha256": "19964a3611ee791f64cbafdc3f8d0033bdc1bf60d29457f8589983c66a6cf3ad"
+    "sha256": "dceb434fe92db0937346e09e08e370582641a023966727ada86ff56817943ee9"
   },
   "hair_bob": {
     "inside": 1.0,
-    "iou": 0.2489,
-    "sha256": "d83273c7cf2be087d93536afcd88c3013c824ac239714b0a67518dfb27f2091f"
+    "iou": 0.2521,
+    "sha256": "c41a907ad9aa2abecc44a8a90d370bf08cea395e46d529cee42ce03a7bd4225d"
   },
   "hair_braid": {
     "inside": 1.0,
-    "iou": 0.1663,
-    "sha256": "90828e7725368fc8fa73dc762b2227254a077479e3d8d97140147668366eedd0"
+    "iou": 0.2029,
+    "sha256": "76594def9f85d171a7cb3e2bd93be3e53c1e2ad8510d5b9216445c67a9844274"
   },
   "hair_bun": {
-    "inside": 1.0,
-    "iou": 0.1388,
-    "sha256": "aac0a840c09e5b204d61156b346ad3dcfbab8dc668937a5da3dc9584b41a9567"
+    "inside": 0.997,
+    "iou": 0.1779,
+    "sha256": "b7600bd44fc890923890b2f9f4a0451ce280b7b501dab172138f41aa35dc66ec"
   },
   "hair_high_ponytail": {
-    "inside": 1.0,
-    "iou": 0.1875,
-    "sha256": "8c9474b8d228314bdc3694f7a7252e5191cfe4a3771bb933376761506ba28fd0"
+    "inside": 0.9957,
+    "iou": 0.2444,
+    "sha256": "87338cfc01f12cf887597f7dc8ba7888e0559b89635761c975a4d136e7d0567a"
   },
   "hair_long": {
     "inside": 1.0,
-    "iou": 0.3739,
-    "sha256": "9c8f30edbb4ce12e4c733bec60b7ed96029ff05fb0bfc07dc24d7c5d138c8893"
+    "iou": 0.3771,
+    "sha256": "0ca1bd802ec63d6f4e3f2d9e75e7069f3ecbac365e6b916782411fba6f113e8d"
   },
   "hair_long_straight": {
     "inside": 1.0,
-    "iou": 0.286,
-    "sha256": "5b583a176fa540b2647eacd5da3aa4aa968bd3a709ffc49db04115a53bea0a55"
+    "iou": 0.2913,
+    "sha256": "4944a4554288911ed5eabc615eaeea6159342e30a61cdda5764ea91c8aaeeb9b"
   },
   "hair_mid_wavy": {
     "inside": 1.0,
-    "iou": 0.2129,
-    "sha256": "d0616b6aad1a75eed195f358fbb0850b6e4b74c42a9202286da8e2ecb2a65ac4"
+    "iou": 0.215,
+    "sha256": "391c207a504f484749f683d23d7f24566d3a16a191d17f9c0748560bcd47123f"
   },
   "hair_ponytail": {
-    "inside": 1.0,
-    "iou": 0.1774,
-    "sha256": "faf96dc4b150ef97e04595f737e6d0ad600585fb591bed5e1ab041008c28b379"
+    "inside": 0.9949,
+    "iou": 0.2069,
+    "sha256": "49f2310f68799d7e62ec6748a0e2df31812a4cd55bf9da2bd37d2b0c339c21ab"
   },
   "hair_short": {
     "inside": 1.0,
-    "iou": 0.1155,
-    "sha256": "61eed997b35cb285b8d0c15a3da6032441b9efa5624de43bcdb7cc48d6d21f47"
+    "iou": 0.152,
+    "sha256": "23bc43ed13b1085956d3ff9d904865295d6f6f8bec9c2add3f604d6cadada2a7"
   },
   "hair_side_bangs": {
-    "inside": 1.0,
-    "iou": 0.1367,
-    "sha256": "6505dc4f4fe836da822cfa65cc68900b3a7110f0518ebbb5f0d436d3a2189969"
+    "inside": 0.9901,
+    "iou": 0.1592,
+    "sha256": "2a9a924152e4de0b6699577c3fc9ea175fa36e536dd36e874e07e97721af5353"
   },
   "hair_wavy": {
     "inside": 1.0,
-    "iou": 0.2998,
-    "sha256": "a3b92ee334f9545ac5084a51cba8300677eb0208c91ea9fd800bbb12fa542a67"
+    "iou": 0.303,
+    "sha256": "9fd312d56de7d965572160459afd98a6971d0a42236a1a5a37ff9b6f9c68de79"
   },
   "outfit_ash": {
     "inside": 1.0,
-    "iou": 0.6232,
-    "sha256": "1a5e5adcd6dc74fa09008c47d5b47aa5dacd7e3d8b784ca430ae6ae610c0077c"
+    "iou": 0.6529,
+    "sha256": "ff28d7e86b336090786990d4445fd6b5f4369efed12feefae5426c0238d6c347"
   },
   "outfit_desert": {
     "inside": 1.0,
-    "iou": 0.6392,
-    "sha256": "10f10bb00a426d30399e13ab0b743c55d3fb859703642badb26fc4a3967e94c6"
+    "iou": 0.6575,
+    "sha256": "1850c33fed99cadd07b329cc3d8cab4b01019396a481327d8498dfec19995247"
   },
   "outfit_duelist": {
     "inside": 1.0,
-    "iou": 0.4127,
-    "sha256": "064db05e4c261d4643fbb4032869fbf77ffdf273aa12797479289c398cbdad9b"
+    "iou": 0.4226,
+    "sha256": "44b71bebdf4dc79553bb66965e3f4b2387b82b40de3ccb8ff1bf90c655dfa118"
   },
   "outfit_layered": {
     "inside": 1.0,
-    "iou": 0.415,
-    "sha256": "a092799734f1648cd10e5fbb3f10396b2ab913e2079acfe9011e32951e03dd78"
+    "iou": 0.4943,
+    "sha256": "4d7c597fa25ba7324e1b54aac50583f60d09de580930cfce6903d1f56468e1f9"
   },
   "outfit_noble": {
     "inside": 1.0,
-    "iou": 0.415,
-    "sha256": "a092799734f1648cd10e5fbb3f10396b2ab913e2079acfe9011e32951e03dd78"
+    "iou": 0.4226,
+    "sha256": "54e64934feafbb73ccae56bb44bb29fefa33f3a2baad302f8a869f8521b1d00e"
   },
   "outfit_pilgrim": {
     "inside": 1.0,
-    "iou": 0.3883,
-    "sha256": "56bff81d5a66d2c0bd2cf49299ed14f611fd37dd645614f5531df6db0cf8e76b"
+    "iou": 0.4226,
+    "sha256": "d2c80504ff90bce0d163412d9ae6ed021c0d5dde7c9d02a4f82a8733d0233f85"
   },
   "outfit_plate": {
     "inside": 1.0,
-    "iou": 0.386,
-    "sha256": "74b9b075ea2b90f948f77b2658460ef08f13d47381f8a91d8b224aba9dd3dd05"
+    "iou": 0.4226,
+    "sha256": "e5f1aeff43aa96c44b77ac969843b3297ebfc9a3f55ad52d691cef9a9ea86284"
   },
   "outfit_scout": {
     "inside": 1.0,
-    "iou": 0.4043,
-    "sha256": "e8db99f49ea11361019cd4bfa389d92919291e90e4df964d069ba5daf6733eb6"
+    "iou": 0.4226,
+    "sha256": "f8d75ed277fe71b121b33d3891e7c01e4ed617b1269b640a64f46d9b74e59443"
   },
   "outfit_sentry": {
     "inside": 1.0,
-    "iou": 0.3883,
-    "sha256": "798f021e9bea3c79a0a75caf6f65d601fcb7710c88491a2b17fee5c9896ceab5"
+    "iou": 0.4226,
+    "sha256": "18e5fc3f033c0a705f5060160f18d077ff929b8a50eadd052de73c8ab6f44dbe"
   },
   "outfit_wanderer": {
     "inside": 1.0,
-    "iou": 0.4066,
-    "sha256": "1a7ff65ec2ee57de11dd16bb337432222174d58cdaadcbf96f337a6cae772bba"
+    "iou": 0.4226,
+    "sha256": "f07b78804b52aa1650fac23aecd5782bfbbcccb6eb3a2a0623aa73080b46e04f"
   },
   "outfit_watcher": {
     "inside": 1.0,
-    "iou": 0.6705,
-    "sha256": "1d9a914e01d215404dc8f3fa43abee7efb7a350bbc1dc85acff2cecb44d3ee11"
+    "iou": 0.7002,
+    "sha256": "08a3f138ca364ffe3b8cc7b7d375ac512a9e3cb57d157da855018ef6ee49abfa"
   }
 }
