@@ -66,7 +66,7 @@ const KNOWN_METAL_BY_SKIN: Dictionary = {
 	"echo": {"origin": "A4", "frames": ["attack_1", "attack_2", "dodge_1", "dodge_2", "hit", "walk_3", "walk_4"]},
 	"heron": {"origin": "A4", "frames": ["attack_2"]},
 	"reaper": {"origin": "A4", "frames": ["defense", "dodge_1", "dodge_2"]},
-	"lynx": {"origin": "A4", "frames": ["attack_1", "attack_2", "hit", "walk_4"]},
+	"lynx": {"origin": "A4", "frames": ["attack_2", "hit", "walk_4"]},
 }
 const DARK_EYE_RED_MAX: int = 13
 const KNOWN_DULL_EYES: Dictionary = {

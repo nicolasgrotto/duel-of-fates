@@ -552,10 +552,12 @@ func test_every_drawn_frame_carries_its_anatomical_anchors() -> void:
 			for point: Vector2 in [frame.neck, frame.eye, frame.shoulder_front, frame.shoulder_back]:
 				assert_true(point != Vector2.ZERO and Rect2(Vector2.ZERO, size).grow(1.0).has_point(point), "%s anchor %s inside the frame" % [label, point])
 			var down: Vector2 = Vector2.DOWN.rotated(frame.key[0])
+			if KNOWN_INVERTED_TORSO_KEY.has(label):
+				down = -down
 			assert_gt((frame.shoulder_front - frame.neck).dot(down), 0.0, "%s front shoulder below the neck along the torso" % label)
 			assert_gt((frame.shoulder_back - frame.neck).dot(down), 0.0, "%s back shoulder below the neck along the torso" % label)
 			if KNOWN_INVERTED_TORSO_KEY.has(label):
-				assert_gt((frame.eye - frame.neck).dot(down), 0.0, "%s keeps the inverted torso key the drawing does not follow" % label)
+				assert_lt((frame.eye - frame.neck).dot(down), 0.0, "%s eye above the neck once the inverted torso key is flipped" % label)
 			else:
 				assert_lt((frame.eye - frame.neck).dot(down), 0.0, "%s eye above the neck along the torso" % label)
 			checked += 1

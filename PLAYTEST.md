@@ -1426,3 +1426,13 @@ Folhas: `build/inspect/57_sheet/c1_before_after.png` (guarda, andar, ataque, def
 | 91.2 | Duelo com esse visual | Guarda, andar, golpes, defesa, esquiva e pulo desenhados; gola e lenço (ou a meia-máscara do Soberano) no lugar |
 | 91.3 | Primeiro e terceiro visuais dos cinco | Iguais a antes |
 | 91.4 | Reações recebidas com o segundo visual | Corpo desenhado nas poses de reserva; sem capuz voltando |
+
+## 92. Casacos v2 do Lince e do Ancião (AT-98, 30/11/2026)
+
+Folha: `build/inspect/98_sheet/v1_v2.png` (guarda, andar, ataques, defesa e esquiva; v1 × v2). Rostos: `build/inspect/98_faces.png`. Cobertura no `ghost` igual (86% e 87%), sem duplicação.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 92.1 | Lince em duelo | Casaco com dobras verticais, sem faixas diagonais; olho escuro no rosto em todas as poses |
+| 92.2 | Ancião em duelo | Manto sem faixas diagonais; barba e cabelo como antes; olho no rosto |
+| 92.3 | Repulsão recebida pelos dois | O quadro `pushed` da EM-119 continua aparecendo |
