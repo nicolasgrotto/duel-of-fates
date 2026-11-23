@@ -12,4 +12,4 @@ base = ExtResource("base")
 percussion = ExtResource("percussion")
 tension = ExtResource("tension")
 pitch = 1.0
-metadata/climax = ExtResource("climax")
+climax = ExtResource("climax")

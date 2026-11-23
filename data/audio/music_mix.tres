@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MusicMixData" format=3]
+
+[ext_resource type="Script" path="res://data/audio/music_mix_data.gd" id="script"]
+[ext_resource type="Resource" path="res://data/audio/side_boss_sting_music.tres" id="boss_sting"]
+
+[resource]
+script = ExtResource("script")
+combat_db = -8.5
+impact_dip_db = 5.0
+impact_attack_seconds = 0.02
+impact_hold_seconds = 0.12
+impact_release_seconds = 0.35
+level_glide_seconds = 0.8
+side_cue_floors = PackedFloat32Array(0, 0.625, 0.9, 1)
+boss_sting = ExtResource("boss_sting")
+result_intensity = 0.65

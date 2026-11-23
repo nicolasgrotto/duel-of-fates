@@ -1,0 +1,327 @@
+{
+  "music_bus_db": -9.94,
+  "margin_db": 3.0,
+  "events": 39,
+  "tracks": {
+    "arena_boss": {
+      "min_db": {
+        "block": 20.79,
+        "clash": 28.17,
+        "hit": 11.18,
+        "swing": 9.05
+      },
+      "headroom_db": 6.05
+    },
+    "arena_crystal_mine": {
+      "min_db": {
+        "block": 8.1,
+        "clash": 24.69,
+        "hit": 0.26,
+        "swing": -0.07
+      },
+      "headroom_db": -3.07
+    },
+    "arena_eclipse_citadel": {
+      "min_db": {
+        "block": 13.11,
+        "clash": 20.9,
+        "hit": 4.16,
+        "swing": 2.03
+      },
+      "headroom_db": -0.97,
+      "climax_min_db": {
+        "block": 13.26,
+        "clash": 20.88,
+        "hit": 3.36,
+        "swing": 1.71
+      },
+      "climax_headroom_db": -1.29
+    },
+    "arena_glass_salt_flats": {
+      "min_db": {
+        "block": 10.71,
+        "clash": 17.75,
+        "hit": 1.7,
+        "swing": 1.15
+      },
+      "headroom_db": -1.85
+    },
+    "arena_industrial": {
+      "min_db": {
+        "block": 20.01,
+        "clash": 27.04,
+        "hit": 11.18,
+        "swing": 9.05
+      },
+      "headroom_db": 6.05
+    },
+    "arena_luminous_forest": {
+      "min_db": {
+        "block": 9.45,
+        "clash": 20.75,
+        "hit": 0.89,
+        "swing": 0.16
+      },
+      "headroom_db": -2.84
+    },
+    "arena_magma_forge": {
+      "min_db": {
+        "block": 13.63,
+        "clash": 33.2,
+        "hit": 5.3,
+        "swing": 5.03
+      },
+      "headroom_db": 2.03,
+      "climax_min_db": {
+        "block": 13.54,
+        "clash": 33.19,
+        "hit": 5.28,
+        "swing": 4.73
+      },
+      "climax_headroom_db": 1.73
+    },
+    "arena_neon_rooftop": {
+      "min_db": {
+        "block": 11.89,
+        "clash": 25.36,
+        "hit": 2.17,
+        "swing": 0.04
+      },
+      "headroom_db": -2.96
+    },
+    "arena_orbital_ring": {
+      "min_db": {
+        "block": 14.31,
+        "clash": 21.03,
+        "hit": 4.22,
+        "swing": 3.85
+      },
+      "headroom_db": 0.85
+    },
+    "arena_refinery": {
+      "min_db": {
+        "block": 6.97,
+        "clash": 20.7,
+        "hit": -1.11,
+        "swing": -1.01
+      },
+      "headroom_db": -4.11
+    },
+    "arena_sacred": {
+      "min_db": {
+        "block": 20.35,
+        "clash": 27.02,
+        "hit": 11.01,
+        "swing": 8.88
+      },
+      "headroom_db": 5.88
+    },
+    "arena_sanctuary": {
+      "min_db": {
+        "block": 9.9,
+        "clash": 16.18,
+        "hit": 0.32,
+        "swing": -0.87
+      },
+      "headroom_db": -3.87
+    },
+    "arena_skyborne_deck": {
+      "min_db": {
+        "block": 8.13,
+        "clash": 16.91,
+        "hit": -0.27,
+        "swing": -2.4
+      },
+      "headroom_db": -5.4
+    },
+    "arena_snowbound_peak": {
+      "min_db": {
+        "block": 7.21,
+        "clash": 15.33,
+        "hit": -0.92,
+        "swing": -3.06
+      },
+      "headroom_db": -6.06
+    },
+    "boss_awakened_shadow": {
+      "min_db": {
+        "block": 7.06,
+        "clash": 21.94,
+        "hit": -0.37,
+        "swing": -1.14
+      },
+      "headroom_db": -4.14,
+      "climax_min_db": {
+        "block": 7.11,
+        "clash": 21.45,
+        "hit": -0.31,
+        "swing": -1.08
+      },
+      "climax_headroom_db": -4.08
+    },
+    "boss_elder": {
+      "min_db": {
+        "block": 10.93,
+        "clash": 21.99,
+        "hit": 2.13,
+        "swing": 0.0
+      },
+      "headroom_db": -3.0,
+      "climax_min_db": {
+        "block": 10.9,
+        "clash": 21.15,
+        "hit": 2.18,
+        "swing": 0.04
+      },
+      "climax_headroom_db": -2.96
+    },
+    "boss_foretold": {
+      "min_db": {
+        "block": 10.01,
+        "clash": 16.23,
+        "hit": -0.6,
+        "swing": -1.32
+      },
+      "headroom_db": -4.32,
+      "climax_min_db": {
+        "block": 9.9,
+        "clash": 15.73,
+        "hit": -0.64,
+        "swing": -1.36
+      },
+      "climax_headroom_db": -4.36
+    },
+    "boss_sovereign": {
+      "min_db": {
+        "block": 12.28,
+        "clash": 18.94,
+        "hit": -0.65,
+        "swing": -0.16
+      },
+      "headroom_db": -3.65,
+      "climax_min_db": {
+        "block": 12.36,
+        "clash": 18.77,
+        "hit": -0.62,
+        "swing": -0.17
+      },
+      "climax_headroom_db": -3.62
+    },
+    "mode_hunt": {
+      "min_db": {
+        "block": 13.87,
+        "clash": 29.9,
+        "hit": 0.56,
+        "swing": -0.16
+      },
+      "headroom_db": -3.16,
+      "climax_min_db": {
+        "block": 13.85,
+        "clash": 29.9,
+        "hit": 0.61,
+        "swing": -0.11
+      },
+      "climax_headroom_db": -3.11
+    },
+    "mode_incursion": {
+      "min_db": {
+        "block": 9.36,
+        "clash": 16.74,
+        "hit": 0.44,
+        "swing": -1.13
+      },
+      "headroom_db": -4.13
+    },
+    "mode_infiltration": {
+      "min_db": {
+        "block": 12.18,
+        "clash": 16.91,
+        "hit": 1.19,
+        "swing": -0.28
+      },
+      "headroom_db": -3.28
+    },
+    "mode_space": {
+      "min_db": {
+        "block": 10.24,
+        "clash": 17.9,
+        "hit": -0.53,
+        "swing": -2.66
+      },
+      "headroom_db": -5.66
+    },
+    "side_crossfire_mine": {
+      "min_db": {
+        "block": 7.45,
+        "clash": 18.94,
+        "hit": -0.75,
+        "swing": 1.24
+      },
+      "headroom_db": -3.75,
+      "climax_min_db": {
+        "block": 7.45,
+        "clash": 18.92,
+        "hit": -0.75,
+        "swing": 1.26
+      },
+      "climax_headroom_db": -3.75
+    },
+    "side_forge_passage": {
+      "min_db": {
+        "block": 5.48,
+        "clash": 17.91,
+        "hit": -1.53,
+        "swing": -2.84
+      },
+      "headroom_db": -5.84,
+      "climax_min_db": {
+        "block": 5.48,
+        "clash": 17.91,
+        "hit": -1.54,
+        "swing": -2.84
+      },
+      "climax_headroom_db": -5.84
+    },
+    "side_refinery_conduits": {
+      "min_db": {
+        "block": 6.01,
+        "clash": 15.79,
+        "hit": -2.5,
+        "swing": -1.97
+      },
+      "headroom_db": -5.5
+    },
+    "side_skyborne_deck": {
+      "min_db": {
+        "block": 8.56,
+        "clash": 31.31,
+        "hit": -3.11,
+        "swing": -5.24
+      },
+      "headroom_db": -8.24,
+      "climax_min_db": {
+        "block": 8.55,
+        "clash": 31.3,
+        "hit": -3.16,
+        "swing": -5.3
+      },
+      "climax_headroom_db": -8.3
+    },
+    "side_suspended_rooftops": {
+      "min_db": {
+        "block": 8.4,
+        "clash": 19.28,
+        "hit": -1.01,
+        "swing": -1.85
+      },
+      "headroom_db": -4.85,
+      "climax_min_db": {
+        "block": 8.42,
+        "clash": 19.29,
+        "hit": -1.01,
+        "swing": -1.84
+      },
+      "climax_headroom_db": -4.84
+    }
+  }
+}

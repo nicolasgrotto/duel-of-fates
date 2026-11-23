@@ -27,6 +27,22 @@ const SOUNDS: Dictionary = {
 	CombatEvent.Type.WOUND: &"wound",
 }
 
+const IMPACTS: Array[CombatEvent.Type] = [
+	CombatEvent.Type.HIT,
+	CombatEvent.Type.BLOCK,
+	CombatEvent.Type.PARRY,
+	CombatEvent.Type.RESPONSE,
+	CombatEvent.Type.CLASH,
+	CombatEvent.Type.GUARD_BREAK,
+	CombatEvent.Type.BLADE_LOCK_STARTED,
+	CombatEvent.Type.BLADE_PRESS_STARTED,
+	CombatEvent.Type.TECHNIQUE_CLASH,
+	CombatEvent.Type.POWER_HIT,
+	CombatEvent.Type.BOLT_HIT,
+	CombatEvent.Type.BOLT_BLOCKED,
+	CombatEvent.Type.BOLT_REFLECTED,
+]
+
 const POWER_DB: float = -3.0
 const BOLT_DB: float = -6.0
 const CHANNEL_DB: float = -8.0
@@ -81,6 +97,10 @@ var sim: MatchSimulation
 var views: Array[FighterView] = []
 var player_index: int = 0
 var intensity_floor: float = 0.0
+var focused: bool = false
+var climax: bool = false
+var climax_follows_floor: bool = true
+var focus_target: int = -1
 
 var _hums: Array[AudioStreamPlayer2D] = []
 var _detuned_hums: Array[AudioStreamPlayer2D] = []
@@ -170,8 +190,14 @@ func resize_fighters(count: int) -> void:
 	_distances.resize(count)
 
 
+func _enter_tree() -> void:
+	AudioDirector.set_combat_music(true)
+
+
 func _exit_tree() -> void:
 	stop()
+	AudioDirector.set_combat_music(false)
+	AudioDirector.set_music_climax(false)
 
 
 func stop() -> void:
@@ -212,6 +238,8 @@ func on_event(event: CombatEvent) -> void:
 		AudioDirector.play(&"power_instinct_evade", at, POWER_DB)
 	elif SOUNDS.has(event.type):
 		AudioDirector.play(SOUNDS[event.type], at, 0.0, randf_range(1.0 - PITCH_JITTER, 1.0 + PITCH_JITTER))
+	if IMPACTS.has(event.type):
+		AudioDirector.dip_music()
 	match event.type:
 		CombatEvent.Type.HIT:
 			AudioDirector.play(&"hit_heavy" if event.heavy else &"hit_light", at, 0.0, randf_range(0.95, 1.05))
@@ -328,10 +356,14 @@ func _process(delta: float) -> void:
 		_update_hum(i, fighter, delta)
 		_update_steps(i, fighter, delta)
 		_update_flow(i, fighter)
-		lowest = minf(lowest, fighter.health_ratio())
+		if not focused or i == player_index or i == focus_target:
+			lowest = minf(lowest, fighter.health_ratio())
 	if BladeLockResolver.is_active(sim):
 		AudioDirector.duck_music(LOCK_DUCK)
 	AudioDirector.set_music_intensity(AudioMusicPolicy.intensity(lowest, intensity_floor))
+	var open: bool = intensity_floor > 0.0 if climax_follows_floor else climax
+	if open != AudioDirector.music_climax():
+		AudioDirector.set_music_climax(open)
 	_update_heartbeat(delta)
 
 

@@ -16,6 +16,7 @@ func _ready() -> void:
 	_test_menu_continuity()
 	await _test_transitions()
 	_test_muffle_and_mix()
+	_test_combat_level()
 	print("Audio tests: %d passed, %d failed" % [_passed, _failed])
 	get_tree().quit(1 if _failed > 0 else 0)
 
@@ -116,3 +117,34 @@ func _test_muffle_and_mix() -> void:
 	_check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Music")) - (-8.0 + linear_to_db(float(previous) / 10.0))) < 0.001, "Nominal mix survives applying Settings")
 	_check(AudioServer.get_bus_effect(AudioServer.get_bus_index(&"Master"), 0) is AudioEffectHardLimiter, "Master protects summed voices")
 	_check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Ambience")) - (-20.0 + linear_to_db(float(Settings.effects_volume) / 10.0))) < 0.001, "Ambience stays behind music at its quieter nominal level")
+
+
+func _test_combat_level() -> void:
+	var mix: MusicMixData = AudioDirector.MIX
+	var refinery: MusicData = load("res://data/audio/arena_refinery_music.tres") as MusicData
+	var forge: MusicData = load("res://data/audio/arena_magma_forge_music.tres") as MusicData
+	var menu: MusicData = load("res://data/audio/menu_music.tres") as MusicData
+	var audio: DuelAudio = DuelAudio.new()
+	add_child(audio)
+	_check(AudioDirector.combat_music(), "A fight holds the combat music level")
+	AudioDirector.play_music(refinery)
+	_check(absf(AudioDirector.music_offset_db() - mix.combat_db) < 0.001, "Combat music starts at the combat level")
+	AudioDirector.dip_music()
+	AudioDirector._process(mix.impact_attack_seconds)
+	_check(absf(AudioDirector.music_offset_db() - (mix.combat_db - mix.impact_dip_db)) < 0.01, "An impact dips the music")
+	AudioDirector._process(mix.impact_hold_seconds + mix.impact_release_seconds)
+	_check(absf(AudioDirector.music_offset_db() - mix.combat_db) < 0.01, "The dip releases")
+	AudioDirector.play_music(forge)
+	_check(AudioDirector._music_stream.stream_count == 4 and not AudioDirector.music_climax(), "A climax stem joins as a silent fourth layer")
+	AudioDirector.set_music_climax(true)
+	AudioDirector._process(AudioDirector.MUSIC_LAYER_FADE)
+	_check(absf(AudioDirector._layer_db[AudioDirector.CLIMAX_LAYER] - AudioDirector.CLIMAX_DB) < 0.01, "The climax opens on request")
+	remove_child(audio)
+	audio.free()
+	_check(not AudioDirector.combat_music() and not AudioDirector.music_climax(), "Leaving the fight restores the level and closes the climax")
+	AudioDirector._process(mix.level_glide_seconds)
+	_check(absf(AudioDirector.music_offset_db()) < 0.01, "The level glides back to nominal")
+	AudioDirector.play_music(menu)
+	_check(AudioDirector._music_stream.stream_count == 3, "Tracks without a climax keep three layers")
+	AudioDirector.stop_music()
+	AudioDirector._process(1.0)
