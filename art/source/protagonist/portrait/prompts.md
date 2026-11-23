@@ -59,3 +59,312 @@ OpenAI image_gen integrado. Referências: art/reference/protagonist/portrait/bus
 ```text
 Precisely edit the SECOND image, a registered square magenta isolated haircut guide. The first gray mannequin is solely an alignment aid. Keep the second image's exact full canvas, margins, silhouette and brown footprint at every edge. This is short natural brown hair on a three-quarter bust: preserve BOTH tapering sideburns reaching ear level and the varied uneven lower hairline steps above the forehead. Shade only inside the given brown shape, using three flat values around #5a3d26, short locks angled toward screen right, tangible irregular hair texture drawn with relatively small square pixels and visible stepped tufts. Make it read as hair, with no continuous dark horizontal band across the forehead. No skin, face, eyes, hat, accessory, shadows, blur, gradients, text, logos, insignia, marks or symbols. Solid pure #FF00FF everywhere outside the template footprint. Output one complete square image.
 ```
+
+
+## Lote G-6b — 30/11/2026
+
+OpenAI ImageGen integrado, uma imagem por pedido.
+
+### g6b/lote_30_11/sources/outfit_watcher_01.png
+
+Descartada (geometry). IoU 0.846045, contenção 98.64%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Close slate hood and dark fabric mask with a blank eye aperture; cape folds. Main #454d58, body #222730, trim #83909e, leather #2c2a2a. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_watcher_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of outfit watcher. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/outfit_pilgrim_01.png
+
+Descartada (exposed shoulders). IoU 0.971119, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Travel-worn layered cape with two plain rounded shoulder pads. Cloak #51483c, body #28231e, trim #a0957e, metal #9aa3ad, leather #3a2c22. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_pilgrim_02.png
+
+Selecionada. IoU 0.989170, contenção 100.00%.
+
+```text
+Texture-only revision of Image 3, the full-canvas costume silhouette. Image 1 is the bust mannequin, image 2 is the permitted envelope. Keep all pixels of the background pure #ff00ff and keep every outer silhouette pixel including the whole shoulder slope exactly as on Image 3. Cloth must cover the entire non-magenta shoulder area of Image 3 up to the neckline. From Image 4 take only the approximate amount of hand-placed texture. Travel-worn layered cape with two plain rounded shoulder pads. Cloak #51483c, body #28231e, trim #a0957e, metal #9aa3ad, leather #3a2c22. Add broad controlled contrasting cloth folds and varied hard shadow clusters with two shades per garment area. No new object, skin, head, symbol, icon, frame or watermark. Preserve position, proportions, openings, magenta key and 64-cell grid registration with absolute precision.
+```
+
+### g6b/lote_30_11/sources/outfit_plate_01.png
+
+Selecionada. IoU 0.989170, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Plain angular steel chest plate and paired slightly articulated pauldrons, shapes integrated into fabric shoulders. Cloak #b9bcc7, body #2a2d33, trim #e4e2dc, metal #9aa3ad, leather #3a3530. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_layered_01.png
+
+Selecionada. IoU 0.867284, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Four overlapping folds of dense brown cape, raised collar at neck, off-axis folded opening. Cloak #2b2119, body #120f0d, trim #4d3c2d, metal #6b6f78; minimal leather #1a1412. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_scout_01.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Olive travel jacket with flat folded scarf, differentiated layers on shoulders. Cloak #3c4630, body #1c2018, trim #8a946a, metal #7a7e86, leather #2a2218. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_noble_01.png
+
+Descartada (exposed shoulders). IoU 0.911922, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. High stiff plain collar and handsome wine-colored cape, narrow muted gold edging. Cloak #4a1c24, body #1c0f12, trim #c8a45a, metal #8a8f96, leather #2a1814. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_noble_02.png
+
+Selecionada. IoU 0.985765, contenção 100.00%.
+
+```text
+Texture-only revision of Image 3, the full-canvas costume silhouette. Image 1 is the bust mannequin, image 2 is the permitted envelope. Keep all pixels of the background pure #ff00ff and keep every outer silhouette pixel including the whole shoulder slope exactly as on Image 3. Cloth must cover the entire non-magenta shoulder area of Image 3 up to the neckline. From Image 4 take only the approximate amount of hand-placed texture. High stiff plain collar and handsome wine-colored cape, narrow muted gold edging. Cloak #4a1c24, body #1c0f12, trim #c8a45a, metal #8a8f96, leather #2a1814. Add broad controlled contrasting cloth folds and varied hard shadow clusters with two shades per garment area. No new object, skin, head, symbol, icon, frame or watermark. Preserve position, proportions, openings, magenta key and 64-cell grid registration with absolute precision.
+```
+
+### g6b/lote_30_11/sources/outfit_ash_01.png
+
+Descartada (geometry). IoU 0.759482, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Ash gray hood framing a generous empty magenta face aperture, large folds on both shoulders, no mask. Cloak #4a4a4e, body #202024, trim #9a9aa0, metal #6a6e74, leather #1c1c20. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_ash_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of outfit ash. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/outfit_duelist_01.png
+
+Descartada (exposed shoulders). IoU 0.938938, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Charcoal close combat jacket with tall soft collar, two sculpted shoulder pads and narrow red seams. Cloak #1c1a1e, body #0e0d10, trim #a83a3a, metal #7a7e86; minimal leather #141012. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_duelist_02.png
+
+Selecionada. IoU 0.985765, contenção 100.00%.
+
+```text
+Texture-only revision of Image 3, the full-canvas costume silhouette. Image 1 is the bust mannequin, image 2 is the permitted envelope. Keep all pixels of the background pure #ff00ff and keep every outer silhouette pixel including the whole shoulder slope exactly as on Image 3. Cloth must cover the entire non-magenta shoulder area of Image 3 up to the neckline. From Image 4 take only the approximate amount of hand-placed texture. Charcoal close combat jacket with tall soft collar, two sculpted shoulder pads and narrow red seams. Cloak #1c1a1e, body #0e0d10, trim #a83a3a, metal #7a7e86; minimal leather #141012. Add broad controlled contrasting cloth folds and varied hard shadow clusters with two shades per garment area. No new object, skin, head, symbol, icon, frame or watermark. Preserve position, proportions, openings, magenta key and 64-cell grid registration with absolute precision.
+```
+
+### g6b/lote_30_11/sources/outfit_desert_01.png
+
+Descartada (geometry). IoU 0.788534, contenção 99.90%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Sand hood with a broad face aperture and a cloth scarf at neck, contrasting pleated shoulders. Cloak #8a7450, body #3a3024, trim #d8c49a, metal #8a8478, leather #4a3a28. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/outfit_desert_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of outfit desert. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/outfit_sentry_01.png
+
+Selecionada. IoU 0.989170, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Deep navy military cape and uninterrupted flat steel chest plate, plain edge strips. Cloak #2c3a52, body #141a26, trim #9ab0cc, metal #a0a8b4, leather #1c2028. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only the costume, omitting all exposed skin and head details. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_mid_wavy_01.png
+
+Descartada (geometry). IoU 0.767386, contenção 98.79%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Medium loose waves to the ears, with short broken locks at the ends. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_mid_wavy_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of hair mid wavy. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/hair_wavy_01.png
+
+Descartada (geometry). IoU 0.682493, contenção 99.47%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Full wavy hair just below the jaw, loose side waves and clustered curls near the tips. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_wavy_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of hair wavy. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/hair_long_01.png
+
+Descartada (geometry). IoU 0.696068, contenção 97.62%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Long softly wavy hair to the shoulders, draped on each side of the blank face aperture. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_long_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of hair long. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/hair_ponytail_01.png
+
+Selecionada. IoU 0.902148, contenção 99.49%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Neat cap with tied short ponytail down the right edge; hair descends through both temples. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_bun_01.png
+
+Selecionada. IoU 0.970501, contenção 99.70%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Neat swept cap and a compact top knot; hair descends through both temples. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_bob_01.png
+
+Descartada (geometry). IoU 0.774067, contenção 98.83%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Chin length rounded bob with defined ends, gentle stagger in the bangs. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_bob_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of hair bob. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/hair_long_straight_01.png
+
+Descartada (geometry). IoU 0.686916, contenção 99.25%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Straight long lengths to the shoulders, sharp stepped tips and parted crown. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_long_straight_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of hair long straight. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/hair_braid_01.png
+
+Descartada (geometry). IoU 0.687243, contenção 100.00%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Neat short crown and a plait visibly interwoven down the right side. Hair descends through both temples. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_braid_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of hair braid. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art.
+```
+
+### g6b/lote_30_11/sources/hair_high_ponytail_01.png
+
+Selecionada. IoU 0.855649, contenção 99.57%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. High knot above the right side of crown, short high tail falling on the right, cap covers both temples. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/hair_side_bangs_01.png
+
+Selecionada. IoU 0.938907, contenção 99.01%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Short silhouette, dramatic asymmetric fringe swept across the left of the forehead while leaving the eyes open; both temples continue down. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only hair, omitting face, skin and clothes; break the forehead edge into irregular tapered strands and keep both temple tips to the ear line. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/beard_short_01.png
+
+Descartada (geometry). IoU 0.166667, contenção 86.54%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Close boxed beard around the lower jaw, show a central negative space for the neutral mouth and distinctive short contour. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only facial hair, omitting face, skin, clothes and head hair. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/beard_short_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of beard short. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art. Keep the beard very low and small, exactly across the jaw in the lower middle of the square with the blank mouth opening the same; all above and below remains magenta.
+```
+
+### g6b/lote_30_11/sources/beard_full_01.png
+
+Descartada (geometry). IoU 0.487500, contenção 86.49%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Full carefully groomed beard, wider than the short beard, connected at the sideburns with negative space for mouth. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only facial hair, omitting face, skin, clothes and head hair. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/beard_full_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of beard full. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art. Keep the beard very low and small, exactly across the jaw in the lower middle of the square with the blank mouth opening the same; all above and below remains magenta.
+```
+
+### g6b/lote_30_11/sources/beard_long_01.png
+
+Descartada (geometry). IoU 0.566327, contenção 91.43%.
+
+```text
+Produce one square original hand-painted pixel-art game portrait overlay on pure solid magenta #FF00FF. Long dense tapered beard with a soft blunt tip, extending to the neck, exact face and mouth opening. The first reference is the exact full canvas bust mannequin for registration only. The second reference is the approved permitted zone. The third image is the exact silhouette and placement guide: paint only where it has non-magenta pixels and preserve the canvas registration, bounding box, and openings precisely. The fourth reference is the approved texture/scale precedent only. Only facial hair, omitting face, skin, clothes and head hair. Main hair #5a3d26. Keep the 64-cell pixel grid, three discrete shade values per material, with crisp chunky hand-placed shapes and no antialiasing. No text, symbols, lettering, logos, insignia, watermark, frames, gradients, light rim or cast shadow.
+```
+
+### g6b/lote_30_11/sources/beard_long_02.png
+
+Selecionada. IoU 1.000000, contenção 100.00%.
+
+```text
+Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of beard long. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art. Keep the beard very low and small, exactly across the jaw in the lower middle of the square with the blank mouth opening the same; all above and below remains magenta.
+```

@@ -1,0 +1,1655 @@
+{
+  "selected": {
+    "base": {
+      "pixels": 1695,
+      "target_pixels": 1684,
+      "inside": 0.99351,
+      "iou": 0.99351,
+      "iou_family": 0.99351,
+      "source": "g6b/sources/base_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5a9547e09c17f1cb2982a6850b99f92fa18a32c347438c466447138ffda81aee",
+      "encoded_sha256": "759672081d1dad3914db72a8eef016be497b2b1c5f15537118510e42efa74d82",
+      "rejection": null
+    },
+    "outfit_wanderer": {
+      "pixels": 1108,
+      "target_pixels": 1108,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.422578,
+      "source": "g6b/sources/outfit_wanderer_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "41b008741bc1752d7b0a936a6e2a1304d330ae86e8b06ffc9fb1e9b0dbc5a5b6",
+      "encoded_sha256": "f07b78804b52aa1650fac23aecd5782bfbbcccb6eb3a2a0623aa73080b46e04f",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_watcher": {
+      "pixels": 1836,
+      "target_pixels": 1836,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.700229,
+      "source": "g6b/lote_30_11/sources/outfit_watcher_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "3f9f0354c711d8537f7d337296fad20d5fefcfaccece9d4b815dd5efb6866e86",
+      "encoded_sha256": "08a3f138ca364ffe3b8cc7b7d375ac512a9e3cb57d157da855018ef6ee49abfa",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_pilgrim": {
+      "pixels": 1108,
+      "target_pixels": 1096,
+      "inside": 1.0,
+      "iou": 0.98917,
+      "iou_family": 0.422578,
+      "source": "g6b/lote_30_11/sources/outfit_pilgrim_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "e8366f7c6add26754faf6cce006095ff96b686c080d5407ce3826eecd0722335",
+      "encoded_sha256": "d2c80504ff90bce0d163412d9ae6ed021c0d5dde7c9d02a4f82a8733d0233f85",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_plate": {
+      "pixels": 1108,
+      "target_pixels": 1096,
+      "inside": 1.0,
+      "iou": 0.98917,
+      "iou_family": 0.422578,
+      "source": "g6b/lote_30_11/sources/outfit_plate_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "bc0ea561ff47ce23c681240f9695e0ea3491ef6284a4b1b111b61810a6d8b42c",
+      "encoded_sha256": "e5f1aeff43aa96c44b77ac969843b3297ebfc9a3f55ad52d691cef9a9ea86284",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_layered": {
+      "pixels": 1296,
+      "target_pixels": 1124,
+      "inside": 1.0,
+      "iou": 0.867284,
+      "iou_family": 0.494279,
+      "source": "g6b/lote_30_11/sources/outfit_layered_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "240a74095858e6ceccc832fc2fa5806e47548035461947a39c072dd0bb458d43",
+      "encoded_sha256": "4d7c597fa25ba7324e1b54aac50583f60d09de580930cfce6903d1f56468e1f9",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_scout": {
+      "pixels": 1108,
+      "target_pixels": 1108,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.422578,
+      "source": "g6b/lote_30_11/sources/outfit_scout_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5b66c4ded72be077d5b613fbfdb9ff2a46421ee91f412c481529c931a975aec5",
+      "encoded_sha256": "f8d75ed277fe71b121b33d3891e7c01e4ed617b1269b640a64f46d9b74e59443",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_noble": {
+      "pixels": 1108,
+      "target_pixels": 1124,
+      "inside": 1.0,
+      "iou": 0.985765,
+      "iou_family": 0.422578,
+      "source": "g6b/lote_30_11/sources/outfit_noble_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "97a82d608e6c953a6a4b3f30e7aa03381729aaf22515453fc79ce4fe6ce9e715",
+      "encoded_sha256": "54e64934feafbb73ccae56bb44bb29fefa33f3a2baad302f8a869f8521b1d00e",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_ash": {
+      "pixels": 1712,
+      "target_pixels": 1712,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.652937,
+      "source": "g6b/lote_30_11/sources/outfit_ash_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "da12c931ed5342cd001eb0d5232aaefa773ffddc0f1d8ac6f2fc4d2020aa6ec8",
+      "encoded_sha256": "ff28d7e86b336090786990d4445fd6b5f4369efed12feefae5426c0238d6c347",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_duelist": {
+      "pixels": 1108,
+      "target_pixels": 1124,
+      "inside": 1.0,
+      "iou": 0.985765,
+      "iou_family": 0.422578,
+      "source": "g6b/lote_30_11/sources/outfit_duelist_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "644c11f239eef1ed31ffc93bca923496fef97e11e033f43fb9370dbda9459ed6",
+      "encoded_sha256": "44b71bebdf4dc79553bb66965e3f4b2387b82b40de3ccb8ff1bf90c655dfa118",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_desert": {
+      "pixels": 1724,
+      "target_pixels": 1724,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.657513,
+      "source": "g6b/lote_30_11/sources/outfit_desert_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "d119b6c23b216444aa4cc557875db79853b17cf57b128cd7ce738dfdd9276344",
+      "encoded_sha256": "1850c33fed99cadd07b329cc3d8cab4b01019396a481327d8498dfec19995247",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "outfit_sentry": {
+      "pixels": 1108,
+      "target_pixels": 1096,
+      "inside": 1.0,
+      "iou": 0.98917,
+      "iou_family": 0.422578,
+      "source": "g6b/lote_30_11/sources/outfit_sentry_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "96cd98ef98de2b023a893da5148ac99c16fa7076cc307c517f1eefa47820c5a8",
+      "encoded_sha256": "18e5fc3f033c0a705f5060160f18d077ff929b8a50eadd052de73c8ab6f44dbe",
+      "exposed_shoulder_pixels": 0,
+      "rejection": null
+    },
+    "hair_short": {
+      "pixels": 287,
+      "target_pixels": 287,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.152013,
+      "source": "g6b/sources/hair_short_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "ccba6ea3ee164c6ca4b84fd37bfb32d03395ab2c3690ee2f7853c9ac4c905750",
+      "encoded_sha256": "23bc43ed13b1085956d3ff9d904865295d6f6f8bec9c2add3f604d6cadada2a7",
+      "temples_last_row": [
+        27,
+        27
+      ],
+      "forehead_last_rows": [
+        19,
+        20,
+        21,
+        20,
+        20,
+        19,
+        19,
+        19,
+        20,
+        19,
+        18,
+        18,
+        19
+      ],
+      "rejection": null
+    },
+    "hair_mid_wavy": {
+      "pixels": 406,
+      "target_pixels": 406,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.215042,
+      "source": "g6b/lote_30_11/sources/hair_mid_wavy_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "da7018a2e33b3c8288505d41bf24522695f6594c4db38306e9df1d071e1adc8e",
+      "encoded_sha256": "391c207a504f484749f683d23d7f24566d3a16a191d17f9c0748560bcd47123f",
+      "temples_last_row": [
+        33,
+        33
+      ],
+      "forehead_last_rows": [
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "rejection": null
+    },
+    "hair_wavy": {
+      "pixels": 572,
+      "target_pixels": 572,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.302966,
+      "source": "g6b/lote_30_11/sources/hair_wavy_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "c57a713a8474726d53d76018a64d99bf53037eb6909a97413a31b6f21f676ac7",
+      "encoded_sha256": "9fd312d56de7d965572160459afd98a6971d0a42236a1a5a37ff9b6f9c68de79",
+      "temples_last_row": [
+        41,
+        41
+      ],
+      "forehead_last_rows": [
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "rejection": null
+    },
+    "hair_long": {
+      "pixels": 712,
+      "target_pixels": 712,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.377119,
+      "source": "g6b/lote_30_11/sources/hair_long_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "6bfc5f7488976f9fb2e93ff4bfa752d592dd22f5f47a2d1ce864d2ce4886b550",
+      "encoded_sha256": "0ca1bd802ec63d6f4e3f2d9e75e7069f3ecbac365e6b916782411fba6f113e8d",
+      "temples_last_row": [
+        55,
+        55
+      ],
+      "forehead_last_rows": [
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "rejection": null
+    },
+    "hair_ponytail": {
+      "pixels": 393,
+      "target_pixels": 404,
+      "inside": 0.994911,
+      "iou": 0.902148,
+      "iou_family": 0.206878,
+      "source": "g6b/lote_30_11/sources/hair_ponytail_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "b79f6133e576083903df44ce2f6a985eff022ef314dbfc1aeafc4a9ca315414e",
+      "encoded_sha256": "49f2310f68799d7e62ec6748a0e2df31812a4cd55bf9da2bd37d2b0c339c21ab",
+      "temples_last_row": [
+        27,
+        37
+      ],
+      "forehead_last_rows": [
+        19,
+        21,
+        22,
+        20,
+        21,
+        20,
+        19,
+        20,
+        20,
+        19,
+        18,
+        19,
+        21
+      ],
+      "rejection": null
+    },
+    "hair_bun": {
+      "pixels": 337,
+      "target_pixels": 331,
+      "inside": 0.997033,
+      "iou": 0.970501,
+      "iou_family": 0.177872,
+      "source": "g6b/lote_30_11/sources/hair_bun_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "f930a44e05b7195fe653a47e8369a737add919614af8ec37540284add358def6",
+      "encoded_sha256": "b7600bd44fc890923890b2f9f4a0451ce280b7b501dab172138f41aa35dc66ec",
+      "temples_last_row": [
+        27,
+        27
+      ],
+      "forehead_last_rows": [
+        20,
+        20,
+        22,
+        21,
+        20,
+        20,
+        19,
+        19,
+        20,
+        19,
+        18,
+        18,
+        20
+      ],
+      "rejection": null
+    },
+    "hair_bob": {
+      "pixels": 476,
+      "target_pixels": 476,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.252119,
+      "source": "g6b/lote_30_11/sources/hair_bob_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "f16efbc3037f5973500d7213ef3fa5f7a65874fefe6cee943b764665a5ad5bc8",
+      "encoded_sha256": "c41a907ad9aa2abecc44a8a90d370bf08cea395e46d529cee42ce03a7bd4225d",
+      "temples_last_row": [
+        35,
+        35
+      ],
+      "forehead_last_rows": [
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "rejection": null
+    },
+    "hair_long_straight": {
+      "pixels": 550,
+      "target_pixels": 550,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.291314,
+      "source": "g6b/lote_30_11/sources/hair_long_straight_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "3aa39e7e70b03c7093f6c4e8f032372b1abe59deaf524698ce37f722273a91f0",
+      "encoded_sha256": "4944a4554288911ed5eabc615eaeea6159342e30a61cdda5764ea91c8aaeeb9b",
+      "temples_last_row": [
+        57,
+        57
+      ],
+      "forehead_last_rows": [
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "rejection": null
+    },
+    "hair_braid": {
+      "pixels": 383,
+      "target_pixels": 383,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.20286,
+      "source": "g6b/lote_30_11/sources/hair_braid_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "a9f9d5c70c69c657051dd2612cdefac5af95bc14e3640ba013272d7cf395f38b",
+      "encoded_sha256": "76594def9f85d171a7cb3e2bd93be3e53c1e2ad8510d5b9216445c67a9844274",
+      "temples_last_row": [
+        27,
+        27
+      ],
+      "forehead_last_rows": [
+        19,
+        20,
+        21,
+        20,
+        20,
+        19,
+        19,
+        19,
+        20,
+        19,
+        18,
+        18,
+        19
+      ],
+      "rejection": null
+    },
+    "hair_high_ponytail": {
+      "pixels": 464,
+      "target_pixels": 423,
+      "inside": 0.99569,
+      "iou": 0.855649,
+      "iou_family": 0.244444,
+      "source": "g6b/lote_30_11/sources/hair_high_ponytail_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "e914fc37570e5e09b94d0a84b33d990b5647c75605fe09e7e3e27ad3e1a6f5e3",
+      "encoded_sha256": "87338cfc01f12cf887597f7dc8ba7888e0559b89635761c975a4d136e7d0567a",
+      "temples_last_row": [
+        28,
+        28
+      ],
+      "forehead_last_rows": [
+        21,
+        22,
+        21,
+        21,
+        20,
+        20,
+        19,
+        21,
+        20,
+        19,
+        18,
+        19,
+        21
+      ],
+      "rejection": null
+    },
+    "hair_side_bangs": {
+      "pixels": 304,
+      "target_pixels": 299,
+      "inside": 0.990132,
+      "iou": 0.938907,
+      "iou_family": 0.159175,
+      "source": "g6b/lote_30_11/sources/hair_side_bangs_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "44d2bc334222754ffa147e1066079b992e9ade45957bddf1f9bf4c3e8fa0325a",
+      "encoded_sha256": "2a9a924152e4de0b6699577c3fc9ea175fa36e536dd36e874e07e97721af5353",
+      "temples_last_row": [
+        28,
+        27
+      ],
+      "forehead_last_rows": [
+        23,
+        22,
+        21,
+        22,
+        21,
+        20,
+        18,
+        20,
+        19,
+        18,
+        17,
+        18,
+        20
+      ],
+      "rejection": null
+    },
+    "beard_short": {
+      "pixels": 148,
+      "target_pixels": 148,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.247492,
+      "source": "g6b/lote_30_11/sources/beard_short_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "289ddeb5b71b11c62ed9c66c41c03a347b10fe39f601757b8796a00bafa7223f",
+      "encoded_sha256": "dceb434fe92db0937346e09e08e370582641a023966727ada86ff56817943ee9",
+      "rejection": null
+    },
+    "beard_full": {
+      "pixels": 254,
+      "target_pixels": 254,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.424749,
+      "source": "g6b/lote_30_11/sources/beard_full_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "af9101aba3cf7de9ec00cdc3506e10351ad4d462a9580e9d845d795e75dbb9fa",
+      "encoded_sha256": "3eeb95d28863007e00b83229e9d7c0658a36695c82ccb34a9a55cdceb65321df",
+      "rejection": null
+    },
+    "beard_long": {
+      "pixels": 334,
+      "target_pixels": 334,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.558528,
+      "source": "g6b/lote_30_11/sources/beard_long_02.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "06cd9340b952e3ea053174e26a4ac5dc1255108aa6011cb98a6c3c37ddab1498",
+      "encoded_sha256": "24afd2594ff3b9765643ce0b3517d6e613c1a234d608828cdda5a890306b5e8a",
+      "rejection": null
+    },
+    "beard_mustache": {
+      "pixels": 14,
+      "target_pixels": 14,
+      "inside": 1.0,
+      "iou": 1.0,
+      "iou_family": 0.023411,
+      "source": "g6b/sources/beard_mustache_01.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_sha256": "621e4686584df40b6daf393f7db0e8e1187be609bb3ccf67ac2c062570eb245b",
+      "encoded_sha256": "f816e3b0bde137b32c0afaeabf5de74a4cb61e7cd8d28f3a31363be60034c62f",
+      "rejection": null
+    }
+  },
+  "attempts": {
+    "base": [
+      {
+        "pixels": 1695,
+        "target_pixels": 1684,
+        "inside": 0.99351,
+        "iou": 0.99351,
+        "iou_family": 0.99351,
+        "source": "g6b/sources/base_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "5a9547e09c17f1cb2982a6850b99f92fa18a32c347438c466447138ffda81aee",
+        "encoded_sha256": "759672081d1dad3914db72a8eef016be497b2b1c5f15537118510e42efa74d82",
+        "rejection": null
+      }
+    ],
+    "outfit_wanderer": [
+      {
+        "pixels": 1108,
+        "target_pixels": 1108,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.422578,
+        "source": "g6b/sources/outfit_wanderer_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "41b008741bc1752d7b0a936a6e2a1304d330ae86e8b06ffc9fb1e9b0dbc5a5b6",
+        "encoded_sha256": "f07b78804b52aa1650fac23aecd5782bfbbcccb6eb3a2a0623aa73080b46e04f",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_watcher": [
+      {
+        "pixels": 2061,
+        "target_pixels": 1836,
+        "inside": 0.986414,
+        "iou": 0.846045,
+        "iou_family": 0.76717,
+        "source": "g6b/lote_30_11/sources/outfit_watcher_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "324d45ce9e4042555ae77487a19240e7c0222f1c6d79e2ae0c91e0da85ccf3c6",
+        "encoded_sha256": "b3a8c7e95c7df26e99ee31ad8c4d6717498688625b73eb72d27585e5dd652002",
+        "exposed_shoulder_pixels": 0,
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 1836,
+        "target_pixels": 1836,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.700229,
+        "source": "g6b/lote_30_11/sources/outfit_watcher_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "3f9f0354c711d8537f7d337296fad20d5fefcfaccece9d4b815dd5efb6866e86",
+        "encoded_sha256": "08a3f138ca364ffe3b8cc7b7d375ac512a9e3cb57d157da855018ef6ee49abfa",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_pilgrim": [
+      {
+        "pixels": 1088,
+        "target_pixels": 1096,
+        "inside": 1.0,
+        "iou": 0.971119,
+        "iou_family": 0.41495,
+        "source": "g6b/lote_30_11/sources/outfit_pilgrim_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "32b734852d8384150f364d83c83a1fa6608cc9dbb44c8e0270d0b2bf840b936c",
+        "encoded_sha256": "d8bf29dd59b028928c9b4ec43469a4f82cb05e919d00c7432c7cb70f1ee9f778",
+        "exposed_shoulder_pixels": 20,
+        "rejection": "exposed shoulders"
+      },
+      {
+        "pixels": 1108,
+        "target_pixels": 1096,
+        "inside": 1.0,
+        "iou": 0.98917,
+        "iou_family": 0.422578,
+        "source": "g6b/lote_30_11/sources/outfit_pilgrim_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "e8366f7c6add26754faf6cce006095ff96b686c080d5407ce3826eecd0722335",
+        "encoded_sha256": "d2c80504ff90bce0d163412d9ae6ed021c0d5dde7c9d02a4f82a8733d0233f85",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_plate": [
+      {
+        "pixels": 1108,
+        "target_pixels": 1096,
+        "inside": 1.0,
+        "iou": 0.98917,
+        "iou_family": 0.422578,
+        "source": "g6b/lote_30_11/sources/outfit_plate_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "bc0ea561ff47ce23c681240f9695e0ea3491ef6284a4b1b111b61810a6d8b42c",
+        "encoded_sha256": "e5f1aeff43aa96c44b77ac969843b3297ebfc9a3f55ad52d691cef9a9ea86284",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_layered": [
+      {
+        "pixels": 1296,
+        "target_pixels": 1124,
+        "inside": 1.0,
+        "iou": 0.867284,
+        "iou_family": 0.494279,
+        "source": "g6b/lote_30_11/sources/outfit_layered_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "240a74095858e6ceccc832fc2fa5806e47548035461947a39c072dd0bb458d43",
+        "encoded_sha256": "4d7c597fa25ba7324e1b54aac50583f60d09de580930cfce6903d1f56468e1f9",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_scout": [
+      {
+        "pixels": 1108,
+        "target_pixels": 1108,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.422578,
+        "source": "g6b/lote_30_11/sources/outfit_scout_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "5b66c4ded72be077d5b613fbfdb9ff2a46421ee91f412c481529c931a975aec5",
+        "encoded_sha256": "f8d75ed277fe71b121b33d3891e7c01e4ed617b1269b640a64f46d9b74e59443",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_noble": [
+      {
+        "pixels": 1025,
+        "target_pixels": 1124,
+        "inside": 1.0,
+        "iou": 0.911922,
+        "iou_family": 0.390923,
+        "source": "g6b/lote_30_11/sources/outfit_noble_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "f743a32ed3af02a4e5626cf0b85c59c4a1511febda081bd0e20398690f3cef11",
+        "encoded_sha256": "89baabf8d9c4f820ddc72c7b63552c1881ddf977e864a8aa38285d80a3a36bff",
+        "exposed_shoulder_pixels": 83,
+        "rejection": "exposed shoulders"
+      },
+      {
+        "pixels": 1108,
+        "target_pixels": 1124,
+        "inside": 1.0,
+        "iou": 0.985765,
+        "iou_family": 0.422578,
+        "source": "g6b/lote_30_11/sources/outfit_noble_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "97a82d608e6c953a6a4b3f30e7aa03381729aaf22515453fc79ce4fe6ce9e715",
+        "encoded_sha256": "54e64934feafbb73ccae56bb44bb29fefa33f3a2baad302f8a869f8521b1d00e",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_ash": [
+      {
+        "pixels": 2092,
+        "target_pixels": 1712,
+        "inside": 1.0,
+        "iou": 0.759482,
+        "iou_family": 0.797864,
+        "source": "g6b/lote_30_11/sources/outfit_ash_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "123a89b231ff0752d0563cb5487649aee6e7c50cd5e8a0756b06a3d032c2b406",
+        "encoded_sha256": "37a6f177155b2dbcc7a9aab2bb958b81c323cc896335e546c87bf344d4ea9830",
+        "exposed_shoulder_pixels": 0,
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 1712,
+        "target_pixels": 1712,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.652937,
+        "source": "g6b/lote_30_11/sources/outfit_ash_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "da12c931ed5342cd001eb0d5232aaefa773ffddc0f1d8ac6f2fc4d2020aa6ec8",
+        "encoded_sha256": "ff28d7e86b336090786990d4445fd6b5f4369efed12feefae5426c0238d6c347",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_duelist": [
+      {
+        "pixels": 1067,
+        "target_pixels": 1124,
+        "inside": 1.0,
+        "iou": 0.938938,
+        "iou_family": 0.406941,
+        "source": "g6b/lote_30_11/sources/outfit_duelist_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "e71dfe01fd60341a17e66e6557ffc5dd80f61b5967981eed33c3a2df0e466e64",
+        "encoded_sha256": "7790c17131ba55a7ff55dec6e837880e5779b54e8ed3912ada1a6e48341fa743",
+        "exposed_shoulder_pixels": 49,
+        "rejection": "exposed shoulders"
+      },
+      {
+        "pixels": 1108,
+        "target_pixels": 1124,
+        "inside": 1.0,
+        "iou": 0.985765,
+        "iou_family": 0.422578,
+        "source": "g6b/lote_30_11/sources/outfit_duelist_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "644c11f239eef1ed31ffc93bca923496fef97e11e033f43fb9370dbda9459ed6",
+        "encoded_sha256": "44b71bebdf4dc79553bb66965e3f4b2387b82b40de3ccb8ff1bf90c655dfa118",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_desert": [
+      {
+        "pixels": 2082,
+        "target_pixels": 1724,
+        "inside": 0.999039,
+        "iou": 0.788534,
+        "iou_family": 0.792683,
+        "source": "g6b/lote_30_11/sources/outfit_desert_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "fcedaf334be2814ad955e8752fd2b263f01f75aaed1033fec32bfa5ebb4f5d3b",
+        "encoded_sha256": "48d48e6c32e90b3a53143bd51b9902c9fb0f40ca0f7ea81fb9e1428e0f62617b",
+        "exposed_shoulder_pixels": 0,
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 1724,
+        "target_pixels": 1724,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.657513,
+        "source": "g6b/lote_30_11/sources/outfit_desert_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "d119b6c23b216444aa4cc557875db79853b17cf57b128cd7ce738dfdd9276344",
+        "encoded_sha256": "1850c33fed99cadd07b329cc3d8cab4b01019396a481327d8498dfec19995247",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "outfit_sentry": [
+      {
+        "pixels": 1108,
+        "target_pixels": 1096,
+        "inside": 1.0,
+        "iou": 0.98917,
+        "iou_family": 0.422578,
+        "source": "g6b/lote_30_11/sources/outfit_sentry_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "96cd98ef98de2b023a893da5148ac99c16fa7076cc307c517f1eefa47820c5a8",
+        "encoded_sha256": "18e5fc3f033c0a705f5060160f18d077ff929b8a50eadd052de73c8ab6f44dbe",
+        "exposed_shoulder_pixels": 0,
+        "rejection": null
+      }
+    ],
+    "hair_short": [
+      {
+        "pixels": 287,
+        "target_pixels": 287,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.152013,
+        "source": "g6b/sources/hair_short_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "ccba6ea3ee164c6ca4b84fd37bfb32d03395ab2c3690ee2f7853c9ac4c905750",
+        "encoded_sha256": "23bc43ed13b1085956d3ff9d904865295d6f6f8bec9c2add3f604d6cadada2a7",
+        "temples_last_row": [
+          27,
+          27
+        ],
+        "forehead_last_rows": [
+          19,
+          20,
+          21,
+          20,
+          20,
+          19,
+          19,
+          19,
+          20,
+          19,
+          18,
+          18,
+          19
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_mid_wavy": [
+      {
+        "pixels": 331,
+        "target_pixels": 406,
+        "inside": 0.987915,
+        "iou": 0.767386,
+        "iou_family": 0.172833,
+        "source": "g6b/lote_30_11/sources/hair_mid_wavy_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "56fa214958674ef22ff3e977c8e03b7969a492bf9b2ddb51a793d8eea864a578",
+        "encoded_sha256": "7607b342378dc14d140348ef49e03f251f506401ff586ae8aa9098d3d44d2238",
+        "temples_last_row": [
+          28,
+          28
+        ],
+        "forehead_last_rows": [
+          19,
+          21,
+          22,
+          20,
+          20,
+          20,
+          19,
+          19,
+          21,
+          20,
+          19,
+          20,
+          19
+        ],
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 406,
+        "target_pixels": 406,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.215042,
+        "source": "g6b/lote_30_11/sources/hair_mid_wavy_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "da7018a2e33b3c8288505d41bf24522695f6594c4db38306e9df1d071e1adc8e",
+        "encoded_sha256": "391c207a504f484749f683d23d7f24566d3a16a191d17f9c0748560bcd47123f",
+        "temples_last_row": [
+          33,
+          33
+        ],
+        "forehead_last_rows": [
+          20,
+          20,
+          21,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_wavy": [
+      {
+        "pixels": 562,
+        "target_pixels": 572,
+        "inside": 0.994662,
+        "iou": 0.682493,
+        "iou_family": 0.295611,
+        "source": "g6b/lote_30_11/sources/hair_wavy_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "0d9bf7a3c0cf1daca6b6f1c72a111c0ec37ab7a9d3d6efb2b0167da4588a7dbe",
+        "encoded_sha256": "9d23096414c61ea180d591ad6667ef6d4495c7abeb2375c24bae0aaf574e42d5",
+        "temples_last_row": [
+          40,
+          40
+        ],
+        "forehead_last_rows": [
+          37,
+          21,
+          23,
+          21,
+          20,
+          19,
+          22,
+          21,
+          20,
+          18,
+          19,
+          37,
+          38
+        ],
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 572,
+        "target_pixels": 572,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.302966,
+        "source": "g6b/lote_30_11/sources/hair_wavy_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "c57a713a8474726d53d76018a64d99bf53037eb6909a97413a31b6f21f676ac7",
+        "encoded_sha256": "9fd312d56de7d965572160459afd98a6971d0a42236a1a5a37ff9b6f9c68de79",
+        "temples_last_row": [
+          41,
+          41
+        ],
+        "forehead_last_rows": [
+          20,
+          20,
+          21,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_long": [
+      {
+        "pixels": 884,
+        "target_pixels": 712,
+        "inside": 0.976244,
+        "iou": 0.696068,
+        "iou_family": 0.452069,
+        "source": "g6b/lote_30_11/sources/hair_long_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "c4b9115843731dd475573343c31dcbf34a7da6c3a60ec00d87aa72a80c6041c6",
+        "encoded_sha256": "6b9c3c29bac8cd4d1500d68af346de8b242f2903585dc01e1de7de57eac2e073",
+        "temples_last_row": [
+          54,
+          54
+        ],
+        "forehead_last_rows": [
+          20,
+          21,
+          23,
+          21,
+          20,
+          20,
+          19,
+          22,
+          21,
+          20,
+          19,
+          19,
+          46
+        ],
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 712,
+        "target_pixels": 712,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.377119,
+        "source": "g6b/lote_30_11/sources/hair_long_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "6bfc5f7488976f9fb2e93ff4bfa752d592dd22f5f47a2d1ce864d2ce4886b550",
+        "encoded_sha256": "0ca1bd802ec63d6f4e3f2d9e75e7069f3ecbac365e6b916782411fba6f113e8d",
+        "temples_last_row": [
+          55,
+          55
+        ],
+        "forehead_last_rows": [
+          20,
+          20,
+          21,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_ponytail": [
+      {
+        "pixels": 393,
+        "target_pixels": 404,
+        "inside": 0.994911,
+        "iou": 0.902148,
+        "iou_family": 0.206878,
+        "source": "g6b/lote_30_11/sources/hair_ponytail_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "b79f6133e576083903df44ce2f6a985eff022ef314dbfc1aeafc4a9ca315414e",
+        "encoded_sha256": "49f2310f68799d7e62ec6748a0e2df31812a4cd55bf9da2bd37d2b0c339c21ab",
+        "temples_last_row": [
+          27,
+          37
+        ],
+        "forehead_last_rows": [
+          19,
+          21,
+          22,
+          20,
+          21,
+          20,
+          19,
+          20,
+          20,
+          19,
+          18,
+          19,
+          21
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_bun": [
+      {
+        "pixels": 337,
+        "target_pixels": 331,
+        "inside": 0.997033,
+        "iou": 0.970501,
+        "iou_family": 0.177872,
+        "source": "g6b/lote_30_11/sources/hair_bun_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "f930a44e05b7195fe653a47e8369a737add919614af8ec37540284add358def6",
+        "encoded_sha256": "b7600bd44fc890923890b2f9f4a0451ce280b7b501dab172138f41aa35dc66ec",
+        "temples_last_row": [
+          27,
+          27
+        ],
+        "forehead_last_rows": [
+          20,
+          20,
+          22,
+          21,
+          20,
+          20,
+          19,
+          19,
+          20,
+          19,
+          18,
+          18,
+          20
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_bob": [
+      {
+        "pixels": 427,
+        "target_pixels": 476,
+        "inside": 0.98829,
+        "iou": 0.774067,
+        "iou_family": 0.222927,
+        "source": "g6b/lote_30_11/sources/hair_bob_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "314520c15f193e022b60401b3689f5364760437c72c40272e1bfdec9e0af63ed",
+        "encoded_sha256": "1dfaf493e09234ded0a107f25cdb0b8ef23406a2c5b3e8015f6160a08525449f",
+        "temples_last_row": [
+          33,
+          33
+        ],
+        "forehead_last_rows": [
+          19,
+          22,
+          23,
+          21,
+          21,
+          22,
+          20,
+          20,
+          22,
+          21,
+          20,
+          20,
+          23
+        ],
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 476,
+        "target_pixels": 476,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.252119,
+        "source": "g6b/lote_30_11/sources/hair_bob_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "f16efbc3037f5973500d7213ef3fa5f7a65874fefe6cee943b764665a5ad5bc8",
+        "encoded_sha256": "c41a907ad9aa2abecc44a8a90d370bf08cea395e46d529cee42ce03a7bd4225d",
+        "temples_last_row": [
+          35,
+          35
+        ],
+        "forehead_last_rows": [
+          20,
+          20,
+          21,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_long_straight": [
+      {
+        "pixels": 533,
+        "target_pixels": 550,
+        "inside": 0.992495,
+        "iou": 0.686916,
+        "iou_family": 0.279598,
+        "source": "g6b/lote_30_11/sources/hair_long_straight_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "e10de7133cc96d7c750dfd3963f6bc06da96c3f27c6569da7a7d614f0d2ce8f7",
+        "encoded_sha256": "4138c4eff33d66b760b79e8f0cff6362b4cfff6c7be9cca12c72c5a9f92f3a49",
+        "temples_last_row": [
+          57,
+          57
+        ],
+        "forehead_last_rows": [
+          22,
+          20,
+          19,
+          21,
+          19,
+          18,
+          18,
+          19,
+          21,
+          20,
+          19,
+          20,
+          22
+        ],
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 550,
+        "target_pixels": 550,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.291314,
+        "source": "g6b/lote_30_11/sources/hair_long_straight_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "3aa39e7e70b03c7093f6c4e8f032372b1abe59deaf524698ce37f722273a91f0",
+        "encoded_sha256": "4944a4554288911ed5eabc615eaeea6159342e30a61cdda5764ea91c8aaeeb9b",
+        "temples_last_row": [
+          57,
+          57
+        ],
+        "forehead_last_rows": [
+          20,
+          20,
+          21,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_braid": [
+      {
+        "pixels": 437,
+        "target_pixels": 383,
+        "inside": 1.0,
+        "iou": 0.687243,
+        "iou_family": 0.231462,
+        "source": "g6b/lote_30_11/sources/hair_braid_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "d3081c36085d02eb6398d604bda288b4bee417a3fe1e67d2490d9b5ad685fd2e",
+        "encoded_sha256": "924f28dcbff8d3eefa80c983a19b4e23e9c3982231bdf255b77ccdf3acfbec2f",
+        "temples_last_row": [
+          27,
+          51
+        ],
+        "forehead_last_rows": [
+          18,
+          19,
+          21,
+          20,
+          19,
+          18,
+          17,
+          21,
+          19,
+          18,
+          18,
+          20,
+          20
+        ],
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 383,
+        "target_pixels": 383,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.20286,
+        "source": "g6b/lote_30_11/sources/hair_braid_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "a9f9d5c70c69c657051dd2612cdefac5af95bc14e3640ba013272d7cf395f38b",
+        "encoded_sha256": "76594def9f85d171a7cb3e2bd93be3e53c1e2ad8510d5b9216445c67a9844274",
+        "temples_last_row": [
+          27,
+          27
+        ],
+        "forehead_last_rows": [
+          19,
+          20,
+          21,
+          20,
+          20,
+          19,
+          19,
+          19,
+          20,
+          19,
+          18,
+          18,
+          19
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_high_ponytail": [
+      {
+        "pixels": 464,
+        "target_pixels": 423,
+        "inside": 0.99569,
+        "iou": 0.855649,
+        "iou_family": 0.244444,
+        "source": "g6b/lote_30_11/sources/hair_high_ponytail_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "e914fc37570e5e09b94d0a84b33d990b5647c75605fe09e7e3e27ad3e1a6f5e3",
+        "encoded_sha256": "87338cfc01f12cf887597f7dc8ba7888e0559b89635761c975a4d136e7d0567a",
+        "temples_last_row": [
+          28,
+          28
+        ],
+        "forehead_last_rows": [
+          21,
+          22,
+          21,
+          21,
+          20,
+          20,
+          19,
+          21,
+          20,
+          19,
+          18,
+          19,
+          21
+        ],
+        "rejection": null
+      }
+    ],
+    "hair_side_bangs": [
+      {
+        "pixels": 304,
+        "target_pixels": 299,
+        "inside": 0.990132,
+        "iou": 0.938907,
+        "iou_family": 0.159175,
+        "source": "g6b/lote_30_11/sources/hair_side_bangs_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "44d2bc334222754ffa147e1066079b992e9ade45957bddf1f9bf4c3e8fa0325a",
+        "encoded_sha256": "2a9a924152e4de0b6699577c3fc9ea175fa36e536dd36e874e07e97721af5353",
+        "temples_last_row": [
+          28,
+          27
+        ],
+        "forehead_last_rows": [
+          23,
+          22,
+          21,
+          22,
+          21,
+          20,
+          18,
+          20,
+          19,
+          18,
+          17,
+          18,
+          20
+        ],
+        "rejection": null
+      }
+    ],
+    "beard_short": [
+      {
+        "pixels": 104,
+        "target_pixels": 148,
+        "inside": 0.865385,
+        "iou": 0.166667,
+        "iou_family": 0.147059,
+        "source": "g6b/lote_30_11/sources/beard_short_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "e2f752143f8ae3dfa42edd2fa3914bb7f0731ec8d18b8106c3fdd1f543a18d5b",
+        "encoded_sha256": "0399c034ca900678aca74214677a8d8101965cb47a3a50cc8bd98668a34ca3bf",
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 148,
+        "target_pixels": 148,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.247492,
+        "source": "g6b/lote_30_11/sources/beard_short_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "289ddeb5b71b11c62ed9c66c41c03a347b10fe39f601757b8796a00bafa7223f",
+        "encoded_sha256": "dceb434fe92db0937346e09e08e370582641a023966727ada86ff56817943ee9",
+        "rejection": null
+      }
+    ],
+    "beard_full": [
+      {
+        "pixels": 222,
+        "target_pixels": 254,
+        "inside": 0.864865,
+        "iou": 0.4875,
+        "iou_family": 0.305732,
+        "source": "g6b/lote_30_11/sources/beard_full_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "41b01522efb6962387ce88f47e7b6fedbbe290ce6e54e3781672c823621a2f19",
+        "encoded_sha256": "7c330d670afa6e2b8dcdb04cef24cad5f95dfc86de2b1fea7018896a62efb06d",
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 254,
+        "target_pixels": 254,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.424749,
+        "source": "g6b/lote_30_11/sources/beard_full_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "af9101aba3cf7de9ec00cdc3506e10351ad4d462a9580e9d845d795e75dbb9fa",
+        "encoded_sha256": "3eeb95d28863007e00b83229e9d7c0658a36695c82ccb34a9a55cdceb65321df",
+        "rejection": null
+      }
+    ],
+    "beard_long": [
+      {
+        "pixels": 280,
+        "target_pixels": 334,
+        "inside": 0.914286,
+        "iou": 0.566327,
+        "iou_family": 0.411576,
+        "source": "g6b/lote_30_11/sources/beard_long_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "e9bd3a9be135c9726e3c13446bfd1a66150a4c442ebab9aeb23da953932bd0d9",
+        "encoded_sha256": "41b54e23ff4f9a250ae57512f0f6e90a9549b8b4115c2c8e431a5f1a7f605197",
+        "rejection": "geometry"
+      },
+      {
+        "pixels": 334,
+        "target_pixels": 334,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.558528,
+        "source": "g6b/lote_30_11/sources/beard_long_02.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "06cd9340b952e3ea053174e26a4ac5dc1255108aa6011cb98a6c3c37ddab1498",
+        "encoded_sha256": "24afd2594ff3b9765643ce0b3517d6e613c1a234d608828cdda5a890306b5e8a",
+        "rejection": null
+      }
+    ],
+    "beard_mustache": [
+      {
+        "pixels": 14,
+        "target_pixels": 14,
+        "inside": 1.0,
+        "iou": 1.0,
+        "iou_family": 0.023411,
+        "source": "g6b/sources/beard_mustache_01.png",
+        "source_size": [
+          1254,
+          1254
+        ],
+        "source_sha256": "621e4686584df40b6daf393f7db0e8e1187be609bb3ccf67ac2c062570eb245b",
+        "encoded_sha256": "f816e3b0bde137b32c0afaeabf5de74a4cb61e7cd8d28f3a31363be60034c62f",
+        "rejection": null
+      }
+    ]
+  }
+}

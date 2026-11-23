@@ -362,3 +362,8 @@ Uma geração curta com guia de têmporas e frente irregular, selecionada. O con
 ## AT-77 — Escala de pixel na intro
 
 As seis fontes foram reaproveitadas, com reconstrução das bordas na grade final. A catraca mede os comprimentos dos degraus em cada camada e a união das paletas.
+
+
+## AT-75 — Lote de 30/11/2026
+
+38 gerações novas, 23 selecionadas e 15 descartadas. As quatro provas aprovadas completam as 27 camadas. IoU mínimo 0.855649 e contenção mínima 99.01%. Todos os trajes cobrem os ombros da base desde a linha 44. A folha de cada grupo mostra a composição em 64 e 110 px. Folhas e `metrics.json` em `art/source/protagonist/portrait/g6b/lote_30_11/review/`. As fontes selecionadas preservam o tamanho original e estão no acervo local. Na Godot com APPDATA isolado passaram 5/5 verificações de `test_protagonist_portrait`. A conferência reproduziu 46 arquivos byte a byte. Recomendo conferir primeiro a implantação nos cabelos amarrados e a leitura das golas e dos ombros em 64 px. A montagem na Saga fica para a AT-94 depois da aprovação do G-6b final.
