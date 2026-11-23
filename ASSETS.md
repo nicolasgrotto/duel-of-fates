@@ -1959,3 +1959,47 @@ A biblioteca aprovada é **VSCO 2 Community Edition 1.1.0**, [fonte oficial fixa
 | `art/source/audio/side_boss_sting_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `68ff3d7f425248a36bf7c9cb04baba4783a2538823254ce79caf99344aa589c3` |
 | `art/source/audio/review_at96/side_boss_sting_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `7b0b5e5c4a07dca37de92bde3d7fdbe8116985388e3aa1575a273f6b6a2f1af5` |
 | `art/source/audio/review_at96/side_boss_sting_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `74a94de15f24866d96f00ac959f29133a158c97ef45dcea88bf0f3a147af50e1` |
+
+
+## AT-96 — Saga
+
+| Arquivo | Origem e ferramenta | Licença e SHA-256 |
+| --- | --- | --- |
+| `data/audio/saga_hub_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `ec9f1b254967c4db4a461f5428dc1bf00c11094a8822705daaf59d0c6614a4c2` |
+| `assets/audio/music/saga_hub_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `4f575805c5dbdb533e226335eb6f604b14fc87574ac96dfc3af8bcea42805b59` |
+| `art/source/audio/saga_hub_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `7eb1df19a2df0d42cbbdcf542c0b2e2b2fc201cda730876da8cfc1361409571b` |
+| `assets/audio/music/saga_hub_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `de09de88b79f3c50e29e2955f8927dae1a3b0dacaedb7702b7fa04e84b89d7e7` |
+| `art/source/audio/saga_hub_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `da8651036a6b5c1fe9a236cb361f5354c09b782082c24cdaa78a0aa32940d797` |
+| `art/source/audio/saga_hub_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `c387842374944a9f08a5fc454baaf5a1f3f2d9bb6a775b67ff057c57f3c38e3c` |
+| `art/source/audio/review_at96/saga_hub_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `16f2a7e965e92f0f4ccd4c2af5a130b630320fc21f3ff198a9c067e8f765690d` |
+| `art/source/audio/review_at96/saga_hub_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `5c4c66100e76f19f73d9ca7f08b7362d5cb573f2001916860bc2b02327413787` |
+| `data/audio/saga_intro_aurora_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `c13da16fda7927dab4afe09ac22a84227d59ac9c4805b7e4b723e7c63c652f08` |
+| `assets/audio/music/saga_intro_aurora_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `d6e3064f0cbff5f8a145f2e71854aa65c66116f72ccf8f36e28340a9fba1655b` |
+| `art/source/audio/saga_intro_aurora_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `81be8c936e9c4f6db8d7befe2198a3f39ca0ad68cc9624e88096742ec4820fa7` |
+| `art/source/audio/saga_intro_aurora_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `58885a1aa4147311269c8d092cb3bb73b1f40ea6a36940bea4973628c990e975` |
+| `art/source/audio/review_at96/saga_intro_aurora_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `c27217f8614383391437850836a5884a732eb95679a347a2ec341109ba30a788` |
+| `art/source/audio/review_at96/saga_intro_aurora_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `cf0c39585af986774b0423e90091826427857dc4f461ff765e06b9be80f9c970` |
+| `data/audio/saga_intro_eclipse_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `39d96f758795aace615b05883a56f5a026e0ca94d020a68e47a03e9327226013` |
+| `assets/audio/music/saga_intro_eclipse_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `9b76acbcbfeab717bfad6be1defdd79b82d35e167fbf114696aa8fd16c683573` |
+| `art/source/audio/saga_intro_eclipse_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `6fbac634e13b09ff8475123e9382097259b4ed545949f5b836d43deb71c834ce` |
+| `art/source/audio/saga_intro_eclipse_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `41fd695abf6a21c4721ef70200c02740c76e3a9bccc0a80da1be3a35f3cecfe3` |
+| `art/source/audio/review_at96/saga_intro_eclipse_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `a720c397efe949aeda246af38898ae82d95dfb8fdad68bfcbb04e0be5cf82e76` |
+| `art/source/audio/review_at96/saga_intro_eclipse_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `cf0c39585af986774b0423e90091826427857dc4f461ff765e06b9be80f9c970` |
+| `data/audio/saga_choice_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `948a1449af478f30ba1b8dffb06adff70687580e4b04c190995eb21572e67cc6` |
+| `assets/audio/music/saga_choice_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `ddeee245ef95b5b32cd6825f88e55590952fbc3f4e80edf9fb2b7823042b0ca7` |
+| `art/source/audio/saga_choice_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `0bb383d9d2610f00f5940e136b43d8566c03af80e7ab4b4e9f3748c298651bf0` |
+| `art/source/audio/saga_choice_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `39d0cdd514276ca1e429ef12552cb791bace1b2592592765cd5da619857f1cdb` |
+| `art/source/audio/review_at96/saga_choice_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `a415819f2a304c48da9ff3f9b8103712a8020c380642497652708dd8593afd26` |
+| `art/source/audio/review_at96/saga_choice_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `5c4c66100e76f19f73d9ca7f08b7362d5cb573f2001916860bc2b02327413787` |
+| `data/audio/saga_epilogue_aurora_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `6e55de5b820a3fd8562fe574c3fe5667da3a0aef9043840abdce582e76257fed` |
+| `assets/audio/music/saga_epilogue_aurora_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `c982cb04f0413de7ed5e9e1a1d30f4985b64d750131dc27515d8ac9334e41851` |
+| `art/source/audio/saga_epilogue_aurora_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `2184678fbe9bb155a42be1aff74e9de029b2034f38423f5b1dcc4f3c4833104f` |
+| `art/source/audio/saga_epilogue_aurora_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `bd29da4d08efcd448396781bf532136b187775e9153f89969ecc6a435a983691` |
+| `art/source/audio/review_at96/saga_epilogue_aurora_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `50bf4d5100a9db56014231db95334c90c2a420c394fae13ff67b4312f7bd36ac` |
+| `art/source/audio/review_at96/saga_epilogue_aurora_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `cf0c39585af986774b0423e90091826427857dc4f461ff765e06b9be80f9c970` |
+| `data/audio/saga_epilogue_eclipse_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `ec56f4d209099c3b32fc94a9cbb1edce0214d1239ef348a5bf194902473c1856` |
+| `assets/audio/music/saga_epilogue_eclipse_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `520a8b669175d242b583e254057a289a58eaf3746cac019864aa3a5197a9c314` |
+| `art/source/audio/saga_epilogue_eclipse_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `2177bb9ba693137cc355976b586ccfa90816def1a8a6932341ac3bb1d5f2b3f0` |
+| `art/source/audio/saga_epilogue_eclipse_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `e829b69f2648adc195855eeee8a223be0d224a7fe071ed09f27393ec1b2a3261` |
+| `art/source/audio/review_at96/saga_epilogue_eclipse_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `73f4c4ed27c2bec1bd94f247b0e6f85e336a1e20d6bc92e15a0e6d3e858d176a` |
+| `art/source/audio/review_at96/saga_epilogue_eclipse_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `cf0c39585af986774b0423e90091826427857dc4f461ff765e06b9be80f9c970` |
