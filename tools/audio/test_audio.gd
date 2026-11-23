@@ -42,7 +42,7 @@ func _test_intensity() -> void:
 
 
 func _test_stems() -> void:
-	var names: PackedStringArray = ["opening", "menu", "select_aurora", "select_eclipse", "arena_industrial", "arena_sacred", "arena_boss", "victory", "defeat", "arcade_final"]
+	var names: PackedStringArray = ["opening", "menu", "arena_refinery", "arena_sanctuary", "boss_elder", "victory", "defeat", "arcade_final"]
 	for name in names:
 		var music: MusicData = load("res://data/audio/%s_music.tres" % name) as MusicData
 		var one_shot: bool = name in ["victory", "defeat"]
@@ -56,8 +56,8 @@ func _test_stems() -> void:
 
 func _test_transitions() -> void:
 	var menu: MusicData = load("res://data/audio/menu_music.tres") as MusicData
-	var aurora: MusicData = load("res://data/audio/select_aurora_music.tres") as MusicData
-	var eclipse: MusicData = load("res://data/audio/select_eclipse_music.tres") as MusicData
+	var aurora: MusicData = load("res://data/audio/arena_refinery_music.tres") as MusicData
+	var eclipse: MusicData = load("res://data/audio/arena_sanctuary_music.tres") as MusicData
 	AudioDirector.play_music(menu)
 	await get_tree().process_frame
 	AudioDirector._process(1.0)

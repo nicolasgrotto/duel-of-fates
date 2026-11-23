@@ -31,6 +31,10 @@ func test_arenas_and_bosses_play_their_own_hybrid_track() -> void:
 		var arena: ArenaData = DuelMode.ARENAS[index]
 		assert_true(arena.music.resource_path.begins_with("res://data/audio/arena_"), "%s plays an arena track" % arena.id)
 		assert_eq(arena.music.pitch, 1.0, "%s is not transposed" % arena.id)
+	for file in DirAccess.get_files_at("res://data/arenas"):
+		if file.ends_with(".tres"):
+			var any_arena: ArenaData = load("res://data/arenas/" + file) as ArenaData
+			assert_true(any_arena.music.resource_path.begins_with("res://data/audio/arena_"), "%s plays an arena track" % file)
 	var themes: Dictionary = {&"awakened_shadow": "boss_awakened_shadow", &"sovereign": "boss_sovereign", &"elder": "boss_elder", &"foretold": "boss_foretold", &"foretold_eclipse": "boss_foretold"}
 	for id: StringName in themes:
 		var theme: MusicData = DuelFixture.character(id).theme

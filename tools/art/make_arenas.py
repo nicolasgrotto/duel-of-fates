@@ -184,8 +184,7 @@ def write_scene(arena_id, spec):
 
 
 def music_path(arena_id):
-    own = f"data/audio/arena_music/{arena_id}.tres"
-    return own if os.path.exists(own) else "data/audio/duel_music.tres"
+    return f"data/audio/arena_{AMBIENCE_FILES.get(arena_id, arena_id)}_music.tres"
 
 
 def ambience_path(arena_id):

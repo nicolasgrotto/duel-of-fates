@@ -3,15 +3,6 @@
   "margin_db": 3.0,
   "events": 39,
   "tracks": {
-    "arena_boss": {
-      "min_db": {
-        "block": 20.79,
-        "clash": 28.17,
-        "hit": 11.18,
-        "swing": 9.05
-      },
-      "headroom_db": 6.05
-    },
     "arena_crystal_mine": {
       "min_db": {
         "block": 8.1,
@@ -45,15 +36,6 @@
         "swing": 1.15
       },
       "headroom_db": -1.85
-    },
-    "arena_industrial": {
-      "min_db": {
-        "block": 20.01,
-        "clash": 27.04,
-        "hit": 11.18,
-        "swing": 9.05
-      },
-      "headroom_db": 6.05
     },
     "arena_luminous_forest": {
       "min_db": {
@@ -106,15 +88,6 @@
         "swing": -1.01
       },
       "headroom_db": -4.11
-    },
-    "arena_sacred": {
-      "min_db": {
-        "block": 20.35,
-        "clash": 27.02,
-        "hit": 11.01,
-        "swing": 8.88
-      },
-      "headroom_db": 5.88
     },
     "arena_sanctuary": {
       "min_db": {

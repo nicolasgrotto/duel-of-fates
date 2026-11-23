@@ -23,7 +23,6 @@ AMBIENCE_RATE = 22050
 AMBIENCE_SECONDS = 10.0
 SFX_REPORT = {}
 SFX_MODE = False
-THEME_RATE = 22050
 VARIANT_SUFFIX = re.compile(r"_[0-9]+$")
 IMPACT_VARIANTS = ["hit_light", "hit_heavy", "block", "block_heavy", "clash"]
 
@@ -239,65 +238,11 @@ def interface_sounds():
     save("sfx/ui_back.wav", partials([660, 440], 0.16, [24, 20]))
 
 
-def music_layer(seconds, notes, voice, rate=MUSIC_RATE):
-    out = np.zeros(int(seconds * rate))
-    for start, length, freq, gain in notes:
-        part = voice(freq, length, rate) * gain
-        begin = int(start * rate)
-        end = min(begin + part.size, out.size)
-        out[begin:end] += part[: end - begin]
-    return out
-
-
 def string_voice(freq, length, rate):
     t = t_axis(length, rate)
     tone = sum(saw(freq * detune, length, rate) for detune in (0.997, 1.0, 1.004)) / 3.0
     swell = np.minimum(t / 1.2, 1.0) * np.minimum((length - t) / 1.2, 1.0)
     return lowpass(tone, 700, rate) * swell
-
-
-def tremolo_voice(freq, length, rate):
-    t = t_axis(length, rate)
-    tone = sum(saw(freq * detune, length, rate) for detune in (0.995, 1.0, 1.006)) / 3.0
-    shimmer = 0.55 + 0.45 * np.sin(2 * math.pi * 8.0 * t)
-    swell = np.minimum(t / 0.8, 1.0) * np.minimum((length - t) / 0.6, 1.0)
-    return lowpass(tone, 2400, rate) * shimmer * swell
-
-
-def drum_voice(freq, length, rate):
-    hit = sweep(freq, freq * 0.45, length, 0.4, rate) * envelope(length, 0.002, 3.5, rate)
-    skin = lowpass(noise(length, rate), 900, rate) * envelope(length, 0.001, 6.0, rate) * 0.4
-    return hit + skin
-
-
-def music():
-    seconds = 16.0
-    beat = 60.0 / 75.0
-    d2, a2, f2, c3, bb1 = 73.42, 110.0, 87.31, 130.81, 58.27
-    harmony = [(d2, a2), (bb1, f2), (c3 / 2, a2 * 0.89), (d2, a2)]
-    base_notes = []
-    for bar, (root, fifth) in enumerate(harmony):
-        start = bar * 4.0
-        base_notes += [(start, 4.4, root, 1.0), (start, 4.4, fifth, 0.6), (start, 4.4, root * 2, 0.35)]
-    base = music_layer(seconds + 0.6, base_notes, string_voice)
-    timpani = music_layer(seconds + 0.6, [(bar * 4.0, 1.2, harmony[bar][0], 0.8) for bar in range(4)], drum_voice)
-    save("music/duel_base.wav", loop_crossfade(base + timpani, 0.6, MUSIC_RATE), MUSIC_RATE, 0.7)
-    pattern = [0.0, 1.5, 2.0, 2.75, 3.0, 3.5]
-    drum_notes = []
-    step = 0.0
-    while step < seconds:
-        for offset in pattern:
-            time = step + offset * beat * 0.5
-            if time < seconds:
-                drum_notes.append((time, 0.4, 62.0 if offset in (0.0, 2.0) else 95.0, 1.0 if offset in (0.0, 2.0) else 0.55))
-        step += 4 * beat * 0.5
-    drums = music_layer(seconds + 0.6, drum_notes, drum_voice)
-    save("music/duel_percussion.wav", loop_crossfade(drums, 0.6, MUSIC_RATE), MUSIC_RATE, 0.7)
-    tension_notes = []
-    for bar, (root, fifth) in enumerate(harmony):
-        tension_notes += [(bar * 4.0, 4.3, root * 4, 0.6), (bar * 4.0, 4.3, fifth * 4 * 1.0, 0.35)]
-    tension = music_layer(seconds + 0.6, tension_notes, tremolo_voice)
-    save("music/duel_tension.wav", loop_crossfade(tension, 0.6, MUSIC_RATE), MUSIC_RATE, 0.55)
 
 
 def ambience():
@@ -380,53 +325,6 @@ def arena_ambiences():
     echo = lambda: np.concatenate([np.zeros(1)] + [bandpass(noise(0.05, rate), 300, 2000, rate) * 0.5 ** k for k in range(6)]) * 0.25
     echoes = scatter(total, random_times(3), lambda: lowpass(np.concatenate([echo(), np.zeros(int(0.4 * rate))]), 1500, rate), rate)
     save_ambience("eclipse_citadel", room + echoes, 0.35)
-
-
-def choir_voice(freq, length, rate):
-    t = t_axis(length, rate)
-    tone = sum(saw(freq * detune, length, rate) for detune in (0.996, 1.0, 1.005)) / 3.0
-    vowel = bandpass(tone, 500, 1200, rate) * 1.6 + lowpass(tone, 400, rate) * 0.4
-    swell = np.minimum(t / 1.5, 1.0) * np.minimum((length - t) / 1.2, 1.0)
-    return vowel * swell
-
-
-def bell_note(freq, length, rate):
-    return bell_voice(rate, freq, length)
-
-
-def theme(name, harmony, bpm, pad_voice, accent_voice, accents, hits, rate=THEME_RATE):
-    seconds = 16.0
-    beat = 60.0 / bpm
-    pad = []
-    for bar, (root, fifth) in enumerate(harmony):
-        start = bar * 4.0
-        pad += [(start, 4.4, root, 1.0), (start, 4.4, fifth, 0.6), (start, 4.4, root * 2, 0.3)]
-    base = music_layer(seconds + 0.6, pad, pad_voice, rate)
-    base += music_layer(seconds + 0.6, [(time, 2.5, freq, 0.35) for time, freq in accents], accent_voice, rate)
-    save("music/%s_base.wav" % name, loop_crossfade(base, 0.6, rate), rate, 0.7)
-    drum_notes = []
-    step = 0.0
-    while step < seconds:
-        for offset, freq, gain in hits:
-            time = step + offset * beat
-            if time < seconds:
-                drum_notes.append((time, 0.5, freq, gain))
-        step += 4 * beat
-    drums = music_layer(seconds + 0.6, drum_notes, drum_voice, rate)
-    save("music/%s_percussion.wav" % name, loop_crossfade(drums, 0.6, rate), rate, 0.7)
-    tension = music_layer(seconds + 0.6, [(bar * 4.0, 4.3, root * 4, 0.6) for bar, (root, _fifth) in enumerate(harmony)] + [(bar * 4.0 + 2.0, 2.2, fifth * 4, 0.3) for bar, (_root, fifth) in enumerate(harmony)], tremolo_voice, rate)
-    save("music/%s_tension.wav" % name, loop_crossfade(tension, 0.6, rate), rate, 0.55)
-
-
-def themes():
-    e2, c2, d2, g2 = 82.41, 65.41, 73.42, 98.0
-    theme("sacred", [(e2, e2 * 1.5), (c2, c2 * 1.5), (d2, d2 * 1.5), (e2, e2 * 1.5)], 64.0, string_voice, bell_note,
-        [(0.0, 659.3), (2.0, 587.3), (4.0, 523.3), (8.0, 587.3), (10.0, 659.3), (12.0, 493.9)],
-        [(0.0, 55.0, 0.9), (2.0, 70.0, 0.5)])
-    c2b, ab1, f2, g1 = 65.41, 51.91, 87.31, 49.0
-    theme("boss", [(c2b, c2b * 1.5), (ab1, ab1 * 1.5), (f2, f2 * 1.5), (g1 * 2, g1 * 3)], 66.0, choir_voice, string_voice,
-        [(0.0, 261.6), (4.0, 207.7), (8.0, 174.6), (12.0, 196.0)],
-        [(0.0, 48.0, 1.0), (1.0, 62.0, 0.6), (1.5, 62.0, 0.5), (2.0, 48.0, 1.0), (3.0, 75.0, 0.7), (3.5, 75.0, 0.6)])
 
 
 def power_sounds():

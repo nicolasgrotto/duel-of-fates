@@ -474,7 +474,7 @@ Pular é entrada determinística: `Intent.skip_intro` ocupa o bit 18 no empacota
 
 ### Áudio (fase 3)
 
-- `tools/audio/synth_audio.py` sintetiza todos os sons, a música e a ambiência (WAV em `assets/audio/`). Loops (zumbido, atrito da disputa, música, ambiência) são importados com `loop_mode` Forward.
+- `tools/audio/synth_audio.py` sintetiza os efeitos e a ambiência (WAV em `assets/audio/`); a música vem de `tools/audio/music/render.py`. Os temas sintetizados antigos (duelo, sagrado, chefe) e as faixas transpostas por arena saíram do projeto em 03/12/2026, com o OK do autor. Loops (zumbido, atrito da disputa, ambiência) são importados com `loop_mode` Forward.
 - Barramentos em `default_bus_layout.tres`: Music, Effects, Blades, Interface, Ambience. Music, Effects e Ambience têm um passa-baixas desligado que o `AudioDirector` liga para abafar o mundo (parry perfeito, K.O.); Blades nunca é abafado.
 - `AudioDirector` (autoload): pool de `AudioStreamPlayer2D` (estéreo pela posição na tela), sons de interface, música em camadas sincronizadas (`AudioStreamSynchronized`: base, percussão e tensão, abrindo conforme a vida mais baixa), ambiência da arena, abafar e abaixar a música.
 - `DuelAudio` (apresentação): reage aos eventos de combate, mantém o zumbido de cada lâmina (tom por `WeaponData.hum_pitch`, mais alto e agudo no active), o atrito contínuo da disputa, passos e a batida de vida baixa do jogador.
@@ -925,3 +925,4 @@ O nível nominal de Ambience é −20 dB, aplicado pelo `AudioDirector` e pelo l
   - Operações escolhe Infiltração ou Incursão pelo tipo da missão, e o treino de Operações usa a base da Incursão;
   - Naves usa a faixa do modo, com intensidade pelo casco do jogador e piso nas missões com chefe;
   - as caçadas sem tema de chefe usam a faixa de Caçada.
+- **Limpeza (03/12/2026, OK do autor):** saíram os temas sintetizados antigos (WAV `duel_*`, `boss_*` e `sacred_*`, e as funções `music()` e `themes()` do `synth_audio.py`, que não eram mais chamadas), as faixas `arena_industrial`, `arena_sacred`, `arena_boss` e `select_aurora`/`select_eclipse` e as `MusicData` transpostas de `data/audio/arena_music/`. A plataforma de treino toca a faixa do Refino. `test_arena_audio` exige faixa de arena em todo `data/arenas/*.tres`.
