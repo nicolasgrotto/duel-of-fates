@@ -9,6 +9,7 @@ extends Resource
 @export var caption_key: String
 @export var speaker: StringName
 @export var sound: StringName
+@export var title: bool = false
 
 
 func depth(index: int) -> float:

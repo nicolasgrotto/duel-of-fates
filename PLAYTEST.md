@@ -1458,3 +1458,15 @@ Capturas: `build/inspect/94/full_720` e `full_1080` (hub da Saga com 8 aparênci
 | 94.3 | Criação (Saga e História), passos de traje, cabelo, barba, cor do cabelo e pele | O retrato muda com a opção em foco, junto com a prévia viva |
 | 94.4 | Traje com capuz | O capuz esconde o cabelo; com máscara, a barba some |
 | 94.5 | Efeitos reduzidos ligados | O retrato fica parado (sem respiração nem brilho) |
+
+## 95. Intro da Saga por caminho (AT-93, 30/11/2026)
+
+Capturas: `build/inspect/93b/<caminho>_<full|reduced>_<720|1080>/` (início, meio e fim de cada prancha); letreiros em `build/inspect/93b/title_cards.png`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 95.1 | Nova Saga → criação → atributos → sair | A intro do caminho escolhido começa sozinha |
+| 95.2 | Assistir a intro inteira | Seis pranchas com paralaxe e câmera suave, legenda de cada uma; a última é o letreiro "Saga · Caminho da Aurora" (ou do Eclipse), grande no centro; ao fim, abre a primeira conversa do capítulo 1 |
+| 95.3 | Confirmar e segurar cancelar durante a intro | Confirmar adianta uma prancha; segurar pula a intro e vai para a conversa, uma vez só |
+| 95.4 | Efeitos reduzidos | Pranchas sem movimento de câmera |
+| 95.5 | Fechar o jogo no meio da intro e voltar | A intro recomeça do início |

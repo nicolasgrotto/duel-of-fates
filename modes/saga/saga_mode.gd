@@ -68,10 +68,18 @@ func _profile_created(profile: StoryCampaign) -> void:
 	_replace = false
 	if destination.open_profile(profile) == OK:
 		progress = destination
-		edit(&"story_attributes")
+		navigate.call(&"story_attributes", {"profile": progress.profile, "persist": progress.save, "back": _after_creation})
 	else:
 		progress.error = destination.error
 		show_hub()
+
+
+func _after_creation() -> void:
+	var beat: SagaBeat = progress.beat()
+	if beat != null and beat.kind == SagaBeat.Kind.CUTSCENE and beat.payload is CutsceneData:
+		launch()
+	else:
+		open(Page.EQUIPMENT, &"story_attributes")
 
 
 func equipment() -> void:

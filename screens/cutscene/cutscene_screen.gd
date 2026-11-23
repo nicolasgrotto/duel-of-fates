@@ -6,6 +6,7 @@ const GRID_HEIGHT: float = 360.0
 const BAR_HEIGHT: float = 150.0
 const CAPTION_MARGIN: float = 40.0
 const CHARACTER_PATH: String = "res://data/characters/%s/%s.tres"
+const TITLE_FADE_IN: float = 3.0
 
 var player: CutscenePlayer = CutscenePlayer.new()
 var _flow: Variant
@@ -17,6 +18,7 @@ var _top: ColorRect
 var _bottom: ColorRect
 var _speaker: Label
 var _caption: Label
+var _title: Label
 var _hint: Label
 var _shown: int = -1
 
@@ -74,6 +76,10 @@ func _build() -> void:
 	overlay.add_child(text)
 	_speaker = _label(&"SubtitleLabel", text)
 	_caption = _label(&"InfoLabel", text)
+	_title = _label(&"ScreenTitleLabel", overlay)
+	_title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_hint = _label(&"HintLabel", overlay)
 	_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_hint.offset_left = -900.0
@@ -114,7 +120,8 @@ func _show_panel() -> void:
 		_stage.viewport.add_child(sprite)
 		_sprites.append(sprite)
 	_speaker.text = _speaker_name(panel.speaker)
-	_caption.text = tr(panel.caption_key)
+	_caption.text = "" if panel.title else tr(panel.caption_key)
+	_title.text = tr(panel.caption_key) if panel.title else ""
 	if panel.sound != &"":
 		AudioDirector.play_ui(panel.sound)
 
@@ -137,6 +144,7 @@ func _process(delta: float) -> void:
 	for layer in _sprites.size():
 		_sprites[layer].position = player.layer_offset(layer)
 	_shade.modulate.a = 1.0 - player.opacity()
+	_title.modulate.a = clampf(player.progress() * TITLE_FADE_IN, 0.0, 1.0) * player.opacity()
 	var bar: float = BAR_HEIGHT * player.letterbox()
 	_top.offset_bottom = bar
 	_bottom.offset_top = -bar
