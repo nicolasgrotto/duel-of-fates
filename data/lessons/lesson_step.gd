@@ -10,3 +10,4 @@ enum Goal {
 @export var goal: Goal = Goal.WALK
 @export var count: int = 1
 @export var dummy: DummyController.Behavior = DummyController.Behavior.STAND
+@export var dummy_keeps_room: bool = false

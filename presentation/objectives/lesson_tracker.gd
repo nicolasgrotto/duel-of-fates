@@ -123,6 +123,7 @@ func _advance() -> void:
 			_closing_ticks = Ticks.from_seconds(config.lesson_close_seconds)
 			if dummy != null:
 				dummy.set_behavior(DummyController.Behavior.STAND)
+				dummy.keeps_room = false
 			return
 		_enter_step()
 
@@ -149,3 +150,4 @@ func _enter_step() -> void:
 	_walked = 0.0
 	if step() != null and dummy != null:
 		dummy.set_behavior(step().dummy)
+		dummy.keeps_room = step().dummy_keeps_room

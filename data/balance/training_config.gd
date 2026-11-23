@@ -13,6 +13,7 @@ extends Resource
 @export var ability_answer_window: float = 0.6
 @export var dummy_shot: MoveData
 @export var dummy_shot_interval: float = 1.2
+@export var dummy_room_margin: float = 60.0
 
 @export_group("Power gallery")
 @export var gallery_pause: float = 1.0

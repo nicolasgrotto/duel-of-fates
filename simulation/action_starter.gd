@@ -306,7 +306,7 @@ static func _spin_dodge_travel(sim: MatchSimulation, fighter: FighterState, inte
 	var opponent: FighterState = sim.opponent_of(fighter)
 	if not opponent.is_alive() or CombatGeometry.gap(config, fighter, opponent) > config.spin_dodge_range:
 		return 0.0
-	var landing: float = opponent.x + fighter.facing * (config.body_width + config.spin_dodge_clearance)
+	var landing: float = opponent.x + fighter.facing * (config.spacing() + config.spin_dodge_clearance)
 	if absf(landing) > config.half_width() - config.body_width * 0.5:
 		return 0.0
 	return absf(landing - fighter.x)

@@ -367,7 +367,7 @@ hold = 64
 script = ExtResource("6_fjdkt")
 at = 985
 move = 1
-hold = 20
+hold = 30
 
 [sub_resource type="Resource" id="Resource_qa3co"]
 script = ExtResource("6_fjdkt")

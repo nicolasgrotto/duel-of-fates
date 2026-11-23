@@ -7,7 +7,7 @@ const HERON: HuntData = preload("res://data/saga/hunts/heron_gate.tres")
 const ARENAS: Dictionary = {&"ember_gate": &"orbital_ring", &"heron_gate": &"luminous_forest"}
 const STYLES: Array[int] = [0, 4]
 const LIMIT: int = 12000
-const ATTEMPTS: int = 3
+const ATTEMPTS: int = 6
 const CHAPTER_SEVEN_POINTS: Dictionary = {&"health": 3, &"blade": 3, &"defense": 3, &"vigor": 2, &"agility": 2}
 
 

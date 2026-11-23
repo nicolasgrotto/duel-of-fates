@@ -1400,3 +1400,18 @@ Folhas: `build/inspect/119_frames/sheet.png` (manequim, quadro novo e guarda dos
 | 89.5 | Quebra de guarda do Espelho e do Haste | Guarda aberta, braços para cima e para fora, joelhos cedendo; categoria `broken` |
 | 89.6 | Em todos | Nenhum corpo duplicado; capuz e máscara sempre visíveis; a pose volta à guarda sem estalo quando o lutador recupera o controle |
 | 89.7 | Personagens sem quadro novo na mesma reação | Igual a antes (a categoria anterior é a reserva) |
+
+## 90. Dois jogadores no teclado numérico e espaço entre os lutadores (30/11/2026)
+
+Pedidos do autor depois da feira. Medida (IA contra IA, 1.200 ticks, capturas `build/inspect/spacing_live/` contra `build/inspect/119_after_b*/`): tempo com os centros a menos de 70 u caiu de 11–26% para 1–4%, e a menos de 50 u de 3–17% para 0–0,4%.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 90.1 | Duelo de 2 jogadores, J2 | Setas andam, pulam e evadem; `Num 1` rápido, `Num 2` forte, `Num 3` guarda, `Num 4` poder, `Num 5` habilidade, `Num 0` (ou `Shift` direito) esquiva, `Num -` pausa |
+| 90.2 | Duelo de 2 jogadores, J1 | WASD, `F G H`, `T`, `R`, `Shift` esquerdo, como antes; nenhuma tecla do J1 mexe no J2 |
+| 90.3 | Pausa e lista de golpes durante o duelo de 2 jogadores | As teclas do J2 aparecem como "Num 1", "Num -" etc. |
+| 90.4 | Andar contra o adversário | O lutador para a uma pequena distância, sem encostar o corpo; a distância se mantém sem tranco quando os dois andam um contra o outro |
+| 90.5 | Golpes de perto (rápido, forte, empurrão) | Todos continuam alcançando o adversário parado na distância mínima |
+| 90.6 | Frente + esquiva perto do adversário (giro) | O lutador gira por ele e pousa do outro lado já na distância mínima, sem ser empurrado depois |
+| 90.7 | Pulo perto do adversário | No ar os corpos podem chegar mais perto; ao pousar, o afastamento é suave |
+| 90.8 | Lição guiada da esquiva, passo do giro | Se o boneco estiver encurralado, ele gira por cima do jogador e sai do canto antes de começar os golpes fortes |

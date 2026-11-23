@@ -9,6 +9,8 @@ extends Resource
 @export var arena_width: float = 1200.0
 @export var body_width: float = 46.0
 @export var body_height: float = 150.0
+@export var min_gap: float = 24.0
+@export var spacing_push_speed: float = 600.0
 @export var round_start_distance: float = 440.0
 
 @export_group("Attributes")
@@ -118,6 +120,10 @@ extends Resource
 
 func attribute_multiplier(rating: int) -> float:
 	return 1.0 + float(rating - attribute_neutral) * attribute_step
+
+
+func spacing() -> float:
+	return body_width + min_gap
 
 
 func half_width() -> float:

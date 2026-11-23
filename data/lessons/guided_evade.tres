@@ -30,6 +30,7 @@ text_key = "GUIDE_EVADE_SPIN"
 goal = 17
 count = 2
 dummy = 4
+dummy_keeps_room = true
 
 [resource]
 script = ExtResource("1_lesson")

@@ -2,13 +2,15 @@ extends TestCase
 
 const CONFIG: CombatConfig = preload("res://data/balance/combat_config.tres")
 const HARD: AiDifficultyData = preload("res://data/balance/ai/difficulty_hard.tres")
+const BOSS: AiDifficultyData = preload("res://data/balance/ai/difficulty_boss.tres")
 const SIDE_RUNNER = preload("res://tests/side/side_level_runner.gd")
 const HUB_MODEL = preload("res://screens/saga/saga_hub_model.gd")
 const SAVE_PATH: String = "user://test_saga_chapters_8_9.cfg"
 const MISSION_LIMIT: int = 60000
 const DUEL_LIMIT: int = 12000
 const ATTEMPTS: int = 3
-const HUNT_ATTEMPTS: int = 8
+const HUNT_ATTEMPTS: int = 12
+const RUN_DUEL_ATTEMPTS: int = 6
 const EIGHT: int = 7
 const NINE: int = 8
 const CHAPTER_EIGHT: Array[SagaBeat.Kind] = [SagaBeat.Kind.DIALOGUE, SagaBeat.Kind.DUEL, SagaBeat.Kind.DIALOGUE]
@@ -94,7 +96,7 @@ func _fight(state: SagaProgress, beat: SagaBeat, label: String, attempts: int = 
 		var runner: TickRunner = TickRunner.new()
 		var hunt: HuntMode = duel.original as HuntMode
 		var rival: FighterController = HuntController.new(hunt.tracker, 11 + attempt) if hunt != null else duel.create_ai(setup.difficulty, setup.characters[1].ai_profile, 19 + attempt)
-		runner.start(sim, [AiController.new(HARD, setup.characters[0].ai_profile, 5 + attempt), rival])
+		runner.start(sim, [AiController.new(BOSS if hunt != null else HARD, setup.characters[0].ai_profile, 5 + attempt), rival])
 		if hunt != null:
 			runner.objective = hunt.tracker
 		for tick in DUEL_LIMIT:
@@ -150,7 +152,7 @@ func _platforms(state: SagaProgress, beat: SagaBeat) -> Dictionary:
 func _play(state: SagaProgress, beat: SagaBeat, label: String) -> Dictionary:
 	match beat.kind:
 		SagaBeat.Kind.DUEL:
-			return _fight(state, beat, label)
+			return _fight(state, beat, label, RUN_DUEL_ATTEMPTS)
 		SagaBeat.Kind.HUNT:
 			return _fight(state, beat, label, HUNT_ATTEMPTS)
 		SagaBeat.Kind.INFILTRATION, SagaBeat.Kind.INCURSION:

@@ -16,9 +16,9 @@ const PARRY_LEAD_TICKS: int = 2
 const EVADE_LEAD_TICKS: int = 3
 const STANCE_LEAD_TICKS: int = 8
 const GAP_TOLERANCE: float = 10.0
-const CLOSE_GAP: float = 20.0
-const LOCK_GAP: float = 30.0
-const STRIKE_GAP: float = 40.0
+const CLOSE_GAP: float = 34.0
+const LOCK_GAP: float = 40.0
+const STRIKE_GAP: float = 44.0
 const DEFENSE_GAP: float = 60.0
 
 
@@ -90,7 +90,7 @@ func _drive(fixture: DuelFixture, tracker: LessonTracker) -> void:
 		LessonStep.Goal.DISENGAGE:
 			if BladeLockResolver.can_disengage(sim):
 				intent.press(Intent.Command.HEAVY)
-			elif not BladeLockResolver.is_active(sim) and _close_in(sim, intent, LOCK_GAP) and _both_free(sim):
+			elif not BladeLockResolver.is_active(sim) and _close_in(sim, intent, LOCK_GAP) and _both_free(sim) and sim.lock_cooldown_ticks == 0:
 				intent.press(Intent.Command.HEAVY)
 		LessonStep.Goal.ABILITY:
 			if me.is_free():

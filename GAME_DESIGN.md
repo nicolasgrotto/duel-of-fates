@@ -57,6 +57,7 @@ O jogo conhece **ações**, nunca teclas. Limite de **6 botões de combate** (r�
 - **Dash aéreo**: a esquiva no ar vira um dash curto horizontal, uma vez por salto, custa 18 de Vigor (Vespa 8), segue a direção (sem direção, para a frente), dá uma pequena elevação e atravessa o corpo do oponente. Sem invulnerabilidade.
 - **Pulo na parede** (traço da Garça e do Ancião): encostado na parede no ar, pular lança para o outro lado. Um por vez; precisa tocar o chão ou a outra parede para repetir.
 - Corpos não se atravessam: ao encostar, se empurram. Ninguém sai dos limites da arena.
+- **Espaço entre os lutadores** (pedido do autor depois da feira de 28/11/2026): com os dois no chão, os centros não ficam a menos de 70 u (corpo de 46 u + 24 u de folga). Quem entra nessa faixa é afastado aos poucos, a até 600 u/s, o bastante para dois lutadores andando um contra o outro pararem na distância sem tranco. Um avanço rápido pode entrar na faixa por um instante e é afastado na sequência. No ar vale só o contato dos corpos. Todo golpe corpo a corpo alcança essa distância (o mais curto, o empurrão, tem 50 u).
 
 ## 5. Estados do lutador
 
@@ -169,7 +170,7 @@ Implementada na fase 7.5 (`DodgeKind.SPIN`, números em `CombatConfig`, grupo Do
 - Sem espaço atrás do oponente (parede), vira a esquiva comum para a frente.
 - Longe do oponente, frente + esquiva continua sendo o dash comum.
 - Quem é atravessado pode virar normalmente no quadro seguinte; não há ataque garantido pelas costas. Um golpe que já estava no active continua acertando só pela frente.
-- O pouso fica a 8 u além do corpo do oponente; os corpos se atravessam só durante o deslocamento (0,18 s). A perna ferida encarece o giro como a esquiva (× 1,2).
+- O pouso fica a 8 u além do espaço entre os lutadores (70 u de centro a centro), para o giro terminar já na distância certa, sem empurrão depois; os corpos se atravessam só durante o deslocamento (0,18 s). A perna ferida encarece o giro como a esquiva (× 1,2).
 - **IA**: contra um forte já na preparação e colada, gira para fora quando está encurralada (parede a até 140 u atrás); longe da parede, com 30% dessa chance (`spin_dodge_chance`: Fácil 3%, Normal 20%, Difícil 45%, Chefe 60%).
 
 ### Esquiva de precisão
