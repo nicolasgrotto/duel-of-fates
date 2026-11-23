@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://data/cutscenes/cutscene_data.gd" id="data"]
+[ext_resource type="Script" path="res://data/cutscenes/cutscene_panel.gd" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/1_far.png" id="p1_far"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/1_middle.png" id="p1_middle"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/1_front.png" id="p1_front"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/2_far.png" id="p2_far"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/2_middle.png" id="p2_middle"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/2_front.png" id="p2_front"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/3_far.png" id="p3_far"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/3_middle.png" id="p3_middle"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/3_front.png" id="p3_front"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/4_far.png" id="p4_far"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/4_middle.png" id="p4_middle"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/4_front.png" id="p4_front"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/5_far.png" id="p5_far"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/5_middle.png" id="p5_middle"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/5_front.png" id="p5_front"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/6_far.png" id="p6_far"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/6_middle.png" id="p6_middle"]
+[ext_resource type="Texture2D" path="res://assets/saga/intro/aurora/6_front.png" id="p6_front"]
+
+[sub_resource type="Resource" id="panel_1"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p1_far"), ExtResource("p1_middle"), ExtResource("p1_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(-20, 0)
+camera_to = Vector2(20, -6)
+seconds = 6.0
+caption_key = "SAGA_INTRO_INTRO_AURORA_1"
+
+[sub_resource type="Resource" id="panel_2"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p2_far"), ExtResource("p2_middle"), ExtResource("p2_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(16, 0)
+camera_to = Vector2(-16, 0)
+seconds = 5.0
+caption_key = "SAGA_INTRO_INTRO_AURORA_2"
+
+[sub_resource type="Resource" id="panel_3"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p3_far"), ExtResource("p3_middle"), ExtResource("p3_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(0, 8)
+camera_to = Vector2(0, -8)
+seconds = 5.0
+caption_key = "SAGA_INTRO_INTRO_AURORA_3"
+
+[sub_resource type="Resource" id="panel_4"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p4_far"), ExtResource("p4_middle"), ExtResource("p4_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(-12, 4)
+camera_to = Vector2(12, -4)
+seconds = 6.0
+caption_key = "SAGA_INTRO_INTRO_AURORA_4"
+
+[sub_resource type="Resource" id="panel_5"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p5_far"), ExtResource("p5_middle"), ExtResource("p5_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(18, 0)
+camera_to = Vector2(-6, 0)
+seconds = 5.0
+caption_key = "SAGA_INTRO_INTRO_AURORA_5"
+
+[sub_resource type="Resource" id="panel_6"]
+script = ExtResource("panel")
+layers = Array[Texture2D]([ExtResource("p6_far"), ExtResource("p6_middle"), ExtResource("p6_front")])
+parallax = PackedFloat32Array(0.2, 0.6, 1)
+camera_from = Vector2(0, 6)
+camera_to = Vector2(0, -6)
+seconds = 4.0
+caption_key = "SAGA_INTRO_INTRO_AURORA_6"
+title = true
+
+[resource]
+script = ExtResource("data")
+id = &"intro_aurora"
+panels = Array[ExtResource("panel")]([SubResource("panel_1"), SubResource("panel_2"), SubResource("panel_3"), SubResource("panel_4"), SubResource("panel_5"), SubResource("panel_6")])
+path = 0

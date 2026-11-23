@@ -235,7 +235,10 @@ def payload_for(writer, script, number, path, ident, kind, content, data, string
             options.append(writer.sub(f"option_{path}_{option}", fields))
         return writer.sub(f"choice_{path}_{value}", [f'script = {script["choice"]}', f'options = Array[{script["option"]}]([' + ", ".join(options) + "])"])
     if kind == "CUTSCENE":
-        return writer.resource("Resource", "res://data/saga/endings.tres") if value == "ending" else ""
+        if value == "ending":
+            return writer.resource("Resource", "res://data/saga/endings.tres")
+        scene = os.path.join(ROOT, "data", "cutscenes", f"{value}.tres")
+        return writer.resource("Resource", f"res://data/cutscenes/{value}.tres") if os.path.exists(scene) else ""
     resource = PROVISIONAL.get(value, value)
     return writer.resource("Resource", CONTENT_PATHS[family] % resource)
 
