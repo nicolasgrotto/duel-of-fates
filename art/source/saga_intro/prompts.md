@@ -168,3 +168,120 @@ Selecionada.
 ```text
 Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: dark orbital ring title backdrop in midnight blues, all text supplied later. Paint only this layer: opaque near-black midnight space, low contrast dark ring in bottom right with dark tiers and only a few 1-cell dim stars, central and upper center quiet for a title overlay; no lights brighter than muted navy. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
 ```
+
+
+## Lote G-7 · Eclipse — 30/11/2026
+
+OpenAI ImageGen integrado, uma imagem por pedido.
+
+### eclipse/candidates_30_11/eclipse_2_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: vast austere citadel hall, wine tinted shadows and worn cold slate stone; vanishing point centered at 62% height. Paint only this layer: opaque monumental stone ribs and geometric wine-dark doors, antique industrial sconces dimmed. Lower stair treads with deep atmospheric perspective; no people. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_2_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: vast austere citadel hall, wine tinted shadows and worn cold slate stone; vanishing point centered at 62% height. Paint only this layer: slim imposing ruler in squarish high-collared cloak matching game references, standing facing camera at x 53% and y 33–67% on its narrow upper dais. Dignified still silhouette. Hood shape and solid cape edges read clearly; no insignia. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_2_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: vast austere citadel hall, wine tinted shadows and worn cold slate stone; vanishing point centered at 62% height. Paint only this layer: kneeling cloaked fighter seen from rear side at x 34%, from y 55% through bottom, angular high hood and lowered head, sharply uneven cloak hem. Foreground strip of stone in bottom 14%. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_3_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: citadel teaching courtyard in cold slate and subdued wine; camera aimed along queue at middle distance. Paint only this layer: opaque arches of rectangular dressed stone and a long courtyard central opening; low fog beyond and textured stone floor; no figures. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_3_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: citadel teaching courtyard in cold slate and subdued wine; camera aimed along queue at middle distance. Paint only this layer: single line of four anonymous apprentices starting around x 28% and receding into the right of the courtyard; shoulder, legs and robe silhouettes differentiated, feet around 73%; leave central foreground empty. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_3_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: citadel teaching courtyard in cold slate and subdued wine; camera aimed along queue at middle distance. Paint only this layer: hooded adult trainer at x 42% facing right, angular tall bronze-wine silhouette from y 30% to 89%; pause facing the chosen trainee at x 63%, seen strictly from behind, anonymous short cape. Keep two distinct silhouettes. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_4_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: edge of a cold luminous forest, restrained blue-green and wine shadows, stark incarceration. Paint only this layer: opaque sparse dark teal trees and pale cold strips of haze; trunks frame a central blue-emerald glade; no buildings or people. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_4_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: edge of a cold luminous forest, restrained blue-green and wine shadows, stark incarceration. Paint only this layer: three modular cell blocks at middle distance in a row across the width, dark-slated frames and dark wine-cloaked captive agents as small distinct silhouettes glimpsed through openings; no text. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_4_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: edge of a cold luminous forest, restrained blue-green and wine shadows, stark incarceration. Paint only this layer: a few near dark iron uprights spaced evenly along the left and right sides, low rail across bottom 15%; central x 30–68% open to see prisoners clearly. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_5_far_01.png
+
+Descartada na revisão de composição.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: wide glass salt flats in harsh noon with muted ivory white and rust heat; silhouettes provide contrast. Paint only this layer: opaque cool salt crust horizon, subtle flattened amber cloud slabs, isolated angular crystal ridges and a few near-white salt lines; no figures or tall foreground. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_5_far_02.png
+
+Selecionada.
+
+```text
+Revise this pixel-art GAME BACKGROUND layer to be a sun-bleached salt desert AT MIDDAY with no visible sun disc. Preserve exact 1672 by 941 composition, 16:9 full opaque canvas, salt horizon height, palette coordination with warm red-brown crystal boulders and ocher sand, and the existing placement of foreground-free salt surface. Change the sky to muted dusty pale sand, ceiling of dry haze and three angular flat pale clay cloud shapes, no purple-black night regions, no stars. Reserve the brightest color for a sword on a separate layer: the sky and salt remain muted light gray-tan. Uniform fine pixel grid, hard edges, no gradient, dithering, words, symbols, characters or logos.
+```
+
+### eclipse/candidates_30_11/eclipse_5_middle_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene middle parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: wide glass salt flats in harsh noon with muted ivory white and rust heat; silhouettes provide contrast. Paint only this layer: tall lean masked fighter at x 65% facing left with broad flat rust-colored double energy staff angled up-left to down-right, angular mask and drooping split weathered garment based on art references, head y 37% feet y 80%; no landscape except thin grounding patch. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_5_front_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene front parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: wide glass salt flats in harsh noon with muted ivory white and rust heat; silhouettes provide contrast. Paint only this layer: neutral dark-cloaked anonymous protagonist at x 29% seen strictly from behind, cropped at lower legs, with a rough dark ridge of cracked salt in bottom 17%; leave staff area unobstructed. Everything other than this layer's shapes is a single pure #FF00FF magenta chroma background. Edges of the shapes must be hard. The orbital image supplied demonstrates the grid and limited palette only. The body and portrait references tell silhouette and outfit only. Keep figures small, with simple distinct limb masses, no facial closeups, no lettering. Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```
+
+### eclipse/candidates_30_11/eclipse_6_far_01.png
+
+Selecionada.
+
+```text
+Paint a single original dark science-fiction narrative game cutscene far parallax layer on a board exactly 16:9, with the same single-cell pixel grid everywhere. Scene direction for coordination: dark orbital ring title backdrop in deep wine and cool charcoal, all text supplied later. Paint only this layer: opaque charcoal-wine space with a dim unlit flattened orbital ring in bottom right, quiet central and upper center left for title; only a few 1-cell stars. No naves, emblems or lit routes. Opaque complete color field up to all four canvas edges. The orbital image supplied demonstrates the grid and limited palette only.  Leave safe margins of 5% each edge and keep layer features in the specified position. Native sharp pixel-art quality with clean one-cell diagonal steps, no moiré, no antialias, no gradient, no dithering, no photographic texture. Few broad tonal colors, tinted outlines and at most three stepped shades per material. Dark muted colors, one highlight for an energy blade if described. No words, glyphs, symbols, logos, insignia, emblems, watermarks, borders or visible interface.
+```

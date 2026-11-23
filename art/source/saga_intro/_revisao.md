@@ -45,3 +45,8 @@ Formato de origem 1672 × 941, corte 1664 × 936 e camadas 704 × 396 na grade c
 | Eclipse 01 | 1 / 1 / 1 px | 3 / 4 / 5 px | 15 |
 
 As seis camadas corrigidas passaram. As 101 posições de câmera por caminho ficaram dentro das margens. Foram verificadas 12 capturas em `build/at77_grid_captures/{720,1080}/`; houve avisos de liberação de recursos da Godot ao encerrar. `test_cutscene` 5/5. Folhas e métricas em `art/source/saga_intro/g7/preview_grid/{aurora,eclipse}/`. A conferência do autor precede as outras dez pranchas, a leitura do elenco e a AT-93.
+
+
+## Lote final para o G-7 — 30/11/2026
+
+Dez pranchas novas. Das 28 gerações, 26 foram selecionadas e duas foram descartadas na revisão de composição. Quatro camadas vazias completam os letreiros. Cada camada usa 704 × 396 e paralaxe 0,2 / 0,6 / 1,0. Nas camadas com desenho, degrau dominante de 1 px e P90 de até 6 px, com diferença de até 3 px por prancha. Nas novas pranchas, 16 cores na união das camadas e 101 posições conferidas sem borda exposta. Folhas e `metrics.json` em `art/source/saga_intro/g7/lote_30_11/`. Cada uma das 12 pranchas tem captura distinta com a interface e a legenda (`*_50.png`) em `build/at77_lot_nov30_capture/final/720/` e `1080/`. Na Godot com APPDATA isolado passaram 5/5 verificações de `test_cutscene`. A conversão reproduziu 40 arquivos byte a byte. Houve avisos de recursos na saída. Recomendo conferir a entrega da lâmina da Aurora, o contraste entre Soberano e Sombra Desperta, e a leitura do Ceifador contra as Salinas. A AT-93 aguarda a decisão sobre o G-7 final.
