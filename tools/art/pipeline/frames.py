@@ -82,7 +82,7 @@ def body_frame(path, mannequin, entry, palette, block=None):
     quantized = extract.quantize_by_region(aligned, palette, BODY_SLOTS, regions, forbidden=rules)
     placed = clean(quantized, palette, extract.face_lines(quantized, palette, neck_row))
     cropped, pivot = extract.crop(placed, (pelvis[0], pelvis[1]))
-    return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period}
+    return {"color": cropped, "pivot": pivot, "iou": round(float(score), 3), "offset": list(offset), "block": period, "forced": block}
 
 
 def base_has_eyes(base_art):
@@ -285,7 +285,7 @@ def build(identifier, reference, source, root, palette, report, suffix=""):
             report.error(entry["name"], "missing_image", f"falta {os.path.basename(path)}")
             continue
         present.append(entry)
-    prepared = prepared_frames(present, reference, source, palette, eyes, fixes)
+    prepared = prepared_frames(present, reference, source, palette, eyes, fixes, sized=True)
     for entry in present:
         data = prepared[entry["name"]]
         for code in data["issues"]:
@@ -493,7 +493,7 @@ def find_anchors(path, entry, data, palette, correction=None):
     keyed, _ = steps.remove_chroma(steps.load_rgba(path))
     origin = anchors.frame_origin(entry, data["pivot"])
     neck_point = tuple((correction or {}).get("neck") or anchors.neck(anchors.opaque(material), data["pivot"]))
-    eye = anchors.source_eye(keyed, palette.slots.get("eyes", []), anchors.grid_of(keyed), data["offset"], origin, neck_point)
+    eye = anchors.source_eye(keyed, palette.slots.get("eyes", []), anchors.grid_of(keyed, data.get("forced")), data["offset"], origin, neck_point)
     found = anchors.corrected(anchors.detect(material, data["pivot"], eye), correction or {})
     return found, anchors.problems(material, found, entry["anchors"].get("torso_angle", 0.0))
 
@@ -525,7 +525,7 @@ def refresh_anchors(identifier, reference, source, root, palette, suffix=""):
     issues_by_name = {}
     mismatched = []
     present = [dict(entry, name=name) for name, entry in entries.items() if os.path.exists(os.path.join(source, f"body_{name}.png"))]
-    prepared = prepared_frames(present, reference, source, palette, eyes, fixes)
+    prepared = prepared_frames(present, reference, source, palette, eyes, fixes, sized=True)
     for name in entries:
         if f'id = &"{name}"' not in text or name not in prepared:
             continue

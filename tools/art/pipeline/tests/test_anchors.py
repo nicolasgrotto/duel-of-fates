@@ -84,7 +84,8 @@ class AnchorTest(unittest.TestCase):
                 json.dump({"elder": {"guard": {"neck": [1, 2]}}}, handle)
             self.assertEqual(frames.anchor_corrections("elder", path), {"guard": {"neck": [1, 2]}})
             self.assertEqual(frames.anchor_corrections("guardian", path), {})
-        self.assertIn("elder", json.load(open(frames.ANCHOR_CORRECTIONS, encoding="utf-8")))
+        with open(frames.ANCHOR_CORRECTIONS, encoding="utf-8") as handle:
+            self.assertIn("mirror", json.load(handle))
 
     def test_rebuilding_keeps_the_corrections_in_the_frame_set(self):
         found = anchors.corrected(anchors.detect(silhouette(), (10.0, 32.0)), {"neck": [9.0, 11.0]})
