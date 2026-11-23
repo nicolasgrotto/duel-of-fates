@@ -1730,7 +1730,7 @@ A biblioteca aprovada é **VSCO 2 Community Edition 1.1.0**, [fonte oficial fixa
 | `art/source/protagonist/portrait/outfit_sentry.png` | Cópia de seleção da fonte original, OpenAI ImageGen integrado, 30/11/2026 | Termos de output registrados neste arquivo para arte gerada. `96cd98ef98de2b023a893da5148ac99c16fa7076cc307c517f1eefa47820c5a8` |
 | `art/source/protagonist/portrait/outfit_wanderer.png` | Cópia de seleção da fonte original, OpenAI ImageGen integrado, 30/11/2026 | Termos de output registrados neste arquivo para arte gerada. `41b008741bc1752d7b0a936a6e2a1304d330ae86e8b06ffc9fb1e9b0dbc5a5b6` |
 | `art/source/protagonist/portrait/outfit_watcher.png` | Cópia de seleção da fonte original, OpenAI ImageGen integrado, 30/11/2026 | Termos de output registrados neste arquivo para arte gerada. `3f9f0354c711d8537f7d337296fad20d5fefcfaccece9d4b815dd5efb6866e86` |
-
+| `art/source/protagonist/portrait/g6b/lote_30_11/estudos/outfit_watcher_00.png` | Estudo descartado de enquadramento, OpenAI ImageGen integrado, 30/11/2026 | Termos de output registrados neste arquivo para arte gerada. `4f17c58e814ea23da706fa56d2e6fd65e107820df325f853e33113cd3740760b` |
 
 ## AT-77 · Aurora — Lote de 30/11/2026
 

@@ -368,3 +368,11 @@ Selecionada. IoU 1.000000, contenção 100.00%.
 ```text
 Targeted texture-only revision. Reference images: Image 1 is the fixed portrait mannequin and establishes canvas registration. Image 2 is its safety envelope. Image 3 is the ACTUAL IMAGE TO RECOLOR, of beard long. Return exactly that entire square: preserve every edge, transparent hole, placement, overall silhouette, and thickness of every region without modifying any pure magenta pixel. Paint inside the non-magenta region only. Add a few broad, simple hard-edged pixel clusters to suggest the form and texture while matching the existing neutral brown hair or the cloth colors visible in image 3. Preserve existing precise temple placement and zig-zag forehead whenever present, and keep extensions as long as the reference. No skin, no face, no text, no symbols or accessories. Entire canvas pure #FF00FF outside the existing art. Keep the beard very low and small, exactly across the jaw in the lower middle of the square with the blank mouth opening the same; all above and below remains magenta.
 ```
+
+## Estudo de enquadramento anterior ao lote G-6b — 30/11/2026
+
+`g6b/lote_30_11/estudos/outfit_watcher_00.png`. OpenAI ImageGen integrado. Estudo de capuz e abertura dos olhos descartado antes da seleção. O pedido antecedeu o guia exato da variante, por isso a imagem ficou fora da contagem das 38 gerações do lote medido.
+
+```text
+One square pixel art game asset on pure solid #FF00FF background. Draw only the Watcher costume layer of a registered 64x64 pixel art character bust, integer-scaled. The first reference locks framing, exact shoulder contour and head placement. The second reference is a permitted envelope, not a fill instruction. The third reference shows exact pixel scale, placement of shoulders and flat shading of an approved costume. Draw a lowered dark slate cloak over both shoulders, close-fitting full hood outlining the blank magenta eye opening, and a plain fabric mask covering the nose to chin. Leave the eye opening solid magenta so that the portrait base is visible there. Use body #222730, cloak #454d58, trim #83909e, only three discrete shades per material. Full canvas with no crop and no shifts. No eyes, skin, neck, hands, gradients, edge lighting, letters, emblems, text, symbols, frames, logos or texture.
+```
