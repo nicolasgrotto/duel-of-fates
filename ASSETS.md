@@ -1836,3 +1836,52 @@ A biblioteca aprovada é **VSCO 2 Community Edition 1.1.0**, [fonte oficial fixa
 | `art/source/saga_intro/g7/lote_30_11/eclipse/eclipse_6_front_704.png` | Conversão para a grade da AT-77 em Pillow, 30/11/2026 | Licença do projeto. `5c1c51455345c72e8ca2454a8fbfe7be252af9502f1eab4d134c956d70adbeeb` |
 | `art/source/saga_intro/g7/lote_30_11/eclipse/eclipse_6_middle_704.png` | Conversão para a grade da AT-77 em Pillow, 30/11/2026 | Licença do projeto. `5c1c51455345c72e8ca2454a8fbfe7be252af9502f1eab4d134c956d70adbeeb` |
 | `art/source/saga_intro/g7/lote_30_11/eclipse/folha.png` | Composição de conferência da AT-77 em Pillow, 30/11/2026 | Termos de output registrados neste arquivo para arte gerada. `3a1b59615fec4668b8c1b04b90898b9d7ca0bb7841028a2685ae862b2de3e243` |
+
+
+## AT-96 — Operações, Naves e Caçadas
+
+| Arquivo | Origem e ferramenta | Licença e SHA-256 |
+| --- | --- | --- |
+| `data/audio/mode_infiltration_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `585ebdd55ee606d1780a542f764bd5fd9f94a4beba388db506fc8dd0d6c85919` |
+| `assets/audio/music/mode_infiltration_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `18c141aff954a3596f637c9e680494ce925c9b43f3f47c76b857606d2a169036` |
+| `art/source/audio/mode_infiltration_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `4d5c59a6f8e35f259ad9fe5ccd03f4a89f7de597f2f3e4e8381f3bcd47dbb5d4` |
+| `assets/audio/music/mode_infiltration_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `490417919cc72e6a3b1cafea0dc2071377f9d8e7cdc19b994233cde65ec63d3e` |
+| `art/source/audio/mode_infiltration_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `206d8cc79d12fdb3eb03b1869fe98ce2b1bfd637d779c729e745b94145b13a37` |
+| `assets/audio/music/mode_infiltration_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `dcfad762f01993e42e81c11b5c883f5169c22b0fc928b21a76bcec85a7f3f6c0` |
+| `art/source/audio/mode_infiltration_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `1d64988921ca4f115d83c2a2509ddf71c9ba92d7a7b48d80244d0e4d73d86d99` |
+| `art/source/audio/mode_infiltration_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `4ccaa958a5c65fa1080a49545a53f727b0943e577782ff5e59189abb89ab9477` |
+| `art/source/audio/review_at96/mode_infiltration_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `a1c6aa7119a3d31b8cab73c6ae3848026f02f34c25bcfcbc8272a9ab0a3e2d7a` |
+| `art/source/audio/review_at96/mode_infiltration_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `426cb6f3105fe608d2652cf2df56a92b9f41945a158801d74595d1b133a2095a` |
+| `data/audio/mode_incursion_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `9411bd4432c71442e1382c2efa0f154f6b0ac1d139dcbe4df2543ed6826cb622` |
+| `assets/audio/music/mode_incursion_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `c94223ecde64c7a6ff4b604f4557cf4e61c3281ea7513d972aef66c33a1aa228` |
+| `art/source/audio/mode_incursion_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `d5c86e7477f84e439ef789e48fc0e576c5ef5a58477bdf06e3148fc9dda74293` |
+| `assets/audio/music/mode_incursion_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `1f6fbc5d7f759c13b61f006586fd7af0c54dfe4f82f72da6cad0796d42167f61` |
+| `art/source/audio/mode_incursion_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `a5562881452ceb0248a390cf2dcb204f402c4890015f5e9a8038b0d62c1b4c7b` |
+| `assets/audio/music/mode_incursion_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `5bf67e88c16c51b2fcdfe4744ef11afcd54e3a1f1953a01dbbc9a6397439dda4` |
+| `art/source/audio/mode_incursion_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `5735a180838b48dd2da4991c55164896593ec5bd41168cc2cf4dadae4c8ac02f` |
+| `art/source/audio/mode_incursion_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `6848af4904ed5aa195d40fa3dfd524031615ac3cb70c45509e299b889f785db9` |
+| `art/source/audio/review_at96/mode_incursion_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `190075b70c45ae2b486526b9426ebb6c38b1df67c3e899fe364768274f2a0630` |
+| `art/source/audio/review_at96/mode_incursion_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `1b0f2647925407f91da98b8b53bb4ace4c2cc375974e89905248ba4c5c4afbb0` |
+| `data/audio/mode_space_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `d9f500cdd980aab550f26e2556621ccc297ad884c07e55dc32ae4357e38ee920` |
+| `assets/audio/music/mode_space_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `460967268e191d9afd9f6699b7f3d4ed0a0dbe0d840c0b8e8cf0e4ca4555fe09` |
+| `art/source/audio/mode_space_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `a644534b41dc62cbafae8b834cae98b352113e5d20bb3afbf20ef9e9f2b1302f` |
+| `assets/audio/music/mode_space_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `8ba1a05cbe0cef347e0a950811ed293df228a8078b4d1221ed20864ecd59a026` |
+| `art/source/audio/mode_space_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `68ceb6e50de64cfad1bfc287d7c07c94e336adaa760f4479d7164ebcb40d096d` |
+| `assets/audio/music/mode_space_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `883d81ab0ea126c0dfe00b89f89b1fd8dd3e471b5dd998fe2890b9c124e331cd` |
+| `art/source/audio/mode_space_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `00562b46fceca95a7fb23359bbc6499f039ee3e19e9478ce1e78f2a7dec109aa` |
+| `art/source/audio/mode_space_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `ae735a4b5fdf6331e28f5436a35481aefbca990de0aca692bff704ee552b9d7a` |
+| `art/source/audio/review_at96/mode_space_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `96e5fec088e32f66bc138b52a57507c3ca94e6bc78b7a8fdbf17509c9e3ed2b0` |
+| `art/source/audio/review_at96/mode_space_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `f8f334a2e4c0f04d5f3b4b3df067c929178bd8e2688fa0ff7162df2de8dd9aae` |
+| `data/audio/mode_hunt_music.tres` | MusicData do catálogo híbrido, 30/11/2026 | Licença do projeto. `6b154a469845b3a2b1bff1be3286fb1faa1f8a042113fd02de931611e9dad0f7` |
+| `assets/audio/music/mode_hunt_base.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `88efa8242413329e4690d2b37a7337773c74596be777b565eac5ac9d0274c1ac` |
+| `art/source/audio/mode_hunt_base.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `6fbe435cb47b4d79d0f260df9c4290d58719ca7847a27d4a5a9780e42258088a` |
+| `assets/audio/music/mode_hunt_percussion.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `f2692bc953d367fd1ae771fc7bf537d28824dca59f3afb804a1ff3871d13fc2f` |
+| `art/source/audio/mode_hunt_percussion.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `7afcfc3ce285716ab57e5ea03a7a9aeac8be739bc5859bb99cb3289682b51da3` |
+| `assets/audio/music/mode_hunt_tension.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `64660c444529f72aba9c89bdda9a6799db831289cb337f9d13b890dd119b3ac5` |
+| `art/source/audio/mode_hunt_tension.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `2a1690a6d2ba5bdbd2fde616e078334d66526d01d27c93c5d8fea868863fb04d` |
+| `assets/audio/music/mode_hunt_climax.ogg` | Composição original, MIDI/SFZ, NumPy e FFmpeg Vorbis, 30/11/2026 | Licença do projeto. `67df290e8938cef203a160ae7deb9cc4943ad5f0c908650868e00a511808c884` |
+| `art/source/audio/mode_hunt_climax.mid` | Partitura original, exportador MIDI da AT-72, 30/11/2026 | Licença do projeto. `e789a2f178aad3d071e23feb39940836acb820fb44d158bca4c36ce84e06fb99` |
+| `art/source/audio/mode_hunt_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `23f1ff201746b16e406eb5807cfa7375ba066cf1ebf5b12a0873cc15cfa01009` |
+| `art/source/audio/mode_hunt_climax_mix.wav` | Soma de conferência dos OGG decodificados, FFmpeg, 30/11/2026 | Licença do projeto. `4060d45c5c16069f771402a9b97da2162cc645fa34a9b97f7eca1a080fc2efd5` |
+| `art/source/audio/review_at96/mode_hunt_with_effects.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `b5df0fed20255f93b90a4282a9200b4a1c068d585aee27d53f704961ef80ab1b` |
+| `art/source/audio/review_at96/mode_hunt_effects_only.wav` | Conferência local com efeitos originais do banco em NumPy, 30/11/2026 | Licença do projeto. `52c10e37688f0b14b9e9048bb2a24c0c3d5b969d6cecebb891881730879dcf15` |
