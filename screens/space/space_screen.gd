@@ -20,6 +20,7 @@ const FACING_AHEAD: float = 45.0
 const FACING_ASIDE: float = 135.0
 const TOUCH_LAYOUT: TouchLayoutData = preload("res://data/touch/space.tres")
 const TOUCH_CHIP_LIFT: float = 440.0
+const MODE_MUSIC: ModeMusicData = preload("res://data/audio/mode_music.tres")
 
 var sim: SpaceSimulation
 var controller: SpacePlayerController
@@ -59,6 +60,10 @@ func _ready() -> void:
 func _open_default() -> void:
 	if sim == null:
 		open({"mode": SpaceMode.new(SpaceMode.MISSIONS[0], SaveService.space.loadout())})
+
+
+func screen_music() -> MusicData:
+	return MODE_MUSIC.pick(mode.data.id, MODE_MUSIC.space) if mode != null else null
 
 
 func open(params: Dictionary) -> void:
@@ -391,6 +396,7 @@ func _update_presentation(alpha: float) -> void:
 	_backdrop.center = _camera.position
 	_backdrop.queue_redraw()
 	_hull.ratio = player.hull / player.data.hull
+	AudioDirector.set_music_intensity(AudioMusicPolicy.intensity(_hull.ratio, 0.0 if mode.data.phases.is_empty() else MODE_MUSIC.space_boss_floor))
 	_hull.ghost_ratio = _hull.ratio
 	_hull.fill_color = PALETTE.danger if _hull.ratio < 0.25 else PALETTE.text
 	_hull.queue_redraw()

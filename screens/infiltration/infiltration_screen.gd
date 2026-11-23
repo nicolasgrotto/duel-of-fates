@@ -2,7 +2,7 @@ extends Node2D
 
 const CONFIG: BlasterOpsConfig = BlasterOpsTraining.CONFIG
 const TRAINING_MAP: InfiltrationMapData = preload("res://data/infiltration/patrol_map.tres")
-const MUSIC: MusicData = preload("res://data/audio/duel_music.tres")
+const MODE_MUSIC: ModeMusicData = preload("res://data/audio/mode_music.tres")
 const SUSPICION_SOUND: AudioStream = preload("res://assets/audio/infiltration/suspicion.wav")
 const ALARM_SOUND: AudioStream = preload("res://assets/audio/infiltration/alarm.wav")
 const PALETTE: UiPalette = preload("res://ui/palette.tres")
@@ -892,6 +892,12 @@ func _exit_tree() -> void:
 		_notice.stop()
 
 
+static func mission_music(mission: InfiltrationMissionData) -> MusicData:
+	if mission == null:
+		return MODE_MUSIC.incursion
+	return MODE_MUSIC.pick(mission.id, MODE_MUSIC.incursion if mission is BlasterOpsMissionData else MODE_MUSIC.infiltration)
+
+
 func _build_audio() -> void:
 	_alarm = AudioStreamPlayer.new()
 	_alarm.stream = ALARM_SOUND
@@ -903,7 +909,8 @@ func _build_audio() -> void:
 	_notice.bus = &"Effects"
 	_notice.volume_db = CONFIG.effects_db
 	add_child(_notice)
-	for stream in [MUSIC.base, MUSIC.percussion, MUSIC.tension]:
+	var music_data: MusicData = mission_music(mode.data if mode != null else null)
+	for stream in [music_data.base, music_data.percussion, music_data.tension]:
 		var music: AudioStreamPlayer = AudioStreamPlayer.new()
 		music.stream = stream
 		music.bus = &"Music"

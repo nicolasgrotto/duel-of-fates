@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ModeMusicData" format=3]
+
+[ext_resource type="Script" path="res://data/audio/mode_music_data.gd" id="script"]
+[ext_resource type="Resource" path="res://data/audio/mode_infiltration_music.tres" id="infiltration"]
+[ext_resource type="Resource" path="res://data/audio/mode_incursion_music.tres" id="incursion"]
+[ext_resource type="Resource" path="res://data/audio/mode_space_music.tres" id="space"]
+[ext_resource type="Resource" path="res://data/audio/mode_hunt_music.tres" id="hunt"]
+
+[resource]
+script = ExtResource("script")
+infiltration = ExtResource("infiltration")
+incursion = ExtResource("incursion")
+space = ExtResource("space")
+hunt = ExtResource("hunt")
+space_boss_floor = 0.7

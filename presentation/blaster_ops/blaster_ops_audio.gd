@@ -2,7 +2,7 @@ class_name BlasterOpsAudio
 extends Node2D
 
 const WARNING: AudioStream = preload("res://assets/audio/infiltration/suspicion.wav")
-const MUSIC: MusicData = preload("res://data/audio/duel_music.tres")
+const MODE_MUSIC: ModeMusicData = preload("res://data/audio/mode_music.tres")
 const SOUNDS: Dictionary = {
 	InfiltrationEvent.Type.SHOT_FIRED: &"bolt_shot", InfiltrationEvent.Type.BOLT_HIT: &"bolt_hit",
 	InfiltrationEvent.Type.BOLT_BLOCKED: &"bolt_deflect", InfiltrationEvent.Type.BOLT_REFLECTED: &"bolt_reflect",
@@ -34,7 +34,7 @@ func setup(configuration: BlasterOpsConfig) -> void:
 		add_child(voice)
 		_voices.append(voice)
 	_music = AudioStreamPlayer.new()
-	_music.stream = MUSIC.base
+	_music.stream = MODE_MUSIC.incursion.base
 	_music.bus = &"Music"
 	_music.volume_db = _config.music_db
 	add_child(_music)

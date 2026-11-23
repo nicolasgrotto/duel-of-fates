@@ -7,6 +7,8 @@ const HUNTS: Array[HuntData] = [
 	preload("res://data/hunts/weight_of_void.tres"),
 ]
 
+const MODE_MUSIC: ModeMusicData = preload("res://data/audio/mode_music.tres")
+
 var hunt: HuntData
 var tracker: HuntTracker
 var won: bool = false
@@ -51,6 +53,7 @@ func build_setup() -> DuelSetup:
 	setup.rules.fighter_intros = Settings.fighter_intros
 	setup.match_seed = _new_seed()
 	setup.banner = TranslationServer.translate(hunt.title_key)
+	setup.music = hunt_music(hunt, setup.characters[1])
 	setup.fill_default_looks()
 	return setup
 
@@ -114,3 +117,7 @@ func choose(option: StringName) -> void:
 			SceneRouter.change(&"hunts", {"hunt": hunt.id})
 		_:
 			super.choose(option)
+
+
+static func hunt_music(data: HuntData, opponent: CharacterData) -> MusicData:
+	return MODE_MUSIC.pick(data.id, null if opponent.theme != null else MODE_MUSIC.hunt)

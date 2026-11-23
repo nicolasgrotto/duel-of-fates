@@ -203,6 +203,8 @@ func _build_scene() -> void:
 
 
 static func duel_music(duel: DuelSetup) -> MusicData:
+	if duel.music != null:
+		return duel.music
 	for i in [1, 0]:
 		if i < duel.characters.size() and duel.characters[i].theme != null:
 			return duel.characters[i].theme
