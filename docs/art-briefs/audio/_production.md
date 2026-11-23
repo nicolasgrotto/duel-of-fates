@@ -175,3 +175,39 @@ Para repetir a captura, crie `.preview/at95_final/` no worktree e use APPDATA is
 | Predestinado + clímax | 71.11 | -19.52 | -6.88 | 0.75% | 61.05% | 37.32% | 0.81% | 0.06% | 0.94 |
 
 As 15 faixas da AT-95 ocupam 16.57 MiB em OGG. O orçamento global de 44 MiB ainda inclui as faixas da AT-96; a compilação PCK com as referências finais fica para a AT-97.
+
+
+## Produção híbrida 1.2b — AT-96 (30/11/2026)
+
+16 temas, 40 stems e 10,05 MiB em OGG. A soma com a intensidade máxima foi de −20,11 a −20,03 LUFS. Pico verdadeiro máximo de −6,88 dBTP e maior salto na emenda de 0.0017811. Os médios de 500 Hz a 2 kHz representam 58,36% a 93,44% da energia nas somas verificadas.
+
+O worktree `../dof-audio` guarda os WAV de escuta em `art/source/audio/` e as misturas de conferência com efeitos em `art/source/audio/review_at96/`. Os manifestos versionados ficam em `tools/audio/music/`.
+
+Para reproduzir, execute `python tools/audio/music/render.py --track <lote> --verify` para `at96_modes`, `at96_side` e `at96_saga`. Gere a conferência com `python tools/audio/music/mode_mix.py --output <pasta-nova>`. As duas renderizações de cada faixa comparam hashes de MIDI, WAV e OGG.
+
+Os ensaios com efeitos usam os WAV do jogo e eventos roteirizados a ganho nominal, sem panorâmica de câmera ou efeitos dinâmicos do barramento. `manifest_at96_effects.json` guarda os eventos, as janelas em frequência e as margens mínimas, P10 e medianas. Nas cenas narrativas, os sons de interface servem para conferir a legibilidade ao navegar.
+
+Ouça primeiro a mistura de Naves. O disparo ficou em +0,03 dB, mas o escudo e o casco chegaram a −10,70 dB e −7,64 dB na banda de combate. Depois ouça Passagem da Forja e Telhados Suspensos, com acertos chegando a −10,97 dB e −10,91 dB, respectivamente. Na Infiltração, o alarme ficou pelo menos +4,18 dB acima da música. Compare a leitura dos efeitos com os WAV isolados.
+
+Em seguida, compare as duas intros completas. As entradas seguem os tempos das pranchas em 0 / 6 / 11 / 16 / 22 / 27 s para Aurora e 0 / 6 / 11 / 17 / 22 / 27 s para Eclipse. Cada master de intro termina em 31,00 s.
+
+| Faixa | Segundos | LUFS máximo | 500 Hz–2 kHz | WAV da faixa | WAV com efeitos |
+| --- | ---: | ---: | ---: | --- | --- |
+| Infiltração: furtividade, alerta e alarme | 95,45 | −20,07 | 88,38% | [WAV](../../../art/source/audio/mode_infiltration_mix.wav) | [Mistura](../../../art/source/audio/review_at96/mode_infiltration_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/mode_infiltration_effects_only.wav) |
+| Incursão e Operação contínua: avanço em bloco | 80,00 | −20,06 | 90,28% | [WAV](../../../art/source/audio/mode_incursion_mix.wav) | [Mistura](../../../art/source/audio/review_at96/mode_incursion_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/mode_incursion_effects_only.wav) |
+| Naves: pulso de travessia e pressão | 79,29 | −20,08 | 80,95% | [WAV](../../../art/source/audio/mode_space_mix.wav) | [Mistura](../../../art/source/audio/review_at96/mode_space_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/mode_space_effects_only.wav) |
+| Caçadas sem tema de chefe: perseguição e clímax | 72,00 | −20,10 | 77,20% | [WAV](../../../art/source/audio/mode_hunt_climax_mix.wav) / [pré-clímax](../../../art/source/audio/mode_hunt_mix.wav) | [Mistura](../../../art/source/audio/review_at96/mode_hunt_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/mode_hunt_effects_only.wav) |
+| Condutos do Refino: motor em síncope | 79,20 | −20,07 | 92,36% | [WAV](../../../art/source/audio/side_refinery_conduits_mix.wav) | [Mistura](../../../art/source/audio/review_at96/side_refinery_conduits_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/side_refinery_conduits_effects_only.wav) |
+| Minas Cruzadas: intervalos ressonantes | 80,87 | −20,09 | 72,64% | [WAV](../../../art/source/audio/side_crossfire_mine_climax_mix.wav) / [pré-clímax](../../../art/source/audio/side_crossfire_mine_mix.wav) | [Mistura](../../../art/source/audio/review_at96/side_crossfire_mine_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/side_crossfire_mine_effects_only.wav) |
+| Telhados Suspensos: contratempo pinçado | 71,54 | −20,08 | 82,65% | [WAV](../../../art/source/audio/side_suspended_rooftops_climax_mix.wav) / [pré-clímax](../../../art/source/audio/side_suspended_rooftops_mix.wav) | [Mistura](../../../art/source/audio/review_at96/side_suspended_rooftops_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/side_suspended_rooftops_effects_only.wav) |
+| Passagem da Forja: chamadas em médios entre os impactos | 72,86 | −20,05 | 92,83% | [WAV](../../../art/source/audio/side_forge_passage_climax_mix.wav) / [pré-clímax](../../../art/source/audio/side_forge_passage_mix.wav) | [Mistura](../../../art/source/audio/review_at96/side_forge_passage_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/side_forge_passage_effects_only.wav) |
+| Convés: figuras ascendentes e coro de parciais | 72,41 | −20,09 | 59,18% | [WAV](../../../art/source/audio/side_skyborne_deck_climax_mix.wav) / [pré-clímax](../../../art/source/audio/side_skyborne_deck_mix.wav) | [Mistura](../../../art/source/audio/review_at96/side_skyborne_deck_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/side_skyborne_deck_effects_only.wav) |
+| Seção de chefe: ataque curto de metais e tímpano | 3,00 | −20,05 | 88,05% | [WAV](../../../art/source/audio/side_boss_sting_mix.wav) | [Mistura](../../../art/source/audio/review_at96/side_boss_sting_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/side_boss_sting_effects_only.wav) |
+| Hub da Saga: preparação e pulso dos capítulos 7–9 | 96,67 | −20,11 | 59,51% | [WAV](../../../art/source/audio/saga_hub_mix.wav) | [Mistura](../../../art/source/audio/review_at96/saga_hub_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/saga_hub_effects_only.wav) |
+| Intro Aurora: chamado em ré dórico | 31,00 | −20,08 | 82,60% | [WAV](../../../art/source/audio/saga_intro_aurora_mix.wav) | [Mistura](../../../art/source/audio/review_at96/saga_intro_aurora_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/saga_intro_aurora_effects_only.wav) |
+| Intro Eclipse: resposta suspensa em ré menor | 31,00 | −20,03 | 93,44% | [WAV](../../../art/source/audio/saga_intro_eclipse_mix.wav) | [Mistura](../../../art/source/audio/review_at96/saga_intro_eclipse_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/saga_intro_eclipse_effects_only.wav) |
+| Escolha da Saga: quinta e nona suspensas | 60,00 | −20,07 | 86,10% | [WAV](../../../art/source/audio/saga_choice_mix.wav) | [Mistura](../../../art/source/audio/review_at96/saga_choice_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/saga_choice_effects_only.wav) |
+| Epílogo Aurora: resolução e perda | 74,12 | −20,09 | 64,01% | [WAV](../../../art/source/audio/saga_epilogue_aurora_mix.wav) | [Mistura](../../../art/source/audio/review_at96/saga_epilogue_aurora_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/saga_epilogue_aurora_effects_only.wav) |
+| Epílogo Eclipse: resolução contida | 74,12 | −20,08 | 88,03% | [WAV](../../../art/source/audio/saga_epilogue_eclipse_mix.wav) | [Mistura](../../../art/source/audio/review_at96/saga_epilogue_eclipse_with_effects.wav) / [efeitos](../../../art/source/audio/review_at96/saga_epilogue_eclipse_effects_only.wav) |
+
+A Godot com APPDATA isolado passou 68 verificações de áudio e carregou 40 streams de 16 recursos com duração, pitch e laço conforme os manifestos. A avaliação da sonoridade e a decisão do G-4c ficam com o autor. A integração e o PCK completo são verificados na AT-97.

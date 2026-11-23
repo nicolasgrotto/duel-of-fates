@@ -13,6 +13,7 @@ import numpy as np
 
 import arena_scores
 import hybrid
+import mode_scores
 
 ROOT = Path(__file__).resolve().parents[3]
 RATE = 44100
@@ -171,7 +172,12 @@ def loudness(path):
 
 
 def climax_mix(stems):
-    return stems['base'] + stems['percussion'] + CLIMAX_TENSION_GAIN * stems['tension']
+    mix = stems['base']
+    if 'percussion' in stems:
+        mix = mix + stems['percussion']
+    if 'tension' in stems:
+        mix = mix + CLIMAX_TENSION_GAIN * stems['tension']
+    return mix
 
 
 def mastering_gain(signal, probe, target=TARGET_LUFS):
@@ -190,7 +196,10 @@ def generate_hybrid(track, folder, masters, bank):
 
     with tempfile.TemporaryDirectory() as temporary:
         probe = Path(temporary) / 'mix.wav'
-        gain = mastering_gain(climax_mix(stems), probe)
+        mix = climax_mix(stems)
+        if 'minimum_mid_pct' in track and 'climax' in stems:
+            mix = mix + stems['climax']
+        gain = mastering_gain(mix, probe)
         if 'climax' in stems:
             gain = min(gain, MAX_PEAK / np.max(np.abs(climax_mix(stems) + stems['climax'])))
         return export_hybrid(track, folder, masters, stems, gain, probe)
@@ -248,6 +257,11 @@ def export_hybrid(track, folder, masters, stems, gain, probe):
                             'wav_sha256': digest(climax_preview), 'energy_bands_pct': spectral_energy(final)})
         if sum(record.get('ogg_bytes', 0) for record in records) >= 2 * 1024 ** 2:
             raise ValueError(f'{track["id"]}: exceeds 2 MiB compressed')
+    if 'minimum_mid_pct' in track:
+        for record in records:
+            bands = record.get('energy_bands_pct')
+            if bands and bands['500_2000'] < track['minimum_mid_pct']:
+                raise ValueError(f'{record["id"]}: insufficient 500–2000 Hz energy ({bands["500_2000"]}%)')
 
     if 'comparison' in track:
         legacy = {}
@@ -310,7 +324,7 @@ def resource(track):
     for layer in track.get('layers', LAYERS):
         lines.append(f'[ext_resource type="AudioStream" path="res://assets/audio/music/{name}_{layer}.ogg" id="{layer}"]')
     lines.extend(['', '[resource]', 'script = ExtResource("script")'])
-    lines.extend(f'{layer} = ExtResource("{layer}")' for layer in LAYERS)
+    lines.extend(f'{layer} = ExtResource("{layer}")' for layer in LAYERS if layer in track.get('layers', LAYERS))
     if track.get('measure_bands'):
         lines.append('pitch = 1.0')
     if 'climax' in track.get('layers', ()):
@@ -327,10 +341,13 @@ def lot_report(tracks, records):
         previews = [indexed[f'{name}_mix']]
         if 'climax' in track['layers']:
             previews.append(indexed[f'{name}_climax_mix'])
-        output.append({'id': name, 'bpm': track['bpm'], 'tonic_midi': track['tonic'],
-                       'seconds': round(stems[0]['samples'] / RATE, 4),
-                       'ogg_bytes': sum(stem['ogg_bytes'] for stem in stems),
-                       'stems': stems, 'previews': previews})
+        entry = {'id': name, 'bpm': track['bpm'], 'tonic_midi': track['tonic'],
+                 'seconds': round(stems[0]['samples'] / RATE, 4),
+                 'ogg_bytes': sum(stem['ogg_bytes'] for stem in stems),
+                 'stems': stems, 'previews': previews}
+        if 'panel_seconds' in track:
+            entry['panel_seconds'] = track['panel_seconds']
+        output.append(entry)
     return {'sample_rate_hz': RATE, 'ogg_bytes': sum(track['ogg_bytes'] for track in output),
             'tracks': output}
 
@@ -343,7 +360,7 @@ def main():
     parser.add_argument('--samples', type=Path, default=default_bank)
     args = parser.parse_args()
     catalog = json.loads(Path(__file__).with_name('compositions.json').read_text(encoding='utf-8'))
-    lots = arena_scores.lots()
+    lots = arena_scores.lots() | mode_scores.lots()
     catalog.extend(track for lot in lots.values() for track in lot)
     tracks = lots.get(args.track, [t for t in catalog
                                  if (args.track == 'all' and 'sections' not in t) or t['id'] == args.track])

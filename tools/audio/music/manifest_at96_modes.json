@@ -1,0 +1,317 @@
+{
+  "sample_rate_hz": 44100,
+  "ogg_bytes": 3573563,
+  "tracks": [
+    {
+      "id": "mode_infiltration",
+      "bpm": 88,
+      "tonic_midi": 47,
+      "seconds": 95.4545,
+      "ogg_bytes": 973801,
+      "stems": [
+        {
+          "id": "mode_infiltration_base",
+          "samples": 4209544,
+          "channels": 2,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -8.2915,
+          "seam_delta": 0.0011688232189044356,
+          "ogg_bytes": 551021,
+          "midi_sha256": "4d5c59a6f8e35f259ad9fe5ccd03f4a89f7de597f2f3e4e8381f3bcd47dbb5d4",
+          "wav_sha256": "37a4395bd9f0b974a36939bae0738dafca31046105ff1c7071e477b300ac236b",
+          "ogg_sha256": "18c141aff954a3596f637c9e680494ce925c9b43f3f47c76b857606d2a169036",
+          "layer": "base"
+        },
+        {
+          "id": "mode_infiltration_percussion",
+          "samples": 4209544,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -27.1782,
+          "seam_delta": 5.1297952552431525e-08,
+          "ogg_bytes": 212713,
+          "midi_sha256": "206d8cc79d12fdb3eb03b1869fe98ce2b1bfd637d779c729e745b94145b13a37",
+          "wav_sha256": "d9629c1709c33f1b383e68ceee4e9c0c0ddc1b01ff21b7186a5e66f08020f38e",
+          "ogg_sha256": "490417919cc72e6a3b1cafea0dc2071377f9d8e7cdc19b994233cde65ec63d3e",
+          "layer": "percussion"
+        },
+        {
+          "id": "mode_infiltration_tension",
+          "samples": 4209544,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -30.7202,
+          "seam_delta": 1.6180669263121672e-05,
+          "ogg_bytes": 210067,
+          "midi_sha256": "1d64988921ca4f115d83c2a2509ddf71c9ba92d7a7b48d80244d0e4d73d86d99",
+          "wav_sha256": "d0f8f028b7a191520799223aa6af218979f5d77790918d951a9a04d5c00829af",
+          "ogg_sha256": "dcfad762f01993e42e81c11b5c883f5169c22b0fc928b21a76bcec85a7f3f6c0",
+          "layer": "tension"
+        }
+      ],
+      "previews": [
+        {
+          "id": "mode_infiltration_mix",
+          "samples": 4209544,
+          "channels": 2,
+          "rate": 44100,
+          "lufs": -20.07,
+          "peak_dbtp": -8.32,
+          "seam_delta": 0.001180329592898488,
+          "wav_sha256": "4ccaa958a5c65fa1080a49545a53f727b0943e577782ff5e59189abb89ab9477",
+          "energy_bands_pct": {
+            "lt_120": 0.2907,
+            "120_500": 5.76,
+            "500_2000": 88.3763,
+            "2000_6000": 5.568,
+            "gte_6000": 0.005
+          }
+        }
+      ]
+    },
+    {
+      "id": "mode_incursion",
+      "bpm": 108,
+      "tonic_midi": 52,
+      "seconds": 80.0001,
+      "ogg_bytes": 819295,
+      "stems": [
+        {
+          "id": "mode_incursion_base",
+          "samples": 3528003,
+          "channels": 2,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -11.259,
+          "seam_delta": 0.000400016171624884,
+          "ogg_bytes": 443569,
+          "midi_sha256": "d5c86e7477f84e439ef789e48fc0e576c5ef5a58477bdf06e3148fc9dda74293",
+          "wav_sha256": "26a13cebbe99916cf73e870d8c617daf86e3edc351327cbf0f37738b89107e1d",
+          "ogg_sha256": "c94223ecde64c7a6ff4b604f4557cf4e61c3281ea7513d972aef66c33a1aa228",
+          "layer": "base"
+        },
+        {
+          "id": "mode_incursion_percussion",
+          "samples": 3528003,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -29.7344,
+          "seam_delta": 1.1268177786405431e-06,
+          "ogg_bytes": 195035,
+          "midi_sha256": "a5562881452ceb0248a390cf2dcb204f402c4890015f5e9a8038b0d62c1b4c7b",
+          "wav_sha256": "a9b6abc0cfdaba3ff61f7bef2e15506e8b39f80aa95f89ef6e090a29c787b401",
+          "ogg_sha256": "1f6fbc5d7f759c13b61f006586fd7af0c54dfe4f82f72da6cad0796d42167f61",
+          "layer": "percussion"
+        },
+        {
+          "id": "mode_incursion_tension",
+          "samples": 3528003,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -35.516,
+          "seam_delta": 1.4428202121052891e-05,
+          "ogg_bytes": 180691,
+          "midi_sha256": "5735a180838b48dd2da4991c55164896593ec5bd41168cc2cf4dadae4c8ac02f",
+          "wav_sha256": "6c9bb01a6ed440d48e04c9a9cda3bfe2a52c737a9f87223029ad7903d3989303",
+          "ogg_sha256": "5bf67e88c16c51b2fcdfe4744ef11afcd54e3a1f1953a01dbbc9a6397439dda4",
+          "layer": "tension"
+        }
+      ],
+      "previews": [
+        {
+          "id": "mode_incursion_mix",
+          "samples": 3528003,
+          "channels": 2,
+          "rate": 44100,
+          "lufs": -20.06,
+          "peak_dbtp": -11.26,
+          "seam_delta": 0.0004091037262696773,
+          "wav_sha256": "6848af4904ed5aa195d40fa3dfd524031615ac3cb70c45509e299b889f785db9",
+          "energy_bands_pct": {
+            "lt_120": 0.0017,
+            "120_500": 4.4142,
+            "500_2000": 90.2799,
+            "2000_6000": 5.3,
+            "gte_6000": 0.0042
+          }
+        }
+      ]
+    },
+    {
+      "id": "mode_space",
+      "bpm": 112,
+      "tonic_midi": 57,
+      "seconds": 79.2857,
+      "ogg_bytes": 859093,
+      "stems": [
+        {
+          "id": "mode_space_base",
+          "samples": 3496498,
+          "channels": 2,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -9.244,
+          "seam_delta": 0.0017616512486711144,
+          "ogg_bytes": 454657,
+          "midi_sha256": "a644534b41dc62cbafae8b834cae98b352113e5d20bb3afbf20ef9e9f2b1302f",
+          "wav_sha256": "8f6059c67350191b24b3444f416f3400dc8c6472426e789466621920cfeba541",
+          "ogg_sha256": "460967268e191d9afd9f6699b7f3d4ed0a0dbe0d840c0b8e8cf0e4ca4555fe09",
+          "layer": "base"
+        },
+        {
+          "id": "mode_space_percussion",
+          "samples": 3496498,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -25.3552,
+          "seam_delta": 1.7793214283301495e-05,
+          "ogg_bytes": 220456,
+          "midi_sha256": "68ceb6e50de64cfad1bfc287d7c07c94e336adaa760f4479d7164ebcb40d096d",
+          "wav_sha256": "c240bcd03fc72745cc264cc104e3f5de5c55fc8aaade8b1c976a9c3bb7bbfbe9",
+          "ogg_sha256": "8ba1a05cbe0cef347e0a950811ed293df228a8078b4d1221ed20864ecd59a026",
+          "layer": "percussion"
+        },
+        {
+          "id": "mode_space_tension",
+          "samples": 3496498,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -30.7189,
+          "seam_delta": 2.3534159936389187e-06,
+          "ogg_bytes": 183980,
+          "midi_sha256": "00562b46fceca95a7fb23359bbc6499f039ee3e19e9478ce1e78f2a7dec109aa",
+          "wav_sha256": "9cafabfcc7150cd84302593eca2bb5d0e085653a98737d1a04980b713afea4c1",
+          "ogg_sha256": "883d81ab0ea126c0dfe00b89f89b1fd8dd3e471b5dd998fe2890b9c124e331cd",
+          "layer": "tension"
+        }
+      ],
+      "previews": [
+        {
+          "id": "mode_space_mix",
+          "samples": 3496498,
+          "channels": 2,
+          "rate": 44100,
+          "lufs": -20.08,
+          "peak_dbtp": -9.25,
+          "seam_delta": 0.001781110535375774,
+          "wav_sha256": "ae735a4b5fdf6331e28f5436a35481aefbca990de0aca692bff704ee552b9d7a",
+          "energy_bands_pct": {
+            "lt_120": 0.0048,
+            "120_500": 14.638,
+            "500_2000": 80.9526,
+            "2000_6000": 4.3884,
+            "gte_6000": 0.0163
+          }
+        }
+      ]
+    },
+    {
+      "id": "mode_hunt",
+      "bpm": 100,
+      "tonic_midi": 53,
+      "seconds": 72.0,
+      "ogg_bytes": 921374,
+      "stems": [
+        {
+          "id": "mode_hunt_base",
+          "samples": 3175200,
+          "channels": 2,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -9.2369,
+          "seam_delta": 0.0005282977945171297,
+          "ogg_bytes": 411999,
+          "midi_sha256": "6fbe435cb47b4d79d0f260df9c4290d58719ca7847a27d4a5a9780e42258088a",
+          "wav_sha256": "55a73b4eb1457542cc559fe331a55ab91b487e8a797aa5fa0b4756a15d3e5c73",
+          "ogg_sha256": "88efa8242413329e4690d2b37a7337773c74596be777b565eac5ac9d0274c1ac",
+          "layer": "base"
+        },
+        {
+          "id": "mode_hunt_percussion",
+          "samples": 3175200,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -25.5249,
+          "seam_delta": 3.602995548135368e-06,
+          "ogg_bytes": 176674,
+          "midi_sha256": "7afcfc3ce285716ab57e5ea03a7a9aeac8be739bc5859bb99cb3289682b51da3",
+          "wav_sha256": "1262d3d92da071f4f33e6fea44aea6f6f860b9186035e95421bec64e0687253a",
+          "ogg_sha256": "f2692bc953d367fd1ae771fc7bf537d28824dca59f3afb804a1ff3871d13fc2f",
+          "layer": "percussion"
+        },
+        {
+          "id": "mode_hunt_tension",
+          "samples": 3175200,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -30.4,
+          "seam_delta": 1.9549201169866137e-05,
+          "ogg_bytes": 165008,
+          "midi_sha256": "2a1690a6d2ba5bdbd2fde616e078334d66526d01d27c93c5d8fea868863fb04d",
+          "wav_sha256": "7cc42f220b5e41d49f64d68ccbf4ce74b984733e2125d74a25e98797953253aa",
+          "ogg_sha256": "64660c444529f72aba9c89bdda9a6799db831289cb337f9d13b890dd119b3ac5",
+          "layer": "tension"
+        },
+        {
+          "id": "mode_hunt_climax",
+          "samples": 3175200,
+          "channels": 1,
+          "rate": 44100,
+          "loop": true,
+          "peak_dbfs": -23.6434,
+          "seam_delta": 0.0,
+          "ogg_bytes": 167693,
+          "midi_sha256": "e789a2f178aad3d071e23feb39940836acb820fb44d158bca4c36ce84e06fb99",
+          "wav_sha256": "21713e7573cdcbad9d4630b56fbc6c8a5954ea269e22abfa313da9430b8245dc",
+          "ogg_sha256": "67df290e8938cef203a160ae7deb9cc4943ad5f0c908650868e00a511808c884",
+          "layer": "climax"
+        }
+      ],
+      "previews": [
+        {
+          "id": "mode_hunt_mix",
+          "samples": 3175200,
+          "channels": 2,
+          "rate": 44100,
+          "lufs": -20.15,
+          "peak_dbtp": -9.21,
+          "seam_delta": 0.0005180609878152609,
+          "wav_sha256": "23f1ff201746b16e406eb5807cfa7375ba066cf1ebf5b12a0873cc15cfa01009",
+          "energy_bands_pct": {
+            "lt_120": 0.0042,
+            "120_500": 10.9959,
+            "500_2000": 77.1852,
+            "2000_6000": 11.7959,
+            "gte_6000": 0.0188
+          }
+        },
+        {
+          "id": "mode_hunt_climax_mix",
+          "samples": 3175200,
+          "channels": 2,
+          "rate": 44100,
+          "lufs": -20.1,
+          "peak_dbtp": -9.22,
+          "seam_delta": 0.0005180609878152609,
+          "wav_sha256": "4060d45c5c16069f771402a9b97da2162cc645fa34a9b97f7eca1a080fc2efd5",
+          "energy_bands_pct": {
+            "lt_120": 0.0041,
+            "120_500": 11.147,
+            "500_2000": 77.1982,
+            "2000_6000": 11.6321,
+            "gte_6000": 0.0185
+          }
+        }
+      ]
+    }
+  ]
+}

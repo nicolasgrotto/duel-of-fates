@@ -42,6 +42,9 @@ def score(track, stem):
                     notes.append(Note(start, start + length, channel, key, velocity))
             bar += 1
     end = bar * 4 * TICKS_PER_BEAT
+    if 'duration_seconds' in track:
+        tempo = round(60_000_000 / track['bpm'])
+        end = round(track['duration_seconds'] * 1_000_000 * TICKS_PER_BEAT / tempo)
     if any(note.end > end for note in notes):
         raise ValueError(f'{stem}: note extends past the end of the loop')
     return parts, notes, end
@@ -239,7 +242,7 @@ def shape_spectrum(signal, curve, rate):
 
 
 def compose(track, bank, layers, midi_folder, rate, synth_note):
-    if track['loop'] not in (True, False) or not 64 <= track['bpm'] <= 120:
+    if track['loop'] not in (True, False) or not 60 <= track['bpm'] <= 120:
         raise ValueError('Invalid hybrid tempo or loop flag')
     configs = track['instruments']
     patches = instruments(bank, configs)
@@ -258,7 +261,7 @@ def compose(track, bank, layers, midi_folder, rate, synth_note):
         write_midi(midi, track['bpm'], [configs[part]['program'] for part in parts], notes, end)
         notes, end, tempo = read_midi(midi)
         seconds_per_tick = tempo / 1_000_000 / TICKS_PER_BEAT
-        count = round(end * seconds_per_tick * rate)
+        count = round(track.get('duration_seconds', end * seconds_per_tick) * rate)
         channels = 2 if layer == 'base' else 1
         stem = np.zeros((count, channels), dtype=np.float32)
         hits = Counter()
