@@ -559,7 +559,7 @@ func test_every_drawn_frame_carries_its_anatomical_anchors() -> void:
 			else:
 				assert_lt((frame.eye - frame.neck).dot(down), 0.0, "%s eye above the neck along the torso" % label)
 			checked += 1
-	assert_eq(checked, 216)
+	assert_eq(checked, 238)
 
 
 func test_an_anchor_converts_to_the_rig_through_the_frame_pivot_and_texel() -> void:

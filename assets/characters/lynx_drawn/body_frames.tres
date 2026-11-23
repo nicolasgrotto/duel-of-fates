@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/lynx_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/lynx_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/lynx_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/lynx_drawn/frames/pushed.png" id="t_pushed"]
+[ext_resource type="Texture2D" path="res://assets/characters/lynx_drawn/frames/pushed_n.png" id="n_pushed"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -195,7 +197,21 @@ shoulder_front = Vector2(9.15, 18.50)
 shoulder_back = Vector2(5.85, 18.50)
 eye_visible = true
 
+[sub_resource type="Resource" id="f_pushed"]
+script = ExtResource("frame_script")
+id = &"pushed"
+texture = ExtResource("t_pushed")
+normal = ExtResource("n_pushed")
+pivot = Vector2(21.20, 45.01)
+key = PackedFloat32Array(-0.35962, -0.42545, 0.82054, 1.39687, 1.03701, 2.12996)
+foot_drop = 38.35
+neck = Vector2(9.50, 14.50)
+eye = Vector2(12.00, 6.53)
+shoulder_front = Vector2(12.50, 16.50)
+shoulder_back = Vector2(9.50, 16.50)
+eye_visible = false
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pushed")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")

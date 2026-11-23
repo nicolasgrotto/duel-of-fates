@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/shadow_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/shadow_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/shadow_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/shadow_drawn/frames/pulled.png" id="t_pulled"]
+[ext_resource type="Texture2D" path="res://assets/characters/shadow_drawn/frames/pulled_n.png" id="n_pulled"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -207,8 +209,23 @@ shoulder_back = Vector2(18.30, 28.50)
 eye_visible = true
 eye_glyph = true
 
+[sub_resource type="Resource" id="f_pulled"]
+script = ExtResource("frame_script")
+id = &"pulled"
+texture = ExtResource("t_pulled")
+normal = ExtResource("n_pulled")
+pivot = Vector2(37.51, 54.84)
+key = PackedFloat32Array(0.30569, 0.26937, 0.89669, 2.16196, 1.72737, 2.48393)
+foot_drop = 36.49
+neck = Vector2(46.50, 22.50)
+eye = Vector2(54.09, 17.36)
+shoulder_front = Vector2(46.05, 25.50)
+shoulder_back = Vector2(40.95, 25.50)
+eye_visible = true
+eye_glyph = true
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pulled")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood")
 painted_cloth = {"cape": 0.75}

@@ -26,6 +26,12 @@
 [ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/pushed.png" id="t_pushed"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/pushed_n.png" id="n_pushed"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/pulled.png" id="t_pulled"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/pulled_n.png" id="n_pulled"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/broken.png" id="t_broken"]
+[ext_resource type="Texture2D" path="res://assets/characters/mirror_drawn/frames/broken_n.png" id="n_broken"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -195,8 +201,50 @@ shoulder_front = Vector2(16.91, 22.30)
 shoulder_back = Vector2(12.11, 24.22)
 eye_visible = false
 
+[sub_resource type="Resource" id="f_pushed"]
+script = ExtResource("frame_script")
+id = &"pushed"
+texture = ExtResource("t_pushed")
+normal = ExtResource("n_pushed")
+pivot = Vector2(21.95, 47.59)
+key = PackedFloat32Array(-0.31664, -0.36927, 1.09428, 1.10504, 1.13613, 2.04399)
+foot_drop = 40.74
+neck = Vector2(8.00, 14.50)
+eye = Vector2(12.00, 6.53)
+shoulder_front = Vector2(12.40, 16.50)
+shoulder_back = Vector2(7.60, 16.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_pulled"]
+script = ExtResource("frame_script")
+id = &"pulled"
+texture = ExtResource("t_pulled")
+normal = ExtResource("n_pulled")
+pivot = Vector2(28.51, 48.57)
+key = PackedFloat32Array(0.27621, 0.25618, 1.0936, 1.99643, 2.02932, 2.04011)
+foot_drop = 40.76
+neck = Vector2(37.50, 11.50)
+eye = Vector2(45.00, 5.17)
+shoulder_front = Vector2(39.40, 13.50)
+shoulder_back = Vector2(34.60, 13.50)
+eye_visible = false
+
+[sub_resource type="Resource" id="f_broken"]
+script = ExtResource("frame_script")
+id = &"broken"
+texture = ExtResource("t_broken")
+normal = ExtResource("n_broken")
+pivot = Vector2(22.00, 46.03)
+key = PackedFloat32Array(0.55699, 0.25065, 0.71098, 1.99235, 1.19309, 2.47446)
+foot_drop = 35.3
+neck = Vector2(38.50, 10.50)
+eye = Vector2(44.00, 4.73)
+shoulder_front = Vector2(40.40, 12.50)
+shoulder_back = Vector2(35.60, 12.50)
+eye_visible = false
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pushed"), SubResource("f_pulled"), SubResource("f_broken")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood", "mask")
 painted_cloth = {"cape": 0.75}

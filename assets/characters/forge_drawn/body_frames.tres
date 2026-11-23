@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/forge_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/forge_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/forge_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/forge_drawn/frames/pulled.png" id="t_pulled"]
+[ext_resource type="Texture2D" path="res://assets/characters/forge_drawn/frames/pulled_n.png" id="n_pulled"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -195,7 +197,21 @@ shoulder_front = Vector2(13.80, 22.50)
 shoulder_back = Vector2(7.21, 24.08)
 eye_visible = true
 
+[sub_resource type="Resource" id="f_pulled"]
+script = ExtResource("frame_script")
+id = &"pulled"
+texture = ExtResource("t_pulled")
+normal = ExtResource("n_pulled")
+pivot = Vector2(29.69, 50.09)
+key = PackedFloat32Array(0.2803, 0.25794, 0.78326, 2.16031, 1.76573, 2.57228)
+foot_drop = 36.14
+neck = Vector2(41.50, 19.50)
+eye = Vector2(48.00, 8.78)
+shoulder_front = Vector2(37.70, 24.50)
+shoulder_back = Vector2(32.30, 24.50)
+eye_visible = false
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pulled")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt", "beard")

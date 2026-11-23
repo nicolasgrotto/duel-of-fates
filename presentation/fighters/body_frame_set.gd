@@ -6,7 +6,14 @@ const KEY_WEIGHTS: PackedFloat32Array = [1.5, 0.5, 1.0, 1.0, 1.0, 1.0]
 const MANNEQUIN: StringName = &"mannequin"
 const COVER_PARTS: PackedStringArray = ["hood", "mask"]
 const AIRBORNE: StringName = &"airborne"
-const CATEGORY_GROUPS: Dictionary = {AIRBORNE: [&"dodge", &"attack"]}
+const CATEGORY_GROUPS: Dictionary = {
+	AIRBORNE: [&"dodge", &"attack"],
+	&"pushed": [&"pushed", &"attack"],
+	&"pulled": [&"pulled", &"attack"],
+	&"held": [&"held", &"dodge", &"attack"],
+	&"shoved": [&"shoved", &"guard"],
+	&"broken": [&"broken", &"attack"],
+}
 const STATE_CATEGORIES: Dictionary = {
 	FighterState.State.IDLE: &"guard",
 	FighterState.State.WALKING: &"walk",

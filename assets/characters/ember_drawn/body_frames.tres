@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/ember_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/ember_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/ember_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/ember_drawn/frames/pushed.png" id="t_pushed"]
+[ext_resource type="Texture2D" path="res://assets/characters/ember_drawn/frames/pushed_n.png" id="n_pushed"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -207,8 +209,23 @@ shoulder_back = Vector2(7.22, 23.96)
 eye_visible = true
 eye_glyph = true
 
+[sub_resource type="Resource" id="f_pushed"]
+script = ExtResource("frame_script")
+id = &"pushed"
+texture = ExtResource("t_pushed")
+normal = ExtResource("n_pushed")
+pivot = Vector2(15.31, 50.34)
+key = PackedFloat32Array(-0.18932, -0.17307, 0.36466, 1.74251, 0.85292, 2.54155)
+foot_drop = 29.99
+neck = Vector2(7.00, 16.50)
+eye = Vector2(13.27, 10.04)
+shoulder_front = Vector2(10.10, 18.50)
+shoulder_back = Vector2(5.90, 18.50)
+eye_visible = true
+eye_glyph = true
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pushed")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt", "hood")
 painted_cloth = {"sash": 0.5}

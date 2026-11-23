@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/guardian_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/guardian_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/guardian_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/guardian_drawn/frames/pushed.png" id="t_pushed"]
+[ext_resource type="Texture2D" path="res://assets/characters/guardian_drawn/frames/pushed_n.png" id="n_pushed"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -195,7 +197,21 @@ shoulder_front = Vector2(7.24, 18.67)
 shoulder_back = Vector2(3.89, 19.85)
 eye_visible = true
 
+[sub_resource type="Resource" id="f_pushed"]
+script = ExtResource("frame_script")
+id = &"pushed"
+texture = ExtResource("t_pushed")
+normal = ExtResource("n_pushed")
+pivot = Vector2(22.13, 46.29)
+key = PackedFloat32Array(-0.36081, -0.42671, 0.77046, 1.43377, 1.00877, 2.15917)
+foot_drop = 38.04
+neck = Vector2(10.50, 15.50)
+eye = Vector2(13.00, 6.98)
+shoulder_front = Vector2(13.50, 17.50)
+shoulder_back = Vector2(10.50, 17.50)
+eye_visible = false
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pushed")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")

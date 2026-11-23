@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/reaper_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/reaper_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/reaper_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/reaper_drawn/frames/pushed.png" id="t_pushed"]
+[ext_resource type="Texture2D" path="res://assets/characters/reaper_drawn/frames/pushed_n.png" id="n_pushed"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -206,8 +208,23 @@ shoulder_front = Vector2(62.21, 41.62)
 shoulder_back = Vector2(62.94, 38.57)
 eye_visible = true
 
+[sub_resource type="Resource" id="f_pushed"]
+script = ExtResource("frame_script")
+id = &"pushed"
+texture = ExtResource("t_pushed")
+normal = ExtResource("n_pushed")
+pivot = Vector2(17.20, 46.83)
+key = PackedFloat32Array(-0.26548, -0.29955, 0.61759, 1.55042, 1.00115, 2.3366)
+foot_drop = 35.5
+neck = Vector2(8.50, 14.50)
+eye = Vector2(10.66, 6.78)
+shoulder_front = Vector2(10.85, 17.50)
+shoulder_back = Vector2(8.15, 17.50)
+eye_visible = true
+eye_glyph = true
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pushed")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt")
 painted_cloth = {"sash": 0.5}

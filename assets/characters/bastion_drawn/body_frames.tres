@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/characters/bastion_drawn/frames/dodge_1_n.png" id="n_dodge_1"]
 [ext_resource type="Texture2D" path="res://assets/characters/bastion_drawn/frames/dodge_2.png" id="t_dodge_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/bastion_drawn/frames/dodge_2_n.png" id="n_dodge_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/bastion_drawn/frames/pulled.png" id="t_pulled"]
+[ext_resource type="Texture2D" path="res://assets/characters/bastion_drawn/frames/pulled_n.png" id="n_pulled"]
 
 [sub_resource type="Resource" id="f_guard"]
 script = ExtResource("frame_script")
@@ -195,7 +197,21 @@ shoulder_front = Vector2(13.80, 17.50)
 shoulder_back = Vector2(7.41, 20.19)
 eye_visible = true
 
+[sub_resource type="Resource" id="f_pulled"]
+script = ExtResource("frame_script")
+id = &"pulled"
+texture = ExtResource("t_pulled")
+normal = ExtResource("n_pulled")
+pivot = Vector2(29.79, 48.39)
+key = PackedFloat32Array(0.2803, 0.25794, 0.78149, 2.1619, 1.76418, 2.57529)
+foot_drop = 36.78
+neck = Vector2(39.00, 15.50)
+eye = Vector2(48.77, 8.07)
+shoulder_front = Vector2(36.75, 18.50)
+shoulder_back = Vector2(32.25, 18.50)
+eye_visible = true
+
 [resource]
 script = ExtResource("set_script")
-frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2")])
+frames = Array[ExtResource("frame_script")]([SubResource("f_guard"), SubResource("f_attack_1"), SubResource("f_attack_2"), SubResource("f_attack_3"), SubResource("f_defense"), SubResource("f_hit"), SubResource("f_walk_1"), SubResource("f_walk_2"), SubResource("f_walk_3"), SubResource("f_walk_4"), SubResource("f_dodge_1"), SubResource("f_dodge_2"), SubResource("f_pulled")])
 painted_parts = PackedStringArray("torso", "head", "hair", "thigh", "shin", "boot", "skirt", "pad", "knee")

@@ -50,8 +50,8 @@ const KNOWN_OUTSIDE: Dictionary = {
 }
 const KNOWN_NET_SCALE: Dictionary = {}
 const KNOWN_METAL_BY_SKIN: Dictionary = {
-	"elder": {"origin": "A4", "frames": ["attack_1", "attack_2", "attack_3", "defense", "dodge_1", "dodge_2", "guard", "hit", "walk_1", "walk_2", "walk_3", "walk_4"]},
-	"foretold": {"origin": "A4", "frames": ["attack_1", "attack_2", "defense", "guard", "walk_2", "walk_3"]},
+	"elder": {"origin": "A4", "frames": ["attack_1", "attack_2", "attack_3", "defense", "dodge_1", "dodge_2", "guard", "hit", "pushed", "walk_1", "walk_2", "walk_3", "walk_4"]},
+	"foretold": {"origin": "A4", "frames": ["attack_1", "attack_2", "defense", "guard", "pushed", "walk_2", "walk_3"]},
 	"shadow": {"origin": "A4", "frames": ["attack_1", "attack_2", "defense", "dodge_1", "dodge_2", "guard"]},
 	"awakened_shadow": {"origin": "A4", "frames": ["attack_1", "hit", "walk_2"]},
 	"bastion": {"origin": "A4", "frames": ["attack_2", "attack_3", "dodge_1", "dodge_2", "guard", "walk_1", "walk_3"]},
