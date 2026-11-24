@@ -1499,3 +1499,20 @@ Escuta com fones e volumes padrão (Música 8, Efeitos 10). Calibração em `too
 | 97.4 | Névoa baixa | Faixas suaves em degraus atrás dos lutadores, na cor da arena; paradas com efeitos reduzidos |
 | 97.5 | Fases do modo de plataformas (Condutos, Minas, Passagem da Forja, Convés, Telhados) | Mesmo fundo desenhado, sem cobrir plataformas nem inimigos |
 | 97.6 | Aprovar ou pedir ajuste por arena | Ajuste de brilho por arena é uma linha em `DRAWN_LUMA` (`tools/art/make_backdrops.py`) |
+
+## 98. Roteiro do G-11 por modo e pendências sem seção (04/12/2026)
+
+Ordem sugerida, com as seções que já descrevem cada passo:
+
+| Modo | Seções |
+| --- | --- |
+| Duelo (1 e 2 jogadores, arenas, reações, trajes) | 90 (teclado numérico e distância), 97 (arenas), 89 (reações EM-119), 91, 92 e 93 (folhas da AT-57, 98 e 99) |
+| Combate em plataformas | 83 (menus), 78 (Condutos e Minas), 81 (Telhados e Forja), 82 (Convés), 76, 77 e 75 (motor, inimigos, efeitos) |
+| Saga | 84 (menus e tutorial), 95 (intro), 94 (retrato), 85, 86, 87 e 88 (capítulos 1 a 9 e finais), 80 (caçadas) |
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 98.1 | Convés em Voo na Web (Chrome, 1280×720 e 1920×1080), seção mais cheia, FPS pelo `F3` | Anotar o FPS. A medição antiga deu 46 contra 95 na Refinaria; abaixo de 60, dizer se incomoda |
+| 98.2 | Tempo de uma primeira jogada do Convés | A ficha pede 5,5 min e a estimativa foi de 3 a 5,4 min; dizer se está curto |
+| 98.3 | Saga, capítulo 4, Operação "Linha de ruptura" | Hoje usa o visual de Operações sem tileset de mina; dizer se precisa de um tileset próprio, e quem faz |
+| 98.4 | Anotar no fim de cada seção | Aprovar ou pedir ajuste; o Claude fecha as tasks com `DONE_` a partir dessas notas |
