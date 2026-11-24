@@ -926,3 +926,18 @@ O nível nominal de Ambience é −20 dB, aplicado pelo `AudioDirector` e pelo l
   - Naves usa a faixa do modo, com intensidade pelo casco do jogador e piso nas missões com chefe;
   - as caçadas sem tema de chefe usam a faixa de Caçada.
 - **Limpeza (03/12/2026, OK do autor):** saíram os temas sintetizados antigos (WAV `duel_*`, `boss_*` e `sacred_*`, e as funções `music()` e `themes()` do `synth_audio.py`, que não eram mais chamadas), as faixas `arena_industrial`, `arena_sacred`, `arena_boss` e `select_aurora`/`select_eclipse` e as `MusicData` transpostas de `data/audio/arena_music/`. A plataforma de treino toca a faixa do Refino. `test_arena_audio` exige faixa de arena em todo `data/arenas/*.tres`.
+
+### Camadas desenhadas das arenas (AT-51, segunda etapa, 03/12/2026)
+
+- `tools/art/make_backdrops.py` converte as fontes da task 59 em `assets/arenas/<arena>/mid.png` e `near.png` (`DRAWN_ARENAS`, `DRAWN_SPECS`, `DRAWN_LUMA`). O mesmo passo:
+  - reduz cada fonte a 1037×583;
+  - monta a paleta só com os pixels visíveis;
+  - sobe o brilho médio até um alvo;
+  - repete a primeira linha por 300 pixels acima.
+- `tools/art/make_arenas.py` (`DRAWN`, `BACKDROP_KINDS`) gera as cenas das dez arenas por `SceneryLayer`:
+  - mantém só as camadas de fundo por código (céu, discos, cordilheiras, anel, nuvens, miragem, lava);
+  - acrescenta `Mist` (`FogBand`) e dois `Parallax2D` (`Mid`, `Near`) com `Sprite2D` em escala 1,5, `repeat_size` 1555,5 e rolagem vertical 1,0;
+  - deixa o chão por último.
+- A Plataforma de Treino é montada à mão, com os filhos em `z_index` −1, atrás do desenho do script.
+- Antes de capturar arenas depois de regerar os PNG, é preciso rodar `--import`: o jogo aberto com `--path` não reimporta textura alterada.
+- O preset Web exclui `assets/audio/music/test_*` e `data/audio/test_*`, as faixas de teste da AT-72, que nenhuma cena usa. O teto do PCK é de 70 MiB (ver `design/AUDIO.md`).

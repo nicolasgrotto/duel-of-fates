@@ -48,6 +48,33 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
   - [x] **Fechamento de 30/11, noite (AT-94 e AT-93).** Suíte `build/leva2/suite_leva9.log`: **1397** testes, 0 falhas (nova base). Matriz `build/canonical/matrix_leva9.txt` idêntica à `matrix_leva8`. Web `dof-0f7c2637` (porta 8801): menu, hub da Saga e criação com o retrato em 720p e 1080p, console sem erros. PCK de 61,8 para 75,8 MB, a maior parte da música da AT-96; as intros somam 1,5 MiB. Saves do autor iguais.
   - [ ] **AT-97 — Música por modo e fase (03/12/2026; escuta do autor no G-11).** Nível único de combate calibrado num duelo real gravado pela Godot (`tools/audio/music/combat_level.py`): 8,5 dB abaixo do nominal enquanto o `DuelAudio` vive. Recuo de 5 dB por impacto (20 ms, 120 ms, 350 ms) e clímax como quarto stem. Arenas e chefes com as faixas híbridas, sem transposição. Fases longas com a faixa própria, piso por seção, vinheta e stem de chefe, ambiência contínua, vinheta de fim com o overlay e música parada ao sair. Operações, Naves e Caçadas pela tabela `data/audio/mode_music.tres` (C-12). Saga com hub, escolha, intro e epílogo por caminho. Ganchos `music` em fase, seção, capítulo, batida e cena, além de `DuelSetup.music`. Testes: `test_music_routes` 10/10, `test_music_mix` 3/3 e cena de áudio 77/77. Limpeza dos WAV e das `MusicData` antigas pendente do OK do autor. Roteiro de escuta no PLAYTEST 96.
   - [x] **Fechamento de 03/12/2026 (AT-97).** Suíte `build/leva2/suite_leva10.log`: 1410 passaram e 1 falhou (array exportado com valor padrão), corrigido em `088cc412` e conferido no filtro. São **1411** testes verdes, a nova base. Matriz `build/canonical/matrix_leva10.txt` idêntica à `matrix_leva9`. Ouros: só as 5 linhas de `theme` dos chefes. Web `dof-088cc412` (porta 8802): PCK de 75,8 MB, igual ao anterior; o PCK baixa em 3,2 s e o jogo fica pronto antes de 8 s; console sem erros até uma fase do modo de plataformas. A contagem de quadros nesta máquina foi igual à build anterior. Saves do autor iguais.
+  - [x] **Decisões do autor de 03/12/2026 (resposta ao relatório da AT-97).**
+    - Limpeza das músicas antigas aprovada e feita em `51e64fc5`. Saíram:
+      - os WAV `duel_*`, `boss_*` e `sacred_*`;
+      - as `MusicData` transpostas de `data/audio/arena_music/`;
+      - as faixas `arena_industrial`, `arena_sacred`, `arena_boss` e de seleção de lado.
+    - A plataforma de treino passou a tocar a faixa do Refino. O `make_arenas.py` aponta para as faixas novas.
+    - Teto do PCK da Web subido para 70 MiB. As faixas de teste da AT-72 saíram do export (`d7021778`), e o PCK ficou em 67,0 MiB.
+    - Piloto do Refino aprovado (PLAYTEST 44), o que liberou a segunda etapa da AT-51.
+  - [ ] **AT-51, segunda etapa — Camadas desenhadas nas onze arenas (`90b53f4f`; aguarda o olhar do autor, PLAYTEST 97).**
+    - **O que mudou:**
+      - as camadas mid e near da task 59 entram nas dez arenas do rodízio e na Plataforma de Treino;
+      - céu, astros, cordilheiras, nuvens, miragem e lava continuam por código e dão a cor;
+      - névoa baixa por arena;
+      - fonte reduzida a cerca de 0,93 unidade por pixel e brilho levado a um alvo (a Forja mais escura);
+      - topo das camadas estendido para a câmera abrir sem corte.
+    - Chão, paredes e colisão não mudam.
+    - **Verificação:**
+      - antes e depois em 720p e 1080p em `build/inspect/51b_before/` e `build/inspect/51g/`, com as folhas `compare_*.png` e `sheet_1080_b.png`;
+      - fases de plataformas em `build/inspect/51s/` (C-11), mais `51h` para a Forja;
+      - Web `dof-d7021778` (porta 8803): duelo CPU contra CPU no Telhado Neon, console sem erros.
+    - **FPS no Chrome sem janela, com GPU:** 50,8 em 720p e 41,8 em 1080p. A versão anterior marcou 39,5 e 29,7 no mesmo duelo. Os 60 FPS do critério ainda não são alcançados.
+    - O reflexo do cenário na água não foi feito; o dos lutadores já existia. Tag `1.2-alpha4` só depois da aprovação.
+  - [x] **Fechamento de 04/12/2026 (limpeza, teto do PCK e AT-51, segunda etapa).**
+    - Suíte `build/leva2/suite_leva11.log` com 1411 testes e 0 falhas.
+    - Matriz `build/canonical/matrix_leva11.txt` idêntica à `matrix_leva10`.
+    - Saves do autor iguais.
+    - Cena de áudio com 73 verificações (são 4 a menos porque saíram faixas).
   - [ ] **AT-93 — Intro da Saga por caminho (30/11/2026; playtest no G-11).** `tools/saga/make_intro.py` leva as 36 camadas aprovadas para `assets/saga/intro/` (1,5 MiB) e grava as duas cenas a partir do roteiro, com câmera própria por prancha; é determinístico. O capítulo 1 abre com a intro do caminho, que toca sozinha depois dos atributos da criação. O letreiro final é grande e centralizado (`CutscenePanel.title`). Teste do fluxo criação → atributos → intro → capítulo 1, com o pulo avançando uma vez. Capturas em `build/inspect/93b/`; roteiro no PLAYTEST 95.
   - [ ] **AT-94 — Retrato em camadas nas telas (30/11/2026; playtest no G-11).** As 27 camadas aprovadas foram convertidas, idênticas por hash às da revisão do Codex. O `PortraitFrame` hospeda o retrato vivo (`show_content`, escala de pixel). Hub, briefing, resultado e equipamento da Saga mostram o retrato a 2× no lugar da prévia do corpo; a criação mostra o retrato ao lado da prévia viva. Teste de todas as combinações de traje × cabelo × barba com as cores extremas. Capturas em `build/inspect/94/`; roteiro no PLAYTEST 94.
   - [ ] **AT-99 — Predestinado Eclipse desenhado (30/11/2026; folha para o autor).** `run.py frames foretold_eclipse` sem erros: 12 corpos e 4 braços, todos com o olho emissivo do Eclipse. A variante aponta para `foretold_eclipse_drawn/art.tres`. No `ghost`, o corpo desenhado foi de 0% para 87%, sem duplicação, e o Predestinado ficou igual. Ouro da variante regravado (só o caminho da arte). Entrada no P18 (X-2): fora, por decisão do autor em 03/12/2026, para o P18 continuar comparável. Folha em `build/inspect/99_sheet/`; roteiro no PLAYTEST 93.

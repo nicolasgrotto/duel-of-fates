@@ -45,10 +45,10 @@ As amostras ficam fora do git e do export, em `art/source/audio/samples/` (local
 **Orçamento** (medido sobre os OGG atuais: mono, qualidade 3, cerca de 3,2 a 4,3 KB/s por stem):
 - Faixa com laço: 60 a 120 s, média-alvo de 80 s. Stem base estéreo (estimativa 10 KB/s), percussão e tensão mono (4,5 KB/s cada): cerca de 1,5 MiB por faixa.
 - 26 faixas com laço e 5 sem laço (ver o mapa): **até 44 MiB de música nova** em OGG. Hoje a música ocupa 3,28 MiB.
-- **PCK da Web até 64 MiB** (hoje 12,26 MiB; o teto antigo era 160 MiB). A Web baixa o PCK inteiro antes de abrir, por isso o teto é mais baixo que o antigo.
+- **PCK da Web até 70 MiB.** O autor subiu o teto de 64 para 70 MiB em 03/12/2026, com a regra de retirar assets se o pacote passar disso. O teto anterior a 64 MiB era 160 MiB. A Web baixa o PCK inteiro antes de abrir, por isso o teto é mais baixo que o antigo. O PCK passou por três medições. Antes da limpeza, eram 75,8 MB. Depois da limpeza da AT-97, já com as camadas das onze arenas da AT-51, ficou em 69,7 MiB. Com as faixas de teste da AT-72 (`test_menu`, `test_refinery_hybrid`) fora do export, ficou em 67,0 MiB (`dof-d7021778`, 70.267.548 bytes). Essas faixas continuam no repositório como referência.
 - Memória: no máximo duas faixas tocando (crossfade), cada uma com 3 ou 4 stems em streaming; o dado comprimido de uma faixa fica abaixo de 2 MiB.
 - A AT-72 mede a faixa de teste e corrige a estimativa. Se o total passar do teto, todos os stems ficam mono, como na 1.2 (cerca de 30 MiB).
-- Os WAV antigos `duel_*`, `boss_*` e `sacred_*` (cerca de 7 MiB, sem uso) saem do projeto na AT-97, depois de conferidas as referências.
+- Os WAV antigos `duel_*`, `boss_*` e `sacred_*` (cerca de 7 MiB, sem uso), as faixas transpostas por arena e as de seleção de lado saíram do projeto em 03/12/2026, com o OK do autor (`51e64fc5`).
 
 **Mapa de faixas:** a tabela completa, uma linha por faixa, está em `docs/art-briefs/audio/_direction.md` ("Direção 1.2b"). É a fonte das AT-95, AT-96 e AT-97.
 

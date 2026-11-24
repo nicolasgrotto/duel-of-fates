@@ -1488,3 +1488,14 @@ Escuta com fones e volumes padrão (Música 8, Efeitos 10). Calibração em `too
 | 96.9 | Caçadas: uma sem chefe e uma com chefe | Sem chefe, faixa de Caçada; com chefe, o tema dele |
 | 96.10 | Saga: hub nos capítulos 1 e 7, uma escolha, a intro e um final | Tema do hub (com percussão do capítulo 7 em diante); motivo de escolha no briefing da escolha; intro com a música do caminho; epílogo do caminho no final |
 | 96.11 | Pausar no meio de qualquer modo | A música pausa e volta do mesmo ponto |
+
+## 97. Camadas desenhadas nas onze arenas (AT-51, segunda etapa, 03/12/2026)
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 97.1 | Duelar em cada arena do rodízio e na Plataforma de Treino, andando de um lado a outro | Estruturas desenhadas emolduram as laterais e o alto (ruínas, cristais, torres, estação, copas, arco de rocha, convés, pagodes, pilares, guindastes); o centro fica livre; o céu, os astros e as cordilheiras continuam com a cor de antes |
+| 97.2 | Afastar os lutadores (câmera abre) e pular | Nenhuma estrutura termina numa linha reta no céu; as peças altas continuam para cima |
+| 97.3 | Ler lutadores e lâminas | Fundo sempre mais escuro que os lutadores; na Forja de Magma os guindastes ficam recolhidos |
+| 97.4 | Névoa baixa | Faixas suaves em degraus atrás dos lutadores, na cor da arena; paradas com efeitos reduzidos |
+| 97.5 | Fases do modo de plataformas (Condutos, Minas, Passagem da Forja, Convés, Telhados) | Mesmo fundo desenhado, sem cobrir plataformas nem inimigos |
+| 97.6 | Aprovar ou pedir ajuste por arena | Ajuste de brilho por arena é uma linha em `DRAWN_LUMA` (`tools/art/make_backdrops.py`) |
