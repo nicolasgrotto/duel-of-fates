@@ -52,21 +52,21 @@ Tasks 01 a 18 estão concluídas, com o prefixo `DONE_`. A coluna Situação seg
 | 48 | Imagens: fundos de menu e arenas | Codex | 33 | feita |
 | 49 | Menu principal | Claude | 23, 33, 48 | feita |
 | 50 | Seleção de lutador | Claude | 33, 46, 47 | feita |
-| 51 | Arenas e HUD | Claude | 24, 33, 48 | aberta: piloto aprovado em 03/12; 2ª etapa entregue (`90b53f4f`), aguarda o olhar do autor (PLAYTEST 97) |
-| 52 | Saga (era 20) | Codex | 24, 27 | aberta: integrada em 21/11, revisão do autor pendente |
-| 53 | Ação lateral 1 (era 21) | Codex | 24, 27 | aberta: integrada em 21/11, revisão do autor pendente |
-| 54 | Ação lateral 2 (era 22) | Codex | 53 | aberta: integrada em 21/11, revisão do autor pendente |
+| 51 | Arenas e HUD | Claude | 24, 33, 48 | feita: piloto aprovado em 03/12; 2ª etapa (`90b53f4f`) aprovada em 04/12/2026 |
+| 52 | Saga (era 20) | Codex | 24, 27 | feita: integrada em 21/11, revisão do autor no G-11 em 04/12/2026 |
+| 53 | Ação lateral 1 (era 21) | Codex | 24, 27 | feita: integrada em 21/11, revisão do autor no G-11 em 04/12/2026 |
+| 54 | Ação lateral 2 (era 22) | Codex | 53 | feita: integrada em 21/11, revisão do autor no G-11 em 04/12/2026 |
 | 55 | **Release 1.2** | Claude + autor | todas | aberta: última |
 | 56 | Imagens: trajes sem capuz | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-57) |
-| 57 | Integração dos trajes sem capuz | Claude | 56, EM-119 | aberta: plano reescrito em 27/11 (AT-68) |
+| 57 | Integração dos trajes sem capuz | Claude | 56, EM-119 | feita: folha e playtest aprovados em 04/12/2026 |
 | 58 | Imagens: casacos v2 do Lince e do Ancião | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-98) |
 | 59 | Imagens: fundos das arenas | Codex | 48 | feita: fontes aprovadas pelo autor em 26/11 (integração na 2ª etapa da 51) |
 | 60 | Imagens: Predestinado Eclipse | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-99) |
 | 61–68 | Leva 26/11: correções (crash do Combate em plataformas, fluxo e saves da Saga, corpo preto após corte, choque, cabelo do Ceifador, nome do modo) e fechamento da fila | Claude (66: Codex) | ver `build/agent_tasks/00_README.md` | 61–65 feitas; 66, 67 e 68 abertas |
-| 69–85 | Combate em plataformas: desenho, motor, inimigos, fases longas, Convés, menus (Claude Design) | Claude | 61, 69 | abertas |
-| 71, 72, 95–97 | Música híbrida: direção, pipeline, faixas de arenas, chefes e modos, integração | Claude + Codex | 71 | abertas |
-| 73–78, 86–94 | Saga completa: roteiro, retrato em camadas, cenas e intro, árvore completa, motor, caçadas, menus, capítulos 1–9 e finais | Claude + Codex | 62, 73 | abertas |
-| 98, 99 | Integração dos casacos v2 (58) e do Predestinado Eclipse (60) | Claude | 57 | abertas |
+| 69–85 | Combate em plataformas: desenho, motor, inimigos, fases longas, Convés, menus (Claude Design) | Claude | 61, 69 | feitas: G-11 aprovado em 04/12/2026 |
+| 71, 72, 95–97 | Música híbrida: direção, pipeline, faixas de arenas, chefes e modos, integração | Claude + Codex | 71 | feitas: escuta aprovada em 04/12/2026 |
+| 73–78, 86–94 | Saga completa: roteiro, retrato em camadas, cenas e intro, árvore completa, motor, caçadas, menus, capítulos 1–9 e finais | Claude + Codex | 62, 73 | feitas: G-11 aprovado em 04/12/2026 |
+| 98, 99 | Integração dos casacos v2 (58) e do Predestinado Eclipse (60) | Claude | 57 | feitas: folhas aprovadas em 04/12/2026 |
 
 A 19 e o áudio (28 a 32) não esperam nada do visual. O restante pode ser lido de cima para baixo.
 

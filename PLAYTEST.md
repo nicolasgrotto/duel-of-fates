@@ -1500,6 +1500,8 @@ Escuta com fones e volumes padrão (Música 8, Efeitos 10). Calibração em `too
 | 97.5 | Fases do modo de plataformas (Condutos, Minas, Passagem da Forja, Convés, Telhados) | Mesmo fundo desenhado, sem cobrir plataformas nem inimigos |
 | 97.6 | Aprovar ou pedir ajuste por arena | Ajuste de brilho por arena é uma linha em `DRAWN_LUMA` (`tools/art/make_backdrops.py`) |
 
+**Resultado (04/12/2026):** aprovado pelo autor, sem ajuste por arena.
+
 ## 98. Roteiro do G-11 por modo e pendências sem seção (04/12/2026)
 
 Ordem sugerida, com as seções que já descrevem cada passo:
@@ -1516,3 +1518,5 @@ Ordem sugerida, com as seções que já descrevem cada passo:
 | 98.2 | Tempo de uma primeira jogada do Convés | A ficha pede 5,5 min e a estimativa foi de 3 a 5,4 min; dizer se está curto |
 | 98.3 | Saga, capítulo 4, Operação "Linha de ruptura" | Hoje usa o visual de Operações sem tileset de mina; dizer se precisa de um tileset próprio, e quem faz |
 | 98.4 | Anotar no fim de cada seção | Aprovar ou pedir ajuste; o Claude fecha as tasks com `DONE_` a partir dessas notas |
+
+**Resultado (04/12/2026):** aprovado pelo autor, todas as seções do roteiro (89 a 97). 98.1 e 98.2 aceitos como estão; 98.3: a Linha de ruptura fica sem tileset de mina na 1.2.
