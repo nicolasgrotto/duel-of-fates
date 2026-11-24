@@ -9,7 +9,8 @@ Esta pasta guarda só este índice, a [auditoria](_auditoria.md) e a [proposta c
 | Versão | Conteúdo | Quando |
 | --- | --- | --- |
 | **1.1.1** | Blasters, armas de assinatura, correção de cache e tasks do Codex já concluídas | Task 22, antes da migração |
-| **1.2** | Todo o resto: visual, áudio e modos. Não haverá 1.3 | Task 55 |
+| **1.2** | Todo o resto: visual, áudio e modos | Task 55 |
+| **1.3** | Cinemáticas de intro e de finalização em pixel art detalhado ([plano 06](../plans/06-cinematicas-de-intro-e-finalizacao.md)); fila própria em `build/1.3/cinematic_tasks/`, citada como CN-NN | Planejada em 04/12/2026; código só depois da task 55 |
 
 **Marcos internos**, sem publicar no site: `1.2-alpha1` (24, sabres e grade), `1.2-alpha2` (27, piloto aprovado), `1.2-alpha3` (45, elenco), `1.2-alpha4` (51, interface e arenas), `1.2-audio` (32, áudio mesclado). Tags sem `v` na frente: `release.yml` só publica tags `v*`.
 
