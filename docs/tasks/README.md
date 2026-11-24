@@ -56,7 +56,7 @@ Tasks 01 a 18 estão concluídas, com o prefixo `DONE_`. A coluna Situação seg
 | 52 | Saga (era 20) | Codex | 24, 27 | feita: integrada em 21/11, revisão do autor no G-11 em 04/12/2026 |
 | 53 | Ação lateral 1 (era 21) | Codex | 24, 27 | feita: integrada em 21/11, revisão do autor no G-11 em 04/12/2026 |
 | 54 | Ação lateral 2 (era 22) | Codex | 53 | feita: integrada em 21/11, revisão do autor no G-11 em 04/12/2026 |
-| 55 | **Release 1.2** | Claude + autor | todas | aberta: última |
+| 55 | **Release 1.2** | Claude + autor | todas | aberta: validação pronta em 04/12/2026, aguarda o OK do push (PLAYTEST 99) |
 | 56 | Imagens: trajes sem capuz | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-57) |
 | 57 | Integração dos trajes sem capuz | Claude | 56, EM-119 | feita: folha e playtest aprovados em 04/12/2026 |
 | 58 | Imagens: casacos v2 do Lince e do Ancião | Codex | 27 | feita: fontes aprovadas pelo autor em 26/11 (integração na AT-98) |

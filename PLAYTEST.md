@@ -1520,3 +1520,17 @@ Ordem sugerida, com as seções que já descrevem cada passo:
 | 98.4 | Anotar no fim de cada seção | Aprovar ou pedir ajuste; o Claude fecha as tasks com `DONE_` a partir dessas notas |
 
 **Resultado (04/12/2026):** aprovado pelo autor, todas as seções do roteiro (89 a 97). 98.1 e 98.2 aceitos como estão; 98.3: a Linha de ruptura fica sem tileset de mina na 1.2.
+
+## 99. Conferência antes do push da 1.2.0 (AT-55, 04/12/2026)
+
+Build local `dof-4abce5a1` (mesmo jogo do commit da release): `python -m http.server 8804 --directory build/web_leva13` e abrir `http://127.0.0.1:8804`. Capturas em `build/inspect/web_leva13/` (`credits_sheet.png`, `duel_sheet.png`) e `build/inspect/55/sheet.png`.
+
+| Passo | Verificar | Resultado esperado |
+| --- | --- | --- |
+| 99.1 | Menu principal | "Versão 1.2.0" no canto inferior direito |
+| 99.2 | Extras › Créditos, em português e inglês | Criação, arte, música e som, fonte e motor com as licenças; aviso de projeto acadêmico no fim; seu nome escrito como você quer |
+| 99.3 | Voltar dos Créditos | Volta a Extras com Créditos em foco |
+| 99.4 | `RELEASE_NOTES.md` | Texto da página da release: confere o que a 1.2 traz |
+| 99.5 | `README.md` (só no seu disco, sem stage) | Link `?v=1.2.0`, parágrafo da versão, modos novos e teclas do J2; a sua seção do R2-D2 Casemod continua lá |
+| 99.6 | OK do push | Libera: `main` avançada até a `1.2`, tag `v1.2.0` e push das duas; o site troca em até 10 min e a release sai com o zip |
+
