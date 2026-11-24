@@ -167,7 +167,7 @@ Fundo preto; uma lâmina horizontal acende do centro para as pontas (ciano-gelo)
 - **Troca de grupo:** a lista e o nome do grupo entram com fade de 0,18 s; o cursor reacende na opção focada.
 - **Efeitos reduzidos:** fundo parado, 10 estrelas sem piscar, sem anel no cruzamento, fade pela metade e cursor aceso sem animação.
 
-Título centralizado, maiúsculas espaçadas, frase de apoio em destaque. Dois níveis na mesma tela: **Jogar** (História, Duelar, Batalhas, Modos especiais), com três submenus num terceiro nível na mesma composição: **Duelar** (1 Jogador, 2 Jogadores, CPU vs CPU), **Batalhas** (Arcade, Sobrevivência, Caçada a chefes) e **Modos especiais** (Infiltração e Combate de naves). O nome do submenu substitui o do grupo e Voltar retorna a Jogar com o submenu em foco; telas próprias (Caçada, Infiltração, Combate de naves) voltam ao seu submenu. Modos novos fora do duelo de lâminas entram em Modos especiais, nunca direto em Jogar, **Aprender** (Tutorial, Treinos guiados, Treino, Desafio de parry, Controles), **Extras** (Desafios, Galeria de poderes, Galeria da História, Duelo de exibição, Sequência de exibição), **Opções**. O nome do grupo aparece entre a frase e a lista; Voltar ou `Esc` volta à raiz.
+Título centralizado, maiúsculas espaçadas, frase de apoio em destaque. Dois níveis na mesma tela: **Jogar** (História, Duelar, Batalhas, Modos especiais), com três submenus num terceiro nível na mesma composição: **Duelar** (1 Jogador, 2 Jogadores, CPU vs CPU), **Batalhas** (Arcade, Sobrevivência, Caçada a chefes) e **Modos especiais** (Infiltração e Combate de naves). O nome do submenu substitui o do grupo e Voltar retorna a Jogar com o submenu em foco; telas próprias (Caçada, Infiltração, Combate de naves) voltam ao seu submenu. Modos novos fora do duelo de lâminas entram em Modos especiais, nunca direto em Jogar, **Aprender** (Tutorial, Treinos guiados, Treino, Desafio de parry, Controles), **Extras** (Desafios, Galeria de poderes, Galeria da História, Duelo de exibição, Sequência de exibição, Créditos), **Opções**. O nome do grupo aparece entre a frase e a lista; Voltar ou `Esc` volta à raiz.
 
 ### Caçada a chefes
 
@@ -336,6 +336,10 @@ Lista "Ação: teclas", Restaurar padrão, Voltar. Confirmar escolhe a ação e 
 Tabela de duas colunas (ação e teclas atuais). Combinações com `+`; ações que usam a mesma tecla de outro jeito (aparar = tocar a guarda) em linha própria.
 
 > Implementada na fase 6 (`screens/controls/controls_screen.gd`, em Aprender › Controles), lida do InputMap atual: ações à direita alinhadas em cor secundária, teclas à esquerda em cor principal, com Aparar (tocar), Empurrão, Técnicas e Outros poderes (frente ou trás +), Quarto poder.
+
+### Créditos (AT-55, 04/12/2026)
+
+Em Extras › Créditos, na mesma composição dos Controles: título centralizado e tabela de duas colunas, com o papel em cor secundária à direita e o nome ou a origem em cor principal à esquerda. Linhas: criação e programação, arte (direção do projeto, fontes por geração de imagem e conversão em pixel art pelas ferramentas do projeto), música e som (composição e síntese do projeto, amostras VSCO 2 Community Edition, CC0), fonte (Oxanium, SIL Open Font License 1.1), motor (Godot Engine, licença MIT, com o aviso de copyright) e, no fim, o aviso de projeto acadêmico sem afiliação, sem nome de franquia. Textos só nas tabelas de tradução. Confirmar ou voltar retornam a Extras com Créditos em foco. Sem animação além do fade do roteador.
 
 ### Menus do Combate em plataformas e da Saga (AT-70; G-3 aprovado em 28/11/2026)
 

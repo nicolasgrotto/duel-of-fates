@@ -17,6 +17,7 @@ const SCREENS: Dictionary = {
 	&"options": "res://screens/options/options_screen.tscn",
 	&"keys": "res://screens/controls/key_config_screen.tscn",
 	&"controls": "res://screens/controls/controls_screen.tscn",
+	&"credits": "res://screens/credits/credits_screen.tscn",
 	&"blaster_ops_keys": "res://screens/controls/blaster_ops_keys.tscn",
 	&"story_hub": "res://screens/story/story_hub.tscn",
 	&"story_new": "res://screens/story/story_new.tscn",

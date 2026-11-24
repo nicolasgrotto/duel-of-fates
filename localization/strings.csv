@@ -2162,3 +2162,16 @@ ENDLESS_UP_REACH_DESC,Alcance do corte +14 por nível.,Cut reach +14 per level.
 ENDLESS_SECRET_FOUND,Passagem secreta aberta,Secret passage open
 ENDLESS_SECRET_CLAIMED,Esconderijo: melhoria ao concluir a sala,Cache: upgrade when the room is cleared
 ENDLESS_SECRET_REWARD,Esconderijo: +1 nível de %s,Cache: +1 level of %s
+MENU_CREDITS,Créditos,Credits
+CREDITS_TITLE,CRÉDITOS,CREDITS
+CREDITS_ROLE_CREATION,Criação e programação,Design and programming
+CREDITS_VALUE_CREATION,Nicolas Grotto,Nicolas Grotto
+CREDITS_ROLE_ART,Arte,Art
+CREDITS_VALUE_ART,"Direção do projeto; fontes geradas por imagem e convertidas em pixel art pelas ferramentas do projeto","Project direction; image-generated sources converted to pixel art by the project tools"
+CREDITS_ROLE_MUSIC,Música e som,Music and sound
+CREDITS_VALUE_MUSIC,"Composição e síntese do projeto; amostras VSCO 2 Community Edition, Versilian Studios (CC0)","Original composition and synthesis; VSCO 2 Community Edition samples, Versilian Studios (CC0)"
+CREDITS_ROLE_FONT,Fonte,Font
+CREDITS_VALUE_FONT,"Oxanium, The Oxanium Project Authors (SIL Open Font License 1.1)","Oxanium, The Oxanium Project Authors (SIL Open Font License 1.1)"
+CREDITS_ROLE_ENGINE,Motor,Engine
+CREDITS_VALUE_ENGINE,"Godot Engine, licença MIT · © 2014-present Godot Engine contributors · © 2007-2014 Juan Linietsky, Ariel Manzur","Godot Engine, MIT license · © 2014-present Godot Engine contributors · © 2007-2014 Juan Linietsky, Ariel Manzur"
+CREDITS_NOTICE,"Projeto acadêmico e de portfólio, sem fins lucrativos e sem afiliação com os donos da obra que o inspirou. Todo o conteúdo é original.","Academic and portfolio project, non-profit and not affiliated with the owners of the work that inspired it. All content is original."
