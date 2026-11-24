@@ -59,7 +59,18 @@ Decisões do autor de 04/12/2026 no `build/1.3/cinematic_tasks/DECISOES.md`: kit
 
 1. A **folha de modelo cinemática** aprovada do personagem (a partir da CN-17; na prova, as fontes de jogo aprovadas).
 2. O **manequim da pose em 2×**, exportado pela ferramenta (`run.py poses <id> --cinematic`), em toda ponte e em toda pose de corpo inteiro. A silhueta do desenho segue a do manequim.
-3. O **desenho anterior do mesmo plano**, para manter rosto, roupa e proporção entre quadros.
+3. O **desenho anterior do mesmo plano**, para manter a consistência entre quadros.
+
+**Consistência entre quadros** é mais que silhueta e paleta. Entre um desenho e o seguinte do mesmo personagem, nada pode mudar sem o movimento pedir:
+
+- o rosto (traços, olhos, sobrancelha, boca, cabelo);
+- a anatomia e as proporções (cabeça, tronco, comprimento de braços e pernas, tamanho das mãos);
+- as mãos (número de dedos, empunhadura);
+- a roupa (dobras que seguem o movimento, costuras, cinto, fivela, barras);
+- os acessórios (capuz, máscara, ombreiras, braçadeiras, faixas);
+- a geometria da arma (comprimento e forma do cabo, anel do emissor, posição do emissor na mão).
+
+A conferência de cada desenho olha esses itens, um a um, contra a folha de modelo e o desenho anterior. As medidas por script (silhueta, cores) ajudam, mas não substituem essa conferência visual.
 
 Um desenho por pedido. Se o gerador mudar a identidade, descarte; não tente corrigir pedindo "mais parecido" sem as referências.
 
@@ -78,9 +89,13 @@ Um desenho por pedido. Se o gerador mudar a identidade, descarte; não tente cor
 
 Decisão do autor (D-C8): um kit por personagem vítima, compartilhado por todas as finalizações; variação extra só quando uma finalização específica realmente pedir.
 
-- **Poses:** `struck` (recebe o impacto), `disarmed` (antebraços cortados, de joelhos), `kneel` (de joelhos, sem corte), `fall_forward`, `fall_back` e `thrown` (arremessado), mais a **peça da cabeça**, solta, sem rosto visível.
+- **Poses:** `struck` (recebe o impacto), `disarmed` (a pose de quem acabou de perder os antebraços, de joelhos; ver abaixo), `kneel` (de joelhos, sem corte), `fall_forward`, `fall_back` e `thrown` (arremessado), mais a **peça da cabeça**, solta, sem rosto visível.
 - **Escala e traje:** escala média, silhueta do traje padrão.
-- **Desenhado sem corte.** O corte e a borda em brasa entram no jogo, por plano de corte no shader, como nas finalizações do rig. O cabo da vítima nunca vai no desenho do kit; o jogo o desenha caindo.
+- **Desenhado sem corte, com a anatomia inteira.** O corte e a borda em brasa entram no jogo, por plano de corte no shader, como nas finalizações do rig. Por isso todo desenho do kit traz o corpo **completo**: na `disarmed`, os antebraços e as mãos estão desenhados inteiros, na posição em que estariam no instante do corte (braços abertos ou recolhidos para a frente do tronco, cotovelos visíveis, nada escondido atrás do corpo).
+  - O jogo corta no cotovelo e desenha a parte cortada como uma segunda cópia do mesmo desenho, recortada do outro lado do plano, que sai girando.
+  - Antebraço ou mão encobertos não podem ser cortados nem soltos: o desenho precisa mostrá-los.
+  - O mesmo vale para a cabeça (pescoço visível acima da gola) e para as poses de corte no tronco.
+- **O cabo da vítima** nunca vai no desenho do kit; o jogo o desenha caindo.
 
 ## 9. Fundos
 
@@ -110,5 +125,7 @@ O custo (geradas, aceitas, descartadas, tempo, limite do plano) vai para a seç�
 - [ ] Magenta limpo; cor-chave só nas lâminas.
 - [ ] Virado para a direita; silhueta da ponte sobre o manequim 2× (IoU ≥ 0,85 na fonte, ≥ 0,92 depois da conversão).
 - [ ] Paleta do personagem; nenhuma luz colorida; nada mais claro que uma lâmina.
+- [ ] Consistência com a folha de modelo e com o desenho anterior: rosto, anatomia, proporções, mãos, roupa, acessórios e geometria da arma.
+- [ ] Nos kits de vítima, anatomia inteira (antebraços, mãos, pescoço) para o corte do shader.
 - [ ] Nenhum texto, símbolo ou elemento reconhecível; nenhum rosto na cabeça cortada.
 - [ ] Arquivos e custo registrados.

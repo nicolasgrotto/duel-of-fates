@@ -45,6 +45,7 @@ Um desenho por pedido, fundo magenta `#FF00FF` puro, personagem virado para a di
 | --- | --- | --- | --- |
 | `model_sheet.png` | Médio (~420 px por vista) | 2× o final | Folha preliminar: perfil para a direita, três quartos e frente; expressões neutra e foco; mão fechada no cabo; o cabo com anel no emissor e a lâmina em cor-chave |
 | `bridge_in.png` | Ponte (90×204) | ≥ 180×408 | Em guarda, cabo apagado na mão (sem lâmina), **exatamente na silhueta do `guard_full_x2.png`**: mesmos pés, mesmo tronco, mesma cabeça. O detalhe vem do desenho, nunca de mudar a pose |
+| `bridge_out.png` | Ponte (90×204) | ≥ 180×408 | Em guarda, agora com a **lâmina acesa** (faixa de cor-chave `#00FF00` do emissor à ponta), na mesma silhueta do `guard_full_x2.png`. Serve para provar a ocultação (o desenho fino dando lugar ao rig aceso), assim como a `bridge_in` prova a revelação. Mesma identidade, mesma pose, só a lâmina muda |
 | `medium.png` | Médio (~420 px) | ≥ 2× | Frontal e simétrico: as duas mãos erguem o cabo apagado na vertical diante do rosto, olhos fechados, túnica assentando |
 | `close.png` | Close (rosto e cabo, ~1280×560 de área útil) | ≥ 2× | Rosto atrás do cabo vertical, no instante da ignição: lâmina em cor-chave do emissor até a metade do quadro; olhos abrindo; nenhuma luz colorida no rosto |
 
@@ -55,13 +56,14 @@ A prova também avalia **fluidez e consistência em movimento**, não só desenh
 - **Arquivos:** `anim_01.png` a `anim_08.png`, oito desenhos.
 - **Movimento:** antecipação (o cabo desce um pouco e o peso vai para trás), ação (subida com o tronco acompanhando), chegada com um pequeno excesso e assentamento.
 - **Referências:** cada desenho com o anterior e com a folha preliminar, para o rosto, a roupa e as proporções não mudarem entre quadros. A túnica e o cabelo acompanham o movimento com atraso (movimento secundário).
-- **Tempos previstos:** 2 a 3 ticks por desenho. É referência flexível: se a ação pedir mais intermediários, gerar mais e anotar.
+- **Ritmo:** o gesto tem que mostrar o Guardião calmo e controlado, nunca acelerado artificialmente. Os 2 a 3 ticks por desenho são só ponto de partida: se o gesto pedir pausas mais longas no começo ou na chegada, ou mais intermediários na subida, o tempo e o número de desenhos seguem a ação. Gerar o que for preciso e anotar.
 
 ## Conferência (vai para `verification.json`)
 
 - Resíduo de magenta fora do fundo: 0.
+- **Consistência entre quadros**, conferida à mão contra a folha preliminar e o desenho anterior: rosto, mãos (dedos e empunhadura), anatomia e proporções, roupa (túnica, cinto, braçadeiras, botas), cabo (comprimento, anel do emissor). O `verification.json` traz a lista conferida por desenho; as medidas por script ajudam, mas não substituem esse olhar.
 - Cor-chave só na faixa da lâmina.
-- Ponte: IoU de silhueta contra o `guard_full_x2.png` ≥ 0,85 na fonte (≥ 0,92 é a meta depois da conversão, medida na CN-04).
+- Pontes (`bridge_in` e `bridge_out`): IoU de silhueta contra o `guard_full_x2.png` ≥ 0,85 na fonte (≥ 0,92 é a meta depois da conversão, medida na CN-04), sem contar a lâmina da `bridge_out`.
 - Nenhum texto, emblema, símbolo ou elemento reconhecível; identidade igual à das fontes de jogo aprovadas.
 - Tentativas por desenho: até 5. Se nenhuma servir, entregar a melhor com a diferença anotada em `_revisao.md`.
 - Custo na seção "CN-03" do [_lessons.md](../_lessons.md).
