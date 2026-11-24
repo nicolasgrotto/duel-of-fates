@@ -4,13 +4,13 @@ Jogo de duelo de lâminas de energia em visão lateral, feito na **Godot 4.7** c
 
 > **Aviso legal.** Projeto acadêmico e de portfólio, sem fins lucrativos. A inspiração vem da franquia Star Wars, de propriedade da Lucasfilm Ltd. e da Walt Disney Company. Não é um produto oficial, não tem afiliação com elas e não usa nenhum nome, personagem, arte, música ou som oficial. Todo o conteúdo é original (ver [DESIGN.md](DESIGN.md#propriedade-intelectual)).
 
-**[Jogar no navegador](https://nicolasgrotto.github.io/duel-of-fates/?v=1.1.1)** · [Releases](https://github.com/nicolasgrotto/duel-of-fates/releases)
+**[Jogar no navegador](https://nicolasgrotto.github.io/duel-of-fates/?v=1.2.0)** · [Releases](https://github.com/nicolasgrotto/duel-of-fates/releases)
 
 ## Situação
 
-**Versão 1.1.1.** Duelo completo com o elenco inteiro, o Fluxo (poderes e técnicas), as dez arenas, a História com quatro finais, Duelar, Batalhas, Infiltração e Combate de naves, em português e inglês. O detalhe de cada entrega fica em [ROADMAP.md](ROADMAP.md).
+**Versão 1.2.0.** Pixel art em 640×360 com corpos desenhados para o elenco inteiro, trilha orquestral nova por arena, chefe, modo e fase, e três modos novos: a Saga (campanha em 9 capítulos com dois caminhos), o Combate em plataformas e a Operação contínua. Continua com o duelo completo, o Fluxo (poderes e técnicas), as arenas, a História com quatro finais, Duelar, Batalhas, Operações e Combate de naves, em português e inglês. O detalhe de cada entrega fica em [ROADMAP.md](ROADMAP.md).
 
-**Branches:** o desenvolvimento acontece na `1.x`. A `main` recebe só o que está pronto para publicar: cada push nela atualiza o site, e cada tag `v*` cria uma release.
+**Branches:** o desenvolvimento acontece na branch da versão (hoje a `1.2`). A `main` recebe só o que está pronto para publicar: cada push nela atualiza o site, e cada tag `v*` cria uma release.
 
 ## O jogo em uma página
 
@@ -20,7 +20,7 @@ Jogo de duelo de lâminas de energia em visão lateral, feito na **Godot 4.7** c
 - **O Fluxo**: 21 poderes em três categorias (Fluxo comum, Aurora e Eclipse) e 7 técnicas de lâmina, com potência definida pelo nível de Fluxo de cada lutador.
 - **11 personagens**, um chefe e três secretos, cada um com estilo, habilidade, traço e IA próprios.
 - **10 arenas** com identidade visual forte, em que as lâminas são a principal fonte de luz.
-- **Modos**: História (protagonista criado pelo jogador, pontos de habilidade, árvores de Poderes e Lâmina, duas rotas e quatro finais), Duelar (1 Jogador, 2 Jogadores local e CPU vs CPU), Batalhas (Arcade, Sobrevivência, Caçada a chefes com três missões de fases e condições especiais), Modos especiais (Operações: seis Infiltrações e sete Incursões; Combate de naves: seis missões e oficina), Tutorial, Treinos guiados, Desafio de parry, Treino, Desafios e Galerias.
+- **Modos**: Saga (campanha em 9 capítulos, caminhos Aurora e Eclipse, com duelos, fases de plataforma, Operações e caçadas), História (protagonista criado pelo jogador, pontos de habilidade, árvores de Poderes e Lâmina, duas rotas e quatro finais), Duelar (1 Jogador, 2 Jogadores local e CPU vs CPU), Batalhas (Arcade, Sobrevivência, Caçada a chefes com três missões de fases e condições especiais), Modos especiais (Operações: seis Infiltrações, sete Incursões e a Operação contínua; Combate de naves: seis missões e oficina; Combate em plataformas: cinco fases longas com chefes), Tutorial, Treinos guiados, Desafio de parry, Treino, Desafios e Galerias.
 - Português e inglês, teclado e gamepad.
 - **Operações** em Jogar › Modos especiais: seis Infiltrações de resgate e sete Incursões de combate em visão superior, com personagem à escolha e conclusão possível só com lâmina. Incursões são operações em etapas: limpar, destruir, segurar marcas, operar terminais, escoltar e vencer rival ou chefe de três fases, com aliados de papéis diferentes, barreiras implantáveis e, nas missões longas, terminais de suprimentos válidos só na tentativa. Cada personagem leva os próprios poderes e pode escolher uma arma do Arsenal, com treino próprio. Avaliações por tempo, dano, precisão e objetivo secundário liberam recordes e recompensas cosméticas. Controles compartilhados: `WASD` move, `Shift` alterna corrida, `C` alterna furtivo, `Espaço` esquiva, `E` interage ou implanta barreira durante a preparação da Defesa, `F` corta ou abate, `1` `2` `3` lançam poderes (`R` também o primeiro), `X` troca de arma, mouse mira, botão esquerdo ou `V` dispara com blaster ou corta sem ele, botão direito/`Q` defende. Na Infiltração, esquiva e tiros fazem ruído e poderes têm recarga tripla.
 
@@ -31,7 +31,7 @@ Jogo de duelo de lâminas de energia em visão lateral, feito na **Godot 4.7** c
 1. Instale a Godot 4.7 (versão padrão, GDScript).
 2. Abra a Godot, escolha **Importar** e selecione `project.godot` desta pasta.
 
-Controles padrão (J1): `A`/`D` ou setas para andar, `W`/`Espaço` pula, `J` rápido, `K` forte, `L` guarda (tocar apara), `L`+`J` empurrão, `I` habilidade, `Shift` esquiva, `S` esquiva de precisão, `Esc` pausa, `F3` debug. Na seleção: `←`/`→` cor da lâmina, `C` visual, `V` variante. No Treino: `F5` boneco, `F6` gravar, `F7` reproduzir.
+Controles padrão (J1): `A`/`D` ou setas para andar, `W`/`Espaço` pula, `J` rápido, `K` forte, `L` guarda (tocar apara), `L`+`J` empurrão, `I` habilidade, `Shift` esquiva, `S` esquiva de precisão, `Esc` pausa, `F3` debug. J2 no mesmo teclado: setas para andar e pular, `Num 1` rápido, `Num 2` forte, `Num 3` guarda, `Num 4` poder, `Num 5` habilidade, `Num 0` esquiva, `Num -` pausa. Na seleção: `←`/`→` cor da lâmina, `C` visual, `V` variante. No Treino: `F5` boneco, `F6` gravar, `F7` reproduzir.
 
 Testes e simulador (ver [ARCHITECTURE.md](ARCHITECTURE.md#testes)):
 
@@ -53,6 +53,16 @@ Depois abra `http://localhost:8000` no navegador. A build é sem threads e não 
 Publicação: o workflow `.github/workflows/web.yml` (a cada push na `main` ou em Actions › Web build › Run workflow) importa, roda os testes, exporta e publica `build/web` no GitHub Pages. No repositório, ative Settings › Pages › Source: GitHub Actions.
 
 Arte e áudio são gerados por ferramentas offline (Python 3 com numpy e Pillow): `python tools/art/paint_fighters.py` e `python tools/audio/synth_audio.py`. O jogo não depende delas.
+
+## Hospedagem no R2-D2 Casemod
+
+O Duel of Fates também é hospedado no **[R2-D2 Casemod](https://github.com/nicolasgrotto/R2-D2-Casemod)**, projeto acadêmico da UniFECAF (EXPOTEC 2026) em que um computador completo foi montado dentro de um R2-D2 de papelão.
+
+- **Onde roda:** em uma máquina virtual **Windows Server 2022** desse computador, servido pelo **IIS 10.0** em um site na porta `5000`.
+- **Acesso externo:** túnel reverso **ngrok** (HTTPS), que expõe essa porta.
+- **Build:** o jogo é uma exportação Web estática e não precisa de cabeçalhos HTTP especiais, por isso roda tanto no GitHub Pages quanto em um servidor como o IIS.
+
+Mais detalhes: [infraestrutura e hospedagem](https://github.com/nicolasgrotto/R2-D2-Casemod/blob/main/docs/software-e-infraestrutura.md) · [segurança](https://github.com/nicolasgrotto/R2-D2-Casemod/blob/main/docs/seguranca.md) · [documentação completa](https://github.com/nicolasgrotto/R2-D2-Casemod/tree/main/docs)
 
 ## Documentação
 
