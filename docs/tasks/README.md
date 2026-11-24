@@ -51,7 +51,7 @@ Tasks 01 a 18 estão concluídas, com o prefixo `DONE_`. A coluna Situação seg
 | 48 | Imagens: fundos de menu e arenas | Codex | 33 | feita |
 | 49 | Menu principal | Claude | 23, 33, 48 | feita |
 | 50 | Seleção de lutador | Claude | 33, 46, 47 | feita |
-| 51 | Arenas e HUD | Claude | 24, 33, 48 | aberta: 1ª etapa aguarda o autor (PLAYTEST 44); 2ª etapa depois da EM-119 |
+| 51 | Arenas e HUD | Claude | 24, 33, 48 | aberta: piloto aprovado em 03/12; 2ª etapa entregue (`90b53f4f`), aguarda o olhar do autor (PLAYTEST 97) |
 | 52 | Saga (era 20) | Codex | 24, 27 | aberta: integrada em 21/11, revisão do autor pendente |
 | 53 | Ação lateral 1 (era 21) | Codex | 24, 27 | aberta: integrada em 21/11, revisão do autor pendente |
 | 54 | Ação lateral 2 (era 22) | Codex | 53 | aberta: integrada em 21/11, revisão do autor pendente |
