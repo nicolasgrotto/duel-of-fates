@@ -19,6 +19,12 @@ Duelo 1 contra 1 em visão lateral. O jogador controla um lutador numa arena e e
 - **Melhor de 3 rounds** nos duelos comuns; modos podem usar 1 round (História, Sobrevivência, Desafios).
 - **Intro do round**: letterbox entra, as lâminas acendem (ignição), aparece "ROUND 1", "ROUND 2" ou "ROUND FINAL", controles travados. Vida, Vigor, Fluxo e posições voltam ao início (distância inicial de 440 u entre os lutadores).
 - **Introdução dos lutadores**: ligada por padrão nas Opções. No primeiro round de Duelar, Arcade, História, Sobrevivência e 2 Jogadores, cada um prepara sua arma e assenta na guarda; só depois aparece o título. INTRO total de 3,6 s, com o último segundo reservado ao título. Confirmar ou tocar um ataque de qualquer jogador adianta os dois ao título, sem atacar nem pular o título. Demais rounds e opção desligada usam a intro normal de 1,6 s. Treino, Galeria, Tutorial, Treinos guiados, Desafios e Desafio de parry não exibem as entradas individuais.
+- **Intro cinemática (versão 1.3, plano 06; regra de apresentação):**
+  - antes do round 1, quem tem cinemática a toca com o duelo montado e a luta ainda parada; depois começa a INTRO da partida;
+  - se todas as entradas forem cinemáticas, a INTRO é a curta (1,6 s), decidida na configuração, antes do primeiro tick; senão, quem não teve cinemática faz a entrada do rig, na mesma linha temporal, logo depois da cinemática (D-C4);
+  - nenhum lutador começa o combate com a lâmina apagada: a ignição acontece na cinemática ou na entrada do rig (D-C2);
+  - a simulação não muda;
+  - pular: um toque de Confirmar ou de ataque, de qualquer jogador, inclusive no CPU×CPU; o comando é consumido e não vaza para o gameplay (D-C6).
 - **K.O.**: vida zero. Controles param, câmera lenta, "K.O.", queda. Depois, o próximo round ou o resultado.
 - **Replay do golpe final**: depois do K.O. que decide a partida, os últimos ~3,5 s são reexibidos em câmera lenta (45%), com letterbox e o rótulo REPLAY. Confirmar pula. Pode ser desligado nas Opções.
 - **Resultado**: VITÓRIA ou DERROTA, vencedor, duração, estatísticas (golpes acertados, dano causado, defesas, parries, parries perfeitos, quebras de guarda, empurrões, maior sequência). Opções: Revanche ou Menu principal.
@@ -380,6 +386,11 @@ Com o poder Foco ativo, um lutador **parado em guarda, sem nenhum comando**, esq
   O K.O. com cinemática dura mais `ConsequenceConfig.cinematic_ko_time` (1,6 s). No Avanço com corte, quem corta é posto 24 u atrás da vítima no instante da morte (determinístico). No giro, a Garça é posta atrás da vítima (`dash_through_clearance`) e virada para ela. Na execução, na tesoura, na estocada, nas duas lâminas, na execução por cima e no giro duplo, os dois param no instante da morte (sem o avanço do golpe nem o recuo da vítima) e quem corta fica pelo menos `ConsequenceConfig.execution_clearance` (16 u) à frente da vítima.
 - Sempre estilizado: sem sangue, corte cauterizado em brasa, cabeça sem rosto visível. A opção Finalizações desliga o desenho sem mudar nenhum resultado; o replay mostra o mesmo corte.
 
+- **Finalização cinemática (versão 1.3, plano 06; só apresentação, nenhuma regra nova):**
+  - **Gatilho:** no K.O. decisivo com finalização do rig, a cinemática do matador toca quando cobre aquele tipo de finalização, termina na mesma classe de estado final (cabeça, metades, arremessado, carbonizado…) e a vítima tem kit (D-C7). Nunca há gatilho independente que contradiga o resultado real do combate.
+  - **Fim da partida:** a simulação segue o K.O. como hoje, e o resultado, a próxima luta ou a próxima exibição esperam a cinemática terminar.
+  - **Replay** depois de uma finalização cinemática: não toca; a sequência já mostra o golpe e a conclusão (D-C9).
+
 ## 11. Atributos
 
 Seis atributos: **Vida, Vigor, Lâmina, Defesa, Agilidade, Fluxo**.
@@ -592,6 +603,17 @@ O cronômetro conta ticks em FIGHT, incluindo hit stop, cinemáticas determinís
   Valem Poderes com Fluxo sempre cheio (`free_powers`), finalizações, disputa e as entradas dos lutadores; a vida inicial de cada um vem do roteiro (`start_health`). Não há replay do golpe final nem tela de resultado: o duelo seguinte entra com o fade do roteador. Confirmar pula para o próximo; pausar permite sair. No fim, volta aos Extras.
 - **Duelo de exibição** (pedido do autor): um único duelo coreografado mais longo, com as mesmas regras da Sequência (simulação real, roteiro por tick, `free_powers`, entradas, sem replay nem resultado). **Reflexo** · Corsária contra Espelho no Santuário Alagado, cerca de 21 s de luta antes da finalização: pingue-pongue de disparos devolvidos por parry, Rajada Desestabilizadora com os cinco disparos evitados pelo Espelho, um a um, com a esquiva de precisão (sem custo de Vigor; o avanço final fica curto), troca de rápidos com parries e choques, disputa de lâminas encerrada pelo Espelho se desvencilhando, **Instinto Superior** da Corsária com três esquivas automáticas (estocada, rápido, corte ascendente) e três contra-ataques, Repulsão que encerra o Instinto, pulo duplo sobre o Arremesso, esquiva com giro por trás do forte de avanço, disparo de recuo nas costas, esquiva de precisão punida, Postura de Espera com parry perfeito e contra-ataque, choque de rápidos, Puxão e o forte parado da Corsária na **execução cruzada**. O roteiro pode subir o nível de Fluxo de cada lutador (`ExhibitionBout.flow_levels`) para liberar poderes de tier alto; aqui Corsária 8 e Espelho 7. Confirmar pula o duelo e volta aos Extras.
 
+### Cinemáticas por modo (versão 1.3)
+
+Decisão do autor de 04/12/2026 (D-C5).
+
+| Modo | Intro cinemática | Finalização cinemática |
+| --- | --- | --- |
+| Duelar (1 e 2 Jogadores, CPU×CPU), História, Saga, Caçada, Exibição | Sim | Sim |
+| Arcade | Em toda luta | Sim |
+| Sobrevivência | Só na 1ª luta | Sim |
+| Treino, Tutorial, Treinos guiados, Desafios, Desafio de parry, Galeria, Combate em plataformas, Operações, Naves | Não | Não |
+
 ## 17. Progressão e desbloqueios
 
 Progressão cosmética nos modos de duelo; nada muda os atributos do elenco.
@@ -608,6 +630,8 @@ Progressão cosmética nos modos de duelo; nada muda os atributos do elenco.
 ## 18. Opções
 
 Idioma (Português/English), dificuldade, efeitos (Completos/Reduzidos), som, música, preset de teclado e remapeamento, replay do golpe final, finalizações, Poderes, segurar para disputar (por jogador), vibração do gamepad. Configurações de vídeo (resolução, tela cheia, V-Sync) e volumes separados.
+
+Versão 1.3 (D-C3, decisão do autor de 04/12/2026): "Introdução dos lutadores" e "Finalizações" passam a ter três estados (Cinemática, Simples e Desligada), padrão Cinemática; saves antigos com a opção ligada migram para Cinemática.
 
 ## Operações de blaster (tasks 16–18)
 

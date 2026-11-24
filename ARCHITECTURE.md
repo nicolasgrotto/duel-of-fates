@@ -941,3 +941,25 @@ O nível nominal de Ambience é −20 dB, aplicado pelo `AudioDirector` e pelo l
 - A Plataforma de Treino é montada à mão, com os filhos em `z_index` −1, atrás do desenho do script.
 - Antes de capturar arenas depois de regerar os PNG, é preciso rodar `--import`: o jogo aberto com `--path` não reimporta textura alterada.
 - O preset Web exclui `assets/audio/music/test_*` e `data/audio/test_*`, as faixas de teste da AT-72, que nenhuma cena usa. O teto do PCK é de 70 MiB (ver `design/AUDIO.md`).
+
+### Cinemáticas (versão 1.3, proposta do plano 06)
+
+Proposta; implementação a partir da CN-06 (`build/1.3/cinematic_tasks/`). Desenho completo em [docs/plans/06-cinematicas-de-intro-e-finalizacao.md](docs/plans/06-cinematicas-de-intro-e-finalizacao.md) §4.
+
+- **Resolução na configuração.** `CinematicResolver` transforma configuração, opções, política do modo, catálogo e disponibilidade dos pacotes num `CinematicPlan`. Roda no `DuelScreen.open()`, entre `build_setup` e `MatchSimulation.new`, e pode desligar `rules.fighter_intros` antes do tick 0 (a única regra tocada).
+- **Diretor.** `CinematicDirector`, filho do `DuelScreen`:
+  - pré-roll das intros, com o executor só ligando depois;
+  - finalização no `DEATH` coberto, com a do rig escondida por baixo;
+  - portão em `_on_match_ended`.
+- **Reprodução e vista.**
+  - `CinematicPlayer` (RefCounted, testável) e `CinematicView` (CanvasLayer 20, palco 1280×720, `pixel_upscale.gdshader`);
+  - material de paleta que inclui `fighter_material.gdshaderinc`;
+  - lâminas e efeitos por código.
+- **Transições.** `CinematicTransitions` usa APIs pequenas no `FighterRig` (silhueta), no `FighterView` (esconder, segurar ignição, suprimir entrada, `death_settled`) e no `CameraRig` (foco).
+- **Dados e assets.** `data/cinematics/` (catálogo, sequências geradas, kits de vítima) e `assets/cinematics/<personagem>/`. Na Web, um pacote por personagem, baixado sob demanda.
+- **Contratos:**
+  - a simulação nunca lê cinemáticas (catraca em `test_architecture.gd`);
+  - nada de campo novo em `CharacterData`/`FighterArt`;
+  - sempre há reserva;
+  - sem alocação por quadro;
+  - capturas do duelo pixel a pixel iguais com tudo desligado.

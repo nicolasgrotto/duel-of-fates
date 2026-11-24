@@ -267,6 +267,17 @@ O modo usa o **cartão de objetivo** do HUD de missão (ver "HUD de missão (ver
 
 Tela cheia sem HUD: pranchas na grade de 640 × 360, barras de letterbox que entram em meio segundo, legenda em Oxanium (estilo de linha de informação) e falante acima dela, dentro da barra de baixo, fora da grade. Dica no canto superior direito com os atalhos atuais (`ControlHints`): confirmar avança, segurar cancelar pula a cena. Toque avança. Com efeitos reduzidos, a câmera e as camadas ficam paradas e a troca é só um fade curto.
 
+### Cinemáticas (versão 1.3)
+
+Plano 06 §6.5.
+
+- **Durante a cinemática:** HUD e controles de toque escondidos; letterbox fechado o tempo todo.
+- **Pular:** o comando que pula é consumido e nunca vaza para o gameplay (D-C6). Dica no canto da barra de baixo, gerada pelo `ControlHints` com os atalhos atuais (a mesma composição da dica do replay). Um toque de Confirmar ou de ataque, de qualquer jogador, ou um toque na tela, pula a cinemática inteira.
+- **Título do round:** o "ROUND 1" aparece na INTRO da partida, depois da cinemática, nunca por baixo dela.
+- **Na Exibição,** o cartão de título entra depois da cinemática.
+- **Opções** (D-C3, decisão do autor de 04/12/2026): "Introdução dos lutadores: Cinemática / Simples / Desligada" e "Finalizações: Cinemáticas / Simples / Desligadas", padrão Cinemática. Saves antigos com a opção ligada migram para Cinemática, preservando a preferência do jogador.
+- **Galeria** em Extras para rever as cinemáticas: cada uma é liberada depois de vista **inteira** pelo menos uma vez; sequência interrompida não libera (D-C19).
+
 ### Saga (task 52)
 
 Quando a campanha estiver jogável, **Jogar › História** abre um submenu com **História** e **Saga** na mesma composição de lista. Voltar devolve o foco a História em Jogar. A Saga volta a esse submenu com Saga em foco.

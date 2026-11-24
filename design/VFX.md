@@ -33,7 +33,7 @@ HUD       → barras, avisos
 
 - **Fases da Caçada a chefes**: anúncio central e pulso do letterbox reutilizam as durações do despertar em `ModesConfig`. Sem flash, tremor ou câmera lenta novos. Em efeitos reduzidos, só o anúncio. Os poderes conservam suas apresentações existentes; a troca de fase nunca inicia um efeito de poder sem evento ativo.
 
-- **Introduções**: a ignição existente segue os tempos de cada personagem e de cada ponta. A capa temporária do Ceifador cai e desaparece com `EffectsConfig.fade_steps`; o capuz desce em etapas da grade. Sem flashes, rastros extras ou movimentos de câmera adicionais.
+- **Introduções**: a ignição existente segue os tempos de cada personagem e de cada ponta. A capa temporária do Ceifador cai e desaparece com `EffectsConfig.fade_steps`; o capuz desce em etapas da grade. Sem flashes, rastros extras ou movimentos de câmera adicionais. Vale para as entradas do rig; as cinemáticas da versão 1.3 seguem "Cinemáticas: transições e efeitos".
 
 - **Dessaturação do parry perfeito**: por 0,15 s, arena e corpos perdem a cor e escurecem um pouco; lâminas, rastros e efeitos continuam com cor total. No momento mais importante, só a luz das lâminas tem cor.
 - **Anel do parry**: círculo fino, aditivo, na cor da lâmina de quem aparou, crescendo e sumindo em ~0,25 s. Só existe no parry.
@@ -199,6 +199,27 @@ Descrição em ART_DIRECTION ("Finalizações"). Números no grupo Finishers do 
 
 
 **Execução Cruzada e Sentença Precisa** (Versáteis): os cortes usam os rastros das outras execuções. O disparo final é um traço curto e grosso do blaster ou do emissor até o peito, na cor do disparo (`UiPalette.bolt`), 0,12 s; no mesmo instante abre o furo em brasa da estocada no peito da vítima. A lâmina de quem finaliza apaga no fim com o som de desligar. Na Sentença Precisa, a vítima se vira para o Lince (o corpo espelha) antes do disparo. Efeitos reduzidos mantêm o traço e o furo.
+## Cinemáticas: transições e efeitos (versão 1.3)
+
+Plano 06 §8. A passagem entre o jogo e a cinemática nunca é um corte que troca uma imagem por outra. As transições:
+
+- conservam pose, posição e escala;
+- usam a luz da lâmina como fio condutor: o mundo escurece e só lâminas e olhos do Eclipse ficam com cor, como no parry perfeito;
+- trocam o detalhe em degraus de pixel (dither Bayer 4×4 binário, sem transparência parcial).
+
+| Transição | Uso | Como |
+| --- | --- | --- |
+| Revelação | Entrada da intro | A câmera se aproxima até o zoom neutro e o mundo escurece em 3 degraus. O desenho fino da mesma pose (ponte, escala 2,00) aparece sobre o rig em 4 degraus de dither, e o rig se esconde (≤ 0,55 s) |
+| Ocultação | Saída da intro | O inverso, com o rig já em guarda e aceso por baixo; o mundo clareia em 3 degraus e a câmera volta |
+| Silhueta | Alternativa; saída das finalizações | Rig e desenho em silhueta (cor de sombra, aro na cor da lâmina se aprovado), corte entre silhuetas, preenchimento em 3 degraus |
+| Clarão no impacto | Entrada das finalizações | De 2 a 4 ticks do impacto no jogo; clarão ≤ 0,35; corte no pico |
+| Corte por lâmina | Entre planos | Máscara no arco da lâmina, de 4 a 6 ticks |
+| Degraus para o preto | Saída das finalizações; efeitos reduzidos | Escurece em 3 degraus, o mundo volta em silhueta já assentado e é preenchido |
+
+- **Dentro das cinemáticas,** câmera, clarão e tremor são permitidos, dentro dos limites deste documento: clarão com alpha ≤ 0,35, tremor ≤ ~12 u e ≤ 0,3 s, e estrobo de no máximo 3 piscadas por segundo.
+- **Efeitos reduzidos:** câmera parada nas pontes, sem clarão (o clarão vira degraus para o preto), sem tremor e sem estrobo; os degraus de dither continuam.
+- **Durações máximas** (D-C15, decisão do autor de 04/12/2026; são limites, não durações obrigatórias): transição ≤ 0,6 s; intro individual ≤ 3,5 s; confronto ≤ 6 s; finalização ≤ 5 s.
+
 ## Combate de naves (task 13)
 
 Propulsão: chama curta em 3 degraus na cor de menu_blade_b e rastro de pontos da mesma grade, mantido em pool; comprimento acompanha propulsão e velocidade, sem decidir aceleração. Primária: brilho mínimo na saída e traço varrido; drone avisa com linha descontínua e anel progressivo por 0,45 s, sem revelar informação oculta. Escudo atingido: arco local de 0,18 s, casco: faíscas breves. Destruição: clarão local e fragmentos originais por até 0,45 s, sem flash de tela, tremor ou câmera lenta. Impulso: silhueta comprimida, dois ecos e contorno segmentado apenas na janela invulnerável; animação lê o tick. Efeitos reduzidos removem ecos, reduzem rastro e fragmentos, preservam aviso de tiro, nave e janela do impulso. Nada altera colisões, dano ou pools da simulação.

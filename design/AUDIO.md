@@ -198,6 +198,19 @@ Barramentos separados para música, efeitos, interface e ambiência, com volumes
 
 Cada coreografia de finalização (`FinisherMotion`) traz uma lista de deixas de som (`FinisherCue`: instante, som do banco, volume e tom). Quem corta emite a deixa (`FighterView.finisher_cue`) e o `DuelAudio` toca o som. Só sons já existentes no banco: golpes (`swing_light`, `swing_heavy`), acertos (`hit_light`, `hit_heavy`), o puxão (`power_pull`), a ignição e o apagar da lâmina emprestada (`ignition`, `extinguish`). O estilo do personagem estica as deixas junto com a animação.
 
+## Cinemáticas (versão 1.3)
+
+Plano 06 §5.10.
+
+- **Deixas por tick.** Cada cinemática traz as suas deixas de som (tick, som do banco, volume, tom, barramento), disparadas uma vez. Deixas puladas não tocam; as de restauração (música, abafamento) sempre voltam ao normal.
+- **Finalização cinemática:**
+  - as deixas da finalização do rig, que segue escondida, ficam mudas;
+  - o som do nocaute continua;
+  - abafamento e música baixa duram até o fim da cinemática.
+- **Ignição uma vez só:** o som da ignição é da cinemática, e o rig aceso depois dela não toca de novo.
+- **Música** (D-C18, decisão do autor de 04/12/2026): nível nominal durante a intro, nível de combate quando a luta começa. Vinhetas avaliadas depois, na CN-44.
+- **Sons novos** só pelas ferramentas de síntese do projeto, com linha no ASSETS. Nada da franquia.
+
 ### Instinto Superior
 
 Ativação: acorde breve e claro em três parciais, com sopro suave; cada esquiva: sopro lateral curto com dois tons discretos, distinguível da esquiva de precisão comum. Sons originais gerados por funções próprias em tools/audio/synth_audio.py, sem amostras. Volume de poder abaixo das lâminas, sem abafar o mundo e sem loop permanente.

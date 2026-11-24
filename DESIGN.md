@@ -93,7 +93,7 @@ Arenas são cenário: não interferem na lógica dos personagens nem matam ningu
 - **Nome**: **Duel of Fates**.
 - **O Fluxo**: a energia dos poderes. Dois caminhos: **Aurora** (luz) e **Eclipse** (sombra). As cores da energia vêm do nível de Fluxo de quem lança, nunca da lâmina.
 - **Letterbox**: barras pretas que entram na intro de cada round, no K.O. e, curtas, no parry perfeito. É o motivo cinematográfico do jogo.
-- **Ignição**: no começo de cada round, as lâminas acendem da base à ponta com o som de ignição.
+- **Ignição**: no começo de cada round, as lâminas acendem da base à ponta com o som de ignição. Antes do round 1, quando a intro cinemática toca, a ignição acontece dentro dela; sem cinemática, acontece na entrada do rig. Nenhum lutador começa o combate com a lâmina apagada por causa da apresentação escolhida (D-C2, decisão do autor de 04/12/2026).
 - **Glossário** (PT-BR / EN): Vigor / Stamina; Aparar / Parry; Contra-ataque / Counterattack; Golpe de resposta / Response strike; Esquiva de precisão / Precision evade; Disputa de lâminas / Blade lock; Fluxo / Flow; Exaustão / Exhaustion; Ferimento / Wound; Aurora / Aurora; Eclipse / Eclipse; Soberano / Sovereign; Predestinado / Foretold; Ancião / Elder.
 
 ## Interface, efeitos e som
@@ -172,6 +172,17 @@ Objetivo: fazer da Incursão uma operação de combate completa, sem comprometer
 - Não rende nota, recorde nem recompensa, e não mexe no save.
 - Usa os mesmos dados, a mesma simulação e o mesmo HUD do modo. Não é uma cópia à parte.
 - Tem teste automatizado que atravessa todos os passos e é verificado em captura, como o resto do modo.
+
+## Cinemáticas (versão 1.3, decisão do autor)
+
+Decisão do autor de 04/12/2026; plano em [docs/plans/06-cinematicas-de-intro-e-finalizacao.md](docs/plans/06-cinematicas-de-intro-e-finalizacao.md). Proposta em implementação a partir da versão 1.3.
+
+- **Duas representações.** O combate continua inteiro no rig com corpo desenhado. Antes do round 1 (intro) e no K.O. que decide a partida (finalização), uma transição troca os lutadores por uma **cinemática**: animação quadro a quadro, desenhada à mão em pixel art muito mais detalhado, numa grade 2× mais fina (1280×720). Outra transição devolve os sprites, e o fluxo da partida continua.
+- **O contraste é intencional.** O detalhe da cinemática nunca vira o padrão do combate, e a passagem entre as duas representações é construída, nunca um corte que troca uma imagem por outra.
+- **Reserva sempre.** Sem cinemática para aquele personagem, traje ou modo, vale o que existe hoje: a entrada e a finalização do rig. A simulação não muda: nenhuma regra, tempo ou resultado depende da cinemática.
+- **Identidade.** Cada personagem tem cinemáticas próprias, com a gramática de câmera da família e o gesto da sua introdução (design/ART_DIRECTION.md, "Representação cinemática").
+- **Referência.** A ideia de apresentação vem das *Dramatic Intros* e *Dramatic Finishes* de Z Legends 3, só como nível de qualidade e de encenação. Nenhum personagem, animação, pose, composição ou recurso é copiado, e o nome não aparece em prompt, asset, código ou texto do jogo.
+- **Decisões do autor (04/12/2026)**, no `build/1.3/cinematic_tasks/DECISOES.md`: nome "cinemática" (D-C1), ignição (D-C2), modos (D-C5), sem replay depois da finalização cinemática (D-C9), durações como limites máximos (D-C15). Ainda condicionadas à prova da CN-04: tons por slot (D-C11), luz da lâmina (D-C12) e orçamentos (D-C20).
 
 ## Propriedade intelectual
 

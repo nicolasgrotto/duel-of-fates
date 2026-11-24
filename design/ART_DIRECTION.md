@@ -16,7 +16,7 @@ Referências de **sensação** (nunca de assets): duelos de lâmina cinematográ
 - **Peças**: o mesmo esqueleto (`Skeleton2D`, IK, tecidos com física, pose calculada da simulação por família de movimento). As peças são pintadas na grade sem antialias: borda dura, **até 3 tons por cor** (*4 até a task 27 trocar as peças*), **contorno seletivo** de 1 px (escuro no lado da sombra; no lado da luz, que vem da frente e de cima, a borda sobe um tom), para membros finos de 4–5 px não virarem só contorno, **luz de forma** pintada em cada peça (frente clara, costas escuras) e detalhe interno só onde ele lê em 1–2 px (olho, sobrancelha, nariz, brilho do cabelo, dobras de cotovelo e joelho, punho, biqueira e sola da bota, lapela da túnica, bolsa no cinto). A cabeça tem 14–16 px de altura, do topo do cabelo à âncora `neck` no quadro `guard`; o Colosso chega a 19 (D2, 19/11/2026; proporção heroica, ~1/6 do corpo) e pescoço curto, para o rosto ler na grade. As peças de trás (perna, braço, capa) ficam acima do cenário na ordem de desenho, sempre visíveis. Os trajes trocam a paleta (8 slots), como num jogo de pixel art clássico. O mapa de normal é pintado na mesma grade: a luz das lâminas ilumina o corpo em degraus de pixel.
 - **Rotação**: peças giram com o osso e são rasterizadas na grade (sem subpixel); por isso as peças são pequenas e com formas simples, que continuam limpas em qualquer ângulo.
 - **Interface**: continua em alta resolução, com a Oxanium; só o mundo é pixel art.
-- Descartados: filtro de pixelização sobre a arte em alta definição (proibido), sprites quadro a quadro (volume de arte enorme com 15 lutadores, 4 armas e variantes, e perderia a sincronia automática com a simulação) e 2.5D com modelos 3D.
+- Descartados: filtro de pixelização sobre a arte em alta definição (proibido), sprites quadro a quadro (volume de arte enorme com 15 lutadores, 4 armas e variantes, e perderia a sincronia automática com a simulação) e 2.5D com modelos 3D. **Exceção (versão 1.3):** a representação cinemática é quadro a quadro, porque é roteirizada, curta e não precisa sincronizar com a simulação; o combate continua sem sprites quadro a quadro. Ver "Representação cinemática (versão 1.3)".
 - O pipeline anterior (alta definição, 4 px/u, fase 3) fica registrado em ARCHITECTURE.md; o formato das peças (mapa de material + mapa de normal) é o mesmo.
 
 ## Upgrade visual da versão 1.2 (decisões do autor)
@@ -47,6 +47,51 @@ Vale para o duelo, os lutadores, as arenas e os menus. As tasks estão em [docs/
 4. Imagem de interface em múltiplo inteiro do pixel de interface.
 5. Sem transparência parcial no sprite, exceto em efeitos aditivos.
 6. Sem texto, logo, insígnia ou emblema.
+
+## Representação cinemática (versão 1.3)
+
+Decisão do autor de 04/12/2026 ([plano 06](../docs/plans/06-cinematicas-de-intro-e-finalizacao.md)). As intros antes do round 1 e as finalizações do K.O. decisivo podem trocar os lutadores do rig por uma **cinemática** desenhada quadro a quadro. Nada aqui muda o combate.
+
+- **Por que é exceção à regra de 1 grade e ao descarte do quadro a quadro.** O descarte valia porque o combate precisa seguir a simulação tick a tick, com 15 lutadores, 4 armas e variantes. A cinemática é roteirizada e curta, e a simulação espera ou segue escondida, então não há sincronia a perder. A grade própria nunca se mistura com a do duelo na mesma imagem, salvo nas pontes, em razão exata de 2.
+- **Grade.** 1280×720 (2× a do duelo): 1 pixel = 1 px de tela em 720p, 1,5 em 1080p, 2 em 1440p, ampliado pelo mesmo `pixel_upscale.gdshader`. Camadas de fundo em 1408×792 (margem de 10%, como nas pranchas da Saga). A câmera só translada em pixel inteiro; zoom é sempre desenhado, nunca reamostrado.
+- **Área útil.** O letterbox fica fechado durante toda a cinemática; o essencial cabe em 1280×562.
+- **Escalas.**
+  - Ponte: exatamente 2× o rig, para a transição sobre o sprite.
+  - Médio: 360–480 px, corpo inteiro.
+  - Busto: 600–900 px, cortado.
+  - Close: rosto, mãos ou cabo.
+- **Cor.**
+  - O mapa de material do jogo (tom, slot, emissão, cobertura), para traje e rampa recolorirem sem textura nova.
+  - Até 5 tons por slot (limite aprovado pelo autor em 04/12/2026; confirmação definitiva na prova da CN-04, D-C11). Contorno colorido, sem preto puro. Luz de forma pintada.
+  - Nenhuma cor fora da paleta e da rampa do traje.
+- **Luz da lâmina.** Nunca pintada em cor, porque cada lutador tem três cores de lâmina: vem em tempo real, tingida pela lâmina escolhida, por máscara de luz pintada (preferência do autor; decisão definitiva na prova da CN-04, pela fidelidade das cores, pelos contornos e pela estética pixel art, D-C12).
+- **Lâminas, disparos e Fluxo por código.** Na cor escolhida pelo jogador (lâmina), em `UiPalette.bolt` (disparo) e na cor do tier (Fluxo).
+- **Espelhamento.** Toda sequência é desenhada com o personagem virado para a direita; do lado direito, a tela é espelhada, como o rig. Nada pode depender do lado.
+- **Checklist anti-mixel.** Vale inteiro na grade cinemática. Nenhum texto, logo, emblema ou símbolo.
+- **Animação limitada.** Poucos desenhos por plano (cada um segura de 2 a 6 ticks), pausas e quadros de impacto (3–6 ticks); câmera, lâmina, luz e partículas a 60 por segundo.
+- **Kits de vítima.** As finalizações mostram a vítima pelo kit dela (de 4 a 6 poses, reaproveitado por todos os matadores; variação extra só quando uma finalização específica realmente pedir; D-C8, decisão do autor de 04/12/2026). A cabeça cortada nunca mostra o rosto; sem sangue, corte cauterizado, como nas finalizações do rig.
+
+### Cinemáticas: linguagem por família
+
+Cada família tem uma gramática de câmera, ritmo e luz; cada personagem tem o seu gesto, tirado da introdução em [content/CHARACTERS.md](../content/CHARACTERS.md). Personagens da mesma família compartilham a gramática, nunca os planos.
+
+| Família | Câmera e ritmo | Luz |
+| --- | --- | --- |
+| Guardião (Guardião; Ancião e Predestinado com ritmo próprio) | Simétrica, frontal, aproximação lenta, cortes calmos, sem tremor | De baixo para cima na ignição, revelando o rosto |
+| Agressor (Sombra, Sombra Desperta) | Contra-plongée, aproximação rápida, cortes secos | Recorte pelas costas, olhos do Eclipse |
+| Colosso (Bastião, Forja) | Pausas pesadas, pouso com tremor curto | Dura, de cima |
+| Vespa | Cortes rápidos, tela dividida para as duas lâminas | Duas fontes de luz, uma de cada lado, na mesma cor |
+| Esgrimista (Espelho, Haste, Soberano) | Perfil, linhas retas, enquadramento preciso | Lateral, fria |
+| Golpeador (Brasa, Eco) | Falso início: o plano engana e corta para outro ângulo | Baixa, quente |
+| Dançarina (Garça) | Câmera circulando (paralaxe), movimento contínuo | Suave, contornos |
+| Ceifador | Giros, desenhos de movimento, cortes no ritmo do giro | Vermelha das duas pontas, em degraus (estrobo ≤ 3 Hz) |
+| Versáteis (Corsária, Lince) | Montagem cruzada de lâmina e disparo | Clarão curto do disparo |
+
+Ritmo próprio dos secretos e do chefe:
+- Soberano: lento e ereto.
+- Ancião: econômico.
+- Predestinado: sem esforço.
+- Sombra Desperta: curvada e pesada.
 
 ## Escala e enquadramento
 
@@ -286,6 +331,8 @@ A lâmina é a protagonista visual e a principal fonte de luz.
 Entradas originais descritas em CHARACTERS.md, sem reproduzir enquadramentos, gestos ou silhuetas reconhecíveis de filmes. O corpo e a arma usam o mesmo rig, IK e grade de 2 u do combate. Preparação curta, gesto legível, ignição e assentamento na guarda da família antes do título; `blend_time` elimina o salto na liberação do combate. As duas armas da Vespa têm poses próprias durante o giro; o bastão do Ceifador acende as pontas em sequência. A câmera mantém ambos inteiros, sem aproximações adicionais, inclusive com efeitos reduzidos.
 
 O Ceifador inicia imóvel, com capa e capuz temporários nas cores do traje. Leva a mão ao capuz e o baixa devagar em etapas na grade, encara o adversário, solta a capa, gira o cabo e acende uma ponta após a outra; termina na base baixa e larga da família. A capa solta usa o tecido existente e some em degraus antes do título; peças que pertencem ao traje escolhido permanecem. Pular remove somente os acessórios temporários. Sem novas texturas ou cores.
+
+As entradas do rig continuam como reserva e como opção "Simples" quando a versão 1.3 trouxer as intros cinemáticas (ver "Representação cinemática (versão 1.3)").
 
 As Opções mantêm a lista centralizada dentro de uma área rolável entre título e rodapé; a linha destacada permanece visível ao navegar por teclado ou gamepad. A paleta grava explicitamente as quatro cores de tier no recurso para evitar que a carga antecipada do editor encontre um array nulo; são as mesmas cores aprovadas acima.
 
