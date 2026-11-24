@@ -18,7 +18,7 @@ Duelo 1 contra 1 em visão lateral. O jogador controla um lutador numa arena e e
 
 - **Melhor de 3 rounds** nos duelos comuns; modos podem usar 1 round (História, Sobrevivência, Desafios).
 - **Intro do round**: letterbox entra, as lâminas acendem (ignição), aparece "ROUND 1", "ROUND 2" ou "ROUND FINAL", controles travados. Vida, Vigor, Fluxo e posições voltam ao início (distância inicial de 440 u entre os lutadores).
-- **Introdução dos lutadores**: ligada por padrão nas Opções. No primeiro round de Duelar, Arcade, História, Sobrevivência e 2 Jogadores, cada um prepara sua arma e assenta na guarda; só depois aparece o título. INTRO total de 3,6 s, com o último segundo reservado ao título. Confirmar ou tocar um ataque de qualquer jogador adianta os dois ao título, sem atacar nem pular o título. Demais rounds e opção desligada usam a intro normal de 1,6 s. Treino, Galeria, Tutorial, Treinos guiados, Desafios e Desafio de parry não exibem as entradas individuais.
+- **Introdução dos lutadores**: ligada por padrão nas Opções (descrição da versão 1.2, com Ligada/Desligada; na 1.3 a opção passa a Cinemática / Simples / Desligada, ver §18). No primeiro round de Duelar, Arcade, História, Sobrevivência e 2 Jogadores, cada um prepara sua arma e assenta na guarda; só depois aparece o título. INTRO total de 3,6 s, com o último segundo reservado ao título. Confirmar ou tocar um ataque de qualquer jogador adianta os dois ao título, sem atacar nem pular o título. Demais rounds e opção desligada usam a intro normal de 1,6 s. Treino, Galeria, Tutorial, Treinos guiados, Desafios e Desafio de parry não exibem as entradas individuais.
 - **Intro cinemática (versão 1.3, plano 06; regra de apresentação):**
   - antes do round 1, quem tem cinemática a toca com o duelo montado e a luta ainda parada; depois começa a INTRO da partida;
   - se todas as entradas forem cinemáticas, a INTRO é a curta (1,6 s), decidida na configuração, antes do primeiro tick; senão, quem não teve cinemática faz a entrada do rig, na mesma linha temporal, logo depois da cinemática (D-C4);
@@ -356,11 +356,11 @@ Com o poder Foco ativo, um lutador **parado em guarda, sem nenhum comando**, esq
 - O golpe decide o membro: **perna** no 3º rápido, forte de avanço, Avanço com corte e Investida da Haste; **braço** nos demais (inclusive na disputa). A orientação decide o lado (pela frente, o membro da frente; pelas costas, o de trás).
 - **Rápidos: onde a lâmina passou** (decisão do autor). Cada tipo de corte tem uma altura de passagem, medida dos pés de quem ataca (`ConsequenceConfig.cut_heights`: descendente alto, ascendente baixo, horizontal, estocada e giro no meio). A altura em relação aos pés da vítima decide a faixa: acima de `head_line` é a **cabeça**, abaixo de `leg_line` é a **perna**, entre as duas é o **braço** do lado atingido. No chão, o rápido descendente passa pela cabeça; contra uma vítima no ar, o mesmo corte pega mais baixo. Rápidos marcados com perna nos dados continuam levando a perna.
 - **A cabeça só sai no K.O. que decide a partida** (último round; em modos de um round, qualquer K.O.), porque o derrotado não volta. Nos rounds anteriores, um corte na faixa da cabeça leva o braço. Não há mais sorteio de cabeça.
-- No K.O. decisivo, golpes com finalização cinematográfica (tabela abaixo: forte, forte de avanço e técnicas) usam a cinemática; golpes fortes sem cinemática própria, como as habilidades, levam a cabeça (`ConsequenceConfig.head_on_deciding_heavy`).
+- No K.O. decisivo, golpes com finalização do rig (tabela abaixo: forte, forte de avanço e técnicas) usam a coreografia; golpes fortes sem coreografia própria, como as habilidades, levam a cabeça (`ConsequenceConfig.head_on_deciding_heavy`).
 - Apresentação (não muda o resultado): pelas costas sai o membro de trás.
 - Golpe aéreo, lâmina arremessada, empurrão, poderes e dano periódico terminam num K.O. normal.
 - **Execuções sorteadas** (decisão do autor): quando o golpe forte decide a partida, a execução é sorteada entre as da **família** do lutador, com a mesma semente da partida, então o replay repete a mesma. Cada família tem a sua execução marcante e mais três ou quatro exclusivas. O autor tirou Chute e estocada, Empurrão e estocada, Pirueta final e Coronhada e tiro. Poderes, técnicas e a exibição coreografada seguem com a sua fixa. Golpe forte aéreo não tem execução.
-- **Finalizações cinematográficas** (fase 8, decisão do autor): só no K.O. que decide a partida e com a opção Finalizações ligada, quando o golpe ou o poder que mata tem uma cinemática própria. Ela substitui o corte de membro. Nos rounds anteriores, o K.O. corta o membro como antes, e o lutador volta no round seguinte com a parte robótica (apresentação).
+- **Finalizações do rig** (fase 8, decisão do autor; antes chamadas "finalizações cinematográficas", o código continua `cinematic_finisher`; não confundir com a **finalização cinemática** da versão 1.3, abaixo): só no K.O. que decide a partida e com a opção Finalizações ligada (na 1.3: Simples ou Cinemáticas), quando o golpe ou o poder que mata tem uma coreografia própria. Ela substitui o corte de membro. Nos rounds anteriores, o K.O. corta o membro como antes, e o lutador volta no round seguinte com a parte robótica (apresentação).
 
 | Fonte | Finalização | Quando |
 | --- | --- | --- |
@@ -384,7 +384,7 @@ Com o poder Foco ativo, um lutador **parado em guarda, sem nenhum comando**, esq
 | Estrangular | estalo de energia no pescoço e queda | o estrangulamento mata |
 
   O K.O. com cinemática dura mais `ConsequenceConfig.cinematic_ko_time` (1,6 s). No Avanço com corte, quem corta é posto 24 u atrás da vítima no instante da morte (determinístico). No giro, a Garça é posta atrás da vítima (`dash_through_clearance`) e virada para ela. Na execução, na tesoura, na estocada, nas duas lâminas, na execução por cima e no giro duplo, os dois param no instante da morte (sem o avanço do golpe nem o recuo da vítima) e quem corta fica pelo menos `ConsequenceConfig.execution_clearance` (16 u) à frente da vítima.
-- Sempre estilizado: sem sangue, corte cauterizado em brasa, cabeça sem rosto visível. A opção Finalizações desliga o desenho sem mudar nenhum resultado; o replay mostra o mesmo corte.
+- Sempre estilizado: sem sangue, corte cauterizado em brasa, cabeça sem rosto visível. A opção Finalizações desligada (na 1.3, "Desligadas") esconde o desenho sem mudar nenhum resultado; o replay mostra o mesmo corte.
 
 - **Finalização cinemática (versão 1.3, plano 06; só apresentação, nenhuma regra nova):**
   - **Gatilho:** no K.O. decisivo com finalização do rig, a cinemática do matador toca quando cobre aquele tipo de finalização, termina na mesma classe de estado final (cabeça, metades, arremessado, carbonizado…) e a vítima tem kit (D-C7). Nunca há gatilho independente que contradiga o resultado real do combate.
@@ -612,7 +612,10 @@ Decisão do autor de 04/12/2026 (D-C5).
 | Duelar (1 e 2 Jogadores, CPU×CPU), História, Saga, Caçada, Exibição | Sim | Sim |
 | Arcade | Em toda luta | Sim |
 | Sobrevivência | Só na 1ª luta | Sim |
-| Treino, Tutorial, Treinos guiados, Desafios, Desafio de parry, Galeria, Combate em plataformas, Operações, Naves | Não | Não |
+| Treino, Tutorial, Treinos guiados, Desafios, Desafio de parry, Galeria de poderes e execuções, Combate em plataformas, Operações, Naves | Não | Não |
+
+- **Exibição:** durante uma cinemática, Confirmar pula só a cinemática, nunca o duelo inteiro; depois dela, vale o comportamento de sempre do modo (Confirmar passa ao próximo duelo).
+- **Galeria de cinemáticas** (Extras, CN-43): tela própria, diferente da Galeria de poderes e execuções. Toca as cinemáticas já vistas inteiras em jogo (D-C19), com escolha de traje e de cor de lâmina, sem duelo nem simulação. A Galeria de poderes e execuções continua mostrando só as finalizações do rig.
 
 ## 17. Progressão e desbloqueios
 

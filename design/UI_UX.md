@@ -274,9 +274,10 @@ Plano 06 §6.5.
 - **Durante a cinemática:** HUD e controles de toque escondidos; letterbox fechado o tempo todo.
 - **Pular:** o comando que pula é consumido e nunca vaza para o gameplay (D-C6). Dica no canto da barra de baixo, gerada pelo `ControlHints` com os atalhos atuais (a mesma composição da dica do replay). Um toque de Confirmar ou de ataque, de qualquer jogador, ou um toque na tela, pula a cinemática inteira.
 - **Título do round:** o "ROUND 1" aparece na INTRO da partida, depois da cinemática, nunca por baixo dela.
-- **Na Exibição,** o cartão de título entra depois da cinemática.
+- **Na Exibição,** o cartão de título entra depois da cinemática. Durante a cinemática, Confirmar pula **só a cinemática**, nunca o duelo inteiro; depois dela, vale o comportamento de sempre do modo.
+- **Efeitos reduzidos:** a animação dos personagens continua inteira; somem tremor, clarão e estrobo, e a luz agressiva diminui (VFX, "Cinemáticas: transições e efeitos").
 - **Opções** (D-C3, decisão do autor de 04/12/2026): "Introdução dos lutadores: Cinemática / Simples / Desligada" e "Finalizações: Cinemáticas / Simples / Desligadas", padrão Cinemática. Saves antigos com a opção ligada migram para Cinemática, preservando a preferência do jogador.
-- **Galeria** em Extras para rever as cinemáticas: cada uma é liberada depois de vista **inteira** pelo menos uma vez; sequência interrompida não libera (D-C19).
+- **Galeria de cinemáticas**, em Extras: tela própria, **separada da Galeria de poderes e execuções**. Toca as cinemáticas (intros, finalizações e confrontos), com escolha de traje e de cor de lâmina, sem duelo nem simulação. Cada uma é liberada depois de vista **inteira** pelo menos uma vez em jogo; sequência interrompida não libera (D-C19). A Galeria de poderes e execuções continua com as finalizações do rig e nunca toca cinemática.
 
 ### Saga (task 52)
 
@@ -306,15 +307,17 @@ No menu, Extras tem um item **Exibição**, que abre Duelo de exibição e Sequ�
 
 Cinematográfica e sem HUD: letterbox ligado o tempo todo, as entradas dos lutadores no começo de cada duelo e um cartão de título no centro (nome do duelo em `ScreenTitleLabel`, os dois lutadores em `InfoLabel`), que entra e sai em fade enquanto a entrada acontece. Rodapé discreto em `HintLabel` com `Confirmar  próximo · Pausa  sair`, gerado dos bindings; no último (ou único) duelo, `Confirmar  pular`. Entre um duelo e outro, o fade do `SceneRouter`. O Duelo de exibição usa a mesma composição, com um só cartão.
 
+Versão 1.3: quando uma cinemática toca na Exibição, Confirmar pula **só a cinemática**; depois dela, Confirmar volta a passar ao próximo duelo, como acima.
+
 ### Galeria de poderes e execuções
 
-O item de Extras abre um submenu com **Poderes** e **Execuções**. A seção Execuções usa a mesma cena, sem linha de tier, alvo ou ligar a finalização: ← → troca a execução e cada entrada troca o lutador pelo dono do golpe. A linha do lado diz se é execução marcante ou da família.
+Mostra só as **finalizações do rig**; as cinemáticas da versão 1.3 têm tela própria, a Galeria de cinemáticas ("Cinemáticas (versão 1.3)"). O item de Extras abre um submenu com **Poderes** e **Execuções**. A seção Execuções usa a mesma cena, sem linha de tier, alvo ou ligar a finalização: ← → troca a execução e cada entrada troca o lutador pelo dono do golpe. A linha do lado diz se é execução marcante ou da família.
 
-Cena de duelo sem rounds, sem a introdução do round nem barras de vida: entra direto na demonstração. Só o medidor de Fluxo de quem lança, com a marca de custo do poder exibido (qualquer poder, não só os caros; os comuns em cor de texto). Painel no topo: nome do poder entre `‹ ›` na cor da categoria (Aurora azul, Eclipse vermelho, Comum na cor do texto, técnicas de lâmina, que gastam Vigor, em cinza secundário), descrição curta, linha do lado ("Aurora · lado da luz"), tier, alvo e repetição; tiers como quatro chips sublinhados na cor do tier. Comandos no rodapé. Ao chegar numa técnica que exige blaster, a Galeria reabre com a dona da arma lançando (Corsária ou Lince) no mesmo item; ela continua lançando os próximos até outra troca ser necessária. `F` (gamepad: ombro esquerdo) liga a **Finalização**: nos poderes e técnicas que têm finalização cinematográfica, a linha de detalhes mostra "Finalização · ligada/desligada" e, ligada, o alvo fica parado com a vida baixa e morre na cinemática; o round recomeça sozinho e, com a repetição, a demonstração volta.
+Cena de duelo sem rounds, sem a introdução do round nem barras de vida: entra direto na demonstração. Só o medidor de Fluxo de quem lança, com a marca de custo do poder exibido (qualquer poder, não só os caros; os comuns em cor de texto). Painel no topo: nome do poder entre `‹ ›` na cor da categoria (Aurora azul, Eclipse vermelho, Comum na cor do texto, técnicas de lâmina, que gastam Vigor, em cinza secundário), descrição curta, linha do lado ("Aurora · lado da luz"), tier, alvo e repetição; tiers como quatro chips sublinhados na cor do tier. Comandos no rodapé. Ao chegar numa técnica que exige blaster, a Galeria reabre com a dona da arma lançando (Corsária ou Lince) no mesmo item; ela continua lançando os próximos até outra troca ser necessária. `F` (gamepad: ombro esquerdo) liga a **Finalização**: nos poderes e técnicas que têm finalização do rig, a linha de detalhes mostra "Finalização · ligada/desligada" e, ligada, o alvo fica parado com a vida baixa e morre na finalização do rig; o round recomeça sozinho e, com a repetição, a demonstração volta.
 
 ### Opções
 
-**Introdução dos lutadores · Ligada/Desligada** (EN: **Fighter intros · On/Off**), ligada por padrão e salva. Desligar mantém o título e a ignição normal de cada round. Na entrada individual o centro fica livre até o título; Confirmar ou qualquer ataque adianta ambos os lutadores ao título. O título não pode ser pulado.
+*Histórico (versão 1.2). Na 1.3, "Introdução dos lutadores" e "Finalizações" passam a ter três estados: ver "Cinemáticas (versão 1.3)".* **Introdução dos lutadores · Ligada/Desligada** (EN: **Fighter intros · On/Off**), ligada por padrão e salva. Desligar mantém o título e a ignição normal de cada round. Na entrada individual o centro fica livre até o título; Confirmar ou qualquer ataque adianta ambos os lutadores ao título. O título não pode ser pulado.
 
 Idioma, dificuldade, efeitos, som, música, volumes, teclado (preset e Configurar teclas), Poderes, replay do golpe final, finalizações, segurar para disputar (J1 e J2), vibração, vídeo. Valores salvos.
 
@@ -379,7 +382,7 @@ As pranchas estão em [docs/art-briefs/_design-mockups.md](../docs/art-briefs/_d
 ## Acessibilidade
 
 - Não depender só de cor: vida baixa pisca; o desequilíbrio aparece na lâmina e na pose.
-- **Efeitos reduzidos** (ver VFX).
+- **Efeitos reduzidos** (ver VFX). Nas cinemáticas da 1.3, a animação dos personagens é preservada; tremor, clarão, estrobo e luz agressiva somem ou diminuem.
 - **Segurar para disputar** na disputa de lâminas.
 - Remapeamento completo de teclado e gamepad (tela Teclas e botões).
 - No toque: tamanho e opacidade dos controles, e textos de leitura maiores.

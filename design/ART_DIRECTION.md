@@ -67,13 +67,17 @@ Decisão do autor de 04/12/2026 ([plano 06](../docs/plans/06-cinematicas-de-intr
 - **Luz da lâmina.** Nunca pintada em cor, porque cada lutador tem três cores de lâmina: vem em tempo real, tingida pela lâmina escolhida, por máscara de luz pintada (preferência do autor; decisão definitiva na prova da CN-04, pela fidelidade das cores, pelos contornos e pela estética pixel art, D-C12).
 - **Lâminas, disparos e Fluxo por código.** Na cor escolhida pelo jogador (lâmina), em `UiPalette.bolt` (disparo) e na cor do tier (Fluxo).
 - **Espelhamento.** Toda sequência é desenhada com o personagem virado para a direita; do lado direito, a tela é espelhada, como o rig. Nada pode depender do lado.
+- **Efeitos reduzidos.** As animações dos personagens continuam inteiras; somem ou diminuem tremor, clarão, estrobo e luz agressiva (detalhe em VFX, "Cinemáticas: transições e efeitos").
 - **Checklist anti-mixel.** Vale inteiro na grade cinemática. Nenhum texto, logo, emblema ou símbolo.
-- **Animação limitada.** Poucos desenhos por plano (cada um segura de 2 a 6 ticks), pausas e quadros de impacto (3–6 ticks); câmera, lâmina, luz e partículas a 60 por segundo.
+- **Animação corporal de verdade.** A cinemática é animação de personagem, não imagem detalhada parada com câmera, partículas e lâminas por código em volta. Toda ação tem antecipação, ação, impacto e recuperação desenhados, com o corpo, o tecido e o rosto se movendo.
+  - O tempo de cada desenho é **referência flexível, não restrição**: de 2 a 6 ticks como ponto de partida; quadros de impacto de 3 a 6 ticks; pausas onde a encenação pedir.
+  - Quando uma ação pede mais desenhos intermediários ou cadência maior (desenho a cada 1 ou 2 ticks), ela ganha. O limite real é a duração da sequência (D-C15) e o orçamento medido (D-C20), nunca um número fixo de desenhos.
+  - Câmera, lâmina, luz e partículas andam a 60 por segundo e completam a animação, nunca a substituem.
 - **Kits de vítima.** As finalizações mostram a vítima pelo kit dela (de 4 a 6 poses, reaproveitado por todos os matadores; variação extra só quando uma finalização específica realmente pedir; D-C8, decisão do autor de 04/12/2026). A cabeça cortada nunca mostra o rosto; sem sangue, corte cauterizado, como nas finalizações do rig.
 
 ### Cinemáticas: linguagem por família
 
-Cada família tem uma gramática de câmera, ritmo e luz; cada personagem tem o seu gesto, tirado da introdução em [content/CHARACTERS.md](../content/CHARACTERS.md). Personagens da mesma família compartilham a gramática, nunca os planos.
+Cada família tem uma gramática de câmera, ritmo e luz; cada personagem tem o seu gesto, tirado da introdução em [content/CHARACTERS.md](../content/CHARACTERS.md). Personagens da mesma família compartilham a gramática, nunca os planos. A tabela é **referência artística, não regra de arquitetura**: nenhum sistema depende da família, e cada personagem tem liberdade de composição pela classe de arma, pela personalidade e pelo estilo próprio. Duas cinemáticas da mesma família podem divergir da tabela quando a identidade do personagem pedir.
 
 | Família | Câmera e ritmo | Luz |
 | --- | --- | --- |
@@ -469,7 +473,7 @@ Bloqueios (`BLOCK`, `POWER_BLOCKED`, `BOLT_BLOCKED`) ficam com o recuo de guarda
 - **Brasa**: no coto, uma tampa em brasa (núcleo amarelo-quente `#ffd27a`, borda laranja `#ff7a2a`) esfria até cicatriz escura `#3a1a10` em ~1,6 s, pinga faíscas no primeiro 0,7 s e solta fumaça por ~3 s. A peça voa com rastro de brasa, solta fumaça ao pousar, e a cabeça rola pelo chão.
 - **Personalização do protagonista** (fase 8): as bases do protagonista (Guardião, Sombra, Garça) têm peças opcionais de cabelo (`hair_short`, `hair_mid_wavy`, `hair_wavy`, `hair_long`, `hair_ponytail`, `hair_bun`), barba (`beard_short`, `beard_full`, `beard_long`, `beard_mustache`) e o peitoral de placas `plate` (no slot de acabamento, claro na Armadura de placas). A cor do cabelo e o tom de pele trocam os slots de paleta. Arquétipos, nunca réplicas.
 - **Próteses** (fase 8, decisão do autor): o braço ou a perna perdidos num K.O. que não decide a partida voltam no round seguinte como **prótese robótica** até o fim da partida: o antebraço e a mão (ou a canela e a bota), que são as peças cortadas, trocam a paleta pelo metal (`UiPalette.prosthetic_metal`, material de prótese do rig), com a luz das lâminas por cima. Só apresentação.
-- **Finalizações cinematográficas** (K.O. decisivo; regra em GAME_DESIGN, seção 10): o corpo é cortado por um plano no shader do lutador e uma segunda cópia do rig, na mesma pose, mostra a outra metade; as metades se separam com física própria da apresentação e a borda do corte fica em brasa (amarelo-quente → laranja → cicatriz) soltando fumaça. Sem sangue.
+- **Finalizações do rig** (antes chamadas "finalizações cinematográficas"; o código continua `cinematic_finisher` e `cinematic_ko`; não confundir com a **finalização cinemática** da versão 1.3, em "Representação cinemática"; K.O. decisivo; regra em GAME_DESIGN, seção 10): o corpo é cortado por um plano no shader do lutador e uma segunda cópia do rig, na mesma pose, mostra a outra metade; as metades se separam com física própria da apresentação e a borda do corte fica em brasa (amarelo-quente → laranja → cicatriz) soltando fumaça. Sem sangue.
   - **Avanço com corte**: rastro reto e claro pelo caminho; quem corta aparece parado atrás da vítima com a lâmina estendida na horizontal (~1,1 s); a vítima fica de pé um instante, a metade de cima desliza devagar pelo corte, tomba e cai; a de baixo desaba.
   - **Corte Projetado**: o mesmo corte na cintura, sem o rastro de quem corta.
   - **Investida descendente e Corte ascendente**: corte vertical; as duas metades caem para os lados.

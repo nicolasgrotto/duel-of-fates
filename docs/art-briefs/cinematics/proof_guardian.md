@@ -48,6 +48,15 @@ Um desenho por pedido, fundo magenta `#FF00FF` puro, personagem virado para a di
 | `medium.png` | Médio (~420 px) | ≥ 2× | Frontal e simétrico: as duas mãos erguem o cabo apagado na vertical diante do rosto, olhos fechados, túnica assentando |
 | `close.png` | Close (rosto e cabo, ~1280×560 de área útil) | ≥ 2× | Rosto atrás do cabo vertical, no instante da ignição: lâmina em cor-chave do emissor até a metade do quadro; olhos abrindo; nenhuma luz colorida no rosto |
 
+## Teste de animação (ajuste do autor no G-C1)
+
+A prova também avalia **fluidez e consistência em movimento**, não só desenhos soltos. Uma ação curta e completa, desenhada quadro a quadro em escala média: **o Guardião ergue o cabo apagado da cintura até a vertical diante do rosto**.
+
+- **Arquivos:** `anim_01.png` a `anim_08.png`, oito desenhos.
+- **Movimento:** antecipação (o cabo desce um pouco e o peso vai para trás), ação (subida com o tronco acompanhando), chegada com um pequeno excesso e assentamento.
+- **Referências:** cada desenho com o anterior e com a folha preliminar, para o rosto, a roupa e as proporções não mudarem entre quadros. A túnica e o cabelo acompanham o movimento com atraso (movimento secundário).
+- **Tempos previstos:** 2 a 3 ticks por desenho. É referência flexível: se a ação pedir mais intermediários, gerar mais e anotar.
+
 ## Conferência (vai para `verification.json`)
 
 - Resíduo de magenta fora do fundo: 0.

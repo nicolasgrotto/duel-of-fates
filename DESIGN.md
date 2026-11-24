@@ -183,6 +183,8 @@ Decisão do autor de 04/12/2026; plano em [docs/plans/06-cinematicas-de-intro-e-
 - **Identidade.** Cada personagem tem cinemáticas próprias, com a gramática de câmera da família e o gesto da sua introdução (design/ART_DIRECTION.md, "Representação cinemática").
 - **Referência.** A ideia de apresentação vem das *Dramatic Intros* e *Dramatic Finishes* de Z Legends 3, só como nível de qualidade e de encenação. Nenhum personagem, animação, pose, composição ou recurso é copiado, e o nome não aparece em prompt, asset, código ou texto do jogo.
 - **Decisões do autor (04/12/2026)**, no `build/1.3/cinematic_tasks/DECISOES.md`: nome "cinemática" (D-C1), ignição (D-C2), modos (D-C5), sem replay depois da finalização cinemática (D-C9), durações como limites máximos (D-C15). Ainda condicionadas à prova da CN-04: tons por slot (D-C11), luz da lâmina (D-C12) e orçamentos (D-C20).
+- **Nomes.** "Finalização do rig" é o sistema da fase 8, antes chamado "finalização cinematográfica" (o código continua `cinematic_finisher`); "finalização cinemática" é a sequência desenhada da 1.3.
+- **Animação de verdade.** A cinemática anima o corpo (antecipação, ação, impacto, recuperação), com quantos desenhos a ação pedir; câmera, partículas e lâminas por código completam, nunca substituem.
 
 ## Propriedade intelectual
 

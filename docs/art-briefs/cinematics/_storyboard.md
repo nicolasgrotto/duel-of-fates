@@ -47,7 +47,7 @@ Colunas: `Id | Plano | Camada | Papel | Ticks | Âncoras | Nota para o Codex`.
 - **Id:** único na sequência; nome do arquivo da fonte.
 - **Camada:** `FUNDO`, `PERSONAGEM`, `TECIDO`, `OBJETO` ou `FRENTE`.
 - **Papel:** `ACTOR_A`, `ACTOR_B`, `KILLER` ou `VICTIM` nas camadas de personagem; `—` nas outras.
-- **Ticks:** quanto tempo o desenho fica na tela. Na mesma camada de um plano, a soma tem que dar a duração do plano.
+- **Ticks:** quanto tempo o desenho fica na tela. Na mesma camada de um plano, a soma tem que dar a duração do plano. Não há teto de desenhos: uma ação que pede intermediários a cada 1 ou 2 ticks os ganha (ajuste do autor no G-C1); o limite é a duração da sequência.
 - **Âncoras:** as que o desenho precisa ter, entre `lâmina`, `lâmina2`, `cano`, `olhos` e `impacto`, ou `—`.
 - **Nota para o Codex:** pose, expressão, o que muda em relação ao desenho anterior.
 

@@ -352,7 +352,7 @@ Ferramentas: tools/art/pipeline/run.py cinematic (fontes → grade → material 
   - Quadro de impacto: de 3 a 6 ticks (a regra de contato do plano 04).
   - Pausas: de 12 a 60 ticks.
   - Desenhos de movimento (*smear*): de 1 a 2 ticks.
-- **Animação limitada:** meta de **16 a 28 desenhos únicos por sequência** (a medir no MVP). Câmera, paralaxe, lâmina, luz e partículas andam a 60 por segundo.
+- **Animação corporal de verdade** (ajuste do autor no G-C1, 04/12/2026): antecipação, ação, impacto e recuperação desenhados, com o corpo, o tecido e o rosto se movendo. Os tempos acima são **referência flexível**: quando a ação pede mais intermediários ou desenho a cada 1 ou 2 ticks, ela ganha. A meta inicial de 16 a 28 desenhos únicos por sequência é só estimativa de custo, a medir no MVP, nunca teto artístico. Câmera, paralaxe, lâmina, luz e partículas andam a 60 por segundo e completam a animação, nunca a substituem.
 - **Durações** (D-C15):
 
 | Item | Limite |
@@ -501,7 +501,7 @@ Regra de revisão: duas sequências de personagens diferentes nunca compartilham
 | Caçada a chefes | Sim | Sim | Despertar e fases não mudam |
 | Exibição | Sim | Sim (finalizações fixas) | O cartão de título entra depois da cinemática |
 | Treino, Tutorial, Treinos guiados, Desafios, Desafio de parry | Não | Não | Sem K.O. que decida |
-| Galeria | Não | Não | As cinemáticas têm galeria própria (CN-43) |
+| Galeria de poderes e execuções | Não | Não | Continua só com as finalizações do rig; as cinemáticas têm a Galeria de cinemáticas, tela própria (CN-43) |
 | Combate em plataformas, Operações, Naves | Não | Não | Outra tela |
 | Replay do golpe final | — | Não toca | Pulado depois de finalização cinemática (D-C9) |
 
@@ -585,7 +585,7 @@ Um teste exige que todo tipo coberto por uma sequência tenha, no rig, a mesma c
 - **Replay** (D-C9): depois de uma finalização cinemática, o replay do golpe final é pulado, porque a cinemática já é o destaque do golpe final e o replay mostraria a finalização do rig, diferente da que o jogador viu. Alternativa: replay até o contato, cortando para o resultado.
 - **Durante o replay**, o diretor ignora os eventos (nada toca).
 - **Exibição:** `after_match` depois da cinemática. **Sobrevivência:** a próxima luta depois do resultado. **História, Saga e Caçada:** o fluxo atual.
-- **Galeria de execuções:** continua no rig (o modo é sem fim e reinicia o round sozinho). As cinemáticas ganham galeria própria (CN-43).
+- **Galeria de poderes e execuções:** continua só com as finalizações do rig (o modo é sem fim e reinicia o round sozinho). As cinemáticas ganham a **Galeria de cinemáticas**, uma tela própria em Extras, sem duelo (CN-43).
 
 ## 8. Transições
 
@@ -619,10 +619,12 @@ Um teste exige que todo tipo coberto por uma sequência tenha, no rig, a mesma c
 
 ### 8.3 Efeitos reduzidos
 
+A animação dos personagens é preservada inteira, desenho por desenho; muda só o que agride a vista (ajuste do autor no G-C1):
+
 - T1 e T1' sem movimento de câmera: o enquadramento já começa em foco.
 - T3 vira T5 curto, sem clarão.
 - Os degraus de dither são mantidos (não piscam).
-- Sem tremor nem estrobo.
+- Sem tremor nem estrobo; luz de lâmina e brilhos intensos limitados; partículas reduzidas.
 
 ### 8.4 Medidas
 
@@ -640,6 +642,8 @@ Na ferramenta de inspeção (CN-14), em toda sequência:
 ## 9. Identidade por personagem
 
 ### 9.1 Gramática por família
+
+Referência artística, não regra de arquitetura (ajuste do autor no G-C1): nenhum sistema depende da família, e cada personagem tem liberdade de composição pela classe de arma, pela personalidade e pelo estilo próprio.
 
 | Família (personagens) | Câmera e ritmo | Luz | Gesto de partida (das introduções em CHARACTERS.md) |
 | --- | --- | --- | --- |
@@ -865,7 +869,7 @@ Arquivos em `build/1.3/cinematic_tasks/NN_<slug>_<agente>.md`. Regras comuns, co
 
 | # | Risco | Efeito | Mitigação | Onde |
 | --- | --- | --- | --- | --- |
-| 1 | Desenhos gerados pelo Codex não se mantêm consistentes ao longo de uma animação | Personagem muda entre quadros | Folha de modelo aprovada; animação limitada (poucos desenhos e pausas); referência do desenho anterior em cada pedido; silhueta contra o manequim; portão por lote; câmera e efeitos por código | CN-02, CN-16 a CN-19, lotes |
+| 1 | Desenhos gerados pelo Codex não se mantêm consistentes ao longo de uma animação | Personagem muda entre quadros | Folha de modelo aprovada; folhas de referência por plano; referência do desenho anterior em cada pedido; silhueta contra o manequim; portão por lote; câmera e efeitos por código | CN-02, CN-16 a CN-19, lotes |
 | 2 | A conversão para 1280×720 fica com cara de filtro de pixel | Fere `ART_DIRECTION.md:32` | A prova CN-04 decide antes de qualquer código. Se falhar, a R-1 volta ao autor com números (alternativas: 960×540, ou grade do jogo com closes) | CN-04 |
 | 3 | Pacote na Web sem threads (montagem, IndexedDB, CORS, cache) | Cinemáticas não aparecem na Web | A prova CN-05; reserva sempre; hash no nome | CN-05, CN-09 |
 | 4 | Tamanho e VRAM (4× os pixels por desenho) | Carga lenta, memória alta no celular | Atlas, L8, liberação, orçamentos medidos, pacote por personagem | CN-04, CN-09, CN-21, CN-45 |
@@ -901,7 +905,7 @@ Arquivos em `build/1.3/cinematic_tasks/NN_<slug>_<agente>.md`. Regras comuns, co
 | D-C1 | Nome e glossário | "Cinemática"; código `Cinematic*`; nos documentos novos, a finalização da fase 8 é "finalização do rig" (sem renomear código) | CN-01 | respondida em 04/12/2026: ok |
 | D-C2 | Ignição | Na cinemática; round 1 começa aceso para quem a teve | CN-01, CN-11 | respondida em 04/12/2026: ok; sem cinemática, a ignição acontece na entrada do rig; ninguém começa o combate com a lâmina apagada |
 | D-C3 | Opções | "Introdução dos lutadores: Cinemática / Simples / Desligada" e "Finalizações: Cinemáticas / Simples / Desligadas"; padrão Cinemática; saves antigos com "ligada" viram Cinemática | CN-13 | respondida em 04/12/2026: ok; a migração preserva a preferência anterior |
-| D-C4 | Disponibilidade mista na intro | §6.2 | CN-11 | respondida em 04/12/2026: ok; as duas apresentações numa linha temporal sincronizada (leitura a confirmar: D-C4a no DECISOES.md) |
+| D-C4 | Disponibilidade mista na intro | §6.2 | CN-11 | respondida em 04/12/2026: ok; as duas apresentações numa linha temporal sincronizada (leitura aprovada em 04/12/2026: D-C4a no DECISOES.md) |
 | D-C5 | Política por modo | §6.4 | CN-08 | respondida em 04/12/2026: ok |
 | D-C6 | Pular | Toque único de Confirmar ou ataque, de qualquer jogador, em todo modo | CN-11 | respondida em 04/12/2026: ok; o comando que pula é consumido e não vaza para o gameplay |
 | D-C7 | Gatilho da finalização | Cobertura por tipo com classe de estado final (§7.1, §7.2) | CN-08, CN-12 | respondida em 04/12/2026: ok; nenhum gatilho independente do resultado real |

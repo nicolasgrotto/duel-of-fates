@@ -7,11 +7,20 @@ Ordem de construção do jogo. Cada fase termina jogável e testada. Marque `[x]
 - [ ] **Plano 06, versão 1.3: cinemáticas de intro e de finalização (04/12/2026; proposta para aprovação, nada implementado).** Auditoria dirigida e plano em [`docs/plans/06-cinematicas-de-intro-e-finalizacao.md`](docs/plans/06-cinematicas-de-intro-e-finalizacao.md); fila própria com 47 tasks em `build/1.3/cinematic_tasks/` (citadas como CN-NN). Decisões do autor de 04/12/2026: grade cinemática 1280×720 (2× a do duelo), quadros-chave gerados pelo Codex e convertidos pelo pipeline, pacote Web separado baixado sob demanda, MVP com Guardião e Ceifador. Respostas do autor de 04/12/2026 às decisões D-C1 a D-C20 registradas no `build/1.3/cinematic_tasks/DECISOES.md` e no plano 06 §16; D-C11, D-C12 e D-C20 seguem condicionadas à prova da CN-04. Simulação intocada; as entradas e finalizações do rig ficam como reserva. Fila movida para `build/1.3/` (decisão do autor: filas por release em `build/<versão>/`); decisões pendentes num arquivo único, `build/1.3/cinematic_tasks/DECISOES.md`.
   - [ ] **CN-01: direção cinemática nos documentos (04/12/2026; `75dc4bdc`; aguarda a revisão do G-C1).** Plano 06 em `305bce3b`. Seções novas em DESIGN, ART_DIRECTION (com a exceção ao quadro a quadro e a linguagem por família), VFX, UI_UX, AUDIO, GAME_DESIGN e ARCHITECTURE; decisões pendentes marcadas como recomendação.
   - [ ] **CN-02: brief-base, storyboard e prova (04/12/2026; commit `docs(art)` seguinte ao da CN-01; aguarda a revisão do G-C1).** `docs/art-briefs/cinematics/_base.md`, `_storyboard.md` (exemplo `guardian_intro` validado) e `proof_guardian.md`; referências 2× em `art/source/cinematics/proof_guardian/ref/`.
-  - [ ] **CN-05: prova do pacote Web (04/12/2026; aguarda aprovação).** `load_resource_pack` funciona na Web sem threads e no desktop (2/5/10 MiB montam em 0–4 ms; cache no IndexedDB entre visitas). Achados para a CN-09: `download_file` não grava na Web (usar `FileAccess`); montar com `replace_files = false` (o pacote leva `project.binary` e caches do projeto); apagar pacote corrompido do cache; bloco de 4 MiB (10 MiB local em 173 ms contra 920 ms). Relatório em `docs/tasks/_prova-pacote-web.md`. Verificações pedidas no G-C2, refeitas no desktop e na Web:
+  - [x] **CN-05: prova do pacote Web (04/12/2026; G-C2, parte Web, aprovado pelo autor).** `load_resource_pack` funciona na Web sem threads e no desktop (2/5/10 MiB montam em 0–4 ms; cache no IndexedDB entre visitas). Achados para a CN-09: `download_file` não grava na Web (usar `FileAccess`); montar com `replace_files = false` (o pacote leva `project.binary` e caches do projeto); apagar pacote corrompido do cache; bloco de 4 MiB (10 MiB local em 173 ms contra 920 ms). Relatório em `docs/tasks/_prova-pacote-web.md`. Verificações pedidas no G-C2, refeitas no desktop e na Web:
     - **Segurança:** nome inválido recusado; adulterado e corrompido apagados.
     - **Repetibilidade:** pacotes idênticos byte a byte em duas exportações.
     - **Sobrescrita:** com `replace_files = false`, recurso, classes globais e uids do jogo intactos; com `true`, substituídos.
-  - **Próximo:** revisão do autor do conteúdo da CN-01 e da CN-02 (G-C1) e confirmação definitiva do G-C2 (parte Web); P-2 e D-C4a no `DECISOES.md`. Depois do G-C1: CN-03 (Codex) e a CN-04. Código só depois da AT-55, na branch `1.3`.
+  - **Revisão do autor (04/12/2026):** ART_DIRECTION, ARCHITECTURE, GAME_DESIGN e UI_UX aprovados com sete ajustes, já aplicados:
+    - animação corporal de verdade, com tempos flexíveis e um teste de fluidez na CN-04;
+    - família como referência artística;
+    - "finalização do rig" × "finalização cinemática";
+    - opções de dois estados marcadas como 1.2;
+    - pular na Exibição só pula a cinemática;
+    - efeitos reduzidos preservando a animação;
+    - Galeria de cinemáticas distinta da de poderes e execuções.
+  - D-C4a e P-2 aprovadas.
+  - **Próximo:** revisão do restante do G-C1 (DESIGN, VFX, AUDIO e os três briefs). Depois, CN-03 (Codex) e CN-04. Código só depois da AT-55, na branch `1.3`.
 
 - [x] **Aprovações do autor (26/11/2026):** fontes das AT-56, 58, 59 e 60 aprovadas; AT-34, 36, 38, 40, 42, 44, 46, 47, 48, 56, 58, 59 e 60 renomeadas com `DONE_`. Integrações seguem abertas: AT-57, AT-98, AT-99 e 2ª etapa da AT-51 (piloto do Refino ainda sem aprovação).
 

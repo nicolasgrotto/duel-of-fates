@@ -191,7 +191,9 @@ O círculo do olho do Eclipse (núcleo e halo, desenhados pela `BladeView`) fica
 
 As contagens de faíscas, tremor, flash e punch-in deste catálogo estão em `data/balance/effects_config.tres`, uma receita por evento. O bloqueio tem duas: `block` (rápido) e `block_heavy`, escolhida por `CombatEvent.heavy` (task 29, achado G-F1). `block_heavy` fica entre o bloqueio e o forte que acerta: tremor 3 por 0,12 s e vibração 0,15/0,3 por 0,12 s, sem flash nem punch-in, que continuam só no forte que acerta e acima. O parry de forte **não** ganhou receita própria: o anel, a lâmina clareando e o tom claro já o separam do bloqueio, e o parry perfeito continua sendo o degrau acima (reavaliar no portão do autor se ainda soar igual). Nenhum efeito novo no rápido. O glow de tela do `WorldEnvironment` é sutil (ver ARCHITECTURE, verificação do renderer). Letterbox e câmera lenta já funcionam; a dessaturação do parry perfeito entra na fase 3.
 
-## Finalizações cinematográficas
+## Finalizações do rig
+
+Antes chamadas "finalizações cinematográficas" (o código continua `cinematic_finisher` e `cinematic_ko`). Não confundir com a **finalização cinemática** da versão 1.3 ("Cinemáticas: transições e efeitos").
 
 Execuções encenadas podem dividir o corpo na cintura ou na diagonal, cortar perna ou abrir mais de um furo, sempre com os efeitos já descritos aqui.
 
@@ -217,7 +219,13 @@ Plano 06 §8. A passagem entre o jogo e a cinemática nunca é um corte que troc
 | Degraus para o preto | Saída das finalizações; efeitos reduzidos | Escurece em 3 degraus, o mundo volta em silhueta já assentado e é preenchido |
 
 - **Dentro das cinemáticas,** câmera, clarão e tremor são permitidos, dentro dos limites deste documento: clarão com alpha ≤ 0,35, tremor ≤ ~12 u e ≤ 0,3 s, e estrobo de no máximo 3 piscadas por segundo.
-- **Efeitos reduzidos:** câmera parada nas pontes, sem clarão (o clarão vira degraus para o preto), sem tremor e sem estrobo; os degraus de dither continuam.
+- **Efeitos reduzidos:** a animação dos personagens é preservada inteira, desenho por desenho; muda só o que agride a vista:
+  - sem tremor de câmera;
+  - sem clarão: o clarão de entrada vira degraus para o preto;
+  - sem estrobo; luz de lâmina e brilhos intensos limitados;
+  - câmera parada nas pontes (sem a aproximação);
+  - partículas reduzidas;
+  - os degraus de dither continuam, porque não piscam.
 - **Durações máximas** (D-C15, decisão do autor de 04/12/2026; são limites, não durações obrigatórias): transição ≤ 0,6 s; intro individual ≤ 3,5 s; confronto ≤ 6 s; finalização ≤ 5 s.
 
 ## Combate de naves (task 13)
