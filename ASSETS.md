@@ -2,6 +2,8 @@
 
 Todo asset do projeto (arte, fonte, som, música, shader de terceiros) tem uma linha aqui, no mesmo commit em que entra. Sem origem e licença conhecidas e compatíveis, o asset não entra. Nenhum asset oficial de Star Wars ou de outra franquia.
 
+**Licença do projeto:** MIT ([LICENSE.md](LICENSE.md)). "Original", "próprio do projeto" e "mesma licença do projeto" nas linhas abaixo querem dizer MIT. Assets de terceiros mantêm a licença da própria linha: Oxanium (SIL OFL 1.1), amostras VSCO 2 CE (CC0 1.0) e o addon de editor (MIT, fora do export).
+
 | Arquivo | Tipo | Autor / origem | Licença | Observação |
 | --- | --- | --- | --- | --- |
 | `assets/side/enemy_plates.png` | atlas original de nove placas de armadura em pixel art (cinco da task 53 e quatro da AT-80: precisão, granadeiro, acrobata, adepto) | `tools/art/make_side_art.py`, formas e cores desenhadas para o Combate em plataformas | original (mesma licença do projeto) | aplicado ao rig do inimigo pelo arquétipo, sem texto e sem material externo |
